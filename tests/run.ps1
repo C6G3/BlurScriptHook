@@ -28,12 +28,6 @@ $loaderSettings = Join-Path $Game "scripts\global.ini"
 if (Test-Path $loaderSettings) { Copy-Item $loaderSettings $plugins }
 "[Remote]`r`nEnabled=1`r`nPipe=BlurScriptHookTest`r`n[Safety]`r`nSecondsPerFrame=1" | Set-Content (Join-Path $plugins "BlurScriptHook.ini") -Encoding Ascii
 
-foreach ($folder in "addons", "scripts\addons") {  # two packs that show whether the folders are found
-    New-Item (Join-Path $rig $folder) -ItemType Directory | Out-Null
-    "not a pack" | Set-Content (Join-Path $rig "$folder\test.bin") -Encoding Ascii
-}
-
-Copy-Item (Join-Path $PSScriptRoot "addon_cars_test.lua"), (Join-Path $project "src\lua\addon_cars.lua") $rig
 Copy-Item (Join-Path $PSScriptRoot "scripts\*.lua") $scripts
 foreach ($script in Get-ChildItem (Join-Path $project "scripts\BlurScriptHook") -Filter *.lua) {
     Copy-Item $script.FullName (Join-Path $scripts $script.Name.TrimStart("_"))  # all of them switched on

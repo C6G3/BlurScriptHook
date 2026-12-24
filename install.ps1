@@ -5,8 +5,8 @@
 #   .\install.ps1 -NewScripts              also replaces the scripts that come with the plugin
 #   .\install.ps1 -Remove                  takes it out; the folder with scripts stays
 #
-# Only the folders "scripts" and "addons" (for add-on cars) next to Blur.exe are touched. Your
-# settings, and scripts that are there already, stay as they are.
+# Only the folder "scripts" next to Blur.exe is touched. Your settings, and scripts that are there
+# already, stay as they are.
 
 param(
     [string]$Game = "F:\Games\BLUR",
@@ -54,13 +54,13 @@ if (-not (Test-Path (Join-Path $source "BlurScriptHook.asi"))) {
 }
 $loader = Join-Path $Game "dinput8.dll"
 if (-not (Test-Path $loader)) {
-    Stop-With "Blur needs an ASI loader to load plugins. Get dinput8.dll (the Win32 one) from https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases and put it next to Blur.exe."
+    Stop-With "Blur needs an ASI loader to load plugins. Take dinput8.dll out of Ultimate-ASI-Loader.zip (not the _x64 one) from https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases and put it next to Blur.exe."
 }
 if ((Get-Bits $loader) -ne 32) {
     Stop-With "$loader is 64-bit, but Blur is a 32-bit game. Get the Win32 one."
 }
 
-New-Item $own, (Join-Path $Game "addons") -ItemType Directory -Force | Out-Null
+New-Item $own -ItemType Directory -Force | Out-Null
 Copy-Item (Join-Path $source "BlurScriptHook.asi") $scripts -Force
 Write-Host "copied   $(Join-Path $scripts 'BlurScriptHook.asi')"
 

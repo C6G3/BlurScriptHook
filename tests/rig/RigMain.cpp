@@ -386,20 +386,6 @@ void run(const std::string& pictures, void* ui)
     expect(game, "speed fast", "like this");
     *reinterpret_cast<char**>(0x011AA04C) = nullptr;
 
-    std::puts("\nAdd-ons");
-    static char noFiles[0x300] = {};
-    reinterpret_cast<int(__thiscall*)(void*)>(0x00BCE070)(noFiles); // the game's "read all data files"
-    expect(game, "#addon_cars()", "0");
-    const std::string logged = contentOf("scripts\\BlurScriptHook.log");
-    const std::string complaint = "the game has no database yet"; // blur_packs tests the reading itself
-    const std::size_t first = logged.find(complaint);
-    check(first != std::string::npos && logged.find(complaint, first + 1) != std::string::npos,
-          "both folders are looked at: addons and scripts\\addons");
-    const std::string garage = command(game, "local source = [==[" + contentOf("addon_cars.lua") + "]==]\n" + contentOf("addon_cars_test.lua"));
-    check(garage.find("all good") != std::string::npos, "add-on cars in an imitation of the garage", garage);
-    expect(game, "SinglePlayer.VehicleInfo()", "nil"); // the hook of the plugin itself, when no player is there
-    expect(game, "game.UIShape.ChangeObjectName('nothing')", "nil");
-
     std::puts("\nWindow, keyboard and mouse");
     check(keysPressed() == 1, "the game sees a pressed key while the console is closed");
     s_arrowHeld = true;

@@ -43,11 +43,6 @@ Settings loadSettings(const std::filesystem::path& pluginFile)
     Settings settings;
     settings.folder = pluginFile.parent_path();
     settings.scripts = settings.folder / pluginFile.stem();
-    wchar_t game[MAX_PATH] = L"";
-    GetModuleFileNameW(nullptr, game, MAX_PATH);
-    settings.addOns = {std::filesystem::path(game).parent_path() / "addons"};
-    if (settings.folder / "addons" != settings.addOns.front())
-        settings.addOns.push_back(settings.folder / "addons");
 
     const IniFile ini(std::filesystem::path(pluginFile).replace_extension(L".ini"));
     if (const std::string key = ini.text(L"Console", L"Key"); !key.empty()) {
@@ -60,7 +55,6 @@ Settings loadSettings(const std::filesystem::path& pluginFile)
     settings.greeting = ini.number(L"Console", L"Greeting", 1) != 0;
     settings.protectSave = ini.number(L"Safety", L"ProtectSave", 1) != 0;
     settings.secondsPerFrame = std::clamp(ini.number(L"Safety", L"SecondsPerFrame", 5), 1, 60);
-    settings.addOnCarsInAnyEvent = ini.number(L"AddOns", L"AnyEvent", 1) != 0;
     settings.remoteConsole = ini.number(L"Remote", L"Enabled", 0) != 0;
     if (const std::string pipe = ini.text(L"Remote", L"Pipe"); !pipe.empty())
         settings.pipe = pipe;

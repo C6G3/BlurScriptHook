@@ -28,14 +28,24 @@ bool readable(std::uintptr_t address)
            memory.State == MEM_COMMIT && (memory.Protect & (PAGE_NOACCESS | PAGE_GUARD)) == 0;
 }
 
+/// Another plugin, such as BlurAddOns, may have stepped into the same function before. Then it begins with a jump of
+/// 5 bytes, and what comes after that is still the game's own.
+bool matches(const Expected& expected)
+{
+    constexpr unsigned char kJump = 0xE9;
+    constexpr std::size_t kJumpSize = 5;
+    const auto* found = reinterpret_cast<const unsigned char*>(expected.address);
+    const std::size_t from = found[0] == kJump && expected.bytes[0] != kJump ? kJumpSize : 0;
+    return std::memcmp(found + from, expected.bytes + from, sizeof(expected.bytes) - from) == 0;
+}
+
 } // namespace
 
 bool isKnownGame()
 {
     int different = 0;
     for (const Expected& expected : kExpected) {
-        if (readable(expected.address) &&
-            std::memcmp(reinterpret_cast<const void*>(expected.address), expected.bytes, sizeof(expected.bytes)) == 0)
+        if (readable(expected.address) && matches(expected))
             continue;
         if (++different <= 5)
             warning("different code at 0x{:08X} ({})", expected.address, expected.what);

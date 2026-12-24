@@ -119,8 +119,8 @@ local function photo_camera(on)
     end
 end
 
--- Cars from add-on packs are in no menu of the game. So you choose any car there, and this one
--- takes its place when the race starts. Afterwards the car you chose is yours again.
+-- For events where the game chooses the car: an add-on car (from the plugin BlurAddOns) takes its place when the race
+-- starts. Afterwards the car is yours again that you had before.
 local addon_car = false
 local addon_choices = { { false, "none" } }
 local races = 0

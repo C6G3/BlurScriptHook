@@ -8,23 +8,31 @@ Blur's menus and HUD are written in Lua, and the engine offers them 1,103 functi
 also left 3,297 tuning variables and 103 commands of their own in the game, and it still reads most of
 them. The plugin runs inside that same Lua, so the console and your scripts can use all of it.
 
-**Look things up: open [`natives/index.html`](natives/index.html)** in your browser. It has every
-function, variable and command, with search.
+**Look things up: open [`natives/index.html`](natives/index.html)** in your browser (in the zip it is
+`scripts\BlurScriptHook\natives.html`). It has every function, variable and command, with search.
 
 ![The reference](docs/natives.png)
 
 ## Install
 
-1. In PowerShell, in this folder: `.\build.ps1`
-2. Close Blur, then `.\install.ps1`. With the game in another folder: `.\install.ps1 -Game "D:\Games\Blur"`
-3. Start Blur. A message in the top left corner says that the plugin runs.
+1. Get the newest `BlurScriptHook-….zip` from the [Releases](https://github.com/C6G3/BlurScriptHook/releases) page.
+2. Close Blur and unpack the zip into the game's folder, where `Blur.exe` is. There is a folder `scripts` then with
+   `BlurScriptHook.asi` in it.
+3. Is there a `dinput8.dll` next to `Blur.exe`? If not, Blur needs an ASI loader first: take the one out of
+   `Ultimate-ASI-Loader.zip` from [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases)
+   (not the `_x64` one, because Blur is a 32-bit game) and put it there.
+4. Start Blur. A message in the top left corner says that the plugin runs.
 
-Blur needs an ASI loader for this. You have one already: `dinput8.dll` next to `Blur.exe` is
-[Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader). It loads every `.asi` file
-in the `scripts` folder, as long as the file is **32-bit**, because Blur is a 32-bit game. It skips a
-64-bit one without a word.
+For an update, unpack the new zip over the old one. To keep your settings and changes, skip `BlurScriptHook.ini` and the
+scripts you have changed when Windows asks.
 
-To take the plugin out again: `.\install.ps1 -Remove`
+To take the plugin out again, delete `BlurScriptHook.asi`, `BlurScriptHook.ini` and the folder `BlurScriptHook` in
+`scripts`.
+
+It needs version 1.2 of Blur. Any other `Blur.exe` leaves it switched off, and `scripts\BlurScriptHook.log` says so.
+
+**New cars** are the job of another plugin, [BlurAddOns](https://github.com/C6G3/Blur-Addons). Both work side by side.
+(Until 0.7 that was a part of this one.)
 
 ## In the game
 
@@ -92,7 +100,7 @@ Besides Lua itself and all natives, a script has:
 | `on_key("F6", fn)`, `key_down("W")` | a key was pressed; a key is held |
 | `grab_keys({"UP", "ENTER"})` | the game doesn't see these keys, for a menu of your own; `grab_keys()` gives them back |
 | `in_race()` | true while a race is on the screen |
-| `addon_cars()` | the cars from add-on packs: `id` and `pack` of each |
+| `addon_cars()` | the cars that the plugin [BlurAddOns](https://github.com/C6G3/Blur-Addons) has brought in: `id` and `pack` of each; an empty list without it |
 | `game_speed(0.3)` | how fast the game runs; 1 is normal |
 | `on_frame(fn)` | runs many times a second, gets the seconds since the last time |
 | `start(fn)` | runs a function beside the script, so it can `wait()` |
@@ -107,64 +115,6 @@ Besides Lua itself and all natives, a script has:
 | `game`, `script_name` | everything in the game's Lua, and the name of your file |
 
 Keys are called `F1` to `F24`, `A`, `7`, `SPACE`, `ENTER`, `LEFT`, `PAGEUP`, `NUMPAD5` and so on.
-
-## Add-on cars
-
-New cars next to the game's own. Each has a folder of its own in **`F:\Games\BLUR\addons`**:
-
-| | |
-| --- | --- |
-| `addons\chiron\*.bin` | what the game knows about the car: its class, how it drives, its colours, its maker |
-| `addons\chiron\models\vehicles\chiron.model` | the 3D model, and in `wheels` its rims |
-| `addons\chiron\audio` | what its engine and exhaust sound like |
-| `addons\chiron\ui\data\chiron.bpr` | pictures for the menus: the car, and the maker's logo |
-| `addons\chiron\loc\chiron.loc` | its name |
-
-When the game starts, the plugin lets it read all this together with its own data; the log says what came along.
-An add-on can only add. One that would replace something of the game is refused, and the game's files stay as they
-are. To take a car out, delete its folder, or put a `_` in front of the name to switch it off.
-
-**One file for others:** `python tools\make_pak.py F:\Games\BLUR\addons\chiron` packs the folder into `addons\chiron.pak`.
-Whoever has this plugin only puts that file into their own `addons` folder. You keep the folder, because loose files are
-easier to change; when both are there, the folder counts.
-
-**Choose the car like any other:** it is in the garage and in the choice of cars before a race, in its class and unlocked
-from the start. Where the game draws its own cars as blue silhouettes, an add-on car shows its picture. It can drive in
-every event, also where the event doesn't allow its class; `AnyEvent=0` in `scripts\BlurScriptHook.ini` changes that. The
-trainer (F7, "Race in an add-on car") puts you into one even where the game chooses the car for you.
-
-### Making one
-
-You need [Python](https://www.python.org/) with Pillow and NumPy (`pip install pillow numpy`).
-
-```
-python tools\make_car.py list                                              the game's cars, colours and sounds
-python tools\make_car.py new addons\mycar --from Koenigsegg_CCXR_Stock      starts a car as a copy of one of the game's
-python tools\make_car.py build addons\mycar                                puts it into the game
-```
-
-`new` writes three files that you can read and change: `car.json` (name, maker, class, colours, cameras and everything
-else), `handling.json` (weight, engine, gears, tyres) and `hinges.json` (where doors and bumpers swing). In `car.json` you
-also name the car's files: `model` and `wheels` (3D models of Blur), `picture` and `badge` (`.png`). What you leave
-empty stays that of the car it was made from. `addons\chiron` is a complete example.
-
-The models come out of Blender with the guides in 26Viewer's folder `agents\blur`. `tools\make_wheel.py` makes the rims
-out of a wheel from elsewhere, without Blender. `python tests\packs.py "F:\Games\BLUR"` has the game's own code read your
-add-ons without starting the game; with `--packed`, as one file each.
-
-**Its own sound:** with a `sound.json` in the folder, the car sounds like the engine in your recordings: one of it standing
-still, one with the revs going up, one going down, for the engine and the exhaust. The sound file of a car from GTA V
-(`.awc`) has them all. `tools\make_sound.py` cuts the loops out that the game needs, and explains the file;
-`addons\chiron\sound.json` is an example. To listen before you start the game:
-
-```
-python tools\make_sound.py addons\mycar build\mycar.wav      up to 7,000 rpm and back
-python tools\make_sound.py Dodge_V10 build\viper.wav          the same with a sound of the game, to compare
-```
-
-Limits: the game has room for the pictures of 5 add-ons. In the garage every car plays one of the game's engines, because
-they share one file there; `AudioGarageID` in `car.json` says which. A `gamedata` folder is left out, because the game
-checks the signature of those files.
 
 ## Safety
 
@@ -182,9 +132,8 @@ checks the signature of those files.
 In the running game, on 24 December 2026, in a single-player race: the plugin starts, the natives answer
 correctly, and these did what they should: giving and firing power-ups, endless power-ups, repair, going back
 to a remembered place, slow motion, gravity, watching another car, the photo camera, three of the developers'
-cameras and the number of laps. And an add-on car: chosen in the garage, with its own 3D model, name, maker's logo and
-picture, and driven in a race with its own handling and engine sound.
-`.\tools\blur.ps1 -File tests\race_test.lua` does most of the first part again with you at the wheel.
+cameras and the number of laps. That was version 0.7; 0.8 is the same without the add-on cars.
+`.\tools\blur.ps1 -File tests\race_test.lua` does most of it again with you at the wheel.
 
 Two things had no effect and are marked so in the reference: extra cars in a career race
 (`Game.Debug.NumAdditionalCars`) and `Vehicle.Components.Damage.ApplyDamage`. Everything else in the reference
@@ -197,20 +146,29 @@ console, the scripts and the menu. Close the game first.
 The descriptions in the reference come from three places: the game's own error messages (366 functions),
 how the game's scripts call a function (834), and the game's code. A few functions have hand-written notes.
 
-## Folders
+## Build it yourself
+
+In PowerShell, in this folder: `.\build.ps1`, then with Blur closed `.\install.ps1`. With the game in another folder than
+`F:\Games\BLUR`: `.\install.ps1 -Game "D:\Games\Blur"`. `.\install.ps1 -Remove` takes it out again.
+
+You need Visual Studio 2022 with "Desktop development with C++". Everything has to be 32-bit; the build refuses anything
+else.
 
 | | |
 | --- | --- |
-| `src` | the plugin; `src/lua/prelude.lua` is what scripts see, `src/lua/addon_cars.lua` puts add-on cars into the menus |
+| `src` | the plugin; `src/lua/prelude.lua` is what scripts see |
 | `scripts` | what goes into the game's `scripts` folder besides the plugin |
 | `natives` | the reference, as a page and as `.json` |
 | `tests` | the test program |
-| `addons` | the sources of add-on cars |
-| `tools` | what made the reference, and what makes add-on cars; `blur.ps1` sends commands to the running game from outside |
+| `tools` | what made the reference; `blur.ps1` sends commands to the running game from outside |
 | `third_party` | two small libraries |
 
-To build you need Visual Studio 2022 with "Desktop development with C++". Everything has to be
-32-bit; the build refuses anything else.
+Pushing a tag such as `v0.8.0` publishes the zip (`.github/workflows/release.yml`).
+
+### For other plugins
+
+`BlurScriptHook.asi` exports `void __cdecl BlurScriptHookNotify(const char* text, float seconds)`: a short message on the
+screen, in UTF-8. Find it with `GetProcAddress` and do without it when it isn't there.
 
 ## Thanks
 

@@ -4,7 +4,6 @@
 #include "version.h"
 
 ID_PRELUDE RCDATA "lua/prelude.lua"
-ID_ADDON_CARS RCDATA "lua/addon_cars.lua"
 ID_NATIVES RCDATA "generated/natives.txt"
 
 VS_VERSION_INFO VERSIONINFO

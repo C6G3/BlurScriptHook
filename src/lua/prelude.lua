@@ -1,11 +1,10 @@
 -- BlurScriptHook: runs once inside the game's own Lua when the plugin starts. It provides
 -- everything scripts and the console can use besides the natives of the game.
 --
--- addon_cars  the other script of the plugin (addon_cars.lua), as a function
 -- host        functions of the plugin, written in C++ (see ScriptHost.cpp)
 -- libraries   the names of the tables with natives: "Amax", "GameData", ...
 
-local addon_cars, host, libraries = ...
+local host, libraries = ...
 local game = _G
 
 local ipairs, pairs, select, tostring, tonumber, type, unpack = ipairs, pairs, select, tostring, tonumber, type, unpack
@@ -133,9 +132,11 @@ function api.game_speed(factor)
     return host.game_speed(tonumber(factor))
 end
 
--- The cars that came with add-on packs: a list of { id = number, pack = "name of the file" }.
--- GameData.GetVehicle(id) tells more about one, Amax.LoadCar(id) shows it in the menu.
-api.addon_cars = host.addon_cars
+-- The cars that another plugin, BlurAddOns, has brought into the game: a list of { id = number, pack = "name of the
+-- add-on" }. GameData.GetVehicle(id) tells more about one, Amax.LoadCar(id) shows it in the menu.
+function api.addon_cars()
+    return game.addon_cars and game.addon_cars() or {}
+end
 
 -- true while a race is on the screen, also when it is paused.
 function api.in_race()
@@ -655,15 +656,6 @@ local function run_line(text, remote)
 end
 
 
--- Add-on cars in the game's menus ----------------------------------------------------------------
-
--- Not one of the scripts: its hooks stay when those are loaded again.
-local addons = { name = "add-ons" }
-addons.frame = { addon_cars(game, api, host, function(holder, key, fn)
-    replace(addons, key, holder, key, fn)
-end) }
-
-
 -- What the plugin calls ------------------------------------------------------------------------
 
 local function run_frame(script, seconds)
@@ -695,7 +687,6 @@ return {
                 remove(tasks, i)
             end
         end
-        run_frame(addons, seconds)
         run_frame(console, seconds)
         for _, script in ipairs(scripts) do
             run_frame(script, seconds)

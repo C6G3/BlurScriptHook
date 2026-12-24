@@ -1,6 +1,5 @@
 #include "ScriptHost.hpp"
 
-#include "AddOns.hpp"
 #include "Guard.hpp"
 #include "Keys.hpp"
 #include "Text.hpp"
@@ -374,47 +373,6 @@ struct HostFunctions {
         return 1;
     }
 
-    static int addOnCarList(lua::State* L, ScriptHost&)
-    {
-        lua::createtable(L, 0, 0);
-        int count = 0;
-        for (const AddOnCar& car : addOnCars()) {
-            lua::createtable(L, 0, 2);
-            lua::pushinteger(L, car.number);
-            lua::setfield(L, -2, "id");
-            pushText(L, car.pack);
-            lua::setfield(L, -2, "pack");
-            lua::rawseti(L, -2, ++count);
-        }
-        return 1;
-    }
-
-    // Gadgets: the pieces a menu of the game consists of
-
-    static char* gadget(lua::State* L)
-    {
-        const auto number = static_cast<unsigned>(lua::checknumber(L, 1));
-        return reinterpret_cast<char*(__stdcall*)(unsigned)>(blur::address::kFindGadget)(number);
-    }
-
-    /// What is on a higher layer is drawn later. The game has natives that change it, but none that tells it.
-    static int gadgetLayer(lua::State* L, ScriptHost&)
-    {
-        const char* found = gadget(L);
-        if (found == nullptr)
-            return 0;
-        lua::pushinteger(L, *reinterpret_cast<const int*>(found + blur::address::kGadgetLayerOffset));
-        return 1;
-    }
-
-    /// Takes everything out of a shape (UIEnums.ButtonTypes.STATIC_SHAPE) until it gets another name.
-    static int clearShape(lua::State* L, ScriptHost&)
-    {
-        if (char* found = gadget(L))
-            *reinterpret_cast<int*>(found + blur::address::kShapeLengthOffset) = 0;
-        return 0;
-    }
-
     // Keys and the screen
 
     static int keyCodeOf(lua::State* L, ScriptHost&)
@@ -590,8 +548,7 @@ struct HostFunctions {
             {"suggest", wrapped<suggest>}, {"tune_find", wrapped<tuneFind>}, {"tune_get", wrapped<tuneGet>},
             {"tune_set", wrapped<tuneSet>}, {"tune_set_text", wrapped<tuneSetText>}, {"tune_reset", wrapped<tuneReset>},
             {"tune_run", wrapped<tuneRun>}, {"tune_save", wrapped<tuneSave>}, {"tune_info", wrapped<tuneInfo>},
-            {"game_speed", wrapped<gameSpeed>}, {"addon_cars", wrapped<addOnCarList>},
-            {"gadget_layer", wrapped<gadgetLayer>}, {"clear_shape", wrapped<clearShape>},
+            {"game_speed", wrapped<gameSpeed>},
             {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>}, {"script_folder", wrapped<scriptFolder>}, {"script_files", wrapped<scriptFiles>},
             {"load_file", wrapped<loadFile>}, {"scripts_changed", wrapped<scriptsChanged>}, {"answer_to", wrapped<answerTo>},
@@ -602,8 +559,6 @@ struct HostFunctions {
             lua::pushcclosure(L, function, 0);
             lua::setfield(L, -2, name);
         }
-        lua::pushboolean(L, g_host->settings_.addOnCarsInAnyEvent);
-        lua::setfield(L, -2, "any_event");
     }
 
     /// Called by the interpreter from time to time while one of our scripts runs.
@@ -630,8 +585,8 @@ bool isOnlineSession()
     return (race != nullptr && race[0x412] != 0 && race[0x411] != 0) || (party != nullptr && party[0x411] != 0);
 }
 
-ScriptHost::ScriptHost(const Settings& settings, const BuiltInScripts& builtIn, const NativeList& natives, Display& display)
-    : settings_(settings), builtIn_(builtIn), natives_(natives), display_(display)
+ScriptHost::ScriptHost(const Settings& settings, std::string_view prelude, const NativeList& natives, Display& display)
+    : settings_(settings), prelude_(prelude), natives_(natives), display_(display)
 {
     g_host = this;
 }
@@ -643,9 +598,8 @@ void ScriptHost::start(lua::State* L)
     state_ = L;
     lua::checkstack(L, 32);
     const int height = lua::gettop(L);
-    if (lua::loadbuffer(L, builtIn_.prelude.data(), builtIn_.prelude.size(), "=prelude") != 0 ||
-        lua::loadbuffer(L, builtIn_.addOnCars.data(), builtIn_.addOnCars.size(), "=addon_cars") != 0) {
-        failure("The plugin's own scripts don't load: {}", lua::tostring(L, -1));
+    if (lua::loadbuffer(L, prelude_.data(), prelude_.size(), "=prelude") != 0) {
+        failure("The plugin's own script doesn't load: {}", lua::tostring(L, -1));
         lua::settop(L, height);
         failed_ = true;
         return;
@@ -657,8 +611,8 @@ void ScriptHost::start(lua::State* L)
         lua::pushstring(L, library.c_str());
         lua::rawseti(L, -2, ++count);
     }
-    if (lua::pcall(L, 3, 1, 0) != 0) { // the prelude gets the other script, the host functions and the libraries
-        failure("The plugin's own scripts don't start: {}", lua::tostring(L, -1));
+    if (lua::pcall(L, 2, 1, 0) != 0) { // it gets the host functions and the libraries
+        failure("The plugin's own script doesn't start: {}", lua::tostring(L, -1));
         lua::pop(L, 1);
         failed_ = true;
         return;

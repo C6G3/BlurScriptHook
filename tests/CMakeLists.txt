@@ -2,7 +2,7 @@
 # They need your own Blur.exe; nothing of the game is part of this project.
 set(BLUR_EXE "F:/Games/BLUR/Blur.exe" CACHE FILEPATH "Your Blur.exe, only read")
 
-add_library(rig STATIC rig/BlurImage.cpp rig/GameFiles.cpp rig/GameUi.cpp)
+add_library(rig STATIC rig/BlurImage.cpp rig/GameUi.cpp)
 target_include_directories(rig PUBLIC rig)
 target_link_libraries(rig PUBLIC project_options)
 
@@ -19,10 +19,6 @@ add_rig_program(blur_dump rig/DumpMain.cpp)
 # Runs the plugin against the game's code, see tests/run.ps1.
 add_rig_program(blur_rig rig/RigMain.cpp)
 target_link_libraries(blur_rig PRIVATE d3d9)
-
-# Lets the game's code read data packs, for example a new car (tools/flask_pack.py makes them).
-add_rig_program(blur_packs rig/PacksMain.cpp ../src/AddOns.cpp ../src/Guard.cpp ../src/Log.cpp ../src/PakFile.cpp ../src/Text.cpp)
-target_link_libraries(blur_packs PRIVATE minhook)
 
 if(EXISTS "${BLUR_EXE}")
     cmake_path(GET BLUR_EXE PARENT_PATH blur_folder)

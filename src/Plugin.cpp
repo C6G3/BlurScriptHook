@@ -2,7 +2,6 @@
 // game. An .asi file is an ordinary DLL; the ASI loader (dinput8.dll) loads it into the game and
 // calls InitializeASI().
 
-#include "AddOns.hpp"
 #include "Display.hpp"
 #include "GameCheck.hpp"
 #include "Guard.hpp"
@@ -20,6 +19,7 @@
 
 #include <MinHook.h>
 
+#include <algorithm>
 #include <mutex>
 #include <string_view>
 
@@ -35,8 +35,8 @@ struct Plugin {
     bsh::ScriptHost host;
     bsh::Overlay overlay;
 
-    Plugin(const bsh::Settings& chosen, const bsh::BuiltInScripts& scripts, std::string_view nativeList)
-        : settings(chosen), natives(nativeList), host(settings, scripts, natives, display), overlay(host, natives, display)
+    Plugin(const bsh::Settings& chosen, std::string_view prelude, std::string_view nativeList)
+        : settings(chosen), natives(nativeList), host(settings, prelude, natives, display), overlay(host, natives, display)
     {
     }
 };
@@ -47,13 +47,10 @@ Plugin* g_plugin = nullptr;
 void(__fastcall* g_runConsole)(void* ui, void*) = nullptr;
 void(__fastcall* g_scriptWarning)(void* ui, void*, lua::State* L, const char* message) = nullptr;
 void(__fastcall* g_closeLua)(void* ui, void*) = nullptr;
-int(__fastcall* g_loadDataFiles)(void* files, void*) = nullptr;
-bool(__fastcall* g_readBankLists)(void* lists, void*, const void* folder) = nullptr;
 
 /// Once per frame, where the developers' own script console was.
 void __fastcall onRunConsole(void* ui, void* unused)
 {
-    bsh::updateMenus();
     g_plugin->host.onFrame(ui);
     g_runConsole(ui, unused);
 }
@@ -69,21 +66,6 @@ void __fastcall onCloseLua(void* ui, void* unused)
 {
     g_plugin->host.onLuaClosing(ui);
     g_closeLua(ui, unused);
-}
-
-int __fastcall onLoadDataFiles(void* files, void* unused)
-{
-    const int result = g_loadDataFiles(files, unused);
-    for (const std::filesystem::path& folder : g_plugin->settings.addOns)
-        bsh::loadAddOns(folder);
-    return result;
-}
-
-bool __fastcall onReadBankLists(void* lists, void* unused, const void* folder)
-{
-    const bool result = g_readBankLists(lists, unused, folder);
-    bsh::addBankLists(lists);
-    return result;
 }
 
 template <class Function>
@@ -122,7 +104,7 @@ void start()
         return;
     }
     // Never deleted: the game calls into it until the very end.
-    g_plugin = new Plugin(settings, {.prelude = builtInText(ID_PRELUDE), .addOnCars = builtInText(ID_ADDON_CARS)}, builtInText(ID_NATIVES));
+    g_plugin = new Plugin(settings, builtInText(ID_PRELUDE), builtInText(ID_NATIVES));
     if (!hook(blur::address::kRunConsole, &onRunConsole, g_runConsole)) {
         bsh::failure("The game's script system could not be hooked. The plugin stays off.");
         return;
@@ -130,10 +112,6 @@ void start()
     if (!hook(blur::address::kScriptWarning, &onScriptWarning, g_scriptWarning))
         bsh::warning("The game's messages about wrong arguments will be missing.");
     hook(blur::address::kCloseLua, &onCloseLua, g_closeLua);
-    if (!hook(blur::address::kLoadDataFiles, &onLoadDataFiles, g_loadDataFiles))
-        bsh::warning("The game's data files could not be hooked: add-ons will be missing.");
-    if (!hook(blur::address::kReadBankLists, &onReadBankLists, g_readBankLists))
-        bsh::warning("The game's list of sound banks could not be hooked: add-ons will be silent.");
     g_plugin->overlay.install();
     if (settings.remoteConsole)
         bsh::startRemoteConsole(g_plugin->host);
@@ -152,6 +130,13 @@ DWORD WINAPI startLater(void*)
 }
 
 } // namespace
+
+/// For other plugins: shows a short message on the screen. From any thread.
+extern "C" __declspec(dllexport) void __cdecl BlurScriptHookNotify(const char* text, float seconds)
+{
+    if (g_plugin != nullptr && text != nullptr)
+        g_plugin->display.notify(text, std::clamp(seconds, 0.5f, 60.0f));
+}
 
 /// Ultimate ASI Loader calls this right after loading the file.
 extern "C" __declspec(dllexport) void InitializeASI() { startOnce(); }

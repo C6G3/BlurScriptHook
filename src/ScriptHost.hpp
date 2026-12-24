@@ -20,12 +20,6 @@
 
 namespace bsh {
 
-/// The Lua files that are part of the plugin, from src/lua.
-struct BuiltInScripts {
-    std::string_view prelude;
-    std::string_view addOnCars;
-};
-
 class ScriptHost {
 public:
     struct ScriptInfo {
@@ -33,7 +27,8 @@ public:
         std::string error; ///< empty while all is well
     };
 
-    ScriptHost(const Settings& settings, const BuiltInScripts& builtIn, const NativeList& natives, Display& display);
+    /// `prelude` is the text of src/lua/prelude.lua.
+    ScriptHost(const Settings& settings, std::string_view prelude, const NativeList& natives, Display& display);
     ~ScriptHost();
 
     // Called by the hooks, on the thread that runs the game's scripts ------------------------
@@ -95,7 +90,7 @@ private:
     void loadTuningFile();
 
     const Settings settings_;
-    const BuiltInScripts builtIn_;
+    const std::string_view prelude_;
     const NativeList& natives_;
     Display& display_;
     Tuning tuning_;
