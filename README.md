@@ -31,7 +31,7 @@ To take the plugin out again, delete `BlurScriptHook.asi`, `BlurScriptHook.ini` 
 
 It needs version 1.2 of Blur. Any other `Blur.exe` leaves it switched off, and `scripts\BlurScriptHook.log` says so.
 
-**New cars** are the job of another plugin, [BlurAddOns](https://github.com/C6G3/Blur-Addons). Both work side by side.
+**New cars** are the job of another plugin, [BlurAddOns](https://github.com/C6G3/BlurAddOns). Both work side by side.
 (Until 0.7 that was a part of this one.)
 
 ## In the game
@@ -100,7 +100,7 @@ Besides Lua itself and all natives, a script has:
 | `on_key("F6", fn)`, `key_down("W")` | a key was pressed; a key is held |
 | `grab_keys({"UP", "ENTER"})` | the game doesn't see these keys, for a menu of your own; `grab_keys()` gives them back |
 | `in_race()` | true while a race is on the screen |
-| `addon_cars()` | the cars that the plugin [BlurAddOns](https://github.com/C6G3/Blur-Addons) has brought in: `id` and `pack` of each; an empty list without it |
+| `addon_cars()` | the cars that the plugin [BlurAddOns](https://github.com/C6G3/BlurAddOns) has brought in: `id` and `pack` of each; an empty list without it |
 | `game_speed(0.3)` | how fast the game runs; 1 is normal |
 | `on_frame(fn)` | runs many times a second, gets the seconds since the last time |
 | `start(fn)` | runs a function beside the script, so it can `wait()` |
