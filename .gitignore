@@ -1,0 +1,7 @@
+build/
+dist/
+research/
+__pycache__/
+backup/
+# Cars made from other people's models stay on this PC.
+addons/

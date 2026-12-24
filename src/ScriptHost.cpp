@@ -1,0 +1,903 @@
+#include "ScriptHost.hpp"
+
+#include "AddOns.hpp"
+#include "Guard.hpp"
+#include "Keys.hpp"
+#include "Text.hpp"
+#include "game/Addresses.hpp"
+
+#include <windows.h>
+
+#include <algorithm>
+#include <charconv>
+#include <format>
+#include <fstream>
+#include <iterator>
+#include <stdexcept>
+#include <utility>
+
+namespace bsh {
+namespace {
+
+constexpr const char* kRegistryName = "BlurScriptHook";
+constexpr int kInstructionsBetweenChecks = 100'000;
+
+ScriptHost* g_host = nullptr;
+
+/// Where the interpreter is at the moment. A native function that crashes leaves it in the
+/// middle of something; going back to a remembered position makes it usable again.
+/// The stacks can move in memory meanwhile, so positions in them are kept as distances.
+class Position {
+public:
+    explicit Position(const lua::State& L)
+        : top_(L.top - L.stack), base_(L.base - L.stack), callInfo_(L.callInfo - L.callInfoBase), savedPc_(L.savedPc),
+          nestedCalls_(L.nestedCalls), baseCalls_(L.baseCalls), allowHook_(L.allowHook), errorJump_(L.errorJump),
+          errorHandler_(L.errorHandler)
+    {
+    }
+
+    void restore(lua::State& L) const
+    {
+        L.top = L.stack + top_;
+        L.base = L.stack + base_;
+        L.callInfo = L.callInfoBase + callInfo_;
+        L.savedPc = savedPc_;
+        L.nestedCalls = nestedCalls_;
+        L.baseCalls = baseCalls_;
+        L.allowHook = allowHook_;
+        L.errorJump = errorJump_;
+        L.errorHandler = errorHandler_;
+    }
+
+private:
+    std::ptrdiff_t top_;
+    std::ptrdiff_t base_;
+    std::ptrdiff_t callInfo_;
+    const void* savedPc_;
+    std::uint16_t nestedCalls_;
+    std::uint16_t baseCalls_;
+    std::uint8_t allowHook_;
+    void* errorJump_;
+    std::ptrdiff_t errorHandler_;
+};
+
+void pushText(lua::State* L, std::string_view text) { lua::pushlstring(L, text.data(), text.size()); }
+
+/// "script.lua:12: " of the script that called, skipping the plugin's own Lua code.
+void pushPlace(lua::State* L)
+{
+    for (int level = 1; level <= 5; ++level) {
+        lua::where(L, level);
+        if (!std::string_view(lua::tostring(L, -1)).starts_with("prelude:"))
+            return;
+        lua::pop(L, 1);
+    }
+    lua::pushstring(L, "");
+}
+
+/// "FFCC00" (red, green, blue) in the order the screen wants it.
+std::uint32_t parseColour(std::string_view text, double opacity)
+{
+    if (text.starts_with('#'))
+        text.remove_prefix(1);
+    std::uint32_t rgb = 0xFFFFFF;
+    std::from_chars(text.data(), text.data() + text.size(), rgb, 16);
+    const auto alpha = static_cast<std::uint32_t>(std::clamp(opacity, 0.0, 1.0) * 255.0 + 0.5);
+    return alpha << 24 | (rgb & 0xFF) << 16 | (rgb & 0xFF00) | (rgb >> 16 & 0xFF);
+}
+
+using blur::memoryAt;
+
+} // namespace
+
+/// The functions that prelude.lua gets as "host". Arguments are read before anything with a
+/// destructor is created, because a wrong argument leaves the function at once.
+struct HostFunctions {
+    using Body = int (*)(lua::State*, ScriptHost&);
+
+    /// Turns C++ exceptions into Lua errors.
+    template <Body body>
+    static int __cdecl wrapped(lua::State* L)
+    {
+        try {
+            return body(L, *g_host);
+        } catch (const std::exception& error) {
+            pushPlace(L);
+            lua::pushstring(L, error.what());
+            lua::concat(L, 2);
+        }
+        return lua::raise(L);
+    }
+
+    static std::string_view text(lua::State* L, int argument)
+    {
+        std::size_t length = 0;
+        const char* data = lua::checklstring(L, argument, &length);
+        return {data, length};
+    }
+
+    static blur::TuningVariable& variable(lua::State* L, ScriptHost& host, int argument)
+    {
+        const std::string_view name = trimmed(text(L, argument));
+        if (blur::TuningVariable* found = host.tuning_.find(name))
+            return *found;
+        throw std::invalid_argument(std::format("there is no tuning variable \"{}\". Try: find {}", name, name.substr(name.rfind('.') + 1)));
+    }
+
+    static int print(lua::State* L, ScriptHost& host)
+    {
+        const std::string_view message = text(L, 1);
+        host.say(static_cast<Level>(std::clamp(lua::tointeger(L, 2), 0, 4)), message);
+        return 0;
+    }
+
+    static int clear(lua::State*, ScriptHost&)
+    {
+        log().clear();
+        return 0;
+    }
+
+    static int clock(lua::State* L, ScriptHost&)
+    {
+        lua::pushnumber(L, secondsNow());
+        return 1;
+    }
+
+    static int online(lua::State* L, ScriptHost&)
+    {
+        lua::pushboolean(L, isOnlineSession());
+        return 1;
+    }
+
+    // Natives
+
+    /// The closure that guard() returns. Upvalues: the native, its name, why it is refused.
+    static int __cdecl callNative(lua::State* L)
+    {
+        const auto native = reinterpret_cast<lua::CFunction>(lua::touserdata(L, lua::upvalue(1)));
+        const char* name = lua::tostring(L, lua::upvalue(2));
+        if (const char* refusal = lua::tostring(L, lua::upvalue(3)))
+            return lua::error(L, "%s", refusal);
+
+        const Position before(*L);
+        const char* outer = std::exchange(g_host->currentNative_, name);
+        int results = 0;
+        auto run = [&] { results = native(L); };
+        Crash crash;
+        const bool survived = runGuarded(run, crash);
+        g_host->currentNative_ = outer;
+        if (survived)
+            return results;
+        before.restore(*L);
+        {
+            const std::string message = std::format("{} crashed ({}). Most likely it needs something that isn't there now, "
+                                                    "such as a running race.", name, crash.describe());
+            pushPlace(L);
+            lua::pushstring(L, message.c_str());
+        }
+        lua::concat(L, 2);
+        return lua::raise(L);
+    }
+
+    static int guard(lua::State* L, ScriptHost& host)
+    {
+        lua::checktype(L, 1, lua::Type::Function);
+        const std::string_view name = text(L, 2);
+        const lua::CFunction native = lua::tocfunction(L, 1);
+        if (native == nullptr) { // replaced by a Lua function of a script: nothing to guard
+            lua::pushvalue(L, 1);
+            return 1;
+        }
+        lua::pushlightuserdata(L, reinterpret_cast<void*>(native));
+        pushText(L, name);
+        const NativeInfo* info = host.natives_.find(name);
+        if (info != nullptr && info->has("save") && host.settings_.protectSave)
+            pushText(L, std::format("{} changes your save game, so it is switched off. Write ProtectSave=0 into "
+                                    "BlurScriptHook.ini if you really want it.", name));
+        else
+            lua::pushnil(L);
+        lua::pushcclosure(L, callNative, 3);
+        return 1;
+    }
+
+    static int findNatives(lua::State* L, ScriptHost& host)
+    {
+        const std::string_view words = text(L, 1);
+        lua::createtable(L, 0, 0);
+        int count = 0;
+        for (const NativeInfo& native : host.natives_.all()) {
+            if (!hasWords(native.name, words))
+                continue;
+            pushText(L, native.name);
+            lua::rawseti(L, -2, ++count);
+        }
+        return 1;
+    }
+
+    static int nativeInfo(lua::State* L, ScriptHost& host)
+    {
+        const NativeInfo* native = host.natives_.find(text(L, 1));
+        if (native == nullptr)
+            return 0;
+        for (const std::string_view part : {native->arguments, native->returns, native->tags, native->note})
+            pushText(L, part);
+        lua::createtable(L, 0, 0);
+        int count = 0;
+        for (const std::string_view example : native->examples) {
+            pushText(L, example);
+            lua::rawseti(L, -2, ++count);
+        }
+        return 5;
+    }
+
+    static int suggest(lua::State* L, ScriptHost& host)
+    {
+        const std::string_view found = host.natives_.suggestion(text(L, 1));
+        if (found.empty())
+            return 0;
+        pushText(L, found);
+        return 1;
+    }
+
+    // Tuning variables
+
+    static int tuneFind(lua::State* L, ScriptHost& host)
+    {
+        const std::string_view words = text(L, 1);
+        lua::createtable(L, 0, 0);
+        int count = 0;
+        for (const blur::TuningVariable* found : host.tuning_.search(words)) {
+            lua::pushstring(L, found->name);
+            lua::rawseti(L, -2, ++count);
+        }
+        return 1;
+    }
+
+    static int tuneGet(lua::State* L, ScriptHost& host)
+    {
+        const blur::TuningVariable& found = variable(L, host, 1);
+        const TuningValue value = currentValue(found);
+        switch (found.type()) {
+        case blur::TuningType::Bool: lua::pushboolean(L, value.number != 0); break;
+        case blur::TuningType::Int:
+        case blur::TuningType::Float: lua::pushnumber(L, value.number); break;
+        case blur::TuningType::Enum:
+        case blur::TuningType::Text: pushText(L, describeValue(found, value)); break;
+        case blur::TuningType::Action: throw std::invalid_argument(std::format("{0} is a command. Use tune.run(\"{0}\")", found.name));
+        default:
+            lua::createtable(L, 4, 0);
+            for (int i = 0; i < vectorSize(found.type()); ++i) {
+                lua::pushnumber(L, value.vector[static_cast<std::size_t>(i)]);
+                lua::rawseti(L, -2, i + 1);
+            }
+            break;
+        }
+        return 1;
+    }
+
+    static int tuneSet(lua::State* L, ScriptHost& host)
+    {
+        blur::TuningVariable& found = variable(L, host, 1);
+        const int numbers = vectorSize(found.type());
+        TuningValue value;
+        if (lua::type(L, 2) == lua::Type::Table && numbers > 0) {
+            for (int i = 0; i < numbers; ++i) {
+                lua::rawgeti(L, 2, i + 1);
+                if (lua::isnumber(L, -1) == 0)
+                    throw std::invalid_argument(std::format("{} needs {} numbers", found.name, numbers));
+                value.vector[static_cast<std::size_t>(i)] = static_cast<float>(lua::tonumber(L, -1));
+                lua::pop(L, 1);
+            }
+        } else if (lua::type(L, 2) == lua::Type::Boolean) {
+            value = parseValue(found, lua::toboolean(L, 2) != 0 ? "true" : "false");
+        } else if (lua::type(L, 2) == lua::Type::Number && (found.type() == blur::TuningType::Int || found.type() == blur::TuningType::Float)) {
+            value.number = lua::tonumber(L, 2);
+        } else {
+            value = parseValue(found, text(L, 2));
+        }
+        host.tuning_.set(found, value);
+        return 0;
+    }
+
+    static int tuneSetText(lua::State* L, ScriptHost& host)
+    {
+        const std::string_view value = text(L, 2);
+        blur::TuningVariable& found = variable(L, host, 1);
+        host.tuning_.set(found, parseValue(found, value));
+        return 0;
+    }
+
+    static int tuneReset(lua::State* L, ScriptHost& host)
+    {
+        int count = 1;
+        if (lua::type(L, 1) == lua::Type::String) {
+            blur::TuningVariable& found = variable(L, host, 1);
+            count = host.tuning_.changed(found) ? 1 : 0;
+            host.tuning_.reset(found);
+        } else {
+            count = static_cast<int>(host.tuning_.changedCount());
+            host.tuning_.resetAll();
+        }
+        lua::pushinteger(L, count);
+        return 1;
+    }
+
+    static int tuneRun(lua::State* L, ScriptHost& host)
+    {
+        blur::TuningVariable& found = variable(L, host, 1);
+        host.checkAllowed(found.name);
+        host.tuning_.run(found);
+        return 0;
+    }
+
+    static int tuneSave(lua::State* L, ScriptHost& host)
+    {
+        lua::pushinteger(L, host.tuning_.save(host.settings_.scripts / "tuning.ini"));
+        return 1;
+    }
+
+    /// value, kind, the game's own value, range or choices, changed?, unused?, note, changes the save?
+    static int tuneInfo(lua::State* L, ScriptHost& host)
+    {
+        const blur::TuningVariable* found = host.tuning_.find(trimmed(text(L, 1)));
+        if (found == nullptr)
+            return 0;
+        const bool isCommand = found->type() == blur::TuningType::Action;
+        std::string range;
+        if (found->type() == blur::TuningType::Enum) {
+            for (const blur::TuningChoice* choice = found->choices; choice->name != nullptr; ++choice)
+                range += (range.empty() ? "" : ", ") + std::string(choice->name);
+        } else if (found->hasRange() && found->type() == blur::TuningType::Int) {
+            range = std::format("{} to {}", found->integer.min, found->integer.max);
+        } else if (found->hasRange() && found->type() == blur::TuningType::Float) {
+            range = std::format("{:.6g} to {:.6g}", found->real.min, found->real.max);
+        }
+        const TuningNote* note = host.natives_.tuningNote(found->name);
+        pushText(L, isCommand ? "" : describeValue(*found, currentValue(*found)));
+        pushText(L, typeName(found->type()));
+        pushText(L, isCommand ? "" : host.tuning_.originalText(*found));
+        pushText(L, range);
+        lua::pushboolean(L, host.tuning_.changed(*found));
+        lua::pushboolean(L, note != nullptr && note->has("unused"));
+        pushText(L, note != nullptr ? note->note : std::string_view());
+        lua::pushboolean(L, note != nullptr && note->has("save"));
+        return 8;
+    }
+
+    /// Changes the game's speed when there is an argument, and returns it.
+    static int gameSpeed(lua::State* L, ScriptHost& host)
+    {
+        if (lua::type(L, 1) == lua::Type::Number)
+            host.setGameSpeed(std::clamp(static_cast<float>(lua::tonumber(L, 1)), 0.05f, 4.0f));
+        const char* game = memoryAt<const char*>(blur::address::kGame);
+        lua::pushnumber(L, game != nullptr ? *reinterpret_cast<const float*>(game + blur::address::kGameSpeedOffset) : host.gameSpeed_);
+        return 1;
+    }
+
+    static int addOnCarList(lua::State* L, ScriptHost&)
+    {
+        lua::createtable(L, 0, 0);
+        int count = 0;
+        for (const AddOnCar& car : addOnCars()) {
+            lua::createtable(L, 0, 2);
+            lua::pushinteger(L, car.number);
+            lua::setfield(L, -2, "id");
+            pushText(L, car.pack);
+            lua::setfield(L, -2, "pack");
+            lua::rawseti(L, -2, ++count);
+        }
+        return 1;
+    }
+
+    // Gadgets: the pieces a menu of the game consists of
+
+    static char* gadget(lua::State* L)
+    {
+        const auto number = static_cast<unsigned>(lua::checknumber(L, 1));
+        return reinterpret_cast<char*(__stdcall*)(unsigned)>(blur::address::kFindGadget)(number);
+    }
+
+    /// What is on a higher layer is drawn later. The game has natives that change it, but none that tells it.
+    static int gadgetLayer(lua::State* L, ScriptHost&)
+    {
+        const char* found = gadget(L);
+        if (found == nullptr)
+            return 0;
+        lua::pushinteger(L, *reinterpret_cast<const int*>(found + blur::address::kGadgetLayerOffset));
+        return 1;
+    }
+
+    /// Takes everything out of a shape (UIEnums.ButtonTypes.STATIC_SHAPE) until it gets another name.
+    static int clearShape(lua::State* L, ScriptHost&)
+    {
+        if (char* found = gadget(L))
+            *reinterpret_cast<int*>(found + blur::address::kShapeLengthOffset) = 0;
+        return 0;
+    }
+
+    // Keys and the screen
+
+    static int keyCodeOf(lua::State* L, ScriptHost&)
+    {
+        const int code = keyCode(text(L, 1));
+        if (code == 0)
+            return 0;
+        lua::pushinteger(L, code);
+        return 1;
+    }
+
+    static int keyDown(lua::State* L, ScriptHost&)
+    {
+        const bool down = (GetAsyncKeyState(lua::tointeger(L, 1)) & 0x8000) != 0;
+        DWORD process = 0; // keys pressed in another program don't count
+        GetWindowThreadProcessId(GetForegroundWindow(), &process);
+        lua::pushboolean(L, down && process == GetCurrentProcessId());
+        return 1;
+    }
+
+    static int grabKeys(lua::State* L, ScriptHost& host)
+    {
+        lua::checktype(L, 1, lua::Type::Table);
+        std::vector<int> codes;
+        for (int i = 1; i <= static_cast<int>(lua::objlen(L, 1)); ++i) {
+            lua::rawgeti(L, 1, i);
+            codes.push_back(lua::tointeger(L, -1));
+            lua::pop(L, 1);
+        }
+        host.grabbedKeys_.set(codes);
+        return 0;
+    }
+
+    static int notify(lua::State* L, ScriptHost& host)
+    {
+        const std::string_view message = text(L, 1);
+        const double seconds = lua::checknumber(L, 2);
+        host.display_.notify(std::string(message), std::clamp(seconds, 0.5, 60.0));
+        return 0;
+    }
+
+    static float number(lua::State* L, int argument) { return static_cast<float>(lua::checknumber(L, argument)); }
+
+    static void add(ScriptHost& host, Drawing drawing)
+    {
+        if (host.drawings_.size() < 1000) // a script that draws in an endless loop shouldn't fill the memory
+            host.drawings_.push_back(std::move(drawing));
+    }
+
+    /// x, y, text, size, colour, opacity, align
+    static int drawText(lua::State* L, ScriptHost& host)
+    {
+        const float x = number(L, 1);
+        const float y = number(L, 2);
+        const std::string_view message = text(L, 3);
+        const float size = std::clamp(number(L, 4), 0.3f, 10.0f);
+        const std::uint32_t colour = parseColour(text(L, 5), lua::checknumber(L, 6));
+        const float align = std::clamp(number(L, 7), 0.0f, 1.0f);
+        add(host, {.x = x, .y = y, .colour = colour, .size = size, .align = align, .text = std::string(message)});
+        return 0;
+    }
+
+    /// x, y, width, height, colour, opacity
+    static int drawBox(lua::State* L, ScriptHost& host)
+    {
+        const float x = number(L, 1);
+        const float y = number(L, 2);
+        const float width = number(L, 3);
+        const float height = number(L, 4);
+        const std::uint32_t colour = parseColour(text(L, 5), lua::checknumber(L, 6));
+        if (width > 0 && height > 0)
+            add(host, {.x = x, .y = y, .width = width, .height = height, .colour = colour});
+        return 0;
+    }
+
+    // Script files
+
+    static int scriptFolder(lua::State* L, ScriptHost& host)
+    {
+        pushText(L, host.settings_.scripts.string());
+        return 1;
+    }
+
+    static int scriptFiles(lua::State* L, ScriptHost& host)
+    {
+        std::vector<std::string> names;
+        std::error_code ignored;
+        for (const auto& entry : std::filesystem::directory_iterator(host.settings_.scripts, ignored)) {
+            const std::string name = entry.path().filename().string();
+            // A name that starts with _ switches a script off without deleting it.
+            if (entry.is_regular_file(ignored) && compareNoCase(entry.path().extension().string(), ".lua") == 0 && !name.starts_with('_'))
+                names.push_back(name);
+        }
+        std::ranges::sort(names, [](const auto& a, const auto& b) { return compareNoCase(a, b) < 0; });
+        lua::createtable(L, 0, 0);
+        int count = 0;
+        for (const std::string& name : names) {
+            pushText(L, name);
+            lua::rawseti(L, -2, ++count);
+        }
+        return 1;
+    }
+
+    static int loadFile(lua::State* L, ScriptHost& host)
+    {
+        const std::string name(text(L, 1));
+        std::ifstream file(host.settings_.scripts / name, std::ios::binary);
+        if (!file)
+            throw std::runtime_error("cannot open " + name);
+        const std::string content((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+        std::string_view code = content;
+        if (code.starts_with("\xEF\xBB\xBF")) // the mark some editors put in front of UTF-8 text
+            code.remove_prefix(3);
+        if (lua::loadbuffer(L, code.data(), code.size(), ("=" + name).c_str()) == 0)
+            return 1;
+        lua::pushnil(L);
+        lua::insert(L, -2); // nil, message
+        return 2;
+    }
+
+    /// The loaded scripts, and the words of the console for completing them with the Tab key.
+    static int scriptsChanged(lua::State* L, ScriptHost& host)
+    {
+        lua::checktype(L, 1, lua::Type::Table);
+        lua::checktype(L, 2, lua::Type::Table);
+        std::vector<ScriptHost::ScriptInfo> scripts;
+        for (int i = 1; i <= static_cast<int>(lua::objlen(L, 1)); ++i) {
+            lua::rawgeti(L, 1, i);
+            lua::getfield(L, -1, "name");
+            lua::getfield(L, -2, "error");
+            const char* name = lua::tostring(L, -2);
+            const char* error = lua::tostring(L, -1);
+            scripts.push_back({name != nullptr ? name : "?", error != nullptr ? error : ""});
+            lua::pop(L, 3);
+        }
+        std::vector<std::string> words;
+        for (int i = 1; i <= static_cast<int>(lua::objlen(L, 2)); ++i) {
+            lua::rawgeti(L, 2, i);
+            words.emplace_back(lua::tostring(L, -1));
+            lua::pop(L, 1);
+        }
+        const std::scoped_lock lock(host.mutex_);
+        host.scripts_ = std::move(scripts);
+        host.words_ = std::move(words);
+        return 0;
+    }
+
+    // Answers for other programs
+
+    static int answerTo(lua::State* L, ScriptHost& host)
+    {
+        host.answerTo_ = lua::tointeger(L, 1); // nil: 0
+        return 0;
+    }
+
+    static int answered(lua::State* L, ScriptHost& host)
+    {
+        const int remote = lua::tointeger(L, 1);
+        {
+            const std::scoped_lock lock(host.mutex_);
+            if (const auto answer = host.answers_.find(remote); answer != host.answers_.end())
+                answer->second.done = true;
+        }
+        host.answered_.notify_all();
+        return 0;
+    }
+
+    static void push(lua::State* L)
+    {
+        const std::pair<const char*, lua::CFunction> functions[] = {
+            {"print", wrapped<print>}, {"clear", wrapped<clear>}, {"clock", wrapped<clock>}, {"online", wrapped<online>},
+            {"guard", wrapped<guard>}, {"find_natives", wrapped<findNatives>}, {"native_info", wrapped<nativeInfo>},
+            {"suggest", wrapped<suggest>}, {"tune_find", wrapped<tuneFind>}, {"tune_get", wrapped<tuneGet>},
+            {"tune_set", wrapped<tuneSet>}, {"tune_set_text", wrapped<tuneSetText>}, {"tune_reset", wrapped<tuneReset>},
+            {"tune_run", wrapped<tuneRun>}, {"tune_save", wrapped<tuneSave>}, {"tune_info", wrapped<tuneInfo>},
+            {"game_speed", wrapped<gameSpeed>}, {"addon_cars", wrapped<addOnCarList>},
+            {"gadget_layer", wrapped<gadgetLayer>}, {"clear_shape", wrapped<clearShape>},
+            {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
+            {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>}, {"script_folder", wrapped<scriptFolder>}, {"script_files", wrapped<scriptFiles>},
+            {"load_file", wrapped<loadFile>}, {"scripts_changed", wrapped<scriptsChanged>}, {"answer_to", wrapped<answerTo>},
+            {"answered", wrapped<answered>},
+        };
+        lua::createtable(L, 0, static_cast<int>(std::size(functions)));
+        for (const auto& [name, function] : functions) {
+            lua::pushcclosure(L, function, 0);
+            lua::setfield(L, -2, name);
+        }
+        lua::pushboolean(L, g_host->settings_.addOnCarsInAnyEvent);
+        lua::setfield(L, -2, "any_event");
+    }
+
+    /// Called by the interpreter from time to time while one of our scripts runs.
+    static void __cdecl checkTime(lua::State* L, lua::Debug*)
+    {
+        if (g_host->deadline_ > 0 && secondsNow() > g_host->deadline_)
+            lua::error(L, "stopped after %d seconds. A loop that keeps going needs wait(0) in it", g_host->settings_.secondsPerFrame);
+    }
+};
+
+double secondsNow()
+{
+    static const auto start = std::chrono::steady_clock::now();
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+}
+
+bool isOnlineSession()
+{
+    // The same bytes that NetRace.IsRunning, NetRace.IsOnlineMode and NetParty.IsRunning look at.
+    if (memoryAt<std::uint8_t>(blur::address::kNetworkRunning) == 0)
+        return false;
+    const auto* race = memoryAt<const std::uint8_t*>(blur::address::kNetworkRace);
+    const auto* party = memoryAt<const std::uint8_t*>(blur::address::kNetworkParty);
+    return (race != nullptr && race[0x412] != 0 && race[0x411] != 0) || (party != nullptr && party[0x411] != 0);
+}
+
+ScriptHost::ScriptHost(const Settings& settings, const BuiltInScripts& builtIn, const NativeList& natives, Display& display)
+    : settings_(settings), builtIn_(builtIn), natives_(natives), display_(display)
+{
+    g_host = this;
+}
+
+ScriptHost::~ScriptHost() { g_host = nullptr; }
+
+void ScriptHost::start(lua::State* L)
+{
+    state_ = L;
+    lua::checkstack(L, 32);
+    const int height = lua::gettop(L);
+    if (lua::loadbuffer(L, builtIn_.prelude.data(), builtIn_.prelude.size(), "=prelude") != 0 ||
+        lua::loadbuffer(L, builtIn_.addOnCars.data(), builtIn_.addOnCars.size(), "=addon_cars") != 0) {
+        failure("The plugin's own scripts don't load: {}", lua::tostring(L, -1));
+        lua::settop(L, height);
+        failed_ = true;
+        return;
+    }
+    HostFunctions::push(L);
+    lua::createtable(L, 0, 0);
+    int count = 0;
+    for (const std::string& library : natives_.libraries()) {
+        lua::pushstring(L, library.c_str());
+        lua::rawseti(L, -2, ++count);
+    }
+    if (lua::pcall(L, 3, 1, 0) != 0) { // the prelude gets the other script, the host functions and the libraries
+        failure("The plugin's own scripts don't start: {}", lua::tostring(L, -1));
+        lua::pop(L, 1);
+        failed_ = true;
+        return;
+    }
+    lua::setfield(L, lua::kRegistry, kRegistryName);
+
+    info("Ready: {} natives, {} tuning variables. Type help.", natives_.all().size(), tuning_.all().size());
+    if (!wasOnline_)
+        loadTuningFile();
+    invoke(L, "load", 0);
+    ready_ = true;
+}
+
+void ScriptHost::loadTuningFile()
+{
+    const auto file = settings_.scripts / "tuning.ini";
+    if (std::error_code ignored; std::filesystem::exists(file, ignored))
+        if (const int count = tuning_.load(file); count > 0)
+            info("{} variables set from tuning.ini", count);
+}
+
+bool ScriptHost::invoke(lua::State* L, const char* entry, int arguments)
+{
+    lua::getfield(L, lua::kRegistry, kRegistryName);
+    lua::getfield(L, -1, entry);
+    lua::remove(L, -2);
+    lua::insert(L, -1 - arguments);
+
+    const int height = lua::gettop(L) - arguments - 1;
+    const Position before(*L);
+    deadline_ = secondsNow() + settings_.secondsPerFrame;
+    lua::sethook(L, HostFunctions::checkTime, lua::kMaskCount, kInstructionsBetweenChecks);
+    int status = 0;
+    auto run = [&] { status = lua::pcall(L, arguments, 0, 0); };
+    Crash crash;
+    const bool survived = runGuarded(run, crash);
+    if (!survived)
+        before.restore(*L);
+    lua::sethook(L, nullptr, 0, 0);
+    deadline_ = 0;
+    currentNative_ = nullptr;
+    answerTo_ = 0;
+
+    if (!survived)
+        failure("The game's code crashed ({}) and was stopped. It may be unstable now; restart it when something is odd.", crash.describe());
+    else if (status != 0)
+        failure("{}", lua::tostring(L, -1) != nullptr ? lua::tostring(L, -1) : "unknown error");
+    lua::settop(L, height);
+    return survived && status == 0;
+}
+
+void ScriptHost::setGameSpeed(float speed)
+{
+    gameSpeed_ = speed;
+    char* game = memoryAt<char*>(blur::address::kGame);
+    if (game == nullptr)
+        return;
+    reinterpret_cast<void(__thiscall*)(void*, float)>(blur::address::kSetGameSpeed)(game, speed);
+    *reinterpret_cast<float*>(game + blur::address::kGameSpeedLeftOffset) = 1000.0f; // seconds, the game's own longest time
+}
+
+/// The game goes back to normal speed by itself, for example after a wreck.
+void ScriptHost::keepGameSpeed()
+{
+    const char* game = memoryAt<const char*>(blur::address::kGame);
+    if (gameSpeed_ != 1.0f && game != nullptr && *reinterpret_cast<const float*>(game + blur::address::kGameSpeedOffset) == 1.0f)
+        setGameSpeed(gameSpeed_);
+}
+
+/// Makes a change of Camera2.CameraChoice count, as the developers' version of the game did.
+void ScriptHost::switchCamera()
+{
+    blur::TuningVariable* choice = tuning_.find("Camera2.CameraChoice");
+    if (choice == nullptr || memoryAt<char*>(blur::address::kGame) == nullptr || choice->choice() == memoryAt<int>(blur::address::kLastCamera))
+        return;
+    const int wanted = choice->choice();
+    auto set = [wanted] {
+        void* cameraSwitch = reinterpret_cast<void*(__cdecl*)()>(blur::address::kCameraSwitch)();
+        reinterpret_cast<void(__thiscall*)(void*, int)>(blur::address::kSetCamera)(cameraSwitch, wanted);
+    };
+    if (Crash crash; !runGuarded(set, crash)) {
+        choice->setChoice(memoryAt<int>(blur::address::kLastCamera));
+        failure("The camera can't be switched now ({}).", crash.describe());
+    }
+}
+
+void ScriptHost::onFrame(void* ui) noexcept
+{
+    // An exception that left the plugin would end the game.
+    try {
+        frame(ui);
+    } catch (const std::exception& error) {
+        failure("{}", error.what());
+        if (++problems_ >= 20) {
+            failure("That happened too often. Scripts and commands are off until the game is started again.");
+            failed_ = true;
+            ready_ = false;
+        }
+    }
+}
+
+void ScriptHost::frame(void* ui)
+{
+    lua::State* L = blur::uiLuaState(ui);
+    const unsigned long thread = GetCurrentThreadId();
+    if (L == nullptr || failed_ || mainThread_ == 0 || thread != mainThread_) {
+        scriptThread_ = 0;
+        return;
+    }
+    scriptThread_ = thread;
+
+    const bool online = isOnlineSession();
+    if (online != wasOnline_) {
+        wasOnline_ = online;
+        if (online) {
+            tuning_.resetAll();
+            if (gameSpeed_ != 1.0f)
+                setGameSpeed(1.0f);
+            drawings_.clear();
+            display_.setDrawings({});
+            warning("Online session: scripts and commands pause, and all tuning variables have the game's own values.");
+            display_.notify("BlurScriptHook pauses while you are online", 6);
+        } else {
+            info("Online session over: scripts and commands work again.");
+            loadTuningFile();
+        }
+    }
+    if (L != state_)
+        start(L);
+    if (failed_)
+        return;
+
+    std::vector<Line> lines;
+    std::vector<int> keys;
+    {
+        const std::scoped_lock lock(mutex_);
+        lines.swap(lines_);
+        keys.swap(keys_);
+    }
+    const double now = secondsNow();
+    const double passed = lastFrame_ > 0 ? std::min(now - lastFrame_, 0.25) : 0.0;
+    lastFrame_ = now;
+
+    for (const Line& line : lines) {
+        pushText(L, line.text);
+        if (line.remote != 0)
+            lua::pushinteger(L, line.remote);
+        else
+            lua::pushnil(L);
+        invoke(L, "line", 2);
+    }
+    if (online)
+        return;
+    for (const int key : keys) {
+        lua::pushinteger(L, key);
+        invoke(L, "key", 1);
+    }
+    drawings_.clear();
+    lua::pushnumber(L, passed);
+    invoke(L, "frame", 1);
+    display_.setDrawings(drawings_);
+    keepGameSpeed();
+    switchCamera();
+}
+
+void ScriptHost::onLuaClosing(void* ui)
+{
+    if (blur::uiLuaState(ui) != state_)
+        return;
+    info("The game closes its scripts.");
+    state_ = nullptr;
+    ready_ = false;
+    failed_ = true; // the game only does this when it ends
+}
+
+void ScriptHost::onScriptWarning(std::string_view message)
+{
+    // The game's own scripts make such mistakes too; only ours are of interest.
+    if (currentNative_ != nullptr && GetCurrentThreadId() == scriptThread_)
+        say(Level::Warning, trimmed(message));
+}
+
+void ScriptHost::say(Level level, std::string_view text)
+{
+    log().add(level, text);
+    if (answerTo_ != 0 && level != Level::Input) {
+        const std::scoped_lock lock(mutex_);
+        if (const auto answer = answers_.find(answerTo_); answer != answers_.end())
+            answer->second.text += std::format("{}{}\n", level == Level::Error ? "ERROR " : "", text);
+    }
+}
+
+void ScriptHost::submit(std::string line)
+{
+    const std::scoped_lock lock(mutex_);
+    lines_.push_back({std::move(line), 0});
+}
+
+std::string ScriptHost::ask(std::string line, std::chrono::milliseconds patience)
+{
+    std::unique_lock lock(mutex_);
+    const int remote = ++lastRemote_;
+    answers_[remote];
+    lines_.push_back({std::move(line), remote});
+    const bool done = answered_.wait_for(lock, patience, [&] { return answers_[remote].done; });
+    std::string text = std::move(answers_[remote].text);
+    answers_.erase(remote);
+    if (!done)
+        text += "(no more answer yet: the game is loading, paused in the background, or the command is still waiting)\n";
+    return text;
+}
+
+void ScriptHost::keyPressed(int code)
+{
+    const std::scoped_lock lock(mutex_);
+    if (ready_ && keys_.size() < 32)
+        keys_.push_back(code);
+}
+
+std::vector<ScriptHost::ScriptInfo> ScriptHost::scripts() const
+{
+    const std::scoped_lock lock(mutex_);
+    return scripts_;
+}
+
+std::vector<std::string> ScriptHost::commandWords() const
+{
+    const std::scoped_lock lock(mutex_);
+    return words_;
+}
+
+bool ScriptHost::isScriptThread() const { return scriptThread_ != 0 && scriptThread_ == GetCurrentThreadId(); }
+
+void ScriptHost::checkAllowed(std::string_view tuningName) const
+{
+    const TuningNote* note = natives_.tuningNote(tuningName);
+    if (settings_.protectSave && note != nullptr && note->has("save"))
+        throw std::runtime_error(std::format("{} changes your save game, so it is switched off. Write ProtectSave=0 into "
+                                             "BlurScriptHook.ini if you really want it.", tuningName));
+}
+
+} // namespace bsh

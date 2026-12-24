@@ -1,0 +1,31 @@
+#include <winver.h>
+
+#include "resource.h"
+#include "version.h"
+
+ID_PRELUDE RCDATA "lua/prelude.lua"
+ID_ADDON_CARS RCDATA "lua/addon_cars.lua"
+ID_NATIVES RCDATA "generated/natives.txt"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION BSH_VERSION_NUMBERS
+PRODUCTVERSION BSH_VERSION_NUMBERS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Runs commands and Lua scripts inside Blur"
+            VALUE "ProductName", "BlurScriptHook"
+            VALUE "OriginalFilename", "BlurScriptHook.asi"
+            VALUE "FileVersion", BSH_VERSION
+            VALUE "ProductVersion", BSH_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

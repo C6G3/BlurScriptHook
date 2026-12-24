@@ -1,0 +1,502 @@
+// blur_rig: tests BlurScriptHook.asi against the real code of Blur.exe, without starting the game.
+//
+// It plays the part of the game: loads the game's code, starts its script system, loads the
+// plugin through the real ASI loader, shows frames with Direct3D 9 in a hidden window and
+// "types" into the console. tests/run.ps1 prepares the folder it runs in.
+//
+//   blur_rig <Blur.exe> <tuning_initialisers.txt> <folder for pictures>
+
+#include "BlurImage.hpp"
+#include "GameUi.hpp"
+
+#include <windows.h>
+
+#include <d3d9.h>
+
+#include <atomic>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <format>
+#include <fstream>
+#include <iterator>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <thread>
+#include <vector>
+
+namespace {
+
+constexpr int kWidth = 1280;
+constexpr int kHeight = 720;
+
+int g_failures = 0;
+
+void check(bool good, const std::string& what, const std::string& details = "")
+{
+    std::printf("%s  %s\n", good ? "ok  " : "FAIL", what.c_str());
+    if (!good) {
+        ++g_failures;
+        if (!details.empty())
+            std::printf("      got: %s\n", details.c_str());
+    }
+}
+
+/// The part of the game that shows pictures and takes input.
+class FakeGame {
+public:
+    explicit FakeGame(void* ui) : ui_(ui)
+    {
+        const WNDCLASSEXA windowClass{.cbSize = sizeof(WNDCLASSEXA), .lpfnWndProc = &procedure,
+                                      .hInstance = GetModuleHandleA(nullptr), .lpszClassName = "BlurRig"};
+        RegisterClassExA(&windowClass);
+        window_ = CreateWindowExA(0, "BlurRig", "Blur rig", WS_POPUP, 0, 0, kWidth, kHeight, nullptr, nullptr, windowClass.hInstance, nullptr);
+        IDirect3D9* direct3D = Direct3DCreate9(D3D_SDK_VERSION);
+        parameters_.Windowed = TRUE;
+        parameters_.SwapEffect = D3DSWAPEFFECT_COPY; // the picture stays readable after Present
+        parameters_.BackBufferWidth = kWidth;
+        parameters_.BackBufferHeight = kHeight;
+        parameters_.BackBufferFormat = D3DFMT_X8R8G8B8;
+        parameters_.hDeviceWindow = window_;
+        if (FAILED(direct3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, window_, D3DCREATE_HARDWARE_VERTEXPROCESSING, &parameters_, &device_)))
+            throw std::runtime_error("no Direct3D 9 device");
+    }
+
+    void frame()
+    {
+        for (MSG message; PeekMessageA(&message, nullptr, 0, 0, PM_REMOVE);) {
+            if (message.message == WM_MOUSELEAVE) // the real mouse is never over this hidden window
+                continue;
+            TranslateMessage(&message);
+            DispatchMessageA(&message);
+        }
+        rig::runUiFrame(ui_);
+        paint();
+        device_->Present(nullptr, nullptr, nullptr, nullptr);
+        Sleep(4);
+    }
+
+    void frames(int count)
+    {
+        for (int i = 0; i < count; ++i)
+            frame();
+    }
+
+    void press(int key)
+    {
+        PostMessageA(window_, WM_KEYDOWN, static_cast<WPARAM>(key), 1);
+        PostMessageA(window_, WM_KEYUP, static_cast<WPARAM>(key), static_cast<LPARAM>(0xC0000001));
+        frames(4);
+    }
+
+    void type(const std::string& text)
+    {
+        for (const char c : text) {
+            PostMessageA(window_, WM_CHAR, static_cast<WPARAM>(c), 1);
+            frame();
+        }
+        frames(3);
+    }
+
+    void click(int x, int y)
+    {
+        const LPARAM place = MAKELPARAM(x, y);
+        PostMessageA(window_, WM_MOUSEMOVE, 0, place);
+        frames(3);
+        PostMessageA(window_, WM_LBUTTONDOWN, MK_LBUTTON, place);
+        frames(2);
+        PostMessageA(window_, WM_LBUTTONUP, 0, place);
+        frames(4);
+    }
+
+    void resize() { check(SUCCEEDED(device_->Reset(&parameters_)), "the screen can be reset (resolution change)"); }
+
+    void savePicture(const std::string& file)
+    {
+        IDirect3DSurface9* picture = nullptr;
+        IDirect3DSurface9* copy = nullptr;
+        device_->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &picture);
+        device_->CreateOffscreenPlainSurface(kWidth, kHeight, D3DFMT_X8R8G8B8, D3DPOOL_SYSTEMMEM, &copy, nullptr);
+        device_->GetRenderTargetData(picture, copy);
+        D3DLOCKED_RECT bits;
+        copy->LockRect(&bits, nullptr, D3DLOCK_READONLY);
+        constexpr DWORD kHeaders = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
+        const BITMAPFILEHEADER header{.bfType = 0x4D42, .bfSize = kHeaders + kWidth * kHeight * 4, .bfOffBits = kHeaders};
+        const BITMAPINFOHEADER format{.biSize = sizeof(BITMAPINFOHEADER), .biWidth = kWidth, .biHeight = -kHeight, // from top to bottom
+                                      .biPlanes = 1, .biBitCount = 32, .biCompression = BI_RGB};
+        std::ofstream out(file, std::ios::binary);
+        out.write(reinterpret_cast<const char*>(&header), sizeof(header));
+        out.write(reinterpret_cast<const char*>(&format), sizeof(format));
+        for (int y = 0; y < kHeight; ++y)
+            out.write(static_cast<const char*>(bits.pBits) + y * bits.Pitch, kWidth * 4);
+        copy->UnlockRect();
+        copy->Release();
+        picture->Release();
+    }
+
+    void* ui() const { return ui_; }
+    int keysSeen() const { return s_keysSeen; }
+
+private:
+    static LRESULT CALLBACK procedure(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
+    {
+        if (message == WM_KEYDOWN || message == WM_CHAR)
+            ++s_keysSeen;
+        return DefWindowProcA(window, message, wParam, lParam);
+    }
+
+    /// Something that looks a little like a road at night.
+    void paint()
+    {
+        device_->Clear(0, nullptr, D3DCLEAR_TARGET, 0xFF10141E, 1.0f, 0);
+        for (int i = 0; i < 24; ++i) {
+            const D3DRECT strip{0, kHeight / 2 + i * 15, kWidth, kHeight / 2 + i * 15 + 15};
+            device_->Clear(1, &strip, D3DCLEAR_TARGET, D3DCOLOR_XRGB(28 + i * 2, 30 + i * 2, 36 + i * 2), 1.0f, 0);
+        }
+        for (int i = 0; i < 9; ++i) {
+            const D3DRECT light{80 + i * 140, 330 - (i % 3) * 12, 92 + i * 140, 342 - (i % 3) * 12};
+            device_->Clear(1, &light, D3DCLEAR_TARGET, i % 2 ? 0xFFFF7A1A : 0xFF7FC8FF, 1.0f, 0);
+        }
+    }
+
+    static inline int s_keysSeen = 0;
+    void* ui_;
+    HWND window_ = nullptr;
+    D3DPRESENT_PARAMETERS parameters_{};
+    IDirect3DDevice9* device_ = nullptr;
+};
+
+/// Sends a command through the plugin's pipe while the "game" goes on running.
+std::string command(FakeGame& game, const std::string& text)
+{
+    std::string answer(64 * 1024, '\0');
+    std::atomic<bool> done = false;
+    std::thread caller([&] {
+        DWORD size = 0;
+        std::string line = text;
+        if (!CallNamedPipeA("\\\\.\\pipe\\BlurScriptHookTest", line.data(), static_cast<DWORD>(line.size()), answer.data(),
+                            static_cast<DWORD>(answer.size()), &size, 15000))
+            answer = std::format("(pipe error {})", GetLastError());
+        else
+            answer.resize(size);
+        done = true;
+    });
+    while (!done)
+        game.frame();
+    caller.join();
+    return answer;
+}
+
+std::string contentOf(const std::string& file)
+{
+    std::ifstream in(file, std::ios::binary);
+    return {std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+}
+
+void expect(FakeGame& game, const std::string& text, const std::string& part)
+{
+    const std::string answer = command(game, text);
+    check(answer.find(part) != std::string::npos, std::format("{:<58} -> {}", text, part.substr(0, part.find('\n'))), answer);
+}
+
+// A keyboard object as the game has it, with a DirectInput device on which W is held down.
+bool s_arrowHeld = false; // and the arrow up as well
+struct HeldKeyboard {
+    void** virtualTable;
+};
+HRESULT __stdcall heldAcquire(HeldKeyboard*) { return S_OK; }
+HRESULT __stdcall heldState(HeldKeyboard*, DWORD size, void* data)
+{
+    std::memset(data, 0, size);
+    static_cast<unsigned char*>(data)[0x11] = 0x80; // W
+    static_cast<unsigned char*>(data)[0xC8] = s_arrowHeld ? 0x80 : 0;
+    return S_OK;
+}
+
+/// How many keys the game's own keyboard code finds pressed.
+int keysPressed()
+{
+    static void* functions[32] = {};
+    functions[7] = reinterpret_cast<void*>(&heldAcquire);
+    functions[9] = reinterpret_cast<void*>(&heldState);
+    static HeldKeyboard device{functions};
+    static float values[256] = {};
+    static char keyboard[0x500] = {};
+    *reinterpret_cast<float**>(keyboard + 0x10) = values;
+    *reinterpret_cast<int*>(keyboard + 0x18) = 0x90;
+    *reinterpret_cast<void**>(keyboard + 0x444) = &device;
+    reinterpret_cast<void(__thiscall*)(void*)>(0x00845360)(keyboard);
+    int count = 0;
+    for (const float value : values)
+        count += value > 0 ? 1 : 0;
+    return count;
+}
+
+void setOnline(bool online)
+{
+    static unsigned char race[0x500] = {};
+    *reinterpret_cast<unsigned char**>(0x011B4550) = race;
+    *reinterpret_cast<unsigned char*>(0x011B4528) = online ? 1 : 0;
+    race[0x411] = race[0x412] = online ? 1 : 0;
+}
+
+void run(const std::string& pictures, void* ui)
+{
+    // The loader loads the plugins when the program next calls one of a few Windows functions.
+    check(LoadLibraryA("dinput8.dll") != nullptr, "the ASI loader (dinput8.dll) loads");
+    GetModuleHandleA("kernel32.dll");
+    GetStartupInfoA(std::make_unique<STARTUPINFOA>().get());
+    GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "Sleep");
+    check(GetModuleHandleA("BlurScriptHook.asi") != nullptr, "the loader loads BlurScriptHook.asi");
+
+    FakeGame game(ui);
+    game.frames(30);
+    game.savePicture(pictures + "/1-greeting.bmp");
+
+    std::puts("\nLua and natives");
+    expect(game, "1 + 2", "3");
+    expect(game, "x = 5", "");
+    expect(game, "x * 2", "10");
+    expect(game, "_VERSION", "Lua 5.1");
+    expect(game, "Amax.GetDebugHudSettings()", "ShowLapTime = false");
+    expect(game, "Amax.ShowRevs()", "false");
+    expect(game, "Amax.EnableAIControl()", "EnableAIControl( bool ) - incorrect arguments");
+    expect(game, "Amax.RepairVehicl(1)", "Did you mean Amax.RepairVehicle?");
+    expect(game, "Amax.GetNumVehicles()", "0");
+    expect(game, "Amax.GetGameMode()", "crashed (read from address");
+    expect(game, "1 + 1", "2");
+    expect(game, "SinglePlayer.NewSaveGame()", "changes your save game");
+    expect(game, "UIEnums.ScoringType.Shunt", "1");
+    expect(game, "this is not lua", "'=' expected near");
+
+    std::puts("\nCommands");
+    expect(game, "help", "natives [words]");
+    expect(game, "help Amax.SpectateVehicle", "Only works while a race is running");
+    expect(game, "help Amax.LoadCar", "Amax.LoadCar(amax_id, [bool])");
+    expect(game, "natives repair", "Amax.RepairVehicle");
+    expect(game, "find vehicle.gravity", "Vehicle.Gravity = -9.8");
+    expect(game, "enums ScoringType", "Shunt = 1");
+
+    std::puts("\nTuning variables");
+    expect(game, "get Vehicle.Gravity", "-20 to 20");
+    expect(game, "set Vehicle.Gravity -3.5", "Vehicle.Gravity = -3.5   (changed)");
+    check(*reinterpret_cast<float*>(0x01126CC0 + 0x24) == -3.5f, "the game's own memory has the new gravity");
+    expect(game, "tune['vehicle.gravity']", "-3.5");
+    expect(game, "tune['Vehicle.Gravity'] = -1", "");
+    expect(game, "reset Vehicle.Gravity", "1 reset");
+    expect(game, "tune['Vehicle.Gravity']", "-9.8");
+    expect(game, "tune['Perks.Gift.Any.Type'] = 'Shunt'", "");
+    expect(game, "tune['Perks.Gift.Any.Type']", "Shunt");
+    expect(game, "tune['Perks.Gift.Any.Type'] = 'Banana'", "can be: Nitrous");
+    expect(game, "set Vehicle.Gravity heavy", "is not a number");
+    expect(game, "tune['Game.DevMode'] = false", "");
+    expect(game, "tune['Game.DevMode']", "false");
+    expect(game, "tune['GameSys.FileMonitor.Benchmark.File'] = 'a/b.pak'", "");
+    expect(game, "tune['GameSys.FileMonitor.Benchmark.File']", "a/b.pak");
+    expect(game, "reset", "3 reset");
+    expect(game, "run Perks.Gift.Any.GrantPerk", "It probably needs a running race");
+    expect(game, "run RLC.EnableAllVehicles", "takes no notice");
+    expect(game, "find rlc.enableall", "does nothing any more");
+    expect(game, "run SinglePlayer.UnlockAllCars", "changes your save game");
+    expect(game, "tune['Gravity.Nonsense']", "there is no tuning variable");
+
+    std::puts("\nScripts");
+    expect(game, "scripts", "good.lua   ok");
+    expect(game, "scripts", "broken.lua   ERROR");
+    expect(game, "good_counter()", "frames");
+    expect(game, "good 1 2 3", "good from good.lua 3");
+    expect(game, "command('find', print)", "has its own command");
+    expect(game, "wait(50) return 'waited'", "waited");
+    expect(game, "while true do end", "needs wait(0) in it");
+    expect(game, "2 + 2", "4");
+    game.press(VK_F5);
+    expect(game, "good_keys()", "1");
+    expect(game, "hook('UISystem.GetStringLength', function(original, ...) return 42 end)", "done");
+    expect(game, "game.UISystem.GetStringLength('abc')", "42");
+    expect(game, "UISystem.GetStringLength('abc')", "42");
+    expect(game, "command('temporary', print, 'for a moment')", "done");
+    expect(game, "help temporary", "for a moment");
+    expect(game, "reload", "scripts loaded, 1 with errors");
+    expect(game, "help temporary", "nothing is called");
+    for (const std::string call : {"game.UISystem.GetStringLength('abc')", "UISystem.GetStringLength('abc')"}) {
+        const std::string unhooked = command(game, call);
+        check(unhooked.find("42") == std::string::npos, "reload takes hooks away again: " + call, unhooked);
+    }
+
+    std::puts("\nThe scripts that come with the plugin");
+    for (const std::string name : {"trainer", "hello", "hud", "slow_motion", "watch_screens"})
+        expect(game, "scripts", name + ".lua   ok");
+    expect(game, "hello Anna", "Hello Anna!");
+    game.press(VK_RIGHT);
+    s_arrowHeld = true;
+    check(keysPressed() == 2, "the arrows belong to the game while the menu is closed");
+    game.press(VK_F7);
+    check(keysPressed() == 1, "the arrows belong to the menu while it is open");
+    for (int i = 0; i < 6; ++i)
+        game.press(VK_DOWN);
+    game.press(VK_LEFT);
+    expect(game, "speed", "speed 0.75");
+    game.press(VK_NUMPAD2);
+    game.press(VK_NUMPAD6);
+    expect(game, "tune['Vehicle.Gravity']", "-5");
+    for (int i = 0; i < 3; ++i)
+        game.press(VK_DOWN);
+    game.press(VK_RETURN);
+    expect(game, "tune['Camera2.CameraChoice']", "FlyCamera");
+    for (int i = 0; i < 10; ++i)
+        game.press(VK_UP);
+    game.press(VK_RETURN); // "give me a power-up": there is no race
+    expect(game, "scripts", "trainer.lua   ok");
+    // Now it looks to scripts as if there was one.
+    expect(game, "for name, results in pairs({ GetNumVehicles = { 20 }, IsGamePaused = { false }, SP_IsStreetRace = { true }, "
+                 "SP_StreetRaceState = { 'lights', 3 }, GetRevs01 = { 0.95 } }) do rawset(Amax, name, function() return unpack(results) end) end", "");
+    game.frames(5);
+    game.savePicture(pictures + "/6-trainer.bmp");
+    expect(game, "scripts", "hud.lua   ok");
+    game.press(VK_F7);
+    check(keysPressed() == 2, "and to the game again after closing it");
+    s_arrowHeld = false;
+    expect(game, "reset", "2 reset");
+
+    std::puts("\nGame speed and cameras");
+    static char gameObject[0xD00] = {};
+    float& speed = *reinterpret_cast<float*>(gameObject + 0xCB0);
+    const int& camera = *reinterpret_cast<const int*>(0x0111B318);
+    speed = 1.0f;
+    *reinterpret_cast<char**>(0x011AA04C) = gameObject;
+    expect(game, "game_speed()", "1");
+    expect(game, "game_speed(0.25)", "0.25");
+    check(speed == 0.25f && *reinterpret_cast<float*>(0x010C4470) == 0.25f, "the game's own function took the speed");
+    speed = 1.0f;
+    game.frames(2);
+    check(speed == 0.25f, "slow motion comes back after the game's own");
+    expect(game, "speed 0.5", "speed 0.5");
+    expect(game, "reset", "0 reset");
+    check(speed == 1.0f, "reset also brings the speed back");
+    expect(game, "tune['Camera2.CameraChoice'] = 'FlyCamera'", "");
+    game.frames(2);
+    check(camera == 806, "the camera switch has the fly camera", std::to_string(camera));
+    expect(game, "reset", "1 reset");
+    game.frames(2);
+    check(camera == 1, "and the normal one again", std::to_string(camera));
+    expect(game, "in_race()", "false");
+    expect(game, "#addon_cars()", "0");
+    expect(game, "speed fast", "like this");
+    *reinterpret_cast<char**>(0x011AA04C) = nullptr;
+
+    std::puts("\nAdd-ons");
+    static char noFiles[0x300] = {};
+    reinterpret_cast<int(__thiscall*)(void*)>(0x00BCE070)(noFiles); // the game's "read all data files"
+    expect(game, "#addon_cars()", "0");
+    const std::string logged = contentOf("scripts\\BlurScriptHook.log");
+    const std::string complaint = "the game has no database yet"; // blur_packs tests the reading itself
+    const std::size_t first = logged.find(complaint);
+    check(first != std::string::npos && logged.find(complaint, first + 1) != std::string::npos,
+          "both folders are looked at: addons and scripts\\addons");
+    const std::string garage = command(game, "local source = [==[" + contentOf("addon_cars.lua") + "]==]\n" + contentOf("addon_cars_test.lua"));
+    check(garage.find("all good") != std::string::npos, "add-on cars in an imitation of the garage", garage);
+    expect(game, "SinglePlayer.VehicleInfo()", "nil"); // the hook of the plugin itself, when no player is there
+    expect(game, "game.UIShape.ChangeObjectName('nothing')", "nil");
+
+    std::puts("\nWindow, keyboard and mouse");
+    check(keysPressed() == 1, "the game sees a pressed key while the console is closed");
+    s_arrowHeld = true;
+    const int both = keysPressed();
+    expect(game, "grab_keys({ 'UP', 'ENTER' })", "done");
+    check(both == 2 && keysPressed() == 1, "a key that a script grabbed is hidden from the game", std::format("{} and {}", both, keysPressed()));
+    expect(game, "grab_keys()", "done");
+    check(keysPressed() == 2, "and given back");
+    s_arrowHeld = false;
+    const int before = game.keysSeen();
+    game.press(VK_F8);
+    check(game.keysSeen() == before, "the game doesn't see the console key");
+    check(keysPressed() == 0, "the game sees no pressed keys while the console is open");
+    game.type("natives vehicle");
+    game.press(VK_RETURN);
+    game.type("help Amax.LoadCar");
+    game.press(VK_RETURN);
+    game.type("Amax.GetDebugHudSettings()");
+    game.press(VK_RETURN);
+    game.type("Amax.RepairVeh");
+    check(game.keysSeen() == before, "the game doesn't see what is typed into the console");
+    game.frames(5);
+    game.savePicture(pictures + "/2-console.bmp");
+    game.resize();
+    game.frames(5);
+    game.click(188, 141);
+    game.click(300, 173);
+    game.type("spectate");
+    game.click(200, 212);
+    game.savePicture(pictures + "/3-natives.bmp");
+    game.click(254, 141);
+    game.click(300, 173);
+    game.type("vehicle gravity");
+    game.savePicture(pictures + "/4-tuning.bmp");
+    game.click(320, 141);
+    game.savePicture(pictures + "/5-scripts.bmp");
+    game.press(VK_F8);
+    check(keysPressed() == 1, "keys reach the game again after closing it");
+    game.frames(3);
+    game.savePicture(pictures + "/7-closed.bmp");
+
+    LARGE_INTEGER start, end, frequency;
+    QueryPerformanceFrequency(&frequency);
+    QueryPerformanceCounter(&start);
+    constexpr int kFrames = 2000;
+    for (int i = 0; i < kFrames; ++i)
+        rig::runUiFrame(game.ui());
+    QueryPerformanceCounter(&end);
+    const double cost = static_cast<double>(end.QuadPart - start.QuadPart) * 1e6 / static_cast<double>(frequency.QuadPart) / kFrames;
+    check(cost < 150, std::format("the plugin costs little: {:.1f} millionths of a second per frame", cost));
+
+    std::puts("\nLoading screens and online play");
+    std::atomic<bool> finished = false;
+    std::thread loading([&] { // the game's loading screen runs the same scripts on its own thread
+        for (int i = 0; i < 20; ++i)
+            rig::runUiFrame(game.ui());
+        finished = true;
+    });
+    loading.join();
+    check(finished, "frames on the loading screen's thread do no harm");
+    expect(game, "set Vehicle.Gravity -2", "-2");
+    setOnline(true);
+    game.frames(3);
+    check(*reinterpret_cast<float*>(0x01126CC0 + 0x24) < -9.7f, "going online gives the game its own gravity back");
+    expect(game, "1 + 1", "off while an online session is running");
+    setOnline(false);
+    game.frames(3);
+    expect(game, "1 + 1", "2");
+
+    // BLUR_RIG_STAY=60 keeps it open for a minute, to try things by hand with tools/blur.ps1.
+    if (const char* seconds = std::getenv("BLUR_RIG_STAY")) {
+        std::puts("\nstaying open");
+        for (const ULONGLONG last = GetTickCount64() + std::strtoul(seconds, nullptr, 10) * 1000ull; GetTickCount64() < last;)
+            game.frame();
+    }
+}
+
+} // namespace
+
+int main(int argc, char** argv)
+{
+    if (argc != 4) {
+        std::puts("blur_rig <Blur.exe> <tuning_initialisers.txt> <folder for pictures>");
+        return 2;
+    }
+    try {
+        if (int exitCode = 0; rig::ranInFreshProcess(exitCode))
+            return exitCode;
+        std::setvbuf(stdout, nullptr, _IONBF, 0);
+        rig::mapBlur(argv[1]);
+        rig::resolveImports();
+        rig::runInitialisers(argv[2]);
+        run(argv[3], rig::createGameUi());
+        std::printf("\n%s: %d failed\n", g_failures == 0 ? "PASSED" : "FAILED", g_failures);
+        TerminateProcess(GetCurrentProcess(), g_failures == 0 ? 0 : 1); // the game's code has no orderly end here
+    } catch (const std::exception& error) {
+        std::printf("error: %s\n", error.what());
+    }
+    return 1;
+}

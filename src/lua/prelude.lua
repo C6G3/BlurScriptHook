@@ -1,0 +1,716 @@
+-- BlurScriptHook: runs once inside the game's own Lua when the plugin starts. It provides
+-- everything scripts and the console can use besides the natives of the game.
+--
+-- addon_cars  the other script of the plugin (addon_cars.lua), as a function
+-- host        functions of the plugin, written in C++ (see ScriptHost.cpp)
+-- libraries   the names of the tables with natives: "Amax", "GameData", ...
+
+local addon_cars, host, libraries = ...
+local game = _G
+
+local ipairs, pairs, select, tostring, tonumber, type, unpack = ipairs, pairs, select, tostring, tonumber, type, unpack
+local error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall = error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall
+local loadstring, traceback = loadstring, debug.traceback
+local concat, sort, remove = table.concat, table.sort, table.remove
+local format, rep = string.format, string.rep
+local create, resume, running, status, yield = coroutine.create, coroutine.resume, coroutine.running, coroutine.status, coroutine.yield
+
+local INFO, INPUT, RESULT, WARNING, ERROR = 0, 1, 2, 3, 4
+
+local function pack(...)
+    return { n = select("#", ...), ... }
+end
+
+-- What every script and the console see. Names that aren't here come from the game itself.
+local api = setmetatable({ game = game }, { __index = game })
+
+
+-- Text -------------------------------------------------------------------------------------
+
+local function ordered_keys(value)
+    local keys = {}
+    for key in pairs(value) do
+        keys[#keys + 1] = key
+    end
+    sort(keys, function(a, b)
+        local kind_a, kind_b = type(a), type(b)
+        if kind_a ~= kind_b then
+            return kind_a < kind_b
+        elseif kind_a == "number" or kind_a == "string" then
+            return a < b
+        end
+        return tostring(a) < tostring(b)
+    end)
+    return keys
+end
+
+local function describe(value, depth, indent, above)
+    if type(value) == "string" then
+        return '"' .. value .. '"'
+    elseif type(value) ~= "table" then
+        return tostring(value)
+    elseif above[value] then
+        return "(the same table again)"
+    end
+    local keys = ordered_keys(value)
+    if #keys == 0 then
+        return "{}"
+    elseif depth == 0 then
+        return "{ " .. #keys .. " more }"
+    end
+    above[value] = true
+    local lines = { "{" }
+    for i, key in ipairs(keys) do
+        if i > 80 then
+            lines[#lines + 1] = indent .. "    ... and " .. (#keys - 80) .. " more"
+            break
+        end
+        lines[#lines + 1] = indent .. "    " .. tostring(key) .. " = " .. describe(value[key], depth - 1, indent .. "    ", above)
+    end
+    above[value] = nil
+    lines[#lines + 1] = indent .. "}"
+    return concat(lines, "\n")
+end
+
+function api.print(...)
+    local parts = {}
+    for i = 1, select("#", ...) do
+        parts[i] = tostring((select(i, ...)))
+    end
+    host.print(concat(parts, "  "), INFO)
+end
+
+-- Writes a table with everything in it to the console.
+function api.show(value, depth)
+    host.print(describe(value, depth or 3, "", {}), INFO)
+end
+
+
+-- Natives ----------------------------------------------------------------------------------
+
+-- Amax, GameData... as scripts see them: the game's own functions, but one that crashes gives an
+-- error message instead of ending the game.
+for _, library in ipairs(libraries) do
+    api[library] = setmetatable({}, {
+        __index = function(proxy, name)
+            local value = game[library] and game[library][name]
+            local full_name = library .. "." .. tostring(name)
+            if type(value) == "function" then
+                local guarded = host.guard(value, full_name)
+                if guarded ~= value then -- a hook in its place comes back as it is, and may go away again
+                    rawset(proxy, name, guarded)
+                end
+                value = guarded
+            elseif value == nil then
+                local similar = host.suggest(full_name)
+                error(full_name .. " doesn't exist" .. (similar and (". Did you mean " .. similar .. "?") or ""), 2)
+            end
+            return value
+        end,
+        __newindex = function(_, name)
+            error("to change what " .. library .. "." .. tostring(name) .. " does, use hook()", 2)
+        end,
+    })
+end
+
+
+-- Tuning variables ---------------------------------------------------------------------------
+
+-- tune["Vehicle.Gravity"] reads a variable, tune["Vehicle.Gravity"] = -4 changes it.
+api.tune = setmetatable({
+    find = host.tune_find,   -- tune.find("gravity") -> list of names
+    reset = host.tune_reset, -- tune.reset("Vehicle.Gravity"), or tune.reset() for all of them
+    run = host.tune_run,     -- tune.run("Perks.Gift.Any.GrantPerk") runs a developer command
+    save = host.tune_save,   -- keeps all changes for the next start
+}, {
+    __index = function(_, name) return host.tune_get(name) end,
+    __newindex = function(_, name, value) host.tune_set(name, value) end,
+})
+
+
+-- game_speed(0.3) is slow motion, game_speed(1) normal; game_speed() tells how fast the game runs.
+function api.game_speed(factor)
+    return host.game_speed(tonumber(factor))
+end
+
+-- The cars that came with add-on packs: a list of { id = number, pack = "name of the file" }.
+-- GameData.GetVehicle(id) tells more about one, Amax.LoadCar(id) shows it in the menu.
+api.addon_cars = host.addon_cars
+
+-- true while a race is on the screen, also when it is paused.
+function api.in_race()
+    local ok, screen = pcall(api.UIScreen.GetCurrentScreen)
+    return ok and type(screen) == "string" and screen:lower():find("ingame", 1, true) ~= nil
+end
+
+
+-- Tasks: functions that may wait -----------------------------------------------------------
+
+local console = { name = "console", frame = {}, keys = {}, hooks = {} }
+local scripts = {}
+local commands = {} -- of the console, by name
+local tasks = {}
+local current -- the task that is running now
+local list_changed = false -- the plugin's window has to hear about scripts, errors or commands
+local NOTHING = pack()
+
+local function owner()
+    return current and current.owner or console
+end
+
+local function report(script, message, where)
+    message = tostring(message)
+    host.print((script == console and "" or script.name .. ": ") .. message, ERROR)
+    -- Then the functions that led there, when there are any besides the script itself.
+    local place = message:match("^[^:]+:%d+:")
+    local lines = 0
+    for line in (where or ""):gmatch("%s*([^\n]+)") do
+        local helps = line:find("^[^%[%(]+:%d+:") and not line:find("^prelude:") and not line:find("in main chunk", 1, true)
+        if helps and (lines > 0 or line:match("^[^:]+:%d+:") ~= place) and lines < 5 then
+            host.print("    called from " .. line, ERROR)
+            lines = lines + 1
+        end
+    end
+    if script ~= console then
+        script.error = message
+        list_changed = true
+    end
+end
+
+local function step(task)
+    local before = current
+    current = task
+    host.answer_to(task.remote)
+    local results = pack(resume(task.thread, unpack(task.arguments, 1, task.arguments.n)))
+    task.arguments = NOTHING
+    if not results[1] then
+        task.done = true
+        report(task.owner, results[2], traceback(task.thread))
+    elseif status(task.thread) == "dead" then
+        task.done = true
+        if task.finished then
+            task.finished(unpack(results, 2, results.n))
+        end
+    else
+        task.wake = host.clock() + results[2]
+    end
+    if task.done and task.remote then
+        host.answered(task.remote)
+    end
+    current = before
+    host.answer_to(before and before.remote)
+end
+
+local function start(script, fn, options, ...)
+    -- Coroutines only take Lua functions; natives given directly to on_key() are C functions.
+    local task = { owner = script, thread = create(function(...) return fn(...) end), arguments = pack(...), wake = 0 }
+    task.finished = options and options.finished
+    task.remote = options and options.remote
+    tasks[#tasks + 1] = task
+    step(task)
+    return task
+end
+
+-- Lets the game go on and comes back after so many milliseconds; wait(0) is the next frame.
+function api.wait(milliseconds)
+    if not current or not current.thread or running() ~= current.thread then
+        error("wait() only works in the script itself and in functions given to on_key(), command() or start()", 2)
+    end
+    yield((tonumber(milliseconds) or 0) / 1000)
+end
+
+-- Runs a function beside the script; it may use wait().
+function api.start(fn, ...)
+    if type(fn) ~= "function" then
+        error("start() needs a function", 2)
+    end
+    start(owner(), fn, nil, ...)
+end
+
+-- Calls a function that must not wait. Returns false after an error.
+local function call(script, fn, ...)
+    local arguments = pack(...)
+    local before = current
+    current = { owner = script }
+    local where
+    local ok, message = xpcall(function() return fn(unpack(arguments, 1, arguments.n)) end, function(problem)
+        where = traceback("", 2)
+        return problem
+    end)
+    current = before
+    if not ok then
+        report(script, message, where)
+    end
+    return ok
+end
+
+
+-- Things a script can ask for ----------------------------------------------------------------
+
+-- on_frame(function(seconds) ... end): many times a second, for drawing and for watching things.
+function api.on_frame(fn)
+    if type(fn) ~= "function" then
+        error("on_frame() needs a function", 2)
+    end
+    local frame = owner().frame
+    frame[#frame + 1] = fn
+end
+
+local function key_code(key)
+    return host.key_code(tostring(key)) or error('"' .. tostring(key) .. '" is not the name of a key', 3)
+end
+
+-- on_key("F5", function() ... end)
+function api.on_key(key, fn)
+    local code = key_code(key)
+    if type(fn) ~= "function" then
+        error("on_key() needs a function", 2)
+    end
+    local keys = owner().keys
+    keys[code] = keys[code] or {}
+    keys[code][#keys[code] + 1] = fn
+end
+
+-- key_down("W"): is the key held right now?
+function api.key_down(key)
+    return host.key_down(key_code(key))
+end
+
+-- What all scripts together keep from the game.
+local function publish_grabbed()
+    local all = {}
+    for index = 0, #scripts do
+        for _, code in ipairs((scripts[index] or console).grabbed or {}) do
+            all[#all + 1] = code
+        end
+    end
+    host.grab_keys(all)
+end
+
+-- grab_keys({ "UP", "DOWN" }): the game doesn't see these keys, for example while your menu is
+-- open. on_key() still does. grab_keys() gives them back.
+function api.grab_keys(keys)
+    local codes = {}
+    for i, key in ipairs(keys or {}) do
+        codes[i] = key_code(key)
+    end
+    owner().grabbed = codes
+    publish_grabbed()
+end
+
+-- A short message on the screen.
+function api.notify(text, seconds)
+    host.notify(tostring(text), tonumber(seconds) or 4)
+end
+
+local ALIGN = { left = 0, centre = 0.5, center = 0.5, right = 1 }
+
+-- draw_text(0.5, 0.1, "Hello", { size = 1.5, colour = "FFCC00", align = "centre" }): for one
+-- frame, so call it in on_frame(). 0, 0 is the top left corner of the screen and 1, 1 the bottom
+-- right one. opacity goes from 0 to 1.
+function api.draw_text(x, y, text, options)
+    options = options or {}
+    host.draw_text(tonumber(x) or 0, tonumber(y) or 0, tostring(text), tonumber(options.size) or 1,
+        tostring(options.colour or options.color or "FFFFFF"), tonumber(options.opacity) or 1, ALIGN[options.align] or 0)
+end
+
+-- draw_box(0.1, 0.1, 0.3, 0.05, { colour = "000000", opacity = 0.6 }): a filled box from its top
+-- left corner, its width and its height, for one frame. What is drawn later is on top.
+function api.draw_box(x, y, width, height, options)
+    options = options or {}
+    host.draw_box(tonumber(x) or 0, tonumber(y) or 0, tonumber(width) or 0, tonumber(height) or 0,
+        tostring(options.colour or options.color or "000000"), tonumber(options.opacity) or 1)
+end
+
+-- Puts a function in the place of holder[key]. It gets the original as its first argument.
+local function replace(script, name, holder, key, fn)
+    local original, failed = holder[key], false
+    local function replacement(...)
+        if failed or host.online() then
+            return original(...)
+        end
+        local before = current
+        current = { owner = script }
+        local results = pack(pcall(fn, original, ...))
+        current = before
+        if results[1] then
+            return unpack(results, 2, results.n)
+        end
+        failed = true -- once is enough: the game goes on as if there was no hook
+        report(script, "hook on " .. name .. " switched off: " .. tostring(results[2]))
+        return original(...)
+    end
+    holder[key] = replacement
+    return { holder = holder, key = key, original = original, replacement = replacement }
+end
+
+-- hook("GlobalUpdate", function(original, ...) ... return original(...) end) runs your function
+-- whenever the game's scripts call one of theirs, or one of the natives ("Amax.LoadCar").
+function api.hook(name, fn)
+    local library, member = tostring(name):match("^([%w_]+)%.([%w_]+)$")
+    local holder, key = game, name
+    if library then
+        holder, key = game[library], member
+    end
+    if type(holder) ~= "table" or type(holder[key]) ~= "function" then
+        error(tostring(name) .. " is not a function of the game", 2)
+    elseif type(fn) ~= "function" then
+        error("hook() needs a function", 2)
+    end
+    local script = owner()
+    script.hooks[#script.hooks + 1] = replace(script, name, holder, key, fn)
+end
+
+
+-- Scripts ------------------------------------------------------------------------------------
+
+local function unhook(script)
+    for i = #script.hooks, 1, -1 do
+        local hook = script.hooks[i]
+        if hook.holder[hook.key] == hook.replacement then
+            hook.holder[hook.key] = hook.original
+        end
+    end
+    script.hooks = {}
+end
+
+-- Tells the plugin's window which scripts there are, what went wrong, and which commands.
+local function publish()
+    list_changed = false
+    local list = {}
+    for i, script in ipairs(scripts) do
+        list[i] = { name = script.name, error = script.error }
+    end
+    host.scripts_changed(list, ordered_keys(commands))
+end
+
+local function load_scripts()
+    for _, name in ipairs(host.script_files()) do
+        local script = { name = name, frame = {}, keys = {}, hooks = {} }
+        scripts[#scripts + 1] = script
+        local chunk, message = host.load_file(name)
+        if chunk then
+            setfenv(chunk, setmetatable({ script_name = name }, { __index = api }))
+            start(script, chunk)
+        else
+            report(script, message)
+        end
+    end
+    publish()
+end
+
+local function unload_scripts()
+    for i = #scripts, 1, -1 do
+        unhook(scripts[i])
+    end
+    unhook(console)
+    console.frame, console.keys, console.grabbed = {}, {}, nil
+    scripts = {}
+    publish_grabbed()
+    for name, command in pairs(commands) do
+        if not command.builtin then
+            commands[name] = nil
+        end
+    end
+    for i = #tasks, 1, -1 do
+        if not tasks[i].remote then
+            tasks[i].done = true
+        end
+    end
+end
+
+local function reload()
+    unload_scripts()
+    load_scripts()
+    local broken = 0
+    for _, script in ipairs(scripts) do
+        broken = broken + (script.error and 1 or 0)
+    end
+    host.print(format("%d script%s loaded%s", #scripts, #scripts == 1 and "" or "s",
+        broken > 0 and (", " .. broken .. " with errors") or ""), INFO)
+end
+
+
+-- Console commands -----------------------------------------------------------------------------
+
+-- command("moon", function(words) ... end, "what it does"): then type  moon  in the console.
+function api.command(name, fn, help)
+    if type(name) ~= "string" or not name:match("^[%a_][%w_]*$") then
+        error("the name of a command is one word", 2)
+    elseif type(fn) ~= "function" then
+        error("command() needs a function", 2)
+    elseif commands[name] and commands[name].builtin then
+        error('the console has its own command "' .. name .. '" already', 2)
+    end
+    commands[name] = { run = fn, help = tostring(help or ""), owner = owner() }
+    list_changed = true
+end
+
+local function builtin(name, usage, help, run)
+    commands[name] = { run = run, usage = usage, help = help, owner = console, builtin = true }
+end
+
+local function list(names, limit, describe_one)
+    for i, name in ipairs(names) do
+        if i > limit then
+            host.print(format("... and %d more; add another word to narrow it down", #names - limit), INFO)
+            break
+        end
+        host.print("  " .. describe_one(name), INFO)
+    end
+end
+
+local function native_line(name)
+    local arguments, returns, tags = host.native_info(name)
+    return format("%s(%s)%s%s", name, arguments, returns ~= "" and (" -> " .. returns) or "",
+        tags ~= "" and ("   [" .. tags .. "]") or "")
+end
+
+local function variable_line(name)
+    local value, kind, _, _, changed, unused = host.tune_info(name)
+    if kind == "command" then
+        return name .. (unused and "   (does nothing any more)" or "   (command: run " .. name .. ")")
+    end
+    return format("%s = %s%s%s", name, value, changed and "   (changed)" or "", unused and "   [not used by the game any more]" or "")
+end
+
+local function variable_details(name)
+    local value, kind, original, range, changed, unused, note, save = host.tune_info(name)
+    host.print(name, INFO)
+    if kind == "command" then
+        host.print("  a developer command. Start it with:  run " .. name, INFO)
+    else
+        host.print(format("  now %s%s   (%s%s)", value, changed and (", the game's own value is " .. original) or "", kind,
+            range ~= "" and (", " .. range) or ""), INFO)
+    end
+    if note ~= "" then
+        host.print("  " .. note, INFO)
+    end
+    if unused then
+        host.print("  The shipped game doesn't use it any more, so it probably does nothing.", INFO)
+    end
+    if save then
+        host.print("  Changes your save game.", WARNING)
+    end
+end
+
+builtin("help", "help [name]", "this list, or everything about one native, variable or command", function(name)
+    if name == "" then
+        host.print("Type a native to call it, for example:  Amax.GetNumVehicles()", INFO)
+        host.print("The console is Lua: 1 + 2, x = 5, for ... do ... end all work. And these commands:", INFO)
+        for _, word in ipairs(ordered_keys(commands)) do
+            host.print(format("  %-24s %s", commands[word].usage or word, commands[word].help), INFO)
+        end
+        return
+    end
+    local arguments, _, tags, note, examples = host.native_info(name)
+    if arguments then
+        host.print(native_line(name), INFO)
+        if note ~= "" then
+            host.print("  " .. note, INFO)
+        end
+        if tags:find("empty") then
+            host.print("  It is empty in the PC version: calling it does nothing.", INFO)
+        end
+        if tags:find("race") then
+            host.print("  Only works while a race is running.", INFO)
+        end
+        for i, example in ipairs(examples) do
+            host.print((i == 1 and "  The game itself calls it like this:  " or "                                       ") .. example, INFO)
+        end
+    elseif host.tune_info(name) then
+        variable_details(name)
+    elseif commands[name] then
+        host.print(format("%s   %s", commands[name].usage or name, commands[name].help), INFO)
+    else
+        local similar = host.suggest(name)
+        host.print('nothing is called "' .. name .. '"' .. (similar and (". Did you mean " .. similar .. "?")
+            or ". Try  natives " .. name .. "  or  find " .. name), WARNING)
+    end
+end)
+
+builtin("natives", "natives [words]", "natives whose name has these words in it", function(words)
+    local names = host.find_natives(words)
+    host.print(#names .. " natives" .. (words ~= "" and (' with "' .. words .. '"') or ""), INFO)
+    list(names, 40, native_line)
+end)
+
+builtin("find", "find <words>", "tuning variables whose name has these words in it", function(words)
+    local names = host.tune_find(words)
+    host.print(#names .. " tuning variables" .. (words ~= "" and (' with "' .. words .. '"') or ""), INFO)
+    list(names, 40, variable_line)
+end)
+
+builtin("get", "get <variable>", "the value of a tuning variable", function(name)
+    if host.tune_info(name) then
+        variable_details(name)
+    else
+        error('there is no tuning variable "' .. name .. '". Try:  find ' .. name, 0)
+    end
+end)
+
+builtin("set", "set <variable> <value>", "changes a tuning variable", function(rest)
+    local name, value = rest:match("^(%S+)%s+(.+)$")
+    if not name then
+        error("like this:  set Vehicle.Gravity -5", 0)
+    end
+    host.tune_set_text(name, value)
+    host.print(variable_line(name), RESULT)
+end)
+
+builtin("reset", "reset [variable]", "gives one variable, or all of them, the game's own value again", function(name)
+    if name == "" and host.game_speed() ~= 1 then
+        host.game_speed(1)
+    end
+    host.print(format("%d reset", host.tune_reset(name ~= "" and name or nil)), RESULT)
+end)
+
+builtin("speed", "speed [factor]", "how fast the game runs: 1 is normal, 0.3 slow motion", function(factor)
+    if factor ~= "" and not tonumber(factor) then
+        error("like this:  speed 0.3", 0)
+    end
+    host.print(format("speed %.4g", host.game_speed(tonumber(factor))), RESULT)
+end)
+
+builtin("run", "run <command>", "runs one of the developers' commands", function(name)
+    host.tune_run(name)
+    if select(6, host.tune_info(name)) then
+        host.print("done, but the shipped game takes no notice of this command", WARNING)
+    else
+        host.print("done", RESULT)
+    end
+end)
+
+builtin("save", "save", "keeps all changed variables for the next start (tuning.ini)", function()
+    host.print(format("%d variables written to tuning.ini", host.tune_save()), RESULT)
+end)
+
+builtin("enums", "enums [group]", "the numbers with names that natives use (UIEnums)", function(group)
+    local enums = game.UIEnums or {}
+    if group == "" then
+        host.print(concat(ordered_keys(enums), "  "), INFO)
+    elseif type(enums[group]) == "table" then
+        host.print("UIEnums." .. group .. " = " .. describe(enums[group], 1, "", {}), INFO)
+    else
+        error("there is no group UIEnums." .. group, 0)
+    end
+end)
+
+builtin("scripts", "scripts", "the loaded scripts", function()
+    if #scripts == 0 then
+        host.print("no scripts; put .lua files into " .. host.script_folder(), INFO)
+    end
+    for _, script in ipairs(scripts) do
+        host.print("  " .. script.name .. (script.error and ("   ERROR: " .. script.error) or "   ok"), INFO)
+    end
+end)
+
+builtin("reload", "reload", "loads all scripts again after you changed them", reload)
+builtin("clear", "clear", "empties this window", host.clear)
+
+local console_environment = setmetatable({}, { __index = api })
+
+local function refuse(remote, message, level)
+    host.answer_to(remote)
+    host.print(message, level)
+    host.answer_to(nil)
+    if remote then
+        host.answered(remote)
+    end
+end
+
+local function run_line(text, remote)
+    host.print(text, INPUT)
+    if host.online() then
+        return refuse(remote, "Commands are off while an online session is running.", WARNING)
+    end
+    local word, rest = text:match("^%s*([%a_][%w_]*)%s*(.-)%s*$")
+    local command = word and commands[word]
+    if command and not rest:find("^[%(%.%[=:,]") then -- "find gravity", but not "find = 3"
+        local words = {}
+        for part in rest:gmatch("%S+") do
+            words[#words + 1] = part
+        end
+        start(command.owner, command.run, { remote = remote }, command.builtin and rest or words, rest)
+        return
+    end
+    local is_value = true
+    local chunk, message = loadstring("return " .. text, "=console")
+    if not chunk then
+        is_value = false
+        chunk, message = loadstring(text, "=console")
+    end
+    if not chunk then
+        return refuse(remote, message, ERROR)
+    end
+    setfenv(chunk, console_environment)
+    start(console, chunk, { remote = remote, finished = function(...)
+        for i = 1, select("#", ...) do
+            host.print(describe((select(i, ...)), 3, "", {}), RESULT)
+        end
+        if is_value and select("#", ...) == 0 then
+            host.print("done", RESULT)
+        end
+    end })
+end
+
+
+-- Add-on cars in the game's menus ----------------------------------------------------------------
+
+-- Not one of the scripts: its hooks stay when those are loaded again.
+local addons = { name = "add-ons" }
+addons.frame = { addon_cars(game, api, host, function(holder, key, fn)
+    replace(addons, key, holder, key, fn)
+end) }
+
+
+-- What the plugin calls ------------------------------------------------------------------------
+
+local function run_frame(script, seconds)
+    local i = 1
+    while script.frame[i] do
+        if call(script, script.frame[i], seconds) then
+            i = i + 1
+        else
+            remove(script.frame, i) -- the same error every frame helps nobody
+        end
+    end
+end
+
+return {
+    load = load_scripts,
+    reload = reload,
+    line = run_line,
+
+    frame = function(seconds)
+        local now = host.clock()
+        for i = 1, #tasks do -- tasks started meanwhile have had their first turn already
+            local task = tasks[i]
+            if not task.done and task.wake <= now then
+                step(task)
+            end
+        end
+        for i = #tasks, 1, -1 do
+            if tasks[i].done then
+                remove(tasks, i)
+            end
+        end
+        run_frame(addons, seconds)
+        run_frame(console, seconds)
+        for _, script in ipairs(scripts) do
+            run_frame(script, seconds)
+        end
+        if list_changed then
+            publish()
+        end
+    end,
+
+    key = function(code)
+        for index = 0, #scripts do
+            local script = scripts[index] or console
+            for _, fn in ipairs(script.keys[code] or {}) do
+                start(script, fn)
+            end
+        end
+    end,
+}

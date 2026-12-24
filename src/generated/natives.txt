@@ -1,0 +1,1912 @@
+Amax.AddBlurb	enum				
+Amax.AddBlurbMessage	number				Amax.AddBlurbMessage()  Amax.AddBlurbMessage(GUI.textbox_id)
+Amax.AddCursor	number,number,bool				Amax.AddCursor(GUI.FriendId, 0, false)  Amax.AddCursor(GUI.CurrentSelectId, 0, false)  Amax.AddCursor(GUI.FriendId, 0, true)
+Amax.AddNewFriend	arg1		empty online		Amax.AddNewFriend(GUI.FriendString)
+Amax.AmaxWorldLayerExists		boolean			Amax.AmaxWorldLayerExists()
+Amax.AmericanRegion		boolean			
+Amax.AreAllSplitScreenHumanPlayersEliminated		boolean			Amax.AreAllSplitScreenHumanPlayersEliminated()
+Amax.AreAllSplitScreenHumanPlayersWrecked		boolean			Amax.AreAllSplitScreenHumanPlayersWrecked()
+Amax.AssignCallback	id, string				
+Amax.AutoSelectAnimatedCamera	number, number				Amax.AutoSelectAnimatedCamera(GUI.WinnerIndex, (i - 1))
+Amax.BGMusicCheck	slot				
+Amax.BlendAnimatedCamera	number, number, number				Amax.BlendAnimatedCamera(1, (i - 1), (i - 1))
+Amax.BootFinished					Amax.BootFinished()
+Amax.BootUiSceneReady		boolean			Amax.BootUiSceneReady()
+Amax.CacheGlobalAnimationResources			empty		Amax.CacheGlobalAnimationResources()
+Amax.CanPlayGameModeVideo	enum	boolean or nil			Amax.CanPlayGameModeVideo(arg1)  Amax.CanPlayGameModeVideo(UIEnums.SPVideoConfig.VIDEO_GLOSSY_INTRO)
+Amax.CanQuickRestart		boolean			
+Amax.CanShareInLobby		boolean			Amax.CanShareInLobby()
+Amax.CanShareSticker	U32 index	boolean or nil			Amax.CanShareSticker((UIButtons.GetSelection(GUI.sticker_node_list_ids[GUI.current_page]) - 1))
+Amax.CanShowPreviouslyOnBlur		boolean			Amax.CanShowPreviouslyOnBlur()
+Amax.CanSpectateVehicle	index	boolean or nil		true when the camera may follow that car.	Amax.CanSpectateVehicle(GUI.current_vehicle)
+Amax.CanUseShare		boolean			Amax.CanUseShare()
+Amax.CanViewUserContent		boolean			Amax.CanViewUserContent()
+Amax.CarouselScan	number				Amax.CarouselScan(GUI.carousel_id)
+Amax.ChangeChildrenLayer	id, layer				Amax.ChangeChildrenLayer(GUI.PlaylistNodes[(GUI.Selection + 1)], 1)  Amax.ChangeChildrenLayer(GUI.PlaylistNodes[(GUI.Selection + 1)], 2)
+Amax.ChangeChildrenPanel	id				Amax.ChangeChildrenPanel(SCUI.name_to_id.screen, 5)
+Amax.ChangeColour	id				
+Amax.ChangeEnvironmentSettings	bool				Amax.ChangeEnvironmentSettings(true)  Amax.ChangeEnvironmentSettings(false)
+Amax.ChangeLocationNodeActor	number, string				Amax.ChangeLocationNodeActor(SCUI.name_to_id.WorldPos, "Sp_2b")
+Amax.ChangeText	number, number|string				Amax.ChangeText(arg1, UIText.MP_LAPS)  Amax.ChangeText(arg1, UIText.MP_TIME_LIMIT)  Amax.ChangeText(SCUI.name_to_id.avatar_text, arg3)
+Amax.ChangeUiCamera	string|number, number, number, [number]	value			Amax.ChangeUiCamera("Sp_3", UIGlobals.CameraLerpTime, 0)  Amax.ChangeUiCamera(UIGlobals.CameraNames.MpCarousel, 0, 0)  Amax.ChangeUiCamera(UIGlobals.CameraNames.SpCarousel, 1, 0)
+Amax.ChangeUiSplineCamera	number, number, [number], [string], [number], [string], [number]				Amax.ChangeUiSplineCamera(0, 0, nil, nil, nil, nil, nil, 0)  Amax.ChangeUiSplineCamera(1, 1, 2, "Sp_1", 6, "Sp_2")  Amax.ChangeUiSplineCamera(GUI.camera.lerp_time, GUI.camera.viewport, nil, "_ShowRoomCamera", nil, nil, nil, 2)
+Amax.CheckChromeVehicleGarageCheat	U32 id	boolean or nil			Amax.CheckChromeVehicleGarageCheat(Garage_GetSelectedCar().id)
+Amax.CheckIsCommunityNewsNew		boolean			Amax.CheckIsCommunityNewsNew()
+Amax.CheckIsDLCNew		boolean			Amax.CheckIsDLCNew()
+Amax.CheckIsNewsNew		boolean			Amax.CheckIsNewsNew()
+Amax.CheckScoreboardToLookAt		number	online		Amax.CheckScoreboardToLookAt()
+Amax.CheckSinglePlayerStickers					Amax.CheckSinglePlayerStickers()
+Amax.CheckSpScoreboardType		number	online		Amax.CheckSpScoreboardType()
+Amax.CheckStickerProgress	number, number				Amax.CheckStickerProgress(UIEnums.StickerType.BeatFriendDemand)  Amax.CheckStickerProgress(UIEnums.StickerType.ResprayFirstCar)  Amax.CheckStickerProgress(UIEnums.StickerType.UnlockShannon, 1)
+Amax.CleanPS3Install			empty console		Amax.CleanPS3Install()
+Amax.ClearBlurbMessage					Amax.ClearBlurbMessage()
+Amax.ClearFacebookStory	id		online		Amax.ClearFacebookStory(UIGlobals.CurrentFacebookStory)
+Amax.ClearTweet	number		online		
+Amax.ContinueCreateStatsOnlyMatchingSession		boolean, boolean			Amax.ContinueCreateStatsOnlyMatchingSession()
+Amax.CreateBlurb	type, network, index				Amax.CreateBlurb(UIGlobals.SharingOptionsChosen, 1, -1)  Amax.CreateBlurb(UIGlobals.SharingOptionsChosen, 0, -1)  Amax.CreateBlurb(UIGlobals.SharingOptionsChosen, 2, -1)
+Amax.CreateBlurbFromIndex	network, index				
+Amax.CreateNewFacebookStory			empty online		
+Amax.CreateNewTweet			online		Amax.CreateNewTweet()
+Amax.CreateUiResources					Amax.CreateUiResources()
+Amax.DebugCutSceneEnd		number, boolean			
+Amax.DebugCutSceneStart	number				
+Amax.DeleteStatsOnlyMatchingSession					Amax.DeleteStatsOnlyMatchingSession()
+Amax.DeleteTextureBundle					Amax.DeleteTextureBundle()
+Amax.DestroyUiResources					Amax.DestroyUiResources()
+Amax.DisableCarControls			race	Takes the controls away from the cars, as before a start.	Amax.DisableCarControls()
+Amax.DistanceFromDriverFailing		boolean			
+Amax.DividingLineBetweenQuadrants	location, quadrant, quadrant	boolean or nil			Amax.DividingLineBetweenQuadrants((arg1 - 1), arg2, ...)
+Amax.EditFacebookStory	id		online		
+Amax.EditTweet	id		online		
+Amax.EnableAIControl	bool			true hands car 0 to the computer driver. false does nothing, so there is no way back except a restart.	Amax.EnableAIControl(true)
+Amax.EndPhotoCam				Leaves the photo mode camera.	Amax.EndPhotoCam()
+Amax.EndPlayStatsOnlyMatchingSession					Amax.EndPlayStatsOnlyMatchingSession()
+Amax.EndSubtitles					
+Amax.EndWreckedEffect	player_index			Ends the wrecked view and its camera effect.	Amax.EndWreckedEffect(0)
+Amax.EnsureVehicleStateValid					
+Amax.EnterNetworkLoad					Amax.EnterNetworkLoad()
+Amax.EventOwnerState	id	number or nil			Amax.EventOwnerState(UIGlobals.Sp.TierInfo[UIGlobals.Sp.CurrentTier].events[arg4])  Amax.EventOwnerState(UIGlobals.Sp.TierInfo[UIGlobals.Sp.CurrentTier].events[UIGlobals.Sp.CurrentEvent])  Amax.EventOwnerState(UIGlobals.Sp.TierInfo[UIGlobals.Sp.CurrentTier].events[...])
+Amax.ExitNetworkLoad					Amax.ExitNetworkLoad()
+Amax.FacebookAuthenticate			online		Amax.FacebookAuthenticate()
+Amax.FacebookCheckPublisherFile			online		Amax.FacebookCheckPublisherFile()
+Amax.FacebookGetNumStories		number	online		
+Amax.FacebookHasPublisherFile		boolean	online		Amax.FacebookHasPublisherFile()
+Amax.FacebookIsRegistered		boolean	online		Amax.FacebookIsRegistered()
+Amax.FacebookPublisherFileCheckFinished		boolean	online		Amax.FacebookPublisherFileCheckFinished()
+Amax.FacebookUnAuthenticate			online		Amax.FacebookUnAuthenticate()
+Amax.FacebookUnRegister			online		Amax.FacebookUnRegister()
+Amax.FadeDownIngameAudio				Fades the sounds of the race out.	
+Amax.FadeUpIngameAudio				Fades the sounds of the race in again.	Amax.FadeUpIngameAudio()
+Amax.FakeOpenFriendsList			online		Amax.FakeOpenFriendsList()
+Amax.FanDemandsInRace		boolean			
+Amax.FansInRace		boolean			
+Amax.FillStreamer		value			Amax.FillStreamer()
+Amax.FinishIntro					
+Amax.FinishOutro					
+Amax.FireLastGasp	row				Amax.FireLastGasp(0)
+Amax.GameDataLogBrightnessChanged	arg1, arg2		empty		Amax.GameDataLogBrightnessChanged(UIGlobals.OptionsTable.gamma, UIButtons.GetSelection(GUI.GammaId))
+Amax.GameDataLogControllerLayoutChanged	arg1, arg2		empty		Amax.GameDataLogControllerLayoutChanged(UIGlobals.OptionsTable.ctrl_index, (UIButtons.GetSelection(GUI.OptionsId) - 1))
+Amax.GameDataLogDifficultySelected	arg1, arg2		empty		Amax.GameDataLogDifficultySelected(UIGlobals.OptionsTable.difficulty, UIButtons.GetSelection(GUI.DifficultyId))  Amax.GameDataLogDifficultySelected(UIGlobals.OptionsTable.difficulty, UIButtons.GetSelection(SCUI_Popup.name_to_id.options))
+Amax.GameDataLogDisplaySettings			empty		Amax.GameDataLogDisplaySettings()
+Amax.GameDataLogRetry			empty		
+Amax.GameInviteStarted			online		Amax.GameInviteStarted()
+Amax.GammaCorrection	none|number	number or nil			Amax.GammaCorrection(5)  Amax.GammaCorrection(GUI.initialGamma)  Amax.GammaCorrection(UIGlobals.OptionsTable.gamma)
+Amax.GetAchievementDetails					Amax.GetAchievementDetails()
+Amax.GetAchievementScore	location	number or nil			Amax.GetAchievementScore((UIButtons.GetSelection(GUI.sticker_node_list_ids[GUI.current_page]) - 1))  Amax.GetAchievementScore(...)
+Amax.GetAchievementTextureInfo	location	number, number			Amax.GetAchievementTextureInfo(((i + ((GUI.current_page - 1) * 20)) - 1))  Amax.GetAchievementTextureInfo((UIButtons.GetSelection(GUI.sticker_node_list_ids[GUI.current_page]) - 1))  Amax.GetAchievementTextureInfo(...)
+Amax.GetAnimatedCameraParams	number	table or nil			Amax.GetAnimatedCameraParams(arg1.cam)  Amax.GetAnimatedCameraParams(UIEnums.AnimatedCameraSequenceType.RouteVista)  Amax.GetAnimatedCameraParams(UIEnums.AnimatedCameraSequenceType.RouteVista, GUI.amax_event_info.route_id)
+Amax.GetBlurbs	filter, friend_index	table or nil			Amax.GetBlurbs(...)
+Amax.GetCheckboxState	id	boolean or nil			
+Amax.GetCityIconName	number(ID)	string or nil			Amax.GetCityIconName(arg2.city)  Amax.GetCityIconName(GUI.race_history[arg1].city)  Amax.GetCityIconName(Multiplayer.GetCurrentRace().city)
+Amax.GetCityName	number(ID)	number or nil			
+Amax.GetColourPalette	id	number or nil			Amax.GetColourPalette(GUI.colour_picker_id)
+Amax.GetComboTimer	vehicle_index	number or nil		The running combo timer of a local player; 0 when there is none.	Amax.GetComboTimer((... - 1))
+Amax.GetControllerConfigs		table or nil			Amax.GetControllerConfigs()
+Amax.GetCurrentCarClass		number or nil			
+Amax.GetCurrentCarID		number			Amax.GetCurrentCarID()
+Amax.GetCurrentDebugEventID		value, value, value, value, value, value			Amax.GetCurrentDebugEventID()
+Amax.GetCurrentEvent		table			
+Amax.GetDebugEvent		table			Amax.GetDebugEvent()
+Amax.GetDebugHudSettings		table			
+Amax.GetDrivingAssists	localPlayerIndex	boolean, boolean		Two true/false values for a local player. Players count from 1.	
+Amax.GetFacebookStoryType	index	number or nil	online		
+Amax.GetFacebookTimeout		number	online		Amax.GetFacebookTimeout()
+Amax.GetFailRuleString	number	string or nil			
+Amax.GetFriendsIDFromIndex	index	number or nil	online		Amax.GetFriendsIDFromIndex((i - 1))  Amax.GetFriendsIDFromIndex(i)
+Amax.GetGameMode		number			Amax.GetGameMode()
+Amax.GetGameModeVideoFile	enum	value, value, value			Amax.GetGameModeVideoFile(UIEnums.SPVideoConfig.VIDEO_GLOSSY_INTRO)  Amax.GetGameModeVideoFile(...)
+Amax.GetHudConfig		table			
+Amax.GetLastGaspTime	number	number or nil			Amax.GetLastGaspTime(0)
+Amax.GetLeaderboardVehicleId	row(num)	number or nil	online		Amax.GetLeaderboardVehicleId(arg3)
+Amax.GetLevelData		table		The settings of the current race: route, race mode, number of cars, laps...	Amax.GetLevelData()
+Amax.GetMaxSpinnerItemSize	id	number or nil			
+Amax.GetMessagePopup	id, index				
+Amax.GetMovieVolume		number			Amax.GetMovieVolume()
+Amax.GetMultiplayerOptions		number			Amax.GetMultiplayerOptions()
+Amax.GetNumberOfAchievements	filtering	number or nil			Amax.GetNumberOfAchievements(0)
+Amax.GetNumberOfPeopleInRaceSummaryResults		number			Amax.GetNumberOfPeopleInRaceSummaryResults()
+Amax.GetNumFriends		number	online		Amax.GetNumFriends()
+Amax.GetNumRules		number			
+Amax.GetNumStickersInAchievement	location	number or nil			Amax.GetNumStickersInAchievement((UIButtons.GetSelection(GUI.sticker_node_list_ids[GUI.current_page]) - 1))
+Amax.GetNumVehicles		number	race	How many cars are in the race. In the menus it is 1, for the car in the background.	Amax.GetNumVehicles()
+Amax.GetNumViewports		number			Amax.GetNumViewports()
+Amax.GetOptionsDefaults		table or nil			Amax.GetOptionsDefaults()
+Amax.GetPassRuleString	number	string or nil			
+Amax.GetPCKeyboard		string			Amax.GetPCKeyboard()
+Amax.GetPlayersToBeEliminated		table			
+Amax.GetPlayerToBeEliminated		number			
+Amax.GetPlayerVehicleIndex	player_index	number or nil		Which car a local player drives. Players count from 0 here: the game's own scripts pass 0.	Amax.GetPlayerVehicleIndex(0)
+Amax.GetPlayMode		number			Amax.GetPlayMode()
+Amax.GetPOBDLCInfo		table			Amax.GetPOBDLCInfo()
+Amax.GetPOBFriendDemandInfo		table	online		Amax.GetPOBFriendDemandInfo()
+Amax.GetRaceRewards	id	table or nil			
+Amax.GetRecommendedVehicles		value	empty		Amax.GetRecommendedVehicles()
+Amax.GetReplayFilesFromHDD		value			Amax.GetReplayFilesFromHDD()
+Amax.GetResprayColour	xt_id	string or nil			Amax.GetResprayColour(GUI.resprays[arg1].id_xt)
+Amax.GetRevs01	number	number or nil	race	Engine speed of a local player, from 0 to 1. Players count from 1.	Amax.GetRevs01(i)
+Amax.GetRivalsEnabled		boolean			
+Amax.GetRouteName	number(ID)	number or nil			
+Amax.GetScreenResolution	number	number, number			Amax.GetScreenResolution()  Amax.GetScreenResolution(UIGlobals.OptionsTable.resolution)  Amax.GetScreenResolution(UIGlobals.RevertOptionsTable.resolution)
+Amax.GetSetDebugDevMode	boolean	boolean		Returns the developer mode, after setting it when you pass true or false.	Amax.GetSetDebugDevMode()  Amax.GetSetDebugDevMode(true)  Amax.GetSetDebugDevMode(false)
+Amax.GetShouldLoadDefaultCar		number, boolean			Amax.GetShouldLoadDefaultCar()
+Amax.GetSpectateVehicleData	index	table or nil			Amax.GetSpectateVehicleData(GUI.current_vehicle)
+Amax.GetStickerInformation	location, quadrant	number, number, boolean			Amax.GetStickerInformation(...)  Amax.GetStickerInformation((... - 1), (i - 1), SCUI.name_to_id["Desc_" .. i])
+Amax.GetTierFromBossId	S32 BossId	number or nil			Amax.GetTierFromBossId(GetNewBossDefeated())  Amax.GetTierFromBossId(GUI.sp_boss_info[i].id)  Amax.GetTierFromBossId(...)
+Amax.GetTweets		table	online		
+Amax.GetTwitterTimeout		number	online		Amax.GetTwitterTimeout()
+Amax.GetUnlocksVideoFile	enum, int tier	value, value, value			Amax.GetUnlocksVideoFile(..., arg2)
+Amax.GetVehicleByID		number, number			
+Amax.GetViewportVelocities	player_index	number, number, number, number, number	race		
+Amax.GetWreckedSequenceDuration		number or nil			Amax.GetWreckedSequenceDuration(0)
+Amax.GetWreckerModLoadout	player_index	table or nil			Amax.GetWreckerModLoadout(0)
+Amax.GraphicAACount	takes no parameters	number or nil			Amax.GraphicAACount()
+Amax.GraphicResolutionCount	takes no parameters	number or nil			Amax.GraphicResolutionCount()
+Amax.HandleUISceneReady	boolean		race		Amax.HandleUISceneReady()
+Amax.Has321Started		boolean			
+Amax.HasBeenPlayingSpGameLatest		boolean			Amax.HasBeenPlayingSpGameLatest()
+Amax.HasFailedScriptedCamera		boolean, boolean			
+Amax.HasIntroMessage			empty		
+Amax.HasNewStickers	boolean	boolean or nil			Amax.HasNewStickers()  Amax.HasNewStickers(false)
+Amax.HasPassedCutScene		boolean, boolean			
+Amax.HasPassedRule	num	boolean or nil			
+Amax.HasPassedScriptedCamera		boolean, boolean			
+Amax.HasRestartScriptedCamera		boolean, boolean			
+Amax.HasSinglePlayerRival		boolean			Amax.HasSinglePlayerRival()
+Amax.HasStartCutScene		boolean, boolean			Amax.HasStartCutScene()
+Amax.HasStartScriptedCamera		boolean, boolean			
+Amax.InitFacebook			online		Amax.InitFacebook()
+Amax.InitialiseAdverts					Amax.InitialiseAdverts()
+Amax.InitTwitter			online		Amax.InitTwitter()
+Amax.InstallTrophies			empty console		Amax.InstallTrophies()
+Amax.IsBootPreCachingComplete		boolean			Amax.IsBootPreCachingComplete()
+Amax.IsCodeValid	arg1	value			Amax.IsCodeValid(GUI.code_id)
+Amax.IsEnumeratingFriends		boolean	online		Amax.IsEnumeratingFriends()
+Amax.IsFriendCompareReading		boolean	online		Amax.IsFriendCompareReading()
+Amax.IsFrontEndLoading		boolean			Amax.IsFrontEndLoading()
+Amax.IsGameModeMultiplayer		boolean			Amax.IsGameModeMultiplayer()
+Amax.IsGameModeNetworked		boolean			Amax.IsGameModeNetworked()
+Amax.IsGameModeOnline		boolean	online		Amax.IsGameModeOnline()
+Amax.IsGameModeRanked		boolean			Amax.IsGameModeRanked()
+Amax.IsGameModeSplitScreen		boolean			Amax.IsGameModeSplitScreen()
+Amax.IsGamePaused		boolean		true while the game is paused.	Amax.IsGamePaused()
+Amax.IsInstallerScreenEnabled		boolean			Amax.IsInstallerScreenEnabled()
+Amax.IsLoadingSegEnabled		boolean			
+Amax.IsMpTimeoutActive		boolean			
+Amax.IsNetworkRace		boolean			Amax.IsNetworkRace()
+Amax.IsRaceDestruction		boolean			
+Amax.IsRaceMpDestruction		boolean			Amax.IsRaceMpDestruction()
+Amax.IsSinglePlayerRaceTimed		boolean			
+Amax.isSpeakerSelected	number	boolean or nil			Amax.isSpeakerSelected(GUI.SpeakersId)
+Amax.IsStickerInQuadrantComplete	location, quadrant	boolean or nil			Amax.IsStickerInQuadrantComplete(((i + ((GUI.current_page - 1) * 20)) - 1), i)  Amax.IsStickerInQuadrantComplete(..., i)  Amax.IsStickerInQuadrantComplete((... - 1), i)
+Amax.KickedOutOfGame			empty		Amax.KickedOutOfGame()
+Amax.LastGaspModeActive	number	boolean or nil			Amax.LastGaspModeActive(0)
+Amax.LoadCar	amax_id, [bool]			Loads a car into the garage scene by its id in the game's data.	Amax.LoadCar(UIGlobals.Sp.BossInfo[UIGlobals.Sp.CurrentTier].vehicle_id, false)  Amax.LoadCar(GarageMini_GetSelectedCar().id, GUI.is_multiplayer)  Amax.LoadCar(Amax.GetShouldLoadDefaultCar(), false, nil, nil, false)
+Amax.LoadLockedCarModel					Amax.LoadLockedCarModel()
+Amax.LoadTextureClone	string,[number]				Amax.LoadTextureClone("usa_amboy_3")  Amax.LoadTextureClone(GUI.route_tag, 0)  Amax.LoadTextureClone(GUI.route_texture_name)
+Amax.LoadUnlockCodes					Amax.LoadUnlockCodes()
+Amax.LockPhotoCamControls	boolean				Amax.LockPhotoCamControls(...)
+Amax.MP_GetTimeout		number or nil			Amax.MP_GetTimeout()
+Amax.NeedFacebookAuthenticate		boolean	online		
+Amax.NeedTwitterAuthenticate		boolean	online		
+Amax.NumRulesActive		number			
+Amax.Options	none|table|nil	table or nil			Amax.Options()  Amax.Options(nil)  Amax.Options(UIGlobals.OptionsTable)
+Amax.OutroPrepared		boolean			
+Amax.ParseHDDForReplays			empty		Amax.ParseHDDForReplays()
+Amax.PlayerHasECM	row	boolean or nil			
+Amax.PlayerHasJumpTheGun	row	boolean or nil			Amax.PlayerHasJumpTheGun(0)
+Amax.PlayerHasLastGasp	row	boolean or nil			Amax.PlayerHasLastGasp(0)
+Amax.PlayPostEventCheer	id				
+Amax.PlayVoiceMailMessage	number, number	number or nil			
+Amax.PopulateAchievementName	location, textId				Amax.PopulateAchievementName((UIButtons.GetSelection(GUI.sticker_node_list_ids[GUI.current_page]) - 1), SCUI.name_to_id.txt_AchievementName)  Amax.PopulateAchievementName(...)
+Amax.PostRaceSinglePlayer					Amax.PostRaceSinglePlayer()
+Amax.Ps3InstallerProgress		number	console		Amax.Ps3InstallerProgress()
+Amax.Ps3NeedsInstall		boolean, boolean	console		
+Amax.Ps3PollInstaller		boolean	console		Amax.Ps3PollInstaller()
+Amax.Ps3PrimeInstaller	boolean		console		Amax.Ps3PrimeInstaller(false)
+Amax.PublishFacebookStory	arg1		online		Amax.PublishFacebookStory(UIGlobals.CurrentFacebookStory)
+Amax.PumpFacebookCurrentTask		boolean, number	online		Amax.PumpFacebookCurrentTask()
+Amax.PumpTwitterCurrentTask		boolean, number	online		Amax.PumpTwitterCurrentTask()
+Amax.ReadEventOwnerStats					
+Amax.RemainingTweetSpace		number	online		Amax.RemainingTweetSpace()
+Amax.RenderUIScene		boolean			
+Amax.RepairVehicle	number		race	The game calls it for the winner's car after a multiplayer race. It gives no health back; firing the power-up Repair does.	Amax.RepairVehicle(GUI.WinnerIndex)
+Amax.RequestRivalRemotePicture					Amax.RequestRivalRemotePicture()
+Amax.ResetChromeVehicleGarageCheat					Amax.ResetChromeVehicleGarageCheat()
+Amax.ResetSubtitle	num				
+Amax.ResetViewpointVisibility					Amax.ResetViewpointVisibility()
+Amax.ResolveAiHud	id, id				Amax.ResolveAiHud(..., ...)
+Amax.ResprayCar	id, [id_amax], [bool], [bool]]	number, number			Amax.ResprayCar(GUI.colour_picker_id)  Amax.ResprayCar(-1, Garage_GetSelectedCar().id, GUI.is_multiplayer)  Amax.ResprayCar(-1, GarageMini_GetSelectedCar().id, GUI.is_multiplayer, true)
+Amax.RestartCarsToStartPositions			race	Puts all cars back on the starting grid.	
+Amax.ScoreboardGetRowLegend	row	number or nil	online		Amax.ScoreboardGetRowLegend(arg3)
+Amax.ScoreboardGetRowRank	row	number or nil	online		Amax.ScoreboardGetRowRank(arg3)
+Amax.ScoreboardLookAt	number		online		Amax.ScoreboardLookAt(Amax.CheckScoreboardToLookAt())  Amax.ScoreboardLookAt(UIButtons.GetSelection(GUI.MenuId))
+Amax.ScoreboardNumCurrentRows		number	online		Amax.ScoreboardNumCurrentRows()
+Amax.ScoreboardReadComplete		boolean, number, number, number	online		Amax.ScoreboardReadComplete()
+Amax.ScoreboardWriteComplete		boolean	online		Amax.ScoreboardWriteComplete()
+Amax.SendMessage	msg			Sends one of the game's internal messages by its number. Unknown numbers do nothing.	Amax.SendMessage(UIEnums.GameFlowMessage.UnPause)  Amax.SendMessage(UIEnums.GameFlowMessage.QuitRace)  Amax.SendMessage(UIEnums.GameFlowMessage.StopGameUpdate)
+Amax.SessionScoreboardGetRowLegend	row	number or nil	online		Amax.SessionScoreboardGetRowLegend(arg3)
+Amax.SessionScoreboardGetRowRank	row	number or nil	online		Amax.SessionScoreboardGetRowRank(arg3)
+Amax.SessionScoreboardIsMe	row	boolean or nil	online		Amax.SessionScoreboardIsMe(i)
+Amax.SessionScoreboardTeam	row	number or nil	online		Amax.SessionScoreboardTeam(i)
+Amax.SetCheckboxState	id, bool				
+Amax.SetChickletsValue	id, value				Amax.SetChickletsValue(GUI.stat_ids[arg1].speed, GUI.car_info[GUI.cars[UIButtons.GetSelection(GUI.car_node_list_ids[arg1])]].speed)  Amax.SetChickletsValue(GUI.stat_ids[arg1].health, GUI.car_info[GUI.cars[UIButtons.GetSelection(GUI.car_node_list_ids[arg1])]].strength)  Amax.SetChickletsValue(GUI.stat_ids[arg1].off_road, GUI.car_info[GUI.cars[UIButtons.GetSelection(GUI.car_node_list_ids[arg1])]].stability)
+Amax.SetColourPalette	id, index				Amax.SetColourPalette(GUI.colour_picker_id, 0)  Amax.SetColourPalette(GUI.colour_picker_id, 1)  Amax.SetColourPalette(GUI.colour_picker_id, 2)
+Amax.SetColourPaletteLocked	id				
+Amax.SetColourPickerFromRespray	id, id_xt, index				Amax.SetColourPickerFromRespray(GUI.colour_picker_id, 0, 0, GUI.is_multiplayer)  Amax.SetColourPickerFromRespray(GUI.colour_picker_id, GUI.resprays[Garage_GetSelectedCar().id].id_xt, GUI.resprays[Garage_GetSelectedCar().id].index, GUI.is_multiplayer)  Amax.SetColourPickerFromRespray(GUI.colour_picker_id, GUI.resprays[GarageMini_GetSelectedCar().id].id_xt, GUI.resprays[GarageMini_GetSelectedCar().id].index, GUI.is_multiplayer)
+Amax.SetConvertReplayIndex	num	boolean or nil			Amax.SetConvertReplayIndex(...)
+Amax.SetCurrentCar	number				Amax.SetCurrentCar(Garage_GetSelectedCar().id)  Amax.SetCurrentCar(GarageMini_GetSelectedCar().id)  Amax.SetCurrentCar(FriendDemand.GetInfo(arg1).vehicleid)
+Amax.SetCurrentDebugEventID	number, number, number, number, number, number				Amax.SetCurrentDebugEventID(...)
+Amax.SetCurrentEvent	number				Amax.SetCurrentEvent(FriendDemand.GetInfo(arg1).eventid)  Amax.SetCurrentEvent(GUI.list[UIButtons.GetSelection(GUI.MenuId)].event.eventId)  Amax.SetCurrentEvent(SinglePlayer.EventInfo(...).eventId)
+Amax.SetCurrentSpTier	S32 tier				Amax.SetCurrentSpTier(UIGlobals.Sp.CurrentTier)
+Amax.SetDebugEvent	boolean				Amax.SetDebugEvent(false)
+Amax.SetDLCUnlocked	packId	number	save		Amax.SetDLCUnlocked(1)
+Amax.SetEditCutsceneIndex	num	value or nil			
+Amax.SetFriendCompare	row(num)		online		Amax.SetFriendCompare(UIGlobals.CompareToFriendRow)
+Amax.SetFrontEndLoaded					Amax.SetFrontEndLoaded()
+Amax.SetGameMode	number				Amax.SetGameMode(UIEnums.GameMode.SinglePlayer)  Amax.SetGameMode(UIEnums.GameMode.Debug)  Amax.SetGameMode(UIEnums.GameMode.Online)
+Amax.SetGlobalFade	number			Sets the strength of the full-screen fade.	Amax.SetGlobalFade(1)
+Amax.SetLoadingScreen	boolean				Amax.SetLoadingScreen(true)  Amax.SetLoadingScreen(false)
+Amax.SetLoadReplayIndex		value			Amax.SetLoadReplayIndex(...)
+Amax.SetLoadStateBackToLobby	number				Amax.SetLoadStateBackToLobby()
+Amax.SetLoadStateBackToUI	number				Amax.SetLoadStateBackToUI()
+Amax.SetLoadStateIntoRace	number				Amax.SetLoadStateIntoRace()
+Amax.SetLoadStateIntoUI	number				Amax.SetLoadStateIntoUI()
+Amax.SetMultiplayerOptions	num				Amax.SetMultiplayerOptions(...)
+Amax.SetNewCommunityNewsId					Amax.SetNewCommunityNewsId()
+Amax.SetNewDlcId					Amax.SetNewDlcId()
+Amax.SetNewNewsId					Amax.SetNewNewsId()
+Amax.SetNumViewports	S32		race	Splits the picture into this many views.	Amax.SetNumViewports(1)  Amax.SetNumViewports(#UIGlobals.Splitscreen.players)
+Amax.SetOnlineRanked	boolean		online		Amax.SetOnlineRanked(...)
+Amax.SetPhotoFilters	table, id				Amax.SetPhotoFilters(GUI.values, SCUI.name_to_id.colour_picker)
+Amax.SetPlayingSpGameLatest	bool	boolean or nil			Amax.SetPlayingSpGameLatest(true)  Amax.SetPlayingSpGameLatest(false)
+Amax.SetPlayMode	mode				Amax.SetPlayMode(arg1)
+Amax.SetSPEvent	number				Amax.SetSPEvent(FriendDemand.GetInfo(arg1).eventid_sp)  Amax.SetSPEvent(UIGlobals.Sp.TierInfo[UIGlobals.Sp.CurrentTier].events[UIGlobals.Sp.CurrentEvent])
+Amax.SetSplitscreenKeyboards	number, number				Amax.SetSplitscreenKeyboards()  Amax.SetSplitscreenKeyboards(..., ...)
+Amax.SetUICarToMultiplayer	bool				Amax.SetUICarToMultiplayer(false)  Amax.SetUICarToMultiplayer(true)
+Amax.SetupDebugRace	event_table			Prepares a race from a table with EventID, Vehicle, Difficulty, PickupSlots...	Amax.SetupDebugRace(UIGlobals.DebugEvent)  Amax.SetupDebugRace({ Difficulty = 1, PickupSlots = 3, HealthSlots = 5, Vehicle = 5392512, ShieldSlots = 6, EventID = 4597671 })
+Amax.SetupRace	arg1				Amax.SetupRace()  Amax.SetupRace(DebugRace)  Amax.SetupRace(UIGlobals.CustomRaceSettings)
+Amax.SetupResults	table				Amax.SetupResults()  Amax.SetupResults(QuitAndWin)
+Amax.SetVehicleByID	number				
+Amax.SetVideoPlayedBitInProfile	enum				Amax.SetVideoPlayedBitInProfile(UIEnums.SPVideoConfig.VIDEO_GLOSSY_INTRO)  Amax.SetVideoPlayedBitInProfile(...)
+Amax.ShouldDisablePosition		boolean			
+Amax.ShouldDisplayPumpkin		boolean			Amax.ShouldDisplayPumpkin()
+Amax.ShouldPlayCutScene		boolean			
+Amax.ShowAiNames		boolean			Amax.ShowAiNames()
+Amax.ShowCameraHelpers		boolean			Amax.ShowCameraHelpers()
+Amax.ShowFanScoring	bool, bool				
+Amax.ShowMidPointHelp		boolean			
+Amax.ShowMpTimer		boolean			
+Amax.ShowRevs		boolean			Amax.ShowRevs()
+Amax.SkipCutscene			race	Ends the running cut scene.	
+Amax.SliderUpdateArrows	id(num)				Amax.SliderUpdateArrows(arg1)
+Amax.SP_BossRaceState		string or nil			Amax.SP_BossRaceState()
+Amax.SP_CheckpointRaceParams		number, number, number			Amax.SP_CheckpointRaceParams()
+Amax.SP_CheckpointRaceState		number, number, boolean, boolean			Amax.SP_CheckpointRaceState()
+Amax.SP_DestructionRaceState		string, number, number, boolean			Amax.SP_DestructionRaceState()
+Amax.SP_FanDemandRaceState		string, number, number, boolean			Amax.SP_FanDemandRaceState()
+Amax.SP_GetCharacterFromVehicle	vehicle_index	table or nil			Amax.SP_GetCharacterFromVehicle(arg2)
+Amax.SP_GetLevelResult		table or nil			Amax.SP_GetLevelResult()
+Amax.SP_IsBossBattleFD		boolean			Amax.SP_IsBossBattleFD()
+Amax.SP_IsBossRace		boolean			Amax.SP_IsBossRace()
+Amax.SP_IsCheckpointFD		boolean			Amax.SP_IsCheckpointFD()
+Amax.SP_IsCheckpointRace		boolean			Amax.SP_IsCheckpointRace()
+Amax.SP_IsDestructionFD		boolean			Amax.SP_IsDestructionFD()
+Amax.SP_IsDestructionRace		boolean			Amax.SP_IsDestructionRace()
+Amax.SP_IsFanDemandFD		boolean			Amax.SP_IsFanDemandFD()
+Amax.SP_IsFanDemandRace		boolean			Amax.SP_IsFanDemandRace()
+Amax.SP_IsFriendDemand		boolean	online		Amax.SP_IsFriendDemand()
+Amax.SP_IsStreetRace		boolean			Amax.SP_IsStreetRace()
+Amax.SP_IsStreetRaceFD		boolean			Amax.SP_IsStreetRaceFD()
+Amax.SP_ParamsFD		string, number, number			
+Amax.SP_StateFD		boolean, boolean			Amax.SP_StateFD()
+Amax.SP_StreetRaceState		string, number, boolean		In a single-player race, the second result is your position. The first is the text for the lights it earns.	Amax.SP_StreetRaceState()
+Amax.Speakers	number	number, number, number, number			Amax.Speakers(GUI.SpeakersId)  Amax.Speakers(GUI.SpeakersId, UIGlobals.OptionsTable.speaker_fl, UIGlobals.OptionsTable.speaker_fr, UIGlobals.OptionsTable.speaker_rr, UIGlobals.OptionsTable.speaker_rl)  Amax.Speakers(GUI.SpeakersId, GUI.StartingOptionsTable.speaker_fl, GUI.StartingOptionsTable.speaker_fr, GUI.StartingOptionsTable.speaker_rr, GUI.StartingOptionsTable.speaker_rl)
+Amax.SpectatedVehicleIsEliminated	index	boolean or nil			Amax.SpectatedVehicleIsEliminated(GUI.current_vehicle)
+Amax.SpectateVehicle	index		race	Lets the camera follow the car with this index. The index of your own car brings it back.	Amax.SpectateVehicle(GUI.current_vehicle)
+Amax.SPScooreboardWriteSuccess		boolean			Amax.SPScooreboardWriteSuccess()
+Amax.SPScoreboardWriteComplete	boolean	boolean	online		Amax.SPScoreboardWriteComplete()  Amax.SPScoreboardWriteComplete(true)
+Amax.StartAnimatedCamera	number, [bool], [number], [number]				Amax.StartAnimatedCamera(0, false)  Amax.StartAnimatedCamera(UIEnums.AnimatedCameraSequenceType.RouteVista, true)  Amax.StartAnimatedCamera(GUI.stages[GUI.stage_index].cam, false, (i - 1), (i - 1))
+Amax.StartCreateStatsOnlyMatchingSession		boolean			Amax.StartCreateStatsOnlyMatchingSession()
+Amax.StartFriendEnumeration			online		Amax.StartFriendEnumeration()
+Amax.StartFriendScoreboardRead	number		online		Amax.StartFriendScoreboardRead(0)  Amax.StartFriendScoreboardRead(GUI.scoreboard_offset)
+Amax.StartLobbyScoreboardRead	number		online		Amax.StartLobbyScoreboardRead(GUI.scoreboard_offset)
+Amax.StartPhotoCam				Switches to the photo mode camera.	Amax.StartPhotoCam()
+Amax.StartPlayStatsOnlyMatchingSession		boolean			Amax.StartPlayStatsOnlyMatchingSession()
+Amax.StartScoreboardRead	number		online		Amax.StartScoreboardRead(GUI.scoreboard_offset)
+Amax.StartScoreboardWrite			online		Amax.StartScoreboardWrite()
+Amax.StartSPScoreboardWrite			online		Amax.StartSPScoreboardWrite()
+Amax.StartSubtitles	string				
+Amax.StartTheRace				Sends the message that starts the race.	
+Amax.StartYouScoreboardRead	number		online		Amax.StartYouScoreboardRead(GUI.scoreboard_offset)
+Amax.StopVoiceMailMessage	number				
+Amax.StoreFacebookPassword	string		online		Amax.StoreFacebookPassword()  Amax.StoreFacebookPassword(UIButtons.GetUserInputString(40))
+Amax.StoreFacebookUsername	string		online		Amax.StoreFacebookUsername()  Amax.StoreFacebookUsername(UIButtons.GetUserInputString(40))
+Amax.StoreTwitterPassword	string		online		Amax.StoreTwitterPassword()  Amax.StoreTwitterPassword(UIButtons.GetUserInputString(40))
+Amax.StoreTwitterUsername	string		online		Amax.StoreTwitterUsername()  Amax.StoreTwitterUsername(UIButtons.GetUserInputString(40))
+Amax.StreamerBlocksLoad		boolean			
+Amax.TakePhoto	number, boolean, boolean				Amax.TakePhoto()  Amax.TakePhoto(1, false, false)
+Amax.Toggle	id				Amax.Toggle(GUI.random_id)  Amax.Toggle(GUI.toggles[UIButtons.GetTableSelection(GUI.table_id)])  Amax.Toggle(GUI.powerups[UIButtons.GetTableSelection(GUI.table_id)])
+Amax.ToggleIngameScoreboard	id		online		
+Amax.TrophiesInstalled		boolean	console		Amax.TrophiesInstalled()
+Amax.Tweet			online		Amax.Tweet()
+Amax.TwitterAuthenticate			online		Amax.TwitterAuthenticate()
+Amax.TwitterCheckPublisherFile			online		Amax.TwitterCheckPublisherFile()
+Amax.TwitterHasPublisherFile		boolean	online		Amax.TwitterHasPublisherFile()
+Amax.TwitterPublisherFileCheckFinished		boolean	online		Amax.TwitterPublisherFileCheckFinished()
+Amax.TwitterUnAuthenticate			online		Amax.TwitterUnAuthenticate()
+Amax.UIWorldLayerExists		boolean			
+Amax.UnlockViperCheat			save		
+Amax.UpdateAccountDetails	table	table or nil			
+Amax.UpdateAudioOptions	table				Amax.UpdateAudioOptions(UIGlobals.OptionsTable)  Amax.UpdateAudioOptions(GUI.StartingOptionsTable)  Amax.UpdateAudioOptions(...)
+Amax.UpdateCameraActor	mode				
+Amax.UpdateCheckStart			empty		Amax.UpdateCheckStart()
+Amax.UpdateCustomKeyboardControls	table, number	table or nil			Amax.UpdateCustomKeyboardControls()  Amax.UpdateCustomKeyboardControls(UIGlobals.OptionsTable)  Amax.UpdateCustomKeyboardControls(UIGlobals.OptionsTable, GUI.current_config)
+Amax.UpdateGraphicsOptions	table				Amax.UpdateGraphicsOptions(UIGlobals.OptionsTable)  Amax.UpdateGraphicsOptions(UIGlobals.RevertOptionsTable)
+Amax.UpdateSessionLeaderboard		number	online		Amax.UpdateSessionLeaderboard()
+Amax.UpdateSubtitles					
+Amax.UploadPhotoToFacebook			online		Amax.UploadPhotoToFacebook()
+Amax.UseDebugHud		boolean		true when the debug HUD is on.	
+Amax.ValidGoalInRace		boolean			
+Amax.ViewPhotoSearchGamerCard	arg1, arg2		empty online		Amax.ViewPhotoSearchGamerCard(Profile.GetPrimaryPad(), UIButtons.GetSelection(GUI.node_list_id))
+Amax.ViewPhotoTop20GamerCard	arg1, arg2, arg3		empty online		Amax.ViewPhotoTop20GamerCard(Profile.GetPrimaryPad(), UIButtons.GetSelection(GUI.node_list_id), true)  Amax.ViewPhotoTop20GamerCard(Profile.GetPrimaryPad(), UIButtons.GetSelection(GUI.node_list_id), false)
+Amax.WaitForStreamer		boolean			Amax.WaitForStreamer()
+Debug.BeginNamedEvent	string				
+Debug.EndNamedEvent			empty		
+Debug.IncrementMemoryTag	string				Debug.IncrementMemoryTag("game")  Debug.IncrementMemoryTag("ui")
+Debug.Print	string		empty	Does nothing in the shipped game; the plugin's print() writes to the console.	
+FriendDemand.Accepted	friend_index		online		FriendDemand.Accepted(UIGlobals.FriendDemandFilterFriend)
+FriendDemand.AddFriend	number, number		online		FriendDemand.AddFriend((GUI.current_option_selection - 1), -1)  FriendDemand.AddFriend((GUI.current_option_selection - 1), UIButtons.GetSelection(GUI.node_list_friends_id))
+FriendDemand.ChangeSwitch	number, number		online		FriendDemand.ChangeSwitch((i - 1), 0)  FriendDemand.ChangeSwitch((GUI.current_option_selection - 1), UIButtons.GetSelection(GUI.switch_node_list_ids[GUI.current_option_selection]))
+FriendDemand.CheckingDesc		boolean	online		FriendDemand.CheckingDesc()
+FriendDemand.CheckingName		boolean	online		FriendDemand.CheckingName()
+FriendDemand.CleanOutOldChallenges			online		FriendDemand.CleanOutOldChallenges()
+FriendDemand.Create			online		FriendDemand.Create()
+FriendDemand.DeleteMessage	number	boolean or nil	online		FriendDemand.DeleteMessage(UIGlobals.CurrentFriendDemandMessageIndex)
+FriendDemand.GetFreeSlot		number	online		FriendDemand.GetFreeSlot()
+FriendDemand.GetFriendActiveCount	friend_index	number or nil	online		FriendDemand.GetFriendActiveCount(UIGlobals.FriendDemandFilterFriend)
+FriendDemand.GetFriendNewCount	friend_index	number or nil	online		FriendDemand.GetFriendNewCount(UIGlobals.FriendDemandFilterFriend)
+FriendDemand.GetInfo	number, boolean, boolean	table	online		FriendDemand.GetInfo()  FriendDemand.GetInfo(arg1, arg2)  FriendDemand.GetInfo(arg1)
+FriendDemand.GetKeyedIndex		number, boolean	online		FriendDemand.GetKeyedIndex()
+FriendDemand.GetNewFriendDemandsReChallengeRecieved		table	online		FriendDemand.GetNewFriendDemandsReChallengeRecieved()
+FriendDemand.GetNewFriendDemandsRecieved		table	online		FriendDemand.GetNewFriendDemandsRecieved()
+FriendDemand.GetNumActiveSwitches		number	online		
+FriendDemand.GetNumFriends		number	online		
+FriendDemand.GetParamCount		number	online		FriendDemand.GetParamCount()
+FriendDemand.GetParamType	index	number or nil	online		FriendDemand.GetParamType((i - 1))
+FriendDemand.GetParamUsage	param	number or nil	online		FriendDemand.GetParamUsage((i - 1))
+FriendDemand.GetReChallengeFriend		number	online		FriendDemand.GetReChallengeFriend()
+FriendDemand.GetResult		table	online		FriendDemand.GetResult()
+FriendDemand.GetSlotData		table	online		
+FriendDemand.GetSwitch	number	number or nil	online		FriendDemand.GetSwitch((i - 1))
+FriendDemand.GetTaleOfTheTape	friend_index		online		FriendDemand.GetTaleOfTheTape(UIGlobals.FriendDemandFilterFriend)
+FriendDemand.GetTaleOfTheTapeData	friend_index	table or nil	online		FriendDemand.GetTaleOfTheTapeData(UIGlobals.FriendDemandFilterFriend)
+FriendDemand.HasOldChallenges		number	online		FriendDemand.HasOldChallenges()
+FriendDemand.HasPrivilege		boolean	online		FriendDemand.HasPrivilege()
+FriendDemand.IsComplete		number	online		FriendDemand.IsComplete()
+FriendDemand.IsFriend	number	boolean or nil	online		FriendDemand.IsFriend(UIGlobals.FriendDemandFilterFriend)  FriendDemand.IsFriend(GUI.friend_list[i])  FriendDemand.IsFriend(UIGlobals.FriendDemandFriends[i])
+FriendDemand.IsThereNewMail		boolean	online		FriendDemand.IsThereNewMail()
+FriendDemand.IsThereNoMail		boolean	online		FriendDemand.IsThereNoMail()
+FriendDemand.MessagesStillOnServer		boolean	online		FriendDemand.MessagesStillOnServer()
+FriendDemand.NewFriendDemandsReChallengeRecieved		boolean	online		FriendDemand.NewFriendDemandsReChallengeRecieved()
+FriendDemand.NewFriendDemandsRecieved		boolean	online		FriendDemand.NewFriendDemandsRecieved()
+FriendDemand.NumFriendDemandsForEvent	number	table or nil	online		FriendDemand.NumFriendDemandsForEvent(GUI.list[UIButtons.GetSelection(GUI.MenuId)].event.eventId)  FriendDemand.NumFriendDemandsForEvent(SinglePlayer.EventInfo(...).eventId)
+FriendDemand.PopulateChallengeText			online		FriendDemand.PopulateChallengeText()
+FriendDemand.PopulateRechallengeText			online		FriendDemand.PopulateRechallengeText()
+FriendDemand.PumpSend		boolean, number	online		FriendDemand.PumpSend()
+FriendDemand.QuitAttempt			online		FriendDemand.QuitAttempt()
+FriendDemand.ReadFinished		boolean	online		FriendDemand.ReadFinished()
+FriendDemand.ReAttempt			online		FriendDemand.ReAttempt()
+FriendDemand.ReChallenge			online		FriendDemand.ReChallenge()
+FriendDemand.Remove	friend_index		online		FriendDemand.Remove(UIGlobals.CurrentFriendDemandMessageIndex)
+FriendDemand.RemoveMessageFromSlot	number		online		FriendDemand.RemoveMessageFromSlot(UIGlobals.CurrentFriendFreeSlot)
+FriendDemand.RequestRemotePicture	friend_index, ref		online		FriendDemand.RequestRemotePicture(GUI.current_selection, GUI.current_selection)
+FriendDemand.RetrieveFromServer	boolean		online		FriendDemand.RetrieveFromServer(true)  FriendDemand.RetrieveFromServer(false)
+FriendDemand.SaveMessageToSlot	number, number		online		FriendDemand.SaveMessageToSlot(UIGlobals.CurrentFriendDemandMessageIndex, UIGlobals.CurrentFriendFreeSlot)
+FriendDemand.Send			online		FriendDemand.Send()
+FriendDemand.SendSystemMessage			online		FriendDemand.SendSystemMessage()
+FriendDemand.SetupRaceMode	number, number		online		FriendDemand.SetupRaceMode(arg1, UIGlobals.FriendDemandFilterFriend)
+FriendDemand.ShowFriendGamerCard	arg1		empty online		FriendDemand.ShowFriendGamerCard(GUI.friend_list[GUI.current_option_selection])  FriendDemand.ShowFriendGamerCard(UIButtons.GetSelection(GUI.node_list_friends_id))
+FriendDemand.SortFriends	type	table or nil	online		FriendDemand.SortFriends(GUI.current_sort)
+FriendDemand.StoreDescription	number		online		FriendDemand.StoreDescription()  FriendDemand.StoreDescription(GUI.textbox_id)
+FriendDemand.StoreName	number		online		FriendDemand.StoreName()  FriendDemand.StoreName(GUI.textbox_id)
+GameData.GetCharacters		table			GameData.GetCharacters()
+GameData.GetCities	boolean	table			GameData.GetCities()  GameData.GetCities(true)
+GameData.GetCityData	number	table or nil			GameData.GetCityData(GUI.race.city)
+GameData.GetEvent	id	table or nil			GameData.GetEvent(FriendDemand.GetInfo(arg1, arg2).eventid)  GameData.GetEvent(GUI.event_info.eventId)  GameData.GetEvent(SinglePlayer.EventInfo(FriendDemand.GetInfo(arg1).eventid_sp).eventId)
+GameData.GetEvents		table			GameData.GetEvents()
+GameData.GetManufacturers		table			GameData.GetManufacturers()
+GameData.GetPerks		table			
+GameData.GetRaceModes		table			
+GameData.GetRouteData	number	table or nil			GameData.GetRouteData(GUI.race.route)
+GameData.GetRoutes	number	table or nil			GameData.GetRoutes(arg3)  GameData.GetRoutes(CurrentCity)
+GameData.GetShopItems		table			
+GameData.GetSplitScreenEvents		table			GameData.GetSplitScreenEvents()
+GameData.GetVehicle	number	table or nil			GameData.GetVehicle(FriendDemand.GetInfo(arg1, arg2).vehicleid)  GameData.GetVehicle(arg1.id)  GameData.GetVehicle(arg2.VehicleId)
+GameData.GetVehicles	number	table			GameData.GetVehicles()  GameData.GetVehicles(arg1.CurrentManufacturer)
+GameData.GetWinConditions		table			
+GameData.HasVehicleGotStyle	number, number	boolean or nil			GameData.HasVehicleGotStyle(arg1.CurrentVehicle, 0)  GameData.HasVehicleGotStyle(arg1.CurrentVehicle, 1)  GameData.HasVehicleGotStyle(arg1.CurrentVehicle, 2)
+GameData.POBCheckForUpcomingAchievements		boolean			
+GameData.POBGetUpcomingAchievements		table			GameData.POBGetUpcomingAchievements()
+GameProfile.ClearGameProfile	padNo		save	Empties a profile.	GameProfile.ClearGameProfile(UIGlobals.ProfileLookingFor)  GameProfile.ClearGameProfile(i, true)  GameProfile.ClearGameProfile(i)
+GameProfile.ClearRaceDifficulty					GameProfile.ClearRaceDifficulty()
+GameProfile.ContinueDLC		boolean, nil			GameProfile.ContinueDLC()
+GameProfile.CreateEvent	table				
+GameProfile.DebugLoadGame					
+GameProfile.DebugSaveGame			empty		
+GameProfile.DeleteSaveGame			save	Deletes the save game.	
+GameProfile.DoesSaveGameExist		value			
+GameProfile.GetResprays	boolean	table			GameProfile.GetResprays(GUI.is_multiplayer)
+GameProfile.HasLinkCode		boolean			
+GameProfile.HasPassedEvent		boolean			
+GameProfile.InitPrimary					GameProfile.InitPrimary()
+GameProfile.IsFinalEvent		boolean			
+GameProfile.IsSaveGameValid		value or nil			
+GameProfile.MoveToNextEvent		boolean			
+GameProfile.RaceBookAppsLocked		table			
+GameProfile.RaceBookUnlockApp	number	boolean or nil	save		
+GameProfile.RetryingEvent					GameProfile.RetryingEvent()
+GameProfile.SeenHelpPopup	number, boolean	boolean or nil			
+GameProfile.SetSaveInfoInterfacePhotos	boolean, number				
+GameProfile.SetSaveInfoInterfaceProfile	boolean				
+GameProfile.SP_EquippedAbility	num	number or nil			GameProfile.SP_EquippedAbility()  GameProfile.SP_EquippedAbility(-1)  GameProfile.SP_EquippedAbility(GUI.garage.boss_mods[GUI.current_mod].type)
+GameProfile.SP_SeenGarageModPopup	num	number or nil			GameProfile.SP_SeenGarageModPopup()  GameProfile.SP_SeenGarageModPopup(1)
+GameProfile.StartDLC					GameProfile.StartDLC()
+LSP.AddTag	number, number		online		LSP.AddTag(0, 1)  LSP.AddTag(0, UIEnums.ContentServerType.Event)  LSP.AddTag(1, UIButtons.GetSelection(GUI.node_list_id_location))
+LSP.CanVoteOnUserEvent			empty online		
+LSP.ClearTags			online		LSP.ClearTags()
+LSP.DecodeDownloadedPhoto			online		LSP.DecodeDownloadedPhoto()
+LSP.DownloadPhoto	number		online		LSP.DownloadPhoto(0)  LSP.DownloadPhoto(UIButtons.GetSelection(GUI.node_list_id))
+LSP.DownloadUserEvents			empty online		LSP.DownloadUserEvents()
+LSP.Enable	boolean	boolean	online		LSP.Enable(true)  LSP.Enable(false)
+LSP.FinishUserEventUpload			empty online		LSP.FinishUserEventUpload()
+LSP.GetEventMetaData	num(filter)		online		LSP.GetEventMetaData(UIGlobals.Multiplayer.EventFilter)
+LSP.GetFileMetaData	number		online		
+LSP.GetLinkCode			online		LSP.GetLinkCode()
+LSP.GetMetaDataFromLeaderboardIndex	number, boolean		online		LSP.GetMetaDataFromLeaderboardIndex(GUI.leaderboardIndex, true)  LSP.GetMetaDataFromLeaderboardIndex(GUI.leaderboardIndex, false)
+LSP.GetMetaDataFromSearch			online		LSP.GetMetaDataFromSearch()
+LSP.GetNumDownloadedFiles		number	online		LSP.GetNumDownloadedFiles()
+LSP.GetNumSearchEventsResult	num(filter)	number or nil	online		LSP.GetNumSearchEventsResult(UIGlobals.Multiplayer.EventFilter)
+LSP.GetNumSearchResults		number	online		LSP.GetNumSearchResults()
+LSP.GetReturnedLeaderboardData	boolean	table or nil	online		LSP.GetReturnedLeaderboardData(true)  LSP.GetReturnedLeaderboardData(false)
+LSP.GetReturnedSearchData		table	online		LSP.GetReturnedSearchData()
+LSP.GetReturnedSlotData		table	online		LSP.GetReturnedSlotData()
+LSP.GetTop20Leaderboard	number, boolean		online		LSP.GetTop20Leaderboard(1, true)  LSP.GetTop20Leaderboard(1, false)
+LSP.IsBasicConnected		boolean	online		
+LSP.IsConnected		boolean	online		LSP.IsConnected()
+LSP.IsFacebookConnected		boolean	online		
+LSP.IsStatsConnected		boolean	online		LSP.IsStatsConnected()
+LSP.IsTwitterConnected		boolean	online		LSP.IsTwitterConnected()
+LSP.IsVotingConnected		boolean	online		
+LSP.KillCurrentTask			online		
+LSP.ListFilesByOwner			online		LSP.ListFilesByOwner()
+LSP.PumpCurrentTask		boolean, number	online		LSP.PumpCurrentTask()
+LSP.RemoveFile		boolean	online		
+LSP.SearchEvents	num(filter)		online		LSP.SearchEvents(UIGlobals.Multiplayer.EventFilter)
+LSP.SearchPhotos			online		LSP.SearchPhotos()
+LSP.SetFileName	string		online		LSP.SetFileName("Amax.bin")  LSP.SetFileName("Event.bin")  LSP.SetFileName("Group.bin")
+LSP.SetFileSlot	number		online		LSP.SetFileSlot(0)  LSP.SetFileSlot(arg1)  LSP.SetFileSlot((6 + EventCreator.GetCurrentEventSlot()))
+LSP.SetInPhotoUI	boolean		online		LSP.SetInPhotoUI(true)  LSP.SetInPhotoUI(false)
+LSP.SetTimeOut	number		online		
+LSP.SetUserIndex	number		online		LSP.SetUserIndex(0)  LSP.SetUserIndex(...)
+LSP.UploadCurrentPhoto		boolean	online		LSP.UploadCurrentPhoto()
+LSP.UploadUserEvent			empty online		LSP.UploadUserEvent()
+LSP.Vote	number	boolean or nil	online		LSP.Vote((GUI.rating * 2))
+LSP.VoteUserEvent	arg1		empty online		LSP.VoteUserEvent(PopupGUI.rating)
+Multiplayer.AbilityViewed	id(num)		online		Multiplayer.AbilityViewed(GUI.Abilities[arg1].type)
+Multiplayer.CacheInviteSettings	party	boolean or nil	online		
+Multiplayer.CacheNetRaceSettings			online		Multiplayer.CacheNetRaceSettings()
+Multiplayer.CachePlaylists	mode(gamemode)		online		Multiplayer.CachePlaylists(UIEnums.GameMode.Online)  Multiplayer.CachePlaylists(UIEnums.GameMode.SystemLink)  Multiplayer.CachePlaylists(...)
+Multiplayer.CalculateLocalVoteResults			online		Multiplayer.CalculateLocalVoteResults()
+Multiplayer.CanChooseMods		value	online		Multiplayer.CanChooseMods()
+Multiplayer.CanChooseVehicles		value	online		
+Multiplayer.CarChallengeViewed	id(num)		online		Multiplayer.CarChallengeViewed(...)
+Multiplayer.CarViewed	id(num)		online		Multiplayer.CarViewed(arg1)
+Multiplayer.CastLocalVote	vote		online		Multiplayer.CastLocalVote(0)  Multiplayer.CastLocalVote(1)
+Multiplayer.ChallengePackViewed	id(num)		online		Multiplayer.ChallengePackViewed(((UIButtons.GetSelectionIndex(GUI.PacksMenuID) + 1) - 1))
+Multiplayer.ChallengeTypeIsRace	challengeType	boolean or nil	online		Multiplayer.ChallengeTypeIsRace(...)
+Multiplayer.ChallengeTypeIsWinner	challengeType	boolean or nil	online		Multiplayer.ChallengeTypeIsWinner(...)
+Multiplayer.ClearPOBGameInfo			online		Multiplayer.ClearPOBGameInfo()
+Multiplayer.ClearScoreboardGamerPictures	offset		online		
+Multiplayer.CyclePlaylist			online		
+Multiplayer.E3EnablePlayerControls			online		
+Multiplayer.EventViewed	id		online		Multiplayer.EventViewed(...)
+Multiplayer.FeatureViewed	id(num)		online		Multiplayer.FeatureViewed(UIEnums.MPFeatures.ModShop)
+Multiplayer.FindPlayersTimer		number	online		
+Multiplayer.FindPlaylistFromID	num	boolean or nil	online		Multiplayer.FindPlaylistFromID(...)
+Multiplayer.GetAbilities	LOADOUTTYPE, slotType	table	online		Multiplayer.GetAbilities(GUI.AbilityPacks[1].type)  Multiplayer.GetAbilities(GUI.AbilityPacks[arg1].type)
+Multiplayer.GetAbility	id, [bool]	table or nil	online		Multiplayer.GetAbility(arg1.modId)  Multiplayer.GetAbility(UIGlobals.Sp.BossInfo[UIGlobals.Sp.CurrentTier].vehicle_ability, true)  Multiplayer.GetAbility(GUI.garage.car_info[...].ability, true)
+Multiplayer.GetAbilityLoadouts	boolean	table	online		Multiplayer.GetAbilityLoadouts(UIGlobals.Multiplayer.InLobby)
+Multiplayer.GetAbilityPacks		table	online		Multiplayer.GetAbilityPacks()
+Multiplayer.GetAbilityUnlockMap		table	online		Multiplayer.GetAbilityUnlockMap()
+Multiplayer.GetCarChallengeClasses		table	online		Multiplayer.GetCarChallengeClasses()
+Multiplayer.GetCarChallengeRewards		table	online		Multiplayer.GetCarChallengeRewards()
+Multiplayer.GetCarChallenges	class	table or nil	online		Multiplayer.GetCarChallenges(i, false)  Multiplayer.GetCarChallenges(arg1, false)  Multiplayer.GetCarChallenges((item + 1), true)
+Multiplayer.GetCarChallengeUnlocks			online		
+Multiplayer.GetChallengePacks		table or nil	online		Multiplayer.GetChallengePacks()
+Multiplayer.GetChallenges	pack	table or nil	online		Multiplayer.GetChallenges(arg1)  Multiplayer.GetChallenges(...)
+Multiplayer.GetChampionshipStandings		table or nil	online		
+Multiplayer.GetCurrentCarClass		number or nil	online		
+Multiplayer.GetCurrentEventIndex		number	online		Multiplayer.GetCurrentEventIndex()
+Multiplayer.GetCurrentLoadout		table	online		Multiplayer.GetCurrentLoadout()
+Multiplayer.GetCurrentLoadOutType	boolean	number	online		Multiplayer.GetCurrentLoadOutType(UIGlobals.Multiplayer.InLobby)
+Multiplayer.GetCurrentRace		table	online		Multiplayer.GetCurrentRace()
+Multiplayer.GetCurrentRaceIndex		number	online		Multiplayer.GetCurrentRaceIndex()
+Multiplayer.GetCurrentSystemTimeAsU32		number	online		
+Multiplayer.GetCustomRaceCities	mode(num)	table or nil	online		Multiplayer.GetCustomRaceCities(arg2)
+Multiplayer.GetCustomRaceDefaults		table or nil	online		Multiplayer.GetCustomRaceDefaults()
+Multiplayer.GetCustomRaceLimits		table	online		Multiplayer.GetCustomRaceLimits()
+Multiplayer.GetCustomRaceRoutes	id(num)	table or nil	online		Multiplayer.GetCustomRaceRoutes(GUI.current_city, arg2)  Multiplayer.GetCustomRaceRoutes(GUI.current_city, UIGlobals.CustomRaceSettings.game_mode)
+Multiplayer.GetCustomRaceSettings		table or nil	online		Multiplayer.GetCustomRaceSettings()
+Multiplayer.GetEliminationData		number, boolean	online		
+Multiplayer.GetFeatureUnlocked	FeatureId	boolean or nil	online		Multiplayer.GetFeatureUnlocked(UIEnums.MPFeatures.ModShop)  Multiplayer.GetFeatureUnlocked(UIEnums.MPFeatures.ResprayCar)
+Multiplayer.GetFeatureUnlockedMap		table	online		Multiplayer.GetFeatureUnlockedMap()
+Multiplayer.GetGarage	boolean	table or nil	online		Multiplayer.GetGarage(true)  Multiplayer.GetGarage(GUI.is_multiplayer_lobby)
+Multiplayer.GetGarageCarByID	number	number or nil	online		Multiplayer.GetGarageCarByID(GUI.mp_class_restriction)  Multiplayer.GetGarageCarByID()
+Multiplayer.GetLobbyPlayerCar		value or nil	online		Multiplayer.GetLobbyPlayerCar()
+Multiplayer.GetLobbyRaceResults		table	online		Multiplayer.GetLobbyRaceResults()
+Multiplayer.GetLobbyRaceResultsGameModeIsDestruction		boolean	online		Multiplayer.GetLobbyRaceResultsGameModeIsDestruction()
+Multiplayer.GetLobbyRaceResultsIsMe	number	boolean or nil	online		Multiplayer.GetLobbyRaceResultsIsMe(i)
+Multiplayer.GetLobbyRaceResultsLegendLevel	number	number	online		Multiplayer.GetLobbyRaceResultsLegendLevel(i)
+Multiplayer.GetLobbyRaceResultsNemesisJoinId		number	online		
+Multiplayer.GetLobbyRaceResultsPreyJoinId		number	online		
+Multiplayer.GetLobbyRaceResultsRank	number	number	online		Multiplayer.GetLobbyRaceResultsRank(i)
+Multiplayer.GetLobbyRaceResultsTeam	number	number or nil	online		Multiplayer.GetLobbyRaceResultsTeam(i)
+Multiplayer.GetLobbySlots	id	value or nil	online		Multiplayer.GetLobbySlots(GUI.Lobby)
+Multiplayer.GetMaxRank		number	online		Multiplayer.GetMaxRank()
+Multiplayer.GetNewAbilitiesMap		table	online		Multiplayer.GetNewAbilitiesMap()
+Multiplayer.GetNewCarChallengesMap		table	online		
+Multiplayer.GetNewCarsForClass	class(num)	boolean or nil	online		Multiplayer.GetNewCarsForClass(...)
+Multiplayer.GetNewCarsMap		table	online		Multiplayer.GetNewCarsMap()
+Multiplayer.GetNewChallengePacksMap		table	online		Multiplayer.GetNewChallengePacksMap()
+Multiplayer.GetNewUnlocks		table	online		Multiplayer.GetNewUnlocks()
+Multiplayer.GetNonRankUnlockedDLCCars		table	online		
+Multiplayer.GetPlayerLoadouts		table	online		
+Multiplayer.GetPlayerTeam		string	online		Multiplayer.GetPlayerTeam()
+Multiplayer.GetPlaylist		table	online		Multiplayer.GetPlaylist()
+Multiplayer.GetPlaylistRace	index	table or nil	online		Multiplayer.GetPlaylistRace(Multiplayer.GetVoteRaceIndicies())  Multiplayer.GetPlaylistRace(...)
+Multiplayer.GetPlaylists	ranked:bool	table or nil	online		Multiplayer.GetPlaylists(...)
+Multiplayer.GetProgressionForRace		table	online		Multiplayer.GetProgressionForRace()
+Multiplayer.GetProgressionForRank	number	table or nil	online		
+Multiplayer.GetRaceAwards		table	online		Multiplayer.GetRaceAwards()
+Multiplayer.GetRaceAwardsInLobby		table	online		
+Multiplayer.GetRaceChallengesComplete		number	online		Multiplayer.GetRaceChallengesComplete()
+Multiplayer.GetRaceChallengesCompleteFans		table or nil	online		Multiplayer.GetRaceChallengesCompleteFans()
+Multiplayer.GetRaceHistory		table	online		Multiplayer.GetRaceHistory()
+Multiplayer.GetRaceHistoryAwardIconNames	raceIndex	table or nil	online		Multiplayer.GetRaceHistoryAwardIconNames(GUI.race_history[arg2].index)
+Multiplayer.GetRaceHistoryVehicle	raceIndex, vehIndex	table or nil	online		Multiplayer.GetRaceHistoryVehicle(GUI.race_history[...].index, i)
+Multiplayer.GetRaceMode		number	online		
+Multiplayer.GetRacePreviewData	id	value or nil	online		Multiplayer.GetRacePreviewData(GUI.race_preview_id)
+Multiplayer.GetRaceResults		table	online		Multiplayer.GetRaceResults()
+Multiplayer.GetRaceResultsValid		boolean	online		Multiplayer.GetRaceResultsValid()
+Multiplayer.GetRaceSummary		table	online		Multiplayer.GetRaceSummary()
+Multiplayer.GetRivalIndex	viewportID	number or nil	online		Multiplayer.GetRivalIndex(arg1)
+Multiplayer.GetRivalsCountdownDelayActive		boolean, boolean	online		Multiplayer.GetRivalsCountdownDelayActive()
+Multiplayer.GetSplitscreenPosition	player_index	number or nil	online		Multiplayer.GetSplitscreenPosition(i)  Multiplayer.GetSplitscreenPosition((arg2 + 1))
+Multiplayer.GetSplitscreenResprays		table	online		Multiplayer.GetSplitscreenResprays()
+Multiplayer.GetSplitscreenRouteThumbnail		string or nil	online		
+Multiplayer.GetSplitscreenScores	boolean	table	online		Multiplayer.GetSplitscreenScores(true)
+Multiplayer.GetSplitscreenVehicles		table or nil	online		Multiplayer.GetSplitscreenVehicles()
+Multiplayer.GetTeamResults		table	online		Multiplayer.GetTeamResults()
+Multiplayer.GetUnlocksForLevel	eSlotType, ability	table or nil	online		
+Multiplayer.GetVehicleIndexByPosition	vehiclePosition	number or nil	online		Multiplayer.GetVehicleIndexByPosition(...)
+Multiplayer.GetVehiclePosition	vehicleIndex	number or nil	online		Multiplayer.GetVehiclePosition(GUI.current_vehicle)
+Multiplayer.GetVoteRaceIndicies		number, number	online		Multiplayer.GetVoteRaceIndicies()
+Multiplayer.GetVotingResults		number, boolean	online		Multiplayer.GetVotingResults()
+Multiplayer.GetVotingValues		boolean, number, number	online		Multiplayer.GetVotingValues()
+Multiplayer.IsChampionshipMode		boolean	online		
+Multiplayer.IsEliminated		boolean	online		Multiplayer.IsEliminated()
+Multiplayer.IsElimination		boolean	online		Multiplayer.IsElimination()
+Multiplayer.IsLastPlaylistRace		boolean	online		
+Multiplayer.IsNemesisValid		boolean	online		Multiplayer.IsNemesisValid()
+Multiplayer.IsPointsTarget		boolean	online		
+Multiplayer.IsPreyValid		boolean	online		Multiplayer.IsPreyValid()
+Multiplayer.IsVotingEnabled		boolean	online		Multiplayer.IsVotingEnabled()
+Multiplayer.LegendModeReset			online		Multiplayer.LegendModeReset()
+Multiplayer.LevelProgressionData	index	table or nil	online		Multiplayer.LevelProgressionData((GUI.Progression.previous_level + GUI.LevelUp))  Multiplayer.LevelProgressionData(GUI.Progression.level)  Multiplayer.LevelProgressionData(GUI.Progression.previous_level)
+Multiplayer.LookingAtRaceHistory	index		online		Multiplayer.LookingAtRaceHistory(GUI.race_history[arg1].index)
+Multiplayer.MultiplayerVotePassed			empty online		
+Multiplayer.NumberOfFans		number	online		
+Multiplayer.POBGameInfo		table	online		Multiplayer.POBGameInfo()
+Multiplayer.POBGetCurrentRank		number	online		Multiplayer.POBGetCurrentRank()
+Multiplayer.POBGetPlaylistUnlocks	level	table or nil	online		Multiplayer.POBGetPlaylistUnlocks(Multiplayer.POBGetCurrentRank())  Multiplayer.POBGetPlaylistUnlocks((Multiplayer.POBGetCurrentRank() + 1))
+Multiplayer.POBProgressionForRank	number	table or nil	online		Multiplayer.POBProgressionForRank(Multiplayer.POBGetCurrentRank())  Multiplayer.POBProgressionForRank((Multiplayer.POBGetCurrentRank() + 1))  Multiplayer.POBProgressionForRank((GUI.race_summary.rank + 1))
+Multiplayer.POBUpcomingUnlocksInfo		table	online		Multiplayer.POBUpcomingUnlocksInfo()
+Multiplayer.PostFlaggedDataEvents			online		Multiplayer.PostFlaggedDataEvents()
+Multiplayer.PostRankedUp			online		Multiplayer.PostRankedUp()
+Multiplayer.PrimaryVehicleFinished		boolean	online		Multiplayer.PrimaryVehicleFinished()
+Multiplayer.ProfileProgression		table	online		Multiplayer.ProfileProgression()
+Multiplayer.RaceFinished		boolean	online		Multiplayer.RaceFinished()
+Multiplayer.RaceTimeout		boolean	online		
+Multiplayer.RefreshLobby	id	boolean or nil	online		Multiplayer.RefreshLobby(GUI.Lobby)
+Multiplayer.RefreshRacePreview	id	boolean or nil	online		Multiplayer.RefreshRacePreview(GUI.race_preview_id)
+Multiplayer.ResetChampionship			online		
+Multiplayer.SetAbilityLoadout	loadout(num)		online		Multiplayer.SetAbilityLoadout((UIButtons.GetSelection(GUI.LoadoutsID) - 1), GUI.ChoosenAbilities, UIGlobals.Multiplayer.InLobby)
+Multiplayer.SetCurrentEventIndex	index		online		Multiplayer.SetCurrentEventIndex(GUI.Events[UIButtons.GetSelection(GUI.MenuId)].playlist_index)
+Multiplayer.SetCurrentLoadOutType	newLoadOutType		online		Multiplayer.SetCurrentLoadOutType((UIButtons.GetSelection(GUI.LoadoutsID) - 1), UIGlobals.Multiplayer.InLobby)
+Multiplayer.SetDefaultPresence			online		Multiplayer.SetDefaultPresence()
+Multiplayer.SetEventPresence	index(num)		online		Multiplayer.SetEventPresence(arg1)
+Multiplayer.SetGarageCarByID	id		online		Multiplayer.SetGarageCarByID(Garage_GetSelectedCar().id)  Multiplayer.SetGarageCarByID(GarageMini_GetSelectedCar().id)  Multiplayer.SetGarageCarByID(Multiplayer.GetLobbyPlayerCar().id)
+Multiplayer.SetNameOfLoadOut	loadout(num)		online		Multiplayer.SetNameOfLoadOut(UIGlobals.MpModShopKeyboardCheck)
+Multiplayer.SetupLevelState	arg1		online		Multiplayer.SetupLevelState()  Multiplayer.SetupLevelState(UIGlobals.Splitscreen)
+Multiplayer.ShowAllGarage		boolean	online		Multiplayer.ShowAllGarage()
+Multiplayer.SplitscreenResetScores			online		Multiplayer.SplitscreenResetScores()
+Multiplayer.StartRaceVoting			online		Multiplayer.StartRaceVoting()
+Multiplayer.SwitchSpectateCam	index, vehicle		online		Multiplayer.SwitchSpectateCam(GUI.current_camera, GUI.current_vehicle)
+Multiplayer.TeamDataValid	id	boolean or nil	online		Multiplayer.TeamDataValid(GUI.Lobby)
+Multiplayer.UnlockedLegend		boolean	online		Multiplayer.UnlockedLegend()
+Multiplayer.VehicleIDToJoinID	vehicleId	number or nil	online		Multiplayer.VehicleIDToJoinID((Multiplayer.GetRivalIndex(arg1) + 1))
+Multiplayer.VehiclesFinished		table	online		Multiplayer.VehiclesFinished()
+NetParty.AllPeersIdle		boolean	online		NetParty.AllPeersIdle()
+NetParty.AllPlayersJoinedRace		boolean	online		NetParty.AllPlayersJoinedRace()
+NetParty.AnyPlayersFailedToJoinRace		boolean	online		NetParty.AnyPlayersFailedToJoinRace()
+NetParty.CanEnterMatchmaking		boolean	online		NetParty.CanEnterMatchmaking()
+NetParty.CanSendGameInvite		boolean	online		NetParty.CanSendGameInvite()
+NetParty.ChangeLocalPlayersState	number		online		NetParty.ChangeLocalPlayersState(UIEnums.Network.PlayerStates.eNetPlayerStatePartyJoinRaceSuccessful)  NetParty.ChangeLocalPlayersState(UIEnums.Network.PlayerStates.eNetPlayerStatePartyJoinRace)  NetParty.ChangeLocalPlayersState(UIEnums.Network.PlayerStates.eNetPlayerStatePartyJoinRaceFailed)
+NetParty.ClearJoinRaceSessionData			online		
+NetParty.ClearRaceInvite			online		NetParty.ClearRaceInvite()
+NetParty.ContinueCreateOnlineServer		boolean, boolean	online		NetParty.ContinueCreateOnlineServer()
+NetParty.CreateOnlineServer		boolean	online		NetParty.CreateOnlineServer()
+NetParty.Delete			online		NetParty.Delete()
+NetParty.EnableMatchingQoS	boolean		online		NetParty.EnableMatchingQoS(false)  NetParty.EnableMatchingQoS(true)
+NetParty.EnterDisconnecting			online		NetParty.EnterDisconnecting()
+NetParty.EnterLobby			online		NetParty.EnterLobby()
+NetParty.EnterMatchmaking			online		NetParty.EnterMatchmaking()
+NetParty.GetMaxPartySize		number	online		NetParty.GetMaxPartySize()
+NetParty.GetRaceInviteData		boolean, boolean, number	online		NetParty.GetRaceInviteData()
+NetParty.IsActive		boolean	online		NetParty.IsActive()
+NetParty.IsHost		boolean	online		NetParty.IsHost()
+NetParty.IsRunning		boolean	online		NetParty.IsRunning()
+NetParty.JoinOnlineServer	number	boolean	online		NetParty.JoinOnlineServer(UIGlobals.Network.MatchingEnumeratedGameIndexToJoin)
+NetParty.MatchmakingSessionIdle		boolean	online		NetParty.MatchmakingSessionIdle()
+NetParty.MonitorJoinOnlineServer	number	boolean, number	online		NetParty.MonitorJoinOnlineServer(UIGlobals.Network.MatchingEnumeratedGameIndexToJoin)
+NetParty.OnlineJoinFailedNameAvailable		boolean	online		NetParty.OnlineJoinFailedNameAvailable()
+NetParty.ReceivedRaceInvite		boolean	online		NetParty.ReceivedRaceInvite()
+NetParty.ReceivedReturnToLobby	boolean	boolean	online		NetParty.ReceivedReturnToLobby(true)  NetParty.ReceivedReturnToLobby(false)
+NetParty.SendJoinRaceSession			online		NetParty.SendJoinRaceSession()
+NetParty.SendReturnToPartyLobby			online		NetParty.SendReturnToPartyLobby()
+NetParty.UnrecoverableError		boolean	online		NetParty.UnrecoverableError()
+NetParty.UserCreatedContentAvailable		boolean	online		
+NetParty.ValidateGroupToEnter		boolean	online		
+NetRace.AreTeamsBalanced		boolean	online		NetRace.AreTeamsBalanced()
+NetRace.AreTeamsValid		boolean	online		NetRace.AreTeamsValid()
+NetRace.CanReturnPlayersToLobby		boolean	online		NetRace.CanReturnPlayersToLobby()
+NetRace.CanSendGameInvite		boolean	online		NetRace.CanSendGameInvite()
+NetRace.CanShowWinner		boolean	online		NetRace.CanShowWinner()
+NetRace.CanStartCustomRace		boolean	online		NetRace.CanStartCustomRace()
+NetRace.CanStartNextCustomRace		boolean	online		
+NetRace.CanStartResultsCountdown		boolean	online		NetRace.CanStartResultsCountdown()
+NetRace.CanStartResultsWinnner		boolean	online		
+NetRace.CanStartVoting		boolean	online		NetRace.CanStartVoting()
+NetRace.ChangeLocalPlayerLoadout	num		online		NetRace.ChangeLocalPlayerLoadout(...)
+NetRace.ChangeLocalPlayerState	number, number		online		NetRace.ChangeLocalPlayerState(Profile.GetPrimaryPad(), UIEnums.Network.PlayerStates.eNetPlayerStateFinished)  NetRace.ChangeLocalPlayerState(Profile.GetPrimaryPad(), UIEnums.Network.PlayerStates.eNetPlayerStateIdle)  NetRace.ChangeLocalPlayerState(Profile.GetPrimaryPad(), UIEnums.Network.PlayerStates.eNetPlayerStateChangingCar)
+NetRace.ChangeLocalPlayerVehicle	num, num		online		NetRace.ChangeLocalPlayerVehicle(Profile.GetPrimaryPad(), Multiplayer.GetGarageCarByID(GUI.mp_class_restriction))
+NetRace.CheckLanServerNetworkVersion	number	number, number	online		NetRace.CheckLanServerNetworkVersion(UIGlobals.Network.LanEnumeratedGameIndexToJoin)
+NetRace.ContinueCreateOnlineServer		boolean, boolean	online		NetRace.ContinueCreateOnlineServer()
+NetRace.ContinueOnlineSessionEnumeration		boolean, number	online		NetRace.ContinueOnlineSessionEnumeration()
+NetRace.CreateLanServer	table	boolean	online		NetRace.CreateLanServer(...)
+NetRace.CreateOnlineServer		boolean	online		NetRace.CreateOnlineServer()
+NetRace.Delete			online		NetRace.Delete()
+NetRace.DisconnectIdleLoadingPlayers			online		NetRace.DisconnectIdleLoadingPlayers()
+NetRace.EndPlay	boolean		online		NetRace.EndPlay(true)
+NetRace.EnoughPlayersFound		value	online		NetRace.EnoughPlayersFound()
+NetRace.EnterDisconnecting			online		NetRace.EnterDisconnecting()
+NetRace.EnterLobby			online		NetRace.EnterLobby()
+NetRace.EnterRaceLoad			online		NetRace.EnterRaceLoad()
+NetRace.EnterResults			online		NetRace.EnterResults()
+NetRace.EnterResultsIdle			online		NetRace.EnterResultsIdle()
+NetRace.EnterSyncAfterRaceLoad			online		NetRace.EnterSyncAfterRaceLoad()
+NetRace.EnumerateLanGames	boolean		online		NetRace.EnumerateLanGames(true)  NetRace.EnumerateLanGames(false)
+NetRace.FlagInRace	boolean		online		NetRace.FlagInRace(false)
+NetRace.ForceEventTimeout			online		NetRace.ForceEventTimeout()
+NetRace.GetCarClass		number	online		NetRace.GetCarClass()
+NetRace.GetGarageMiniClassFilters		table or nil	online		NetRace.GetGarageMiniClassFilters()
+NetRace.GetLanLobbyList		table	online		
+NetRace.GetLobbyState		number, number	online		NetRace.GetLobbyState()
+NetRace.GetLocalPlayerTeam		number	online		NetRace.GetLocalPlayerTeam()
+NetRace.GetOnlineLobbyList		table	online		
+NetRace.GetSkipNextRaceValues		boolean, number, number	online		
+NetRace.HasRaceFinished		boolean	online		NetRace.HasRaceFinished()
+NetRace.HasVotingStarted		boolean	online		
+NetRace.IsEnumeratedOnlineSessionInRace	number	boolean	online		
+NetRace.IsEnumeratingLanGames		boolean	online		NetRace.IsEnumeratingLanGames()
+NetRace.IsFirstRace		value	online		NetRace.IsFirstRace()
+NetRace.IsHost		boolean	online		NetRace.IsHost()
+NetRace.IsOnlineMode		boolean	online		
+NetRace.IsPlayerInactive		boolean	online		NetRace.IsPlayerInactive()
+NetRace.IsPlayerMigrating		boolean	online		NetRace.IsPlayerMigrating()
+NetRace.IsPrivateGame		value	online		NetRace.IsPrivateGame()
+NetRace.IsRunning		boolean	online		NetRace.IsRunning()
+NetRace.IsSessionMigrating		boolean	online		NetRace.IsSessionMigrating()
+NetRace.IsStartRaceDataValid		boolean	online		NetRace.IsStartRaceDataValid()
+NetRace.IsTeamGame		value	online		NetRace.IsTeamGame()
+NetRace.JoinLanServer	number	boolean, boolean, number	online		NetRace.JoinLanServer(UIGlobals.Network.LanEnumeratedGameIndexToJoin)
+NetRace.JoinOnlineServer	number	boolean	online		NetRace.JoinOnlineServer(UIGlobals.Network.MatchingEnumeratedGameIndexToJoin)  NetRace.JoinOnlineServer(0)
+NetRace.LaunchCustomRace			online		NetRace.LaunchCustomRace()
+NetRace.LocalPlayerDisconnecting		boolean	online		NetRace.LocalPlayerDisconnecting()
+NetRace.MaxPlayerCount		value	online		NetRace.MaxPlayerCount()
+NetRace.MaxPlayersFound		value	online		
+NetRace.MonitorJoinLanServer		boolean, number	online		NetRace.MonitorJoinLanServer()
+NetRace.MonitorJoinOnlineServer	number	boolean, number	online		NetRace.MonitorJoinOnlineServer(UIGlobals.Network.MatchingEnumeratedGameIndexToJoin)  NetRace.MonitorJoinOnlineServer(0)
+NetRace.NumLanServersEnumerated		number	online		NetRace.NumLanServersEnumerated()
+NetRace.NumOnlineSessionsEnumerated		number	online		
+NetRace.OnlineJoinFailedNameAvailable		boolean	online		NetRace.OnlineJoinFailedNameAvailable()
+NetRace.RaceInProgress		boolean	online		NetRace.RaceInProgress()
+NetRace.RaceStartSynchronised		boolean	online		NetRace.RaceStartSynchronised()
+NetRace.ReceivedVotingResults		boolean	online		NetRace.ReceivedVotingResults()
+NetRace.ResetLobbyState			online		NetRace.ResetLobbyState()
+NetRace.SendBeginVoteMessage			online		
+NetRace.SendLobbyState	num		online		NetRace.SendLobbyState(UIGlobals.Multiplayer.LobbyState, UIGlobals.Multiplayer.LobbyTimer)
+NetRace.SendNewRaceSettings			online		NetRace.SendNewRaceSettings()
+NetRace.SendVoteResults			online		NetRace.SendVoteResults()
+NetRace.SetOnlineSessionEnumerationParameters	table		online		NetRace.SetOnlineSessionEnumerationParameters(...)
+NetRace.SetRaceParameters	table		online		NetRace.SetRaceParameters(...)
+NetRace.StartOnlineSessionEnumeration		boolean	online		NetRace.StartOnlineSessionEnumeration()
+NetRace.StartPlay			online		NetRace.StartPlay()
+NetRace.UnrecoverableError		boolean	online		NetRace.UnrecoverableError()
+NetRace.VoteOnNextRace	num		online		NetRace.VoteOnNextRace(0)  NetRace.VoteOnNextRace(1)
+NetRace.VoteToSkipNextRace			online		
+NetServices.AllowPlayerCountUpdate			online		NetServices.AllowPlayerCountUpdate()
+NetServices.ApplyDownloadedProfile		number	online save		NetServices.ApplyDownloadedProfile()
+NetServices.BandwidthEvaluationRunning		boolean	online		NetServices.BandwidthEvaluationRunning()
+NetServices.CanSubmitPlayerReview		boolean	online		NetServices.CanSubmitPlayerReview()  NetServices.CanSubmitPlayerReview(...)
+NetServices.CanUseChat		boolean	online		NetServices.CanUseChat()
+NetServices.CanViewGamerCard		boolean	online		NetServices.CanViewGamerCard(...)
+NetServices.CheckAccountDetails	number, number, number, number	value or nil	online		NetServices.CheckAccountDetails(GUI.username_id, GUI.password_id, GUI.password_check_id, GUI.license_id)
+NetServices.CheckEntryRequirements	boolean	number	online		NetServices.CheckEntryRequirements(true)  NetServices.CheckEntryRequirements(false)
+NetServices.ClearGameInvite			online		NetServices.ClearGameInvite()
+NetServices.Connect	boolean	boolean	online		NetServices.Connect(true)  NetServices.Connect(UIGlobals.server_connection.online_mode)
+NetServices.ConnectionStatus		number, number, boolean	online		NetServices.ConnectionStatus()
+NetServices.ConnectionStatusIsOnline		boolean	online		NetServices.ConnectionStatusIsOnline()
+NetServices.ContinueOnlineSessionEnumerationFromInvitation		boolean, boolean, boolean, boolean, boolean, number, number	online		NetServices.ContinueOnlineSessionEnumerationFromInvitation()
+NetServices.ContinueProfileDownload		number	online		NetServices.ContinueProfileDownload()
+NetServices.ContinueProfileUpload		number	online		NetServices.ContinueProfileUpload()
+NetServices.CreateAccount		boolean or nil	online		NetServices.CreateAccount()
+NetServices.CreateAccountResultCode		boolean, number	online		NetServices.CreateAccountResultCode()
+NetServices.Disconnect			online		NetServices.Disconnect()
+NetServices.FindGameInvitePadIndex		number	online		NetServices.FindGameInvitePadIndex()
+NetServices.FlushEnumertedSessions			online		NetServices.FlushEnumertedSessions()
+NetServices.GameInviteBeingSent		boolean	online		NetServices.GameInviteBeingSent()
+NetServices.GameInvitePending		boolean	online		NetServices.GameInvitePending()
+NetServices.GetNatType		number	online		NetServices.GetNatType()
+NetServices.GetPartyMap		table	online		
+NetServices.GetSystemRegion		number	online		NetServices.GetSystemRegion()
+NetServices.GetVoiceMap	bool	table or nil	online		NetServices.GetVoiceMap(true)  NetServices.GetVoiceMap(false)
+NetServices.InitTimeOutTimer			online		NetServices.InitTimeOutTimer()
+NetServices.IsInExternalPartySession		boolean	online		NetServices.IsInExternalPartySession()
+NetServices.IsRemotePlayerQuickMuted	number, number, boolean	boolean	online		NetServices.IsRemotePlayerQuickMuted(Profile.GetPrimaryPad(), UIGlobals.Multiplayer.SelectPlayerJoinRef, UIGlobals.Multiplayer.InPartyLobby)
+NetServices.MpBetaExpired		boolean	online		NetServices.MpBetaExpired()
+NetServices.NetworkConnectionActive		boolean	online		NetServices.NetworkConnectionActive()
+NetServices.OnlineConnectionPossible		boolean	online		NetServices.OnlineConnectionPossible()
+NetServices.PeerRoutingEnabled		boolean	online		
+NetServices.QuickMuteAvailable	number, number, boolean	boolean	online		NetServices.QuickMuteAvailable(Profile.GetPrimaryPad(), UIGlobals.Multiplayer.SelectPlayerJoinRef, UIGlobals.Multiplayer.InPartyLobby)
+NetServices.ReadOnlineAccountDetails	id, id	boolean or nil	online		NetServices.ReadOnlineAccountDetails(GUI.username_id, GUI.password_id)
+NetServices.ResetMultiplayerProfile			online save		NetServices.ResetMultiplayerProfile()
+NetServices.SendGameInviteToExternalPartySession	number	boolean	online		
+NetServices.SesionDeletionInProgress		boolean	online		
+NetServices.SetMatchingRegionInfo			online		NetServices.SetMatchingRegionInfo()
+NetServices.SetRichPresence	number		online		NetServices.SetRichPresence(arg1)  NetServices.SetRichPresence(UIGlobals.Network.CurrentRichPresence)
+NetServices.SetRichPresenceSplitScreen	number		online		
+NetServices.ShowPlaylistPlayerCount	index	boolean or nil	online		NetServices.ShowPlaylistPlayerCount(arg1)
+NetServices.ShowSystemCommunityUI			empty online		NetServices.ShowSystemCommunityUI()
+NetServices.ShowTotalPlayerCount		boolean	online		NetServices.ShowTotalPlayerCount()
+NetServices.StartBandwidthEvaluation			online		NetServices.StartBandwidthEvaluation()
+NetServices.StartDownloadTest			online		
+NetServices.StartOnlineSessionEnumerationFromInvitation		boolean	online		NetServices.StartOnlineSessionEnumerationFromInvitation()
+NetServices.StartProfileDowload		value	online		NetServices.StartProfileDowload()
+NetServices.StartProfileUpload		number	online		NetServices.StartProfileUpload()
+NetServices.StartServerTimeStampTask		boolean	online		NetServices.StartServerTimeStampTask()
+NetServices.StopEnumertedSessions			online		NetServices.StopEnumertedSessions()
+NetServices.StopPlayerCountUpdate			online		NetServices.StopPlayerCountUpdate()
+NetServices.StopScoreboardRequests			online		NetServices.StopScoreboardRequests()
+NetServices.StoreOnlineAccountDetails	id, id	boolean or nil	online		NetServices.StoreOnlineAccountDetails(GUI.username_id, GUI.password_id)
+NetServices.SubmitPlayerReview	arg1, arg2, arg3, arg4		empty online		NetServices.SubmitPlayerReview(Profile.GetPrimaryPad(), UIGlobals.Multiplayer.SelectPlayerJoinRef, UIGlobals.IsIngame, UIGlobals.Multiplayer.InPartyLobby)
+NetServices.TitleStorageStatus		number	online		NetServices.TitleStorageStatus()
+NetServices.ToggleRemotePlayerQuickMute	number, number, boolean		online		NetServices.ToggleRemotePlayerQuickMute(Profile.GetPrimaryPad(), UIGlobals.Multiplayer.SelectPlayerJoinRef, UIGlobals.Multiplayer.InPartyLobby)
+NetServices.UserHasAgeRestriction		boolean	online		NetServices.UserHasAgeRestriction()
+NetServices.UserProfileDownloaded		boolean	online		NetServices.UserProfileDownloaded()
+NetServices.ViewGamerCard	arg1, arg2, arg3, arg4		empty online		NetServices.ViewGamerCard(Profile.GetPrimaryPad(), GUI.current_vehicle_data.join_ref, false, true)  NetServices.ViewGamerCard(Profile.GetPrimaryPad(), UIGlobals.Multiplayer.SelectPlayerJoinRef, UIGlobals.Multiplayer.InPartyLobby, UIGlobals.Multiplayer.ViewingResults)
+NetServices.ViewRaceSummaryGamerCard	arg1, arg2, arg3		empty online		NetServices.ViewRaceSummaryGamerCard(Profile.GetPrimaryPad(), SelectedPlayerIndex(), GUI.race_history[GUI.index].index)  NetServices.ViewRaceSummaryGamerCard(...)
+NetServices.ViewScoreboardGamerCard	arg1, arg2		empty online		NetServices.ViewScoreboardGamerCard(Profile.GetPrimaryPad(), (GUI.scoreboard_offset + UIButtons.GetSelection(SCUI.name_to_id.node_list)))  NetServices.ViewScoreboardGamerCard(...)
+NetServices.ViewSessionScoreboardGamerCard	arg1, arg2		empty online		NetServices.ViewSessionScoreboardGamerCard(Profile.GetPrimaryPad(), (GUI.scoreboard_offset + UIButtons.GetSelection(SCUI.name_to_id.node_list)))  NetServices.ViewSessionScoreboardGamerCard(...)
+Profile.AcceptFriendRequest	index		online		Profile.AcceptFriendRequest(UIButtons.GetFriendIndex(FL_GUI.friends_list_id))
+Profile.ActOnProfileChanges	bool	boolean or nil			Profile.ActOnProfileChanges(false)  Profile.ActOnProfileChanges(true)
+Profile.AddFriend			online		Profile.AddFriend()
+Profile.AllowAllPadInput	bool				Profile.AllowAllPadInput(false)  Profile.AllowAllPadInput(true)
+Profile.AllowProfileChanges	bool	boolean or nil	empty		Profile.AllowProfileChanges(true)  Profile.AllowProfileChanges(false)
+Profile.CancelFriendRequest	index		online		Profile.CancelFriendRequest(UIButtons.GetFriendIndex(FL_GUI.friends_list_id))
+Profile.ClearProfile	padNo				Profile.ClearProfile(i)  Profile.ClearProfile(arg2)  Profile.ClearProfile(...)
+Profile.ClearRemotePictureByRef	ref				Profile.ClearRemotePictureByRef((GUI.current_option_selection - 1))  Profile.ClearRemotePictureByRef(...)
+Profile.CloseFriends			online		Profile.CloseFriends()
+Profile.ContinueAsyncDelete		boolean, nil			Profile.ContinueAsyncDelete()
+Profile.ContinueAsyncLoad		boolean, nil			Profile.ContinueAsyncLoad()
+Profile.ContinueAsyncSave		boolean, nil			Profile.ContinueAsyncSave()
+Profile.DeclineFriendRequest	index		online		Profile.DeclineFriendRequest(UIButtons.GetFriendIndex(FL_GUI.friends_list_id))
+Profile.Flush					Profile.Flush()
+Profile.FlushRemotePictures					Profile.FlushRemotePictures()
+Profile.ForceProfileUpdate					Profile.ForceProfileUpdate()
+Profile.FriendsListBusy		boolean	online		Profile.FriendsListBusy()
+Profile.GetCurrentSaveSize		number			Profile.GetCurrentSaveSize()
+Profile.GetEnumerationCount		number			Profile.GetEnumerationCount()
+Profile.GetPrimaryPad		number			Profile.GetPrimaryPad()
+Profile.GetPrimaryProfilePicture			empty		Profile.GetPrimaryProfilePicture()
+Profile.GetRemoteGamerPictureMap		table			Profile.GetRemoteGamerPictureMap()
+Profile.GuideActive		boolean			Profile.GuideActive()
+Profile.IsFriendsDisplayed		boolean	online		Profile.IsFriendsDisplayed()
+Profile.IsFriendsEnabled		boolean	online		Profile.IsFriendsEnabled()
+Profile.IsValidEnumerationFileType	index	boolean			Profile.IsValidEnumerationFileType(i)
+Profile.JoinSessionInProgress	index				Profile.JoinSessionInProgress(UIButtons.GetFriendIndex(FL_GUI.friends_list_id))
+Profile.LockToPad	nil || padNo		empty		Profile.LockToPad(-1)  Profile.LockToPad(arg1)  Profile.LockToPad(GUI.going_to_pause_pad)
+Profile.PadProfileActive	padNo	boolean or nil			Profile.PadProfileActive(i)  Profile.PadProfileActive(UIGlobals.ProfilePressedStart)
+Profile.PadProfileBlagged	padNo	boolean or nil			
+Profile.PadProfileOffline	padNo	boolean or nil			
+Profile.PadProfileOnline	padNo	boolean or nil	online		Profile.PadProfileOnline(...)
+Profile.PadProfileSignedIn	padNo	boolean or nil			Profile.PadProfileSignedIn(i)
+Profile.ReadPadProfile	padNo				Profile.ReadPadProfile(i)  Profile.ReadPadProfile(UIGlobals.ProfilePressedStart)
+Profile.RemoveFriend	index		online		Profile.RemoveFriend(UIButtons.GetFriendIndex(FL_GUI.friends_list_id))
+Profile.SendGameInvite	index		online		Profile.SendGameInvite(UIButtons.GetFriendIndex(FL_GUI.friends_list_id))
+Profile.SetDefaultUserName					Profile.SetDefaultUserName()
+Profile.SetFriendsActive	active		online		Profile.SetFriendsActive(true)  Profile.SetFriendsActive(...)
+Profile.SetGameInviteMode	padNo		empty online		
+Profile.SetPrimaryPad	padNo				Profile.SetPrimaryPad(UIGlobals.Splitscreen.primary_pad)  Profile.SetPrimaryPad(-1)  Profile.SetPrimaryPad(arg1)
+Profile.Setup	padNo				Profile.Setup(UIGlobals.ProfileLookingFor)  Profile.Setup(i)  Profile.Setup(arg2)
+Profile.ShowStates		boolean			
+Profile.StartAsyncDelete	pad	boolean			Profile.StartAsyncDelete(UIGlobals.ProfileLookingFor)  Profile.StartAsyncDelete(UIGlobals.ProfileSaveIndex, true)
+Profile.StartAsyncLoad	pad	boolean			Profile.StartAsyncLoad(UIGlobals.ProfileLookingFor)  Profile.StartAsyncLoad(UIGlobals.ProfileEnumerateIndex)
+Profile.StartAsyncSave	pad	boolean			Profile.StartAsyncSave(UIGlobals.ProfileSaveIndex)
+Profile.StoreDeviceId	padNo				Profile.StoreDeviceId(UIGlobals.ProfileSaveIndex)  Profile.StoreDeviceId(...)
+SinglePlayer.AddToTotalFans			save	Adds the fans of the current race to your total.	SinglePlayer.AddToTotalFans()
+SinglePlayer.BossInfo		value			SinglePlayer.BossInfo()
+SinglePlayer.ClearLastSessionInfo					SinglePlayer.ClearLastSessionInfo()
+SinglePlayer.ClearUnlocks			save		SinglePlayer.ClearUnlocks()
+SinglePlayer.CompleteEvent	eventId		save		SinglePlayer.CompleteEvent(GUI.event_id)
+SinglePlayer.DebugClear			save		
+SinglePlayer.DebugCompleteEvent	eventId		save	Marks an event as completed.	SinglePlayer.DebugCompleteEvent(UIGlobals.Sp.TierInfo[UIGlobals.Sp.CurrentTier].events[UIGlobals.Sp.CurrentEvent])
+SinglePlayer.DebugRankUp			save	Raises your fans to the next rank.	
+SinglePlayer.EventInfo	eventId	value			SinglePlayer.EventInfo(FriendDemand.GetInfo(arg1, arg2).eventid_sp)  SinglePlayer.EventInfo(UIGlobals.Sp.TierInfo[UIGlobals.Sp.CurrentTier].events[UIGlobals.Sp.CurrentEvent])  SinglePlayer.EventInfo(GUI.event_id)
+SinglePlayer.EventSetLastVehicle	eventId, vehicleId				SinglePlayer.EventSetLastVehicle(GUI.sp_event_id, Garage_GetSelectedCar().id)  SinglePlayer.EventSetLastVehicle(GUI.sp_event_id, GarageMini_GetSelectedCar().id)  SinglePlayer.EventSetLastVehicle(FriendDemand.GetInfo(arg1).eventid_sp, FriendDemand.GetInfo(arg1).vehicleid)
+SinglePlayer.FanStatusForTooltip		number, number			SinglePlayer.FanStatusForTooltip()
+SinglePlayer.GameInfo		value			SinglePlayer.GameInfo()
+SinglePlayer.GameSetLastVehicle	vehicleId				SinglePlayer.GameSetLastVehicle(Garage_GetSelectedCar().id)  SinglePlayer.GameSetLastVehicle(GarageMini_GetSelectedCar().id)  SinglePlayer.GameSetLastVehicle(FriendDemand.GetInfo(arg1).vehicleid)
+SinglePlayer.MarkNotNew	id				SinglePlayer.MarkNotNew(arg1)  SinglePlayer.MarkNotNew(GUI.sp_event_id)  SinglePlayer.MarkNotNew(GarageMini_GetSelectedCar().id)
+SinglePlayer.ModInfo		value			SinglePlayer.ModInfo()
+SinglePlayer.NewSaveGame			save	Starts a new career in the current profile.	SinglePlayer.NewSaveGame()
+SinglePlayer.ProcessUnlocks		value			SinglePlayer.ProcessUnlocks()
+SinglePlayer.RankInfo		value			SinglePlayer.RankInfo()
+SinglePlayer.TierInfo		value			SinglePlayer.TierInfo()
+SinglePlayer.UpcomingUnlocks		value			SinglePlayer.UpcomingUnlocks()
+SinglePlayer.VehicleInfo		value			SinglePlayer.VehicleInfo()
+SinglePlayer.VehicleUnlocks		value			SinglePlayer.VehicleUnlocks()
+UIButtons.AcceptingUserInput	boolean, boolean	boolean or nil			UIButtons.AcceptingUserInput()  UIButtons.AcceptingUserInput(false)  UIButtons.AcceptingUserInput(true)
+UIButtons.ActivateTableElement	id, bool				UIButtons.ActivateTableElement(GUI.table_id, GUI.table_toggle)  UIButtons.ActivateTableElement(GUI.table_id, false)
+UIButtons.AddButton	table	number or nil		Creates a text, picture or button on the current screen from a table that describes it.	UIButtons.AddButton(arg1.Gadget)  UIButtons.AddButton(SCUI.elements[SCUI.name_to_index._stencil_read_on])  UIButtons.AddButton(SCUI.elements[SCUI.name_to_index._stencil_write_on])
+UIButtons.AddColumn			empty		
+UIButtons.AddEffect			empty		
+UIButtons.AddExtraParams			empty		
+UIButtons.AddGraphData	id, num, num				
+UIButtons.AddItem	buttonid(num,val(num),string(num/string),isdata(bool)				UIButtons.AddItem(arg1.ID, 1, UIText.CMN_1, false)  UIButtons.AddItem(arg1.ID, 2, UIText.CMN_2, false)  UIButtons.AddItem(arg1.ID, 3, UIText.CMN_3, false)
+UIButtons.AddItemHelp	number, number|string, arg3, boolean				
+UIButtons.AddListItem	num(id), num(id)				UIButtons.AddListItem(arg1, UIButtons.CloneXtGadgetByName("SCUIBank", "node_item"), arg2)  UIButtons.AddListItem(GUI.node_list_id, GUI.node_ids[i])  UIButtons.AddListItem(GUI.PlayersMenu, GUI.PlayerGadgets[i], i)
+UIButtons.AddSpacer			empty		
+UIButtons.AddTableCol	id				UIButtons.AddTableCol(GUI.table_id)
+UIButtons.AddTableRow	id, id				UIButtons.AddTableRow(arg1, UIButtons.CloneXtGadgetByName("Multiplayer\\Shared\\MpCustomRace.lua", "item_node"), arg2)  UIButtons.AddTableRow(arg1, UIButtons.CloneXtGadgetByName("Multiplayer\\Shared\\MpCustomRace.lua", "toggle_node"), arg2)  UIButtons.AddTableRow(arg1, UIButtons.CloneXtGadgetByName("Multiplayer\\Shared\\MpCustomRace.lua", "spinner_node"), arg2)
+UIButtons.AddTexture	table,num				
+UIButtons.AddTimer			empty		
+UIButtons.BlockSpaceDebounce					
+UIButtons.CanWeProcede	Menu,num,ID	boolean or nil			
+UIButtons.ChangeAlpha	ID,alpha				UIButtons.ChangeAlpha(UIButtons.FindChildByName(UIButtons.CloneXtGadgetByName("SCUIBank", "node_group"), "rating_" .. i), 1)  UIButtons.ChangeAlpha(UIButtons.FindChildByName(...), 0.05)  UIButtons.ChangeAlpha(UIButtons.FindChildByName(GUI.Players[...], "voice"), 1)
+UIButtons.ChangeButton	table,ID				
+UIButtons.ChangeColour	ID,colour				UIButtons.ChangeColour(GUI.rows_id[arg1].comp_time, arg2)  UIButtons.ChangeColour(GUI.rows_id[arg1].rank, arg2)  UIButtons.ChangeColour(GUI.rows_id[arg1].position, arg2)
+UIButtons.ChangeEffect			empty		
+UIButtons.ChangeEffectIndex	ID, index				UIButtons.ChangeEffectIndex(Fd_Get("fd_list_icon_2"), Fd_GetCriteriaIconInfo(arg2.kind).effect)  UIButtons.ChangeEffectIndex(SCUI.name_to_id.fan_run_graphic, Fd_GetParamIconInfo(GUI.fd_info.extra_param).effect)  UIButtons.ChangeEffectIndex(GUI.switch_icon_ids[i], Fd_GetModifierIconInfo(FriendDemand.GetSwitch((i - 1))).effect)
+UIButtons.ChangeJustification	ID, justification				UIButtons.ChangeJustification(nil, UIEnums.Justify.MiddleCentre)  UIButtons.ChangeJustification(GUI.fd_star_id, UIEnums.Justify.MiddleCentre)  UIButtons.ChangeJustification(true, UIEnums.Justify.MiddleCentre)
+UIButtons.ChangeLayer	ID, layer, [children]				UIButtons.ChangeLayer(UIButtons.CloneXtGadgetByName("SCUIBank", "Gfx_BleepBleep"), arg6)  UIButtons.ChangeLayer(UIButtons.CloneXtGadgetByName("SCUIBank", "ScreenTitle_Dummy"), arg5, true)  UIButtons.ChangeLayer(UIButtons.CloneXtGadgetByName("Ingame\\SpWrecked.lua", "WreckedRenderBranch"), 4, true)
+UIButtons.ChangeMouseBoundingBox	number,number,number,number,number				
+UIButtons.ChangeMouseClickable	button_ID,enable,[ControlMessageType(enum)]				UIButtons.ChangeMouseClickable(PopupGUI.back_button_id, true, UIEnums.CtrlButton_B)  UIButtons.ChangeMouseClickable(UIButtons.FindChildByName(rule_node_id, "frame"), true)  UIButtons.ChangeMouseClickable(PopupGUI.next_button_id, true, UIEnums.ControlMessageType.CtrlButton_A)
+UIButtons.ChangeOrientation	num,table				UIButtons.ChangeOrientation(GUI.sp.next_arrow, 0, 0, 0)  UIButtons.ChangeOrientation(GUI.sp.next_arrow, 0, 0, 180)  UIButtons.ChangeOrientation(SCUI.name_to_id.SpNextArrow, 0, 0, 180)
+UIButtons.ChangePanel	ID, panel				UIButtons.ChangePanel(nil, UIEnums.Panel._3DAA_0, true)  UIButtons.ChangePanel(GUI.fd_star_id, UIEnums.Panel._3DAA_LIGHT, true)  UIButtons.ChangePanel(SCUI.name_to_id.Dummy, 1, true)
+UIButtons.ChangePivots			empty		
+UIButtons.ChangePosition	number, [number], [number], [number], [bool]				UIButtons.ChangePosition(arg1.ID, arg2, arg3)  UIButtons.ChangePosition(GUI.MenuId, 0, 1, 0, true)  UIButtons.ChangePosition(SCUI.name_to_id.Root, 0, 4, -54)
+UIButtons.ChangeScale	number, number, number, [number]				UIButtons.ChangeScale(nil, 12, 12)  UIButtons.ChangeScale(GUI.fd_star_id, 1.75, 1.75)  UIButtons.ChangeScale(true, 12, 12)
+UIButtons.ChangeScalePivots			empty		
+UIButtons.ChangeSize	ID,width,height				UIButtons.ChangeSize(SCUI_Popup.name_to_id.info_1, 0, 0, 0)  UIButtons.ChangeSize(SCUI_Popup.name_to_id.info_1_o, 0, 0, 0)  UIButtons.ChangeSize(UIButtons.FindChildByName(arg1, "node_icon"), 14, 14)
+UIButtons.ChangeSizeX	ID,x				UIButtons.ChangeSizeX(GUI.progress_bar_id, ((GUI.bar_size_x / arg2) * arg1))  UIButtons.ChangeSizeX(GUI.fan_bar_values.mProgrssBarId, ((GUI.fan_bar_values.mBar_size_x / arg2) * arg1))  UIButtons.ChangeSizeX(UIButtons.CloneXtGadgetByName("SCUIBank", "ScreenTitle_Dummy"), (UIButtons.GetStaticTextLength(...) + UIButtons.GetSize(UIButtons.FindChildByName(...))))
+UIButtons.ChangeText	number, number|string				UIButtons.ChangeText(SCUI.name_to_id.lobby_state, UIText.MP_PLEASE_WAIT)  UIButtons.ChangeText(GUI.rows_id[arg2].rank, "GAME_SCOREBOARD_ROW_PLAYER_RANK" .. arg3)  UIButtons.ChangeText(GUI.rows_id[arg2].position, "GAME_SCOREBOARD_ROW_POSITION" .. arg3)
+UIButtons.ChangeTexture	table,num,ID				UIButtons.ChangeTexture({ filename = "" }, 0, GUI.ids[i].image)  UIButtons.ChangeTexture({ filename = "default_gamerpic" }, 1, SCUI.name_to_id.friend_pic)  UIButtons.ChangeTexture(Fd_GetCriteriaIconInfo(arg2.kind).tex, 0, Fd_Get("fd_list_icon_2"))
+UIButtons.ChangeTextureUV	id:num, index:num, u:num, v:num				UIButtons.ChangeTextureUV(UIButtons.FindChildByName(arg1, "icon"), 0, UIGlobals.TeamIcons[arg2].u, UIGlobals.TeamIcons[arg2].v)  UIButtons.ChangeTextureUV(UIButtons.FindChildByName(SCUI.name_to_id.team_node, "icon"), 0, UIGlobals.TeamIcons[arg1].u, UIGlobals.TeamIcons[arg1].v)  UIButtons.ChangeTextureUV(UIButtons.CloneXtGadgetByName("hud_objects", "Position_Team_Icon"), 0, UIGlobals.TeamIcons[arg3].u, UIGlobals.TeamIcons[arg3].v)
+UIButtons.ClearItems	num				UIButtons.ClearItems(arg1.ID)  UIButtons.ClearItems(arg1)  UIButtons.ClearItems(GUI.CurrentSelectId)
+UIButtons.CloneXtGadgetByName	string, string	number or nil			UIButtons.CloneXtGadgetByName("hud_objects", "Pos_Backing")  UIButtons.CloneXtGadgetByName("POB_Items", "reward_node")  UIButtons.CloneXtGadgetByName("SCUIBank", "node_item")
+UIButtons.CloseCurrentItem	id				
+UIButtons.DummyLerpMatrixCopy	number, number|string				UIButtons.DummyLerpMatrixCopy(SCUI.name_to_id.VistaDestination, SCUI.name_to_id.VistaDummy)
+UIButtons.FindChildByName	num, string	number or nil			UIButtons.FindChildByName(arg1, "Owner_AvatarFrame")  UIButtons.FindChildByName(UIButtons.CloneXtGadgetByName("POB_Items", "_node_dlc_new_dlc_info"), "_icon")  UIButtons.FindChildByName(UIButtons.CloneXtGadgetByName("POB_Items", "_node_mp_unlocks_challenges"), "part_" .. i)
+UIButtons.FindTopMostDummy	number	number or nil			
+UIButtons.GetAlpha	button_id	number, number, number, number			
+UIButtons.GetFriendIndex	id	number or nil	online		UIButtons.GetFriendIndex(FL_GUI.friends_list_id)
+UIButtons.GetItemString	id	string or nil			
+UIButtons.GetKeyInput		string			UIButtons.GetKeyInput()
+UIButtons.GetNodeID	number, number	number or nil			UIButtons.GetNodeID(arg1, arg2)  UIButtons.GetNodeID(GUI.table_id, GUI.options.limit)  UIButtons.GetNodeID(GUI.table_id, GUI.options.city)
+UIButtons.GetOrientation	button_id	number, number, number			UIButtons.GetOrientation(GUI.render_branch_ids[GUI.current_branch])
+UIButtons.GetPanel	number	number or nil			
+UIButtons.GetParent	number	number or nil			UIButtons.GetParent(arg3)  UIButtons.GetParent(UIButtons.GetParent(arg3))  UIButtons.GetParent(UIButtons.GetParent(UIButtons.GetParent(arg3)))
+UIButtons.GetPosition	button_id	number, number, number			UIButtons.GetPosition(SCUI.name_to_id.city_icon)  UIButtons.GetPosition(UIButtons.CloneXtGadgetByName("hud_objects", "SpBossHealthBackingTop"))  UIButtons.GetPosition(UIButtons.CloneXtGadgetByName("POB_Items", "_node_tier_openevents_node"))
+UIButtons.GetScale	button_id	number, number, number			UIButtons.GetScale(GUI.sp.light_timer.on)  UIButtons.GetScale(UIButtons.CloneXtGadgetByName("hud_objects", "Mirror_Root"))  UIButtons.GetScale(UIButtons.CloneXtGadgetByName("hud_objects", "Pos_Backing"))
+UIButtons.GetScrollDelta	num	number or nil			
+UIButtons.GetSelection	num,[num]	value, value			UIButtons.GetSelection(SCUI_Popup.name_to_id.options)  UIButtons.GetSelection(GUI.LoadoutsID)  UIButtons.GetSelection(GUI.MenuId)
+UIButtons.GetSelectionIndex	num	number or nil			UIButtons.GetSelectionIndex(GUI.MenuId)  UIButtons.GetSelectionIndex(GUI.CurrentList)  UIButtons.GetSelectionIndex(GUI.MessageListId)
+UIButtons.GetSize	button_id	number, number, number			UIButtons.GetSize(SCUI.name_to_id.box)  UIButtons.GetSize(SCUI.name_to_id.box_no)  UIButtons.GetSize(SCUI_Popup.name_to_id.box_frame)
+UIButtons.GetSliderValue	id	number or nil			
+UIButtons.GetStaticTextHeight	num(id)	number or nil			UIButtons.GetStaticTextHeight(GUI.textId)  UIButtons.GetStaticTextHeight(GUI.textbox_id)  UIButtons.GetStaticTextHeight(SCUI.name_to_id.hint_text)
+UIButtons.GetStaticTextLength	num(id)	number or nil			UIButtons.GetStaticTextLength(GUI.sp.destruction_points_amount, true)  UIButtons.GetStaticTextLength(arg2)  UIButtons.GetStaticTextLength(arg3)
+UIButtons.GetTableSelection	id	number or nil			UIButtons.GetTableSelection(GUI.table_id)
+UIButtons.GetTextInputActive	id	boolean or nil			UIButtons.GetTextInputActive(GUI.textbox_id)  UIButtons.GetTextInputActive(SCUI_Popup.name_to_id.textbox)
+UIButtons.GetTimer			empty		
+UIButtons.GetType	number	number or nil			UIButtons.GetType(UIButtons.GetParent(arg3))  UIButtons.GetType(arg3)  UIButtons.GetType(...)
+UIButtons.GetUserInputString	number, boolean, boolean, boolean	string, string			UIButtons.GetUserInputString(40)  UIButtons.GetUserInputString(24, false)
+UIButtons.GetVariableText	id	string or nil			
+UIButtons.GetX	button_id	number or nil			
+UIButtons.GetXtVar	number, string, (number | bool | string)	boolean or number or string or nil			UIButtons.GetXtVar(GUI.race_preview_id, "colour_first")  UIButtons.GetXtVar(GUI.race_preview_id, "colour_third")  UIButtons.GetXtVar(GUI.race_preview_id, "colour_other")
+UIButtons.GetY	button_id	number or nil			
+UIButtons.GetZ	button_id	number or nil			
+UIButtons.IsActive	id	boolean or nil			UIButtons.IsActive(GUI.mp_fan_msg_rb[1])  UIButtons.IsActive(GUI.mp_challenge_complete_ids.root)
+UIButtons.IsCurrentItemUnlocked	id	boolean or nil			
+UIButtons.IsItemStringEmpty	buttonid(num,val(num)	boolean or nil			
+UIButtons.IsSelected	id	boolean or nil			UIButtons.IsSelected(GUI.MessageListId)
+UIButtons.LerpColour	src, dest, f	number, number, number, number			
+UIButtons.LockNode	num(id)				UIButtons.LockNode(UIButtons.CloneXtGadgetByName("SpSCUI", "Event_Node"))  UIButtons.LockNode(UIButtons.CloneXtGadgetByName("Multiplayer\\Challenges\\MpChallenges.lua", "node_item"))  UIButtons.LockNode(...)
+UIButtons.MirrorCheck		boolean			
+UIButtons.NodeListScan	num(id)				UIButtons.NodeListScan(GUI.MenuId)  UIButtons.NodeListScan(GUI.MessageListId)
+UIButtons.NodeListSort	id				UIButtons.NodeListSort(GUI.node_list_id)
+UIButtons.OpenCurrentItem	id				
+UIButtons.PrivateTimeLineActive	id(num), name(string), [active(bool)]				UIButtons.PrivateTimeLineActive(GUI.award_node_ids[i], "chose_award", false)  UIButtons.PrivateTimeLineActive(GUI.award_node_ids[(GUI.award_index + 1)], "chose_award", true)  UIButtons.PrivateTimeLineActive(GUI.bottom_bar_add_id, "Hide_BottomHelp", false)
+UIButtons.RefreshItems			empty		
+UIButtons.RemoveSubscriber	number, number				
+UIButtons.RenderBranchScan	number				UIButtons.RenderBranchScan(UIButtons.FindChildByName(...))
+UIButtons.ReplaceTimeLineLabel	id, string, string				UIButtons.ReplaceTimeLineLabel(GUI.friends_enable_id, "SetupInfoLineR", "FriendsActive")  UIButtons.ReplaceTimeLineLabel(SCUI.name_to_id.param_rb, "darken", "darken_" .. GUI.count_failed)  UIButtons.ReplaceTimeLineLabel(SCUI.name_to_id.primary_rb, "darken", "darken_" .. GUI.count_failed)
+UIButtons.ResetCurrentItem	num				
+UIButtons.ResetTextPrint	id				UIButtons.ResetTextPrint(ContextTable[UIEnums.Context.Main].GUI.tutorial_text_id)
+UIButtons.SetActive	num,bool,[bool]				UIButtons.SetActive(GUI.rows_id[arg2].dummy, true, true)  UIButtons.SetActive(Fd_Get("fd_list_icon_blank_3"), false, true)  UIButtons.SetActive(GUI.mp_fan_msg_root[1], false)
+UIButtons.SetAlphaIntensity	number, [number], [number]				UIButtons.SetAlphaIntensity(UIButtons.FindChildByName(GUI.b9_c_id, "b9_c"), nil, 0)  UIButtons.SetAlphaIntensity(UIButtons.FindChildByName(GUI.b9_c_id, "b9_c"), nil, 1)  UIButtons.SetAlphaIntensity(UIButtons.FindChildByName(GUI.boss_nodes[i], "b" .. i .. "_c"), nil, 1)
+UIButtons.SetBlockInput	number,bool				UIButtons.SetBlockInput(GUI.MessageListId, false)
+UIButtons.SetCameraDolly	number, boolean				
+UIButtons.SetCurrentItemByID	num,num	boolean or nil			UIButtons.SetCurrentItemByID(GUI.MenuId, UIButtons.GetParent(arg3))  UIButtons.SetCurrentItemByID(GUI.menu_id, UIButtons.GetParent(arg3))  UIButtons.SetCurrentItemByID(GUI.NodeListId, UIButtons.GetParent(arg3))
+UIButtons.SetInGame	boolean		empty		
+UIButtons.SetMenuDropDown	num(id)				
+UIButtons.SetMenuItemActive	ID(num),Item(num),bool				
+UIButtons.SetNextItem	id				UIButtons.SetNextItem(GUI.ConfigNodeID)  UIButtons.SetNextItem(SCUI.name_to_id.right_arrow)
+UIButtons.SetNodeItemLocked	num(id), num(index), bool(locked)				UIButtons.SetNodeItemLocked(arg1, (arg2 - 1), false)  UIButtons.SetNodeItemLocked(arg1, arg2, true)  UIButtons.SetNodeItemLocked(arg1, arg2, false)
+UIButtons.SetNodeListStyle	num(id), num(style)				
+UIButtons.SetNodeSortKey	num(id), num(index/value), num(sortKey), [bool(byValue)]				UIButtons.SetNodeSortKey(GUI.node_list_id, ..., ..., true)
+UIButtons.SetNodeValue	number, number				UIButtons.SetNodeValue(GUI.node_id[item], item)
+UIButtons.SetPad	number,number				UIButtons.SetPad(UIButtons.FindChildByName(...), ...)
+UIButtons.SetParent	number,number,number				UIButtons.SetParent(UIButtons.CloneXtGadgetByName("hud_objects", "Pos_Backing"), arg1, UIEnums.Justify.TopLeft)  UIButtons.SetParent(GUI.fd_panel_id, arg1, UIEnums.Justify.MiddleCentre)  UIButtons.SetParent(UIButtons.CloneXtGadgetByName("hud_objects", "Pos_Backing"), HUD.ViewportId3d[1], UIEnums.Justify.TopLeft)
+UIButtons.SetPreviousItem	id				UIButtons.SetPreviousItem(GUI.ConfigNodeID)  UIButtons.SetPreviousItem(SCUI.name_to_id.left_arrow)
+UIButtons.SetProgressBarPosition	id, num				
+UIButtons.SetSelected	num,bool				UIButtons.SetSelected(GUI.PlayersLeft, true)  UIButtons.SetSelected(GUI.PlayersRight, false)  UIButtons.SetSelected(GUI.MessageListId, false)
+UIButtons.SetSelection	num,num				UIButtons.SetSelection(GUI.MenuId, UIGlobals.Sp.CurrentEvent)  UIButtons.SetSelection(GUI.powerups_id, 1)  UIButtons.SetSelection(GUI.ChallengeMenuID, 1)
+UIButtons.SetSelectionByIndex	num,num				UIButtons.SetSelectionByIndex(arg1, 0)  UIButtons.SetSelectionByIndex(GUI.node_list_id, (GUI.race_history[GUI.index].num_cars - 1))  UIButtons.SetSelectionByIndex(DebugMenu[(CurrentItemSelected + 1)][1]:GetID(DebugMenu[(CurrentItemSelected + 1)][1]), 0)
+UIButtons.SetSliderPosition	id, position				
+UIButtons.SetSliderValue	id, value				
+UIButtons.SetTableSelection	number, number				
+UIButtons.SetTextBoxLimit	id, num				UIButtons.SetTextBoxLimit(SCUI_Popup.name_to_id.textbox, UIGlobals.KeyboardPopup.TextLimit)  UIButtons.SetTextBoxLimit(...)
+UIButtons.SetTextInputActive	id, bool				UIButtons.SetTextInputActive(GUI.textbox_id, arg1)  UIButtons.SetTextInputActive(SCUI_Popup.name_to_id.textbox, true)
+UIButtons.SetTimer			empty		
+UIButtons.SetTimerDuration			empty		
+UIButtons.SetTimerStart			empty		
+UIButtons.SetUserString	string, string_ID				
+UIButtons.SetWaveFrequency	id, number				
+UIButtons.SetWaveIntensity	id, number				
+UIButtons.SetWaveSpeed	id, number				
+UIButtons.SetXtVar	number, string, (number | bool | string)				UIButtons.SetXtVar(GUI.mp_rivals_ids[arg1].health, "boss", true)  UIButtons.SetXtVar(SCUI.name_to_id.chick_health, "max_value", 8)  UIButtons.SetXtVar(SCUI.name_to_id.chick_health, "num_segments", 8)
+UIButtons.SetZEnable	boolean				
+UIButtons.SkipTextPrint	id				
+UIButtons.StartKeyboard	number, number|string, boolean				
+UIButtons.StoreString	idx,str				UIButtons.StoreString(GUI.stringNo, ...)
+UIButtons.SwapColour	number,string,string,[bool]				UIButtons.SwapColour(node_id, "Support_2", "!255 64 64 64")  UIButtons.SwapColour(UIButtons.CloneXtGadgetByName("SpSCUI", "Event_Node"), "Main_2", "!255 64 64 64")  UIButtons.SwapColour(UIButtons.CloneXtGadgetByName("SpSCUI", "Event_Node"), "Support_2", "!255 64 64 64")
+UIButtons.TableElementActivated	id	boolean or nil			UIButtons.TableElementActivated(GUI.table_id)
+UIButtons.TimeLineActive	string,[bool],[number],[bool],[number]				UIButtons.TimeLineActive("save_on", false)  UIButtons.TimeLineActive("HelpFade", false)  UIButtons.TimeLineActive("finished_lerp", true, 0)
+UIButtons.UnlockNode	num(id)				UIButtons.UnlockNode(GUI.player_nodes[item])  UIButtons.UnlockNode(...)
+UIHardware.FindXbox360SaveLocation	pad, dataSize?, deviceFlag?		console		UIHardware.FindXbox360SaveLocation(UIGlobals.ProfileLookingFor, 0)  UIHardware.FindXbox360SaveLocation(UIGlobals.ProfileSaveIndex, 0, UIEnums.XboxDeviceSelector.ForceUI)  UIHardware.FindXbox360SaveLocation(UIGlobals.ProfileLookingFor, 0, UIEnums.XboxDeviceSelector.ForceUI)
+UIHardware.OnPopupKeyboardClose	id, bool				UIHardware.OnPopupKeyboardClose(SCUI_Popup.name_to_id.textbox, true)  UIHardware.OnPopupKeyboardClose(SCUI_Popup.name_to_id.textbox, false)  UIHardware.OnPopupKeyboardClose(SCUI_FriendsList.name_to_id.textbox, arg1)
+UIHardware.ProfileEnumerate	num				
+UIHardware.ReturnToDemoLauncher			empty		
+UIHardware.ShowFriends360	pad		online		UIHardware.ShowFriends360(...)
+UIHardware.ShowParty360	pad				UIHardware.ShowParty360(...)
+UIHardware.SpaceLeftOnDevice		number, boolean			UIHardware.SpaceLeftOnDevice()
+UIHardware.StartKeyboard	index,df_string|ids,default,title,desc,num				UIHardware.StartKeyboard(arg2, UIText.CMN_NOWT, UIText.RBC_TWITTER_KEYB_HEADER, UIText.RBU_TWITTER_KEYB_PASSWORD, 256, UIEnums.XboxKeyboardType.Password)  UIHardware.StartKeyboard(arg2, "GAME_FRIEND_DEMAND_NAME", UIText.FDE_FRIEND_DEMAND, UIText.FDE_ENTER_NAME, 26, UIEnums.XboxKeyboardType.StandardHighlight)  UIHardware.StartKeyboard(arg2, UIText.CMN_NOWT, UIText.RBC_FACEBOOK_KEYB_HEADER, UIText.RBU_FACEBOOK_KEYB_PASSWORD, 256, UIEnums.XboxKeyboardType.Password)
+UIHardware.StartPlayersUI	player_index	boolean or nil			
+UIHardware.StartSigninUI	number, number	boolean			UIHardware.StartSigninUI(1)
+UIHardware.WideScreen		boolean			
+UIPad.ActivatePort			empty		
+UIPad.Clear			empty		
+UIPad.ClearAllButPrimary			empty		
+UIPad.DeActivatePort			empty		
+UIPad.GetPrimary		number			
+UIPad.LockUI			empty		
+UIPad.NumActive		number			
+UIPad.SetPrimary			empty		
+UIPad.UnLockUI			empty		
+UIScreen.AddMessage	ID, [opt], [opt], [opt], [opt]				UIScreen.AddMessage(UIEnums.Message.SaveLocationFound)  UIScreen.AddMessage(UIEnums.CutScene.StartGarageCamera)  UIScreen.AddMessage(UIEnums.CutScene.StartScriptedCamera)
+UIScreen.AddMessageNow	ID, [opt], [opt], [opt], [opt]				UIScreen.AddMessageNow(UIEnums.GameMessage.SetLocalPlayerIndex, 0)  UIScreen.AddMessageNow(UIEnums.GameMessage.SetLocalPlayerIndex, (i - 1))  UIScreen.AddMessageNow(UIEnums.GameMessage.SetLocalPlayerIndex, player_index)
+UIScreen.AddPopup	str				UIScreen.AddPopup("TheCustomPopup.lua")  UIScreen.AddPopup("TheCustomPopup.lua", true)
+UIScreen.AddXtRecord	string, [bool]				UIScreen.AddXtRecord("SCUIBank", false)
+UIScreen.BlockInputToContext	bool, [number]				UIScreen.BlockInputToContext(true)
+UIScreen.CancelPopup	string, number				UIScreen.CancelPopup()
+UIScreen.Context	number	number or nil			UIScreen.Context()
+UIScreen.EnableControllerInput	bool,[number]				
+UIScreen.EndScreen	number				UIScreen.EndScreen()  UIScreen.EndScreen(...)
+UIScreen.ExitScreen	number				
+UIScreen.GetCurrentScreen	number	string		The script file of the screen that is open.	UIScreen.GetCurrentScreen()  UIScreen.GetCurrentScreen(GUINetwork.multiplayer_context)  UIScreen.GetCurrentScreen(-1)
+UIScreen.GetScreenActive	number	boolean			UIScreen.GetScreenActive(ContextTable[UIEnums.Context.Main].GUI.active_context)  UIScreen.GetScreenActive(GUI.active_context)
+UIScreen.GetScreenTimers		number, number			
+UIScreen.IsContextActive	number	boolean or nil			UIScreen.IsContextActive(UIEnums.Context.LoadSave)  UIScreen.IsContextActive(UIEnums.Context.CarouselApp)  UIScreen.IsContextActive(3)
+UIScreen.IsPopupActive		boolean			UIScreen.IsPopupActive()
+UIScreen.Resume	number				UIScreen.Resume(UIEnums.Context.Main)  UIScreen.Resume(UIEnums.Context.Subscreen0)  UIScreen.Resume(UIEnums.Context.Subscreen1)
+UIScreen.SetEndFunction	string				
+UIScreen.SetInitFunction	name				
+UIScreen.SetInitialScreen	string				UIScreen.SetInitialScreen("Intro\\Legal.lua")  UIScreen.SetInitialScreen("Debug\\DebugScreen.lua")
+UIScreen.SetNextScreen	string, [number]			Opens another menu screen, given by its script file.	UIScreen.SetNextScreen("Profile\\AsyncSave.lua", UIEnums.Context.LoadSave)  UIScreen.SetNextScreen("Ingame\\PhotoMode.lua")  UIScreen.SetNextScreen(arg1, GUIBank.CurrentContext)
+UIScreen.SetPopupTimers	num,num				UIScreen.SetPopupTimers(UIGlobals.screen_time.popup_start, UIGlobals.screen_time.popup_end)
+UIScreen.SetScreenTimers	number, number, [number]				UIScreen.SetScreenTimers(0, 0)  UIScreen.SetScreenTimers(0.3, 0.3)  UIScreen.SetScreenTimers(0, 0.6, 0)
+UIScreen.SpawnFriendScreen			online		UIScreen.SpawnFriendScreen()
+UIScreen.Suspend	number				UIScreen.Suspend(UIEnums.Context.Main)  UIScreen.Suspend(UIEnums.Context.Subscreen0)  UIScreen.Suspend(UIEnums.Context.Subscreen1)
+UIShape.ChangeObjectName	num(id), string(name)	boolean or nil			UIShape.ChangeObjectName(SCUI.name_to_id.lobby_info_icon, "join_game")  UIShape.ChangeObjectName(SCUI.name_to_id.track_shape, arg2.debug_tag)  UIShape.ChangeObjectName(SCUI.name_to_id.lobby_info_icon, "steering_wheel")
+UIShape.ChangeSceneName	num(id), string(name)	boolean or nil			UIShape.ChangeSceneName(SCUI.name_to_id.lobby_info_icon, "fe_icons")  UIShape.ChangeSceneName(SCUI.name_to_id.lobby_info_icon, "common_icons")  UIShape.ChangeSceneName(UIButtons.FindChildByName(UIButtons.CloneXtGadgetByName("SCUIBank", "node_item"), "icon"), arg5)
+UIShape.NumberOfSceneShapes	name	number or nil			
+UIShape.SetVertexParams	number, number, number				UIShape.SetVertexParams(GUI.revs_partial_ids[i], 0, Amax.GetRevs01(i))
+UISystem.AllowedToPlayMovie		boolean			
+UISystem.ClearStringStore					
+UISystem.DestroyMovie	slot				UISystem.DestroyMovie(0)  UISystem.DestroyMovie(item)
+UISystem.DestroyTextures					
+UISystem.EnableMovieLooping	movie(num),loop(bool)				UISystem.EnableMovieLooping(0, false)
+UISystem.GetMouseState		value, value, value			
+UISystem.GetNumStringLetters	number|string	number			
+UISystem.GetNumStringLines	number|string, number, number, string|table	number			UISystem.GetNumStringLines(arg1, GUI.font_height, GUI.font_width, GUI.font_style)  UISystem.GetNumStringLines(UIText.CMN_NOWT, GUI.font_height, GUI.font_width, GUI.font_style)  UISystem.GetNumStringLines("GAME_TWITTER_MSG", GUI.font_height, GUI.font_width, GUI.font_style)
+UISystem.GetStringLength	number|string, number, string|table	number			
+UISystem.InitMovie	slot,str,bool,[num]				UISystem.InitMovie(0, UIGlobals.ActiveSPMovie[1].Filename, false, nil, false, true)  UISystem.InitMovie(0, GUI.unlock_kind[GUI.current_branch][1], false, nil, false, true)  UISystem.InitMovie(arg1, arg2, ..., arg4, arg5, arg6, Amax.GetMovieVolume())
+UISystem.IsPanel3D	number	boolean or nil			UISystem.IsPanel3D(...)
+UISystem.ItalicMatrix		number			
+UISystem.LaunchXboxGuide	pad		console		
+UISystem.LoadLuaScript	str			Runs one of the scripts packed in the game, for example "Screens\\GuiBank.lua".	UISystem.LoadLuaScript("UIGlobals.lua")  UISystem.LoadLuaScript("UIFontSequences.lua")  UISystem.LoadLuaScript("Screens\\GUIBank.lua")
+UISystem.MakeNumberString	number	string			
+UISystem.PauseMovie	movie(num),pause(bool)				UISystem.PauseMovie(GUI.selection, true)  UISystem.PauseMovie(GUI.selection, false)  UISystem.PauseMovie("GAME_SHARE_BUTTON", true)
+UISystem.PlaySound	sound_num			Plays a menu sound: one of UIEnums.SoundEffect.	UISystem.PlaySound(UIEnums.SoundEffect.Filter)  UISystem.PlaySound(UIEnums.SoundEffect.RaceStartCountdown)  UISystem.PlaySound(UIEnums.SoundEffect.Start)
+UISystem.RemapMovieTracks	slot,track0,track1,track2,track3,track4,track5				UISystem.RemapMovieTracks(0, 0, 1, 2, 3, ..., ...)
+UISystem.Render	bool				UISystem.Render(true)  UISystem.Render(false)
+UISystem.SetAsBackgroundMovie	movie(num),backgroundmovie(bool)				
+UISystem.SetCameraScale	bool, number, number, [number]				UISystem.SetCameraScale(true, 0, 1)  UISystem.SetCameraScale(true, 0, (UIGlobals.resolution_aspect / 1.7777777777777777))
+UISystem.SetDestroyTexture			empty		
+UISystem.SetDestroyTextures			empty		
+UISystem.SystemMessageNoCable			empty		
+UISystem.SystemMessageNotSignedIn			empty		
+UISystem.SystemQuitGame	boolean				UISystem.SystemQuitGame(true)
+UISystem.TextureValid	string	boolean or nil			UISystem.TextureValid("RENDER_BUFFER")
+UISystem.Ticks		number			
+UISystem.UseMouseInput		boolean			
+
+Achievements.AchievementCompletionDebugOutput	unused	
+Achievements.AddStickerProgress	save	
+Achievements.CompleteAchievement	save	
+Achievements.CompleteSticker	save	
+Achievements.StickerCompletionDebugOutput	unused	
+ActorDebug.Actors.Node.DebugRender	unused	
+ActorDebug.Actors.PhysicalObject.DebugRender.ActorMatrix	unused	
+ActorDebug.Actors.PhysicalObject.DebugRender.CollisionMatrix	unused	
+ActorDebug.Actors.PhysicalObject.DebugRender.Enable	unused	
+ActorDebug.Actors.PhysicalObject.DebugRender.Range	unused	
+ActorDebug.Actors.PhysicalObject.DebugRender.ShowCollideDamageRays	unused	
+ActorDebug.Actors.PhysicalObject.DebugRender.ShowVelocity	unused	
+ActorDebug.Actors.PhysicalObject.ShowHitPrimitiveInfo	unused	
+ActorDebug.Actors.PhysicalObjects.DamageMinSpeed	unused	
+ActorDebug.Actors.PhysicalObjects.Render	unused	
+ActorDebug.Components.AnimationController.DebugRender.DisplayTimeToOutput	unused	
+ActorDebug.Components.AnimationController.DebugRender.Enable	unused	
+ActorDebug.Components.BoxTrigger.DebugRender.Enable	unused	
+ActorDebug.Components.Movement.DebugRender.Enable	unused	
+ActorDebug.Components.Movement.KinematicSpline.DebugRenderEnable	unused	
+ActorDebug.Components.Movement.KinematicSplineTracker.DebugRenderEnable	unused	
+ActorDebug.Components.PhysicsBody.DebugRender.Enable	unused	
+ActorDebug.Components.PhysicsBody.DebugRender.ShowRenderMatrix	unused	
+ActorDebug.Components.PhysicsBody.LogShapeMapping	unused	
+ActorDebug.Components.SingleModelRenderComponent.DebugRender.Enable	unused	
+ActorDebug.Components.SphereTrigger.DebugRender.Enable	unused	
+ActorDebug.Components.UpdateSeed.DebugRender.Enable	unused	
+ActorDebug.EnableDynamicObjectDropping	unused	
+ActorDebug.LogActorlistSize	unused	
+ActorDebug.LogActorStudioMessages	unused	
+ActorDebug.PhysicalObjectActor.ChildMaxRandomSpinScale	unused	
+ActorDebug.PhysicalObjectActor.ChildRandomVelocityScale	unused	
+ActorDebug.PhysicalObjectActor.SnagSnagUpForce	unused	
+ActorDebug.PhysicalObjectActor.SnagSnagUpForce	unused	
+ActorDebug.PhysicalObjectActor.SnagSpeedMinBeforeDeath	unused	
+ActorDebug.PhysicalObjectActor.SnagTimeBeforeDeath	unused	
+ActorDebug.PhysicalObjectActor.SnagUpForceYDiff	unused	
+ActorDebug.PhysicalObjectActor.UpdateShadow	unused	
+ActorDebug.Physics.LogForces	unused	
+AI.ReloadSorceryData	unused	
+Amax.Debug.LoadDebugCubeMaps	unused	
+Amax.DynamicLightsShadowFactor	unused	
+Amax.FixedReflectionNormal	unused	
+Amax.GameMode.Destruction.DebugDraw	unused	
+Amax.Lights.Headlight.Enable	unused	
+Amax.Lights.Headlight.ReloadTexture	unused	
+Amax.Lights.Headlight.Tiled	unused	
+Amax.Lights.MaskDistance	unused	
+Amax.Lights.SpotlightScreenSizeStencilThreshold	unused	
+Amax.Loading.SanityCheckObjects	unused	
+Amax.Multiplayer.RollingStartHandOfGod	unused	
+Amax.Perks.UpdateFromSorcery	unused	
+Amax.Views.Main.ReduceRenderCompositeToneMap	unused	
+Amax.Views.Main.RestoreZCull	unused	
+Amax.Views.Main.RestoreZCullScreenSize	unused	
+Amax.Views.MainAlphaToCoverage	unused	
+Amax.Views.ShowReflectionPlane	unused	
+AmaxAI.DebugCar.Laps.Lap	unused	
+AmaxAI.DontUsePickups		true: the computer drivers leave the power-ups alone.
+AmaxAI.Laps.ManuallySetLapNo	unused	
+AmaxAI.Log.RubberBandSegment.Display	unused	
+AmaxAI.Perks.Bolt.MaxRange	unused	
+AmaxAI.Perks.Bolt.MissDotProjectile	unused	
+AmaxAI.Perks.Bolt.MissDotVehicle	unused	
+AmaxAI.Perks.Bolt.WeightingAngle	unused	
+AmaxAI.Perks.Bolt.WeightingDistance	unused	
+AmaxAI.Perks.General.Processing	unused	
+Audio.Actors.Listener.OverheadTriggerSphereRadius	unused	
+Audio.MessageHandler.Vehicles.AICarCollisionsEnabled	unused	
+Audio.MessageHandler.Vehicles.AICarEngineEnabled	unused	
+Audio.MessageHandler.Vehicles.Angle	unused	
+Audio.MessageHandler.Vehicles.CarCollisionImpulseThresholdHighNew	unused	
+Audio.MessageHandler.Vehicles.CarScrapeFrictionThresholdLow	unused	
+Audio.MessageHandler.Vehicles.DoAIReflections	unused	
+Audio.MessageHandler.Vehicles.Occlusion.RenderOcclusionRays	unused	
+Audio.MessageHandler.Vehicles.PlayerCarCollisionsEnabled	unused	
+Audio.MessageHandler.Vehicles.PlayerCarEngineEnabled	unused	
+Audio.MessageHandler.Vehicles.ShowDistanceScale	unused	
+Audio.MessageHandler.Vehicles.ShowReflectionPositions	unused	
+Audio.MessageHandler.Vehicles.TriggerActorYOffset	unused	
+Audio.MessageHandler.Vehicles.TriggerActorZOffset	unused	
+Audio.MessageHandler.Vehicles.UsingNewDistanceScale	unused	
+Audio.MessageHandler.Vehicles.X	unused	
+Audio.MessageHandler.Vehicles.Y	unused	
+Audio.MessageHandler.Vehicles.Z	unused	
+Audio.MessageHandler.Wheels.DoInstanceSuspend	unused	
+Audio.PC.Engine.CentreTest	unused	
+Audio.PC.Engine.LeftTest	unused	
+Audio.PC.Engine.LFETest	unused	
+Audio.PC.Engine.RearLeftTest	unused	
+Audio.PC.Engine.RearRightTest	unused	
+Audio.PC.Engine.RightTest	unused	
+Audio.ShowAudioPositions	unused	
+Audio.Subsystem.Collisions.MaxNoCollisions	unused	
+Audio.Subsystem.DynamicObj.OnscreenDebug	unused	
+Audio.Subsystem.DynamicObjects.PrintMaxDynObjCount	unused	
+Audio.Subsystem.DynamicObjects.ResetMaxDynObjCount	unused	
+Audio.Subsystem.Eq.RenderEffect	unused	
+Audio.Subsystem.Eq.XPos	unused	
+Audio.Subsystem.Eq.YPos	unused	
+Audio.Subsystem.LoadSubsystem.LoadCamera	unused	
+Audio.Subsystem.Pickups.RayTimeLimit	unused	
+Audio.Subsystem.UI.VOThresholdMax	unused	
+Audio.System.ClearDroppedFrames	unused	
+Audio.System.DoBizAllocations	unused	
+Audio.System.HaltOnErrors	unused	
+Audio.System.InstanceStats.AllInstancesMemoryThreshold	unused	
+Audio.System.InstanceStats.IndividualInstanceMemoryThreshold	unused	
+Audio.System.InstanceStats.ListObjectsWithNoInstances	unused	
+Audio.System.InstanceStats.ShowOnScreen	unused	
+Audio.System.InstanceStats.YOffset	unused	
+Audio.System.LogActionIns	unused	
+Audio.System.LogComponentHashValues	unused	
+Audio.System.LogGamestate	unused	
+Audio.System.Logging.LogSoundTableWavesWhenPlayed	unused	
+Audio.System.Logging.LogWavesWhenPlayed	unused	
+Audio.System.MasterEffectAttenuation	unused	
+Audio.System.NewResampler	unused	
+Audio.System.Performance.HoldCpuBarPeakMarker	unused	
+Audio.System.Performance.PerfBarKeyLeft	unused	
+Audio.System.Performance.PerfBarKeyStep	unused	
+Audio.System.Performance.PerfBarKeyTop	unused	
+Audio.System.Performance.PrintPeakCpuTime	unused	
+Audio.System.Performance.RenderPerformanceBarsAndStats	unused	
+Audio.System.Performance.ResetCpuBarPeakMarker	unused	
+Audio.System.Performance.ResetPeakCpuTime	unused	
+Audio.System.Performance.ShowNamedPerfBar	unused	
+Audio.System.Performance.ShowPerfBarKey	unused	
+Audio.System.Performance.UseAverageCpuTimeForPerfBar	unused	
+Audio.System.ReloadAllAudio	unused	
+Audio.System.Reverb.EnableDry	unused	
+Audio.System.Reverb.EnableWet	unused	
+Audio.System.Streamer.DebugAdpcmFileReadChunkSizeInK	unused	
+Audio.System.Streamer.DumpFileStreamerInfo	unused	
+Audio.System.Streamer.FileStreamerServiceReadRequests	unused	
+Audio.System.Streamer.OnlyRenderPlayingStreams	unused	
+Audio.System.Streamer.RenderStreamInfo	unused	
+Audio.System.Streamer.StreamingXmaReadChunkSizeInK	unused	
+Audio.System.Streamer.YOffset	unused	
+Audio.System.TestChannel	unused	
+Audio.System.TestNoise	unused	
+Audio.System.WaveBanks.DebugRender	unused	
+Audio.System.Wavebanks.DumpInfo	unused	
+Audio.System.Wavebanks.ShowBankPathOnScreen	unused	
+Audio.System.Wavebanks.SortWaveBanksOnScreen	unused	
+Audio.System.Wavebanks.YOffset	unused	
+Audio.WaveServer.AllocateStreamProcessResources	unused	
+Audio.WaveServer.AudioGraphsAllowDeactivation	unused	
+Audio.WaveServer.CreateStreamNodes	unused	
+Audio.WaveServer.CreateStreams	unused	
+Audio.WaveServer.RegisterStreamSources	unused	
+Camera2.CameraChoice		The camera in use; GameFeed is the normal one. The shipped game ignores a change by itself, the plugin passes it on.
+Camera2.DebugTools.MapWizard	unused	
+Camera2.DebugTools.PositionLog.ExportAffectEffects	unused	
+Camera2.DebugTools.PositionLog.ExportMaya	unused	
+Camera2.DebugTools.PositionLog.Reset	unused	
+Camera2.DebugTools.SetPosition	unused	
+Camera2.GameSpeedScale		The race runs on another clock and takes no notice. For slow motion use the plugin's game_speed().
+Camera2.VehicleFeed.LookAround	unused	
+Cheats.DebugLoad	save	Loads debug_save.amax over the running career.
+Cheats.Difficulty	unused	
+Cheats.GiveGamerPicIndex	unused	
+Cheats.NumEventLaps		Laps of the next event; 0 leaves the event's own number.
+ContentServer.AreScoreboardsConnected	unused	
+ContentServer.InjectError	unused	
+ContentServer.InjectErrorEnum	unused	
+ContentServer.IsContentServerConnected	unused	
+ContentServer.IsFacebookConnected	unused	
+ContentServer.IsTwitterConnected	unused	
+ContentServer.IsVotingServerConnected	unused	
+ContentServer.OverideConnections	unused	
+CutScene.General.DisplayCameraCuts	unused	
+CutScene.General.ExitCutScene		Ends the running cut scene.
+CutScene.Lights.Colour0	unused	
+CutScene.Lights.Colour1	unused	
+CutScene.Lights.Colour2	unused	
+CutScene.Lights.Colour3	unused	
+CutScene.Lights.Elevation0	unused	
+CutScene.Lights.Elevation1	unused	
+CutScene.Lights.Elevation2	unused	
+CutScene.Lights.Elevation3	unused	
+CutScene.Lights.Heading0	unused	
+CutScene.Lights.Heading1	unused	
+CutScene.Lights.Heading2	unused	
+CutScene.Lights.Heading3	unused	
+CutScene.Lights.OverrideColour0	unused	
+CutScene.Lights.OverrideColour1	unused	
+CutScene.Lights.OverrideColour2	unused	
+CutScene.Lights.OverrideColour3	unused	
+CutScene.Lights.OverrideDirection0	unused	
+CutScene.Lights.OverrideDirection1	unused	
+CutScene.Lights.OverrideDirection2	unused	
+CutScene.Lights.OverrideDirection3	unused	
+CutScene.Lights.Wrap0	unused	
+CutScene.Lights.Wrap1	unused	
+CutScene.Lights.Wrap2	unused	
+CutScene.Lights.Wrap3	unused	
+DialogueManager.PlayAll	unused	
+DLC.NumItemsToEnumerate	unused	
+DynamicObjects.DisplayModelUsage	unused	
+DynamicObjects.KillDot	unused	
+DynamicObjects.KillHeight	unused	
+Facebook.InjectError	unused	
+Facebook.InjectErrorEnum	unused	
+Game.CheckForSorceryDataExportsWhileRunning	unused	
+Game.Debug.NumAdditionalCars		Extra cars in a race that scripts set up. A career race takes no notice.
+Game.DevMode		The developers' mode.
+Game.NumFramesToUnPauseFor	unused	
+Game.RaceLogicCore.RaceIntro.UseForAllRace	unused	
+Game.RaceLogicCore.RaceIntro.VehicleSpeed	unused	
+Game.SlowDownTimeScale		How slow the developers' slow motion is.
+Game.UpdateMotionBlurOnFrameSkip	unused	
+GameSys.CrowdSystem.World.CullBlocksAgainstFrustum	unused	
+GameSys.Debug.KeyCombos		true switches the developers' gamepad shortcuts on, for example the one for the fly camera.
+GameSys.DebugHUD.DebugMenu.ColourSample	unused	
+GameSys.DebugHUD.DebugMenu.VectorSample	unused	
+GameSys.DebugHUD.ShowBuildInfo	unused	
+GameSys.DebugHUD.Subscriber.WindowHeight	unused	
+GameSys.FileMonitor.Benchmark.HWThread	unused	
+GameSys.FileMonitor.CacheStats	unused	
+Gamesys.GameResource.LoadAllMetaDebug	unused	
+Gamesys.GameResource.MaxLevelWarningMessages	unused	
+Gamesys.GameResource.MaxModelWarningMessages	unused	
+Gamesys.Level.RouteOverride	unused	
+GameSys.Lod.DisableAAThreshold	unused	
+GameSys.SpecialFX.PostProcessWorldSpaceRenderDebug	unused	
+GameSys.SpecialFX.SplashCameraRenderDebug	unused	
+Graphics.Debug.ReloadTextures	unused	
+Graphics.Debug.TextureViewer.DumpTextureList	unused	
+Graphics.Debug.TextureViewer.Options.1x1OffsetSpeed	unused	
+Graphics.Debug.TextureViewer.Options.Background	unused	
+Graphics.Debug.TextureViewer.Options.Border	unused	
+Graphics.Debug.TextureViewer.Options.FullScreenBorder	unused	
+Graphics.Debug.TextureViewer.Options.InfoStart	unused	
+Graphics.Debug.TextureViewer.Options.LookForName	unused	
+Graphics.Debug.TextureViewer.Options.ShowOnlyNonStreamedTextures	unused	
+Graphics.Debug.TextureViewer.Options.ShowOnlyStreamedTextures	unused	
+Graphics.Debug.TextureViewer.Options.SizeY	unused	
+Graphics.Debug.TextureViewer.Options.SortByName	unused	
+Graphics.Debug.TextureViewer.Options.SortBySize	unused	
+Graphics.Deferred.Prepass.DepthBounds	unused	
+Graphics.Display.Debug.BreakOnMemoryStomping	unused	
+Graphics.Display.Render.CommandBufferRender.Size	unused	
+Graphics.Display.Render.CommandBufferRender.Transparency	unused	
+Graphics.Display.Render.HeapRender.SizePerLine	unused	
+Graphics.Display.Render.HeapRender.Transparency	unused	
+Graphics.Display.Render.ResourceRender.Size	unused	
+Graphics.Display.Render.ResourceRender.Type	unused	
+Graphics.Display.Render.ResourceRender.X	unused	
+Graphics.Display.Render.ResourceRender.Y	unused	
+Graphics.Display.Render.SystemRender.Offset	unused	
+Graphics.Display.Render.TextureRender.After	unused	
+Graphics.Display.Render.TextureRender.Before	unused	
+Graphics.Display.Render.TextureRender.Center	unused	
+Graphics.Display.Render.TextureRender.Count	unused	
+Graphics.Display.Render.TextureRender.CurrPage	unused	
+Graphics.Display.Render.TextureRender.Details	unused	
+Graphics.Display.Render.TextureRender.Index	unused	
+Graphics.Display.Render.TextureRender.Info	unused	
+Graphics.Display.Render.TextureRender.Mode	unused	
+Graphics.Display.Render.TextureRender.Offset	unused	
+Graphics.Display.Render.TextureRender.PageSize	unused	
+Graphics.Display.Render.TextureRender.TexIndex	unused	
+Graphics.Display.Render.TextureRender.Transparency	unused	
+Graphics.Display.ResourceBundler.ShowTextureNames	unused	
+Graphics.Display.Window.ForceClearDepth	unused	
+Graphics.Display2.MemoryGuardBlocksCheckInfoOnAlloc	unused	
+Graphics.Display2.MemoryGuardBlocksCheckInfoOnFree	unused	
+Graphics.Display2.MemoryGuardBlocksCheckOnAlloc	unused	
+Graphics.Display2.MemoryGuardBlocksCheckOnFree	unused	
+Graphics.Display2.MemoryGuardBlocksEnable	unused	
+Graphics.Dynamic.Cloth.Enable	unused	
+Graphics.Dynamic.Cloth.Physics.DebugRender	unused	
+Graphics.Dynamic.Cloth.Physics.MaxMinorTimeStep	unused	
+Graphics.Dynamic.Cloth.Physics.WindAverageVelocityX	unused	
+Graphics.Dynamic.Cloth.Physics.WindAverageVelocityY	unused	
+Graphics.Dynamic.Cloth.Physics.WindAverageVelocityZ	unused	
+Graphics.Dynamic.Cloth.Physics.WindNoiseTimeOffsetX	unused	
+Graphics.Dynamic.Cloth.Physics.WindNoiseTimeOffsetY	unused	
+Graphics.Dynamic.Cloth.Physics.WindNoiseTimeOffsetZ	unused	
+Graphics.Dynamic.Cloth.Physics.WindNoiseTimeScale	unused	
+Graphics.Dynamic.Cloth.Physics.WindNoiseVelocityScale	unused	
+Graphics.Dynamic.DebugGraphics.BlockBounds2D	unused	
+Graphics.Dynamic.DebugGraphics.DepthEnable	unused	
+Graphics.Dynamic.DebugGraphics.Render	unused	
+Graphics.Dynamic.DebugInfo.Effect	unused	
+Graphics.Dynamic.DebugInfo.PrintTextureNames	unused	
+Graphics.Dynamic.Gather.MaxDrawBatches	unused	
+Graphics.Dynamic.Gather.UseBatching	unused	
+Graphics.Dynamic.Gather.UseCullMode	unused	
+Graphics.Dynamic.Light.DoVisibilityOnScreen	unused	
+Graphics.Dynamic.Light.DoVisibilityQuery	unused	
+Graphics.Dynamic.Light.OffsetX	unused	
+Graphics.Dynamic.Light.OffsetY	unused	
+Graphics.Dynamic.Materials.RemoveUnusedTextures	unused	
+Graphics.Dynamic.Materials.UseBlending	unused	
+Graphics.Dynamic.Materials.Wireframe	unused	
+Graphics.Dynamic.Particle.Build.SortParticles	unused	
+Graphics.Dynamic.Particle.Emitters.Cull	unused	
+Graphics.Dynamic.Particle.Emitters.DeferredSpawn	unused	
+Graphics.Dynamic.Particle.Emitters.Spawn	unused	
+Graphics.Dynamic.Particle.Materials.DecalYOffset	unused	
+Graphics.Dynamic.Particle.Materials.SoftParticleBias	unused	
+Graphics.Dynamic.Particle.Materials.UseBlending	unused	
+Graphics.Dynamic.Particle.Materials.UseDiffuseMap	unused	
+Graphics.Dynamic.Particle.Materials.UseNormalMap	unused	
+Graphics.Dynamic.Particle.MultiThreadedEmittterUpdate	unused	
+Graphics.Dynamic.Particle.Quality	unused	
+Graphics.Dynamic.Particle.QualityOverride	unused	
+Graphics.Dynamic.Particle.TimeScale	unused	
+Graphics.Dynamic.Particle.VertexBuildBatchesPerTask	unused	
+Graphics.Dynamic.Particle.Wind.RandomAnimSpeed	unused	
+Graphics.Dynamic.Particle.Wind.RandomX	unused	
+Graphics.Dynamic.Particle.Wind.RandomY	unused	
+Graphics.Dynamic.Particle.Wind.RandomZ	unused	
+Graphics.Dynamic.Particle.Wind.X	unused	
+Graphics.Dynamic.Particle.Wind.Y	unused	
+Graphics.Dynamic.Particle.Wind.Z	unused	
+Graphics.Dynamic.Strip.DebugGraphics.Render	unused	
+Graphics.Dynamic.Strip.Enable	unused	
+Graphics.Framework.Render.GrabBackBufferColour	unused	
+Graphics.Framework.Render.GrabBackBufferDepth	unused	
+Graphics.Framework.Render.GrabWindowBufferColour	unused	
+Graphics.Framework.Render.GrabWindowBufferDepth	unused	
+Graphics.Framework.Render.ShowGraphicsRingbufferUsage	unused	
+Graphics.FX.PatchedShaderCaching	unused	
+graphics.fx.ReloadableFx	unused	
+Graphics.FX.UploadAllSharedBindings	unused	
+Graphics.Game.LightPrepass.DepthBounds	unused	
+Graphics.Game.LightPrepass.MaskBefore	unused	
+Graphics.Game.LightPrepass.MaskDistance	unused	
+Graphics.Game.LightPrepass.ShowDepth	unused	
+Graphics.Game.LightPrepass.ShowDepthThreshold	unused	
+Graphics.Game.LightPrepass.ShowLighting	unused	
+Graphics.Game.LightPrepass.ShowNormals	unused	
+Graphics.Game.LightPrepass.SPU	unused	
+Graphics.Portal.Debug.Traversal.SetWorldRoomBit	unused	
+Graphics.Render.Deferred.BlobShadows.ShowCollisionMesh	unused	
+Graphics.Render.Geometry.InfiniteGrid.Render0	unused	
+Graphics.Render.Geometry.InfiniteGrid.Render1	unused	
+Graphics.Render.Geometry.InfiniteGrid.Render2	unused	
+Graphics.Render.Geometry.InfiniteGrid.Render3	unused	
+Graphics.Render.Geometry.InfiniteGrid.Render4	unused	
+Graphics.Render.Misc.CubeMapRender.Scale	unused	
+Graphics.Render.Movie.DisableAudio	unused	
+Graphics.Render.Movie.DisableRender	unused	
+Graphics.Render.Movie.EnableSound	unused	
+Graphics.Render.PostProcess.HDR.Bloom.Ghost.Scale0	unused	
+Graphics.Render.PostProcess.HDR.Bloom.Ghost.Scale1	unused	
+Graphics.Render.PostProcess.HDR.Bloom.Ghost.Scale2	unused	
+Graphics.Render.PostProcess.HDR.Bloom.Ghost.Scale3	unused	
+Graphics.Render.PostProcess.HDR.Parameters.Override	unused	
+Graphics.Render.PostProcess.MotionBlur.DownsampleStencilRegisterCount	unused	
+Graphics.Render.PostProcess.MotionBlurDoF.EnableDoF	unused	
+Graphics.Render.PostProcess.SunRays.MaskScale	unused	
+Graphics.Render.Quality	unused	
+Graphics.Render.Reduced.Downsample16RegisterCount	unused	
+Graphics.Render.Reduced.Downsample4RegisterCount	unused	
+Graphics.Render.Reduced.Enable	unused	
+Graphics.Render.RenderState.Depth.Enable	unused	
+Graphics.Render.RenderState.Depth.NearDistance	unused	
+Graphics.Render.RenderState.HeightFog.Density	unused	
+Graphics.Render.RenderState.HeightFog.Enable	unused	
+Graphics.Render.RenderState.HeightFog.FallOff	unused	
+Graphics.Render.RenderState.HeightFog.Height	unused	
+Graphics.Render.Resolution.Tiled_Enable_Deferred_Colour	unused	
+Graphics.Render.Resolution.Tiled_Enable_Deferred_Depth	unused	
+Graphics.Render.Resolution.Tiled_Override_Deferred_Colour	unused	
+Graphics.Render.Resolution.Tiled_Override_Deferred_Depth	unused	
+Graphics.Render.ScreenShotMode	unused	
+Graphics.Render.ShadowMap.Bias	unused	
+Graphics.Render.ShadowMap.Epsilon	unused	
+Graphics.Render.ShadowMap.Power	unused	
+Graphics.Render.ShadowMap.Trapezoid.ForceOff	unused	
+Graphics.Render.ShadowMap.Trapezoid.ForceOn	unused	
+Graphics.Render.Sky.Enabled	unused	
+Graphics.Render.Sky.Wireframe	unused	
+Graphics.Render.SkyDome.Wireframe	unused	
+Graphics.RenderingData.Render.RenderWireframe	unused	
+Graphics.RenderingData.Trace	unused	
+Graphics.SceneGraph.DebugRender.ParticleManager.MemoryInfo	unused	
+Graphics.SceneGraph.Light.NearCull	unused	
+Graphics.SceneGraph.Light.NearCullOverride	unused	
+Graphics.WorldRender.Debug.Chunk	unused	
+Graphics.WorldRender.GroupIndex	unused	
+Graphics.WorldRender.LightSamplePoints.RenderLightSamplePoints	unused	
+Graphics.WorldRender.LightSamplePoints.RenderLightSamplers	unused	
+Graphics.WorldRender.LightSamplePoints.Settings.LightSamplePointDrawDistance	unused	
+Graphics.WorldRender.LightSamplePoints.Settings.LightSamplePointSize	unused	
+Graphics.WorldRender.LightSamplePoints.Settings.LightSamplePointValues	unused	
+Graphics.WorldRender.LightSamplePoints.Settings.LightSamplersDrawDistance	unused	
+Graphics.WorldRender.LightSamplePoints.Settings.LightSamplersSize	unused	
+Graphics.WorldRender.LightSamplePoints.Settings.RenderLightSamplerValues	unused	
+Graphics.WorldRender.LocalisedCubemaps.RenderCubemapLocations	unused	
+Graphics.WorldRender.LocalisedCubemaps.RenderCubemapZones	unused	
+Graphics.WorldRender.LocalisedCubemaps.Settings.DrawDistance	unused	
+Graphics.WorldRender.LocalisedCubemaps.ShowNames	unused	
+Gravity.Collision.DynamicCollisionBatch	unused	
+Gravity.Debug.DrawClosestPoints	unused	
+Gravity.Debug.DrawComparedBodies	unused	
+Gravity.Debug.DrawEnclosingBox	unused	
+Gravity.Debug.DrawPotentialClosestPoints	unused	
+Gravity.Debug.Geom.DrawActiveEdges	unused	
+Gravity.Debug.Geom.WireframeConvexHull	unused	
+Gravity.DetailedRejection	unused	
+Gravity.DoActiveChildComparison	unused	
+Gravity.DrawOverlappingBoxes	unused	
+Gravity.ForceBroadPhaseUpdate	unused	
+Gravity.NotGravity.Cloth.DebugRender.Enable	unused	
+Gravity.Vehicle.CollisionDamping.CoefficientMax	unused	
+Gravity.Vehicle.CollisionDamping.CoefficientMin	unused	
+Gravity.Vehicle.CollisionDamping.EnablePersist	unused	
+Gravity.Vehicle.CollisionDamping.ImpulseMax	unused	
+Gravity.Vehicle.CollisionDamping.ImpulseThreshold	unused	
+Gravity.Vehicle.Message.NumOfLimitVehicleMessages	unused	
+Mouse.Sensitivity	unused	
+Multiplayer.Challenges.AddToChallenge	save	
+Multiplayer.Challenges.DailyChallengeTimeLapseOverride	unused	
+Multiplayer.Challenges.DailyChallengeTimeLapseOverrideInMinutes	unused	
+Multiplayer.DamageMultiplayerHigh	unused	
+Multiplayer.FavouriteGroups.Update	unused	
+Multiplayer.ForceLocalAIToHumanControl	unused	
+Multiplayer.IdleTimeout.DisableInactivityGhosting	unused	
+Multiplayer.IdleTimeout.DisableTimoutComponent	unused	
+Multiplayer.IdleTimeout.ReCacheParameters	unused	
+Multiplayer.LocalPlayerWin	unused	
+Multiplayer.MotorMash.GivePhysicalHit	unused	
+Multiplayer.MotorMash.GivePickupHit	unused	
+Multiplayer.MotorMash.GiveRivalPhysicalHit	unused	
+Multiplayer.MotorMash.GiveRivalPickupHit	unused	
+Multiplayer.MotorMash.GiveRivalWreck	unused	
+Multiplayer.MotorMash.GiveWreck	unused	
+Multiplayer.PlayerVehiclesUnderAiControl	unused	
+Multiplayer.PrimaryProfile.DumpUnlocks	unused	
+Multiplayer.PrimaryProfile.OverrideFans	save	
+Multiplayer.Ranked.MinRankedPlayers	unused	
+Multiplayer.ReportNetworkPickupAutopsyReports	unused	
+Multiplayer.ReportWhenNetworkDamageMessageIsActedUpon	unused	
+Multiplayer.ShowUpgradeAbilityActivationSpam	unused	
+Multiplayer.SuperControlComponent.AccelerationOrDecelerationBoostActive	unused	
+Multiplayer.SuperControlComponent.DownforceBoostActive	unused	
+Multiplayer.SuperControlComponent.SteeringBoostActive	unused	
+Multiplayer.SuperControlComponent.SuperControlDynamicOverride	unused	
+Multiplayer.SuperControlComponent.SuperControlEnable	unused	
+Multiplayer.SuperControlComponent.VehicleToAddTo	unused	
+Multiplayer.Upgrades.BatteringRam.ApplyFakePhysics	unused	
+Multiplayer.Upgrades.BatteringRam.ApplyFakePhysicsToVehicle	unused	
+Multiplayer.Upgrades.BatteringRam.HeavyHit	unused	
+Multiplayer.Upgrades.BatteringRam.ReCacheConsequences	unused	
+Multiplayer.Upgrades.BatteringRam.TargettingDirection	unused	
+Multiplayer.Upgrades.SilentRunning.ForceRaceStarted	unused	
+Multiplayer.Upgrades.SilentRunning.ForceUnCloak	unused	
+Multiplayer.Upgrades.SilentRunning.ForceUnCloakWaitToCloakTimer	unused	
+Multiplayer.Upgrades.SilentRunning.LoadNewGraph	unused	
+Multiplayer.VehicleUpdateFrequencyInMilliseconds	unused	
+Network.Race.Matchmaking.ReturnSessionsInRace	unused	
+OldAI.Car.ABS	unused	
+OldAI.Car.TC	unused	
+OldAI.Debug.Damage.Nudge	unused	
+PerfStats.BackingAlpha	unused	
+PerfStats.FontAlpha	unused	
+PerfStats.Objects.AllowableGrowth	unused	
+PerfStats.Objects.DisplayDebug	unused	
+PerfStats.Objects.FontXPos	unused	
+PerfStats.Objects.FontYPos	unused	
+PerfStats.Objects.sFontSize	unused	
+PerfStats.Streamer.DisplayDebug	unused	
+PerfStats.Streamer.FontSize	unused	
+PerfStats.Streamer.FontXPos	unused	
+PerfStats.Streamer.FontYPos	unused	
+Perks.AI.BargeProbabilityModifier	unused	
+Perks.AI.EnableAIPerkUse	unused	
+Perks.AI.Level2InRangeHelper	unused	
+Perks.BullBarsAngleBias	unused	
+Perks.BullBarsDistBias	unused	
+Perks.ChargeTime	unused	
+Perks.DebugDraw.MiniMine	unused	
+Perks.DoubleShock.WarningRadius	unused	
+Perks.FakePhysics.JinkBargeMinor.ForceRand	unused	
+Perks.FakePhysics.JinkBargeMinor.ImpulseDamp	unused	
+Perks.FakePhysics.Scaling.MinSpeedScrub	unused	
+Perks.FakePhysics.Spin45MiniMine.ImpulseScale	unused	
+Perks.FakePhysics.Testing.Effect	unused	
+Perks.FakePhysics.Testing.Enabled	unused	
+Perks.FakePhysics.Testing.LoadAllCarStates	unused	
+Perks.FakePhysics.Testing.LoadAndStart	unused	
+Perks.FakePhysics.Testing.LoadCarState	unused	
+Perks.FakePhysics.Testing.SaveAllCarStates	unused	
+Perks.FakePhysics.Testing.SaveCarState	unused	
+Perks.FakePhysics.Testing.Start	unused	
+Perks.FakePhysics.Testing.TargetSpeed	unused	
+Perks.Gift.Any.AddToMulti	unused	
+Perks.Gift.Any.FirePerk		Gives the same power-up and fires it at once.
+Perks.Gift.Any.GrantPerk		Gives the power-up chosen in Perks.Gift.Any.Type to the car Perks.Gift.Any.VehicleIndex.
+Perks.Gift.Any.Level		How many of them GrantPerk and FirePerk give at once.
+Perks.Gift.Any.Replenish		true: the car Perks.Gift.Any.VehicleIndex keeps its power-ups when it fires them.
+Perks.Gift.Any.VehicleIndex		The car the other Perks.Gift.Any values are about.
+Perks.Gift.Vehicle11.Level	unused	
+Perks.Gift.Vehicle12.Level	unused	
+Perks.Gift.Vehicle13.Level	unused	
+Perks.Gift.Vehicle15.Level	unused	
+Perks.Gift.Vehicle16.Level	unused	
+Perks.Gift.Vehicle17.Level	unused	
+Perks.Gift.Vehicle18.Level	unused	
+Perks.Gift.Vehicle19.Level	unused	
+Perks.Gift.Vehicle2.Level	unused	
+Perks.Gift.Vehicle4.Level	unused	
+Perks.Gift.Vehicle5.Level	unused	
+Perks.Gift.Vehicle7.Level	unused	
+Perks.Gift.Vehicle8.Level	unused	
+Perks.Gift.Vehicle9.Level	unused	
+Perks.InvunerableWhenPerkedTimer	unused	
+Perks.Mine.MasterMinePrimeTimer	unused	
+Perks.Mine.MissedDot	unused	
+Perks.Mine.MissedRadius	unused	
+Perks.Nitrous.CoolDownSpeed	unused	
+Perks.Nitrous.Debug.LoadPosition		Puts car 0 back to the remembered place, with the speed Perks.Nitrous.Debug.VehicleSpeed.
+Perks.Nitrous.Debug.RecordSpeeds	unused	
+Perks.Nitrous.Debug.SavePosition		Remembers where car 0 is.
+Perks.PerkStartDelayLow_NoPersist	unused	
+Perks.PickupActor.InitialDisableTime_NonPersist	unused	
+Perks.PickupActor.RespawnPickups	unused	
+Perks.Projectile.CollideWithEnvYOffset	unused	
+Perks.Projectile.CosAngle	unused	
+Perks.Projectile.DistancePerTrace	unused	
+Perks.Projectile.ExplodeDot	unused	
+Perks.Projectile.SpeedYScale	unused	
+Perks.Shield.DamageTimeScale	unused	
+Perks.Shock.TempLifetimeFXMult	unused	
+Perks.Shock.WarningDistance	unused	
+Perks.Shock.WidthDistanceModifier	unused	
+Perks.ShockManager.CentreNumReq	unused	
+Perks.ShockManager.CentreProbReset	unused	
+Perks.ShockManager.TooFarBehindDistance	unused	
+Perks.Shunt.DirectTurnRate	unused	
+Perks.Shunt.ForcePointOffset2	unused	
+Perks.Shunt.HomingDecayDist	unused	
+Perks.Shunt.InitialConeAngle	unused	
+Perks.Shunt.LOSBias	unused	
+Perks.Shunt.MaxFallRate	unused	
+Perks.Shunt.MinRange	unused	
+PhysicsHax.ObjectToObjectMassScale	unused	
+RacingPhysics.Bikes.BikeGroundOffset	unused	
+RacingPhysics.Bikes.KneeRollTolerance	unused	
+RacingPhysics.Bikes.TractionControlPower	unused	
+RacingPhysics.Cars.Network.CarNetworkJumpToPredicted	unused	
+RacingPhysics.ReplaySystem.BikeNetworkJumpTolerance	unused	
+RLC.DebugCamera.QuickFireMode.DisableAllVehicles	unused	
+RLC.DebugCamera.QuickFireMode.EnableAllVehicles	unused	
+RLC.DebugLines.ShowPickupPositions	unused	
+RLC.DisableAllVehicles	unused	
+RLC.EnableAllVehicles	unused	
+RLC.ResetVehiclesToSpawn	unused	
+RLC.TrackPosition.AutoResetHeightAdjustmentHack_NonPersist	unused	
+RLC.ZZTheBluePillZZ.DisableAllVehicles	unused	
+RLC.ZZTheBluePillZZ.EnableAllVehicles	unused	
+Rumble.PS3HighFrequencyThreshold	unused	
+SinglePlayer.CompleteAllTiers	save	
+SinglePlayer.RankUp	save	
+SinglePlayer.UnlockAllCars	save	Raises your fans to the highest rank.
+System.Advertising.ShowExtents	unused	
+System.Advertising.ShowMoneyMakers	unused	
+System.Advertising.ShowStats	unused	
+System.Io.FsPerfLogger.LogEvents	unused	
+System.Io.SimulateReadErrors	unused	
+System.Io.SimulateReadErrorsAfter	unused	
+System.MemoryHUD.Threshold	unused	
+System.Performance.Options.CapturePerfInfo	unused	
+System.Performance.Options.DumpPerfInfo	unused	
+System.Profile.Memory.ShowTagIncrements	unused	
+System.Profile.Memory.SmallBlockAllocatorDebug	unused	
+Test.Debug.Bool.1	unused	
+Test.Debug.Bool.2	unused	
+Test.Debug.Bool.3	unused	
+Test.Debug.Bool.4	unused	
+Test.Debug.Bool.5	unused	
+Test.Debug.Float.1	unused	
+Test.Debug.Float.2	unused	
+Test.Debug.Float.3	unused	
+Test.Debug.Float.4	unused	
+Test.Debug.Float.5	unused	
+Test.Debug.Int.1	unused	
+Test.Debug.Int.2	unused	
+Test.Debug.Int.3	unused	
+Test.Debug.Int.4	unused	
+Test.Debug.Int.5	unused	
+Test.DoNotUse.Dangerous.CriticalFileError	unused	
+Test.DoNotUse.Dangerous.EnableReadErrorDialogs	unused	
+Test.Particle.ParticleEventIndex	unused	
+Test.Particle.SpawnParticleEventTestActor	unused	
+Test.ShowBootInfo	unused	
+Twitter.InjectError	unused	
+Twitter.InjectErrorEnum	unused	
+Twitter.TimeOutOveride	unused	
+UI.Debug.ShaderOutlineMult	unused	
+UI.DebugFontCache	unused	
+UI.HUD.PerksOnlyOneForAI	unused	
+UI.LoadOldRaceBook	unused	
+UI.PolygonFont.3DExtrusionMiddleOffset	unused	
+UI.PolygonFont.3DExtrusionSize	unused	
+UI.PolygonFont.DebugRenderHeight	unused	
+UI.PolygonFont.DebugRenderX	unused	
+UI.PolygonFont.DebugRenderY	unused	
+UI.PolygonFont.OutlineSize	unused	
+UI.PolygonFont.Render	unused	
+UI.PolygonFont.RenderOutline	unused	
+UI.PolyTest.PolyScale	unused	
+UI.PolyTest.RenderCount	unused	
+UI.PostProcess.DepthOfField.ShowFocusZone	unused	
+UI.ShowRoom.CurrentFocusCar	unused	
+UI.ShowRoom.TestLoadNewCar	unused	
+UI.UpdateCar	unused	
+Util.LogicalFs.OverlayFs.FileMappingDebug	unused	
+Util.LogicalFs.OverlayFs.MasterDiscEmulation	unused	
+Vehicle.AngularDampingCoefficient	unused	
+Vehicle.BodyShake.Damage.MaxVehicleSpeedRange	unused	
+Vehicle.BodyShake.Damage.MinVehicleSpeed	unused	
+Vehicle.BodyShake.Damage.Parts.Enable	unused	
+Vehicle.BodyShake.Damage.Parts.MaxVehicleSpeedRange	unused	
+Vehicle.BodyShake.Damage.Parts.MinVehicleSpeed	unused	
+Vehicle.BodyShake.Damage.Parts.OverrideParams	unused	
+Vehicle.BodyShake.Damage.Parts.ScaleOverride	unused	
+Vehicle.Collision.DrawPartShapeInstantly	unused	
+Vehicle.Collision.Margin	unused	
+Vehicle.CollisionImpulse.Enable	unused	
+Vehicle.CollisionImpulse.Power	unused	
+Vehicle.Collisions.BuoyancyCoefficient	unused	
+Vehicle.Collisions.EnableSkirt	unused	
+Vehicle.Collisions.ToggleSkirt	unused	
+Vehicle.Components.Damage.ApplyDamage		Should damage the car Vehicle.Components.Damage.VehicleIdx, but no health was lost when it was tried.
+Vehicle.Components.Damage.BitchAboutInvalidHealthPointMultipliers	unused	
+Vehicle.Components.Damage.FatallyDamage	unused	
+Vehicle.Components.Damage.RepairDamage		Repairs the car Vehicle.Components.Damage.VehicleIdx.
+Vehicle.Components.Damage.VehicleIdx		The car for RepairDamage and ApplyDamage. Counts from 1.
+Vehicle.Components.HandOfGod.DeghostInitialDistCheckSquared	unused	
+Vehicle.Components.HandOfGod.TriggerHandOfGod		Puts car 0 back on the road, as after driving off the track.
+Vehicle.Components.NewScoring.OnlyLogPLayer	unused	
+Vehicle.Components.Targetting.WarningRange	unused	
+Vehicle.Damage.Behaviours.GlassSmash.ImpactSize	unused	
+Vehicle.Damage.ClampToEdge	unused	
+Vehicle.Damage.Code.ControlPoints.BootMaxMovement	unused	
+Vehicle.Damage.Code.ControlPoints.BootMovementRange	unused	
+Vehicle.Damage.Code.Scratch.Amount	unused	
+Vehicle.Damage.Code.Stages.Stage	unused	
+Vehicle.Damage.Code.UseSorceryBasedControl	unused	
+Vehicle.Damage.Code.Wheels.ActuallyBurstTyre	unused	
+Vehicle.Damage.Code.Wheels.ActuallyLoseWheel	unused	
+Vehicle.Damage.Code.Wheels.Particles.RimTrackOffset	unused	
+Vehicle.Damage.Code.Wheels.Particles.SparksMaxVelocity	unused	
+Vehicle.Damage.Code.Wheels.Particles.SparksMinVelocity	unused	
+Vehicle.Damage.Code.Wheels.PretendBurstTyre	unused	
+Vehicle.Damage.Code.Wheels.TyreToBurst	unused	
+Vehicle.Damage.Debug.RayTracePartCode	unused	
+Vehicle.Damage.Debug.RayTraceSubCode	unused	
+Vehicle.Damage.Debug.RenderNodesAsDebugColour	unused	
+Vehicle.Damage.DebugColourToAdd	unused	
+Vehicle.Damage.Effects.EngineSmokeHeavy.Intensity	unused	
+Vehicle.Damage.Effects.EngineSmokeHeavy.OverrideIntensity	unused	
+Vehicle.Damage.Effects.EngineSmokeHeavy.Reload	unused	
+Vehicle.Damage.Effects.EngineSmokeLight.Intensity	unused	
+Vehicle.Damage.Effects.EngineSmokeLight.OverrideIntensity	unused	
+Vehicle.Damage.Effects.EngineSmokeLight.Reload	unused	
+Vehicle.Damage.Fatal.EnableFatalDamageCamera	unused	
+Vehicle.Damage.Fatal.FakeFatalDamageParticles	unused	
+Vehicle.Damage.Helpers.FakeArtDamage	unused	
+Vehicle.Damage.Helpers.FakeArtDeformLevel	unused	
+Vehicle.Damage.Helpers.FakeArtScratchLevel	unused	
+Vehicle.Damage.Lights.DamageImpactThreshold	unused	
+Vehicle.Damage.Lights.IntensityScale	unused	
+Vehicle.Damage.MaxCachedEvents	unused	
+Vehicle.Damage.MaxCollisionImpulse	unused	
+Vehicle.Damage.MaxContactPoints	unused	
+Vehicle.Damage.MaxXDisplacement	unused	
+Vehicle.Damage.MaxZDisplacement	unused	
+Vehicle.Damage.NonDamageZoneMaxY	unused	
+Vehicle.Damage.NonDamageZoneMinY	unused	
+Vehicle.Damage.Parts.Constraints.PartCode	unused	
+Vehicle.Damage.Parts.Constraints.SubCode	unused	
+Vehicle.Damage.Parts.DetachedWheelRadiusScale	unused	
+Vehicle.Damage.Parts.FatalDamageKnockWheelsOff	unused	
+Vehicle.Damage.Parts.FindClosest	unused	
+Vehicle.Damage.Parts.LetWheelsFallOff	unused	
+Vehicle.Damage.Parts.OnlyKnockOneWheelOff	unused	
+Vehicle.Damage.Parts.RadiusHack	unused	
+Vehicle.Damage.Parts.RadiusScale	unused	
+Vehicle.Damage.Parts.WindowDamageImpactThreshold	unused	
+Vehicle.Damage.Repair.Amount	unused	
+Vehicle.Damage.Repair.AmountScale	unused	
+Vehicle.Damage.Repair.OverrideAmount	unused	
+Vehicle.Damage.Repair.OverrideAmount	unused	
+Vehicle.Damage.SaveTexture	unused	
+Vehicle.Damage.ThrowAwayNegativeImpulses	unused	
+Vehicle.Debug.ExplodeParts	unused	
+Vehicle.Debug.PartVelocityScale	unused	
+Vehicle.DoNotTouchMe.CreateConstraints	unused	
+Vehicle.Effects.DirtLayer.Base.Colour	unused	
+Vehicle.Effects.DirtLayer.Base.Duration	unused	
+Vehicle.Effects.DirtLayer.Base.MinSpeed	unused	
+Vehicle.Effects.DirtLayer.Base.StartTime	unused	
+Vehicle.Effects.DirtLayer.Detail.Colour	unused	
+Vehicle.Effects.DirtLayer.Detail.Duration	unused	
+Vehicle.Effects.DirtLayer.Detail.MinSpeed	unused	
+Vehicle.Effects.DirtLayer.Detail.StartTime	unused	
+Vehicle.Effects.DirtLayer.UpdateFromSorcery	unused	
+Vehicle.Effects.EnableLog	unused	
+Vehicle.Effects.Exhaust.DrawEmitters	unused	
+Vehicle.Effects.Impacts.SmallImpactAccumulatorShow	unused	
+Vehicle.Effects.Impacts.SmallImpactAccumulatorValue	unused	
+Vehicle.Effects.Impacts.SmallImpactEffectValue	unused	
+Vehicle.Effects.Landing.CameraImpulse	unused	
+Vehicle.Effects.Landing.TriggerCameraEffect	unused	
+Vehicle.Effects.Landing.TriggerDust	unused	
+Vehicle.Effects.Landing.TriggerEffect	unused	
+Vehicle.Effects.Landing.TriggerSparks	unused	
+Vehicle.Effects.Landing.TriggerWaterBob	unused	
+Vehicle.Effects.Landing.TriggerWaterSplash	unused	
+Vehicle.Effects.LightTrails.DrawEmitters	unused	
+Vehicle.Effects.LightTrails.Enable	unused	
+Vehicle.Effects.LightTrails.Reload	unused	
+Vehicle.Effects.Wheel.UpdateDirection	unused	
+Vehicle.FlightControl.ForceOn	unused	
+Vehicle.FlightControl.WorldSpace	unused	
+Vehicle.GamePhysicsMechanics.CollsionStore.StoreCollisions	unused	
+Vehicle.Ghost.EndOfRaceClearUpIndex	unused	
+Vehicle.Ghost.ForceEndOfRaceClearUp	unused	
+Vehicle.Ghost.LogicActor.Ghost	unused	
+Vehicle.Ghost.LogicActor.GhostedAlpha	unused	
+Vehicle.Ghost.LogicActor.GhostTime	unused	
+Vehicle.Ghost.LogicActor.IndexToGhost	unused	
+Vehicle.Ghost.LogicActor.UpdateGhostiness	unused	
+Vehicle.Ghost.SilentRunningDed	unused	
+Vehicle.Gravity		How hard cars are pulled down. -9.8 is the real world.
+Vehicle.Impact.Duration	unused	
+Vehicle.LightFlareSizeScalar	unused	
+Vehicle.Lights.DisableFlares	unused	
+Vehicle.LightTrails.Update	unused	
+Vehicle.Livery.Debug.DisplayCanvasTexture	unused	
+Vehicle.Livery.Debug.PosX	unused	
+Vehicle.Livery.Debug.PosY	unused	
+Vehicle.Livery.Edit.ClearAll	unused	
+Vehicle.Livery.Edit.CurrentCanvas	unused	
+Vehicle.Livery.Edit.DemoteLayer	unused	
+Vehicle.Livery.Edit.FlashMaxTime	unused	
+Vehicle.Livery.Edit.FlashMinTime	unused	
+Vehicle.Livery.Edit.ForceLookAt	unused	
+Vehicle.Livery.Edit.LiveryRotationZ	unused	
+Vehicle.Livery.Edit.PromoteLayer	unused	
+Vehicle.Livery.Edit.RenderCanvas	unused	
+Vehicle.Livery.Edit.TextureIndex	unused	
+Vehicle.Livery.Edit.UpdateCanvas	unused	
+Vehicle.Livery.FileManagement.Load	unused	
+Vehicle.Livery.FileManagement.Save	unused	
+Vehicle.Livery.FlashB	unused	
+Vehicle.Livery.FlashG	unused	
+Vehicle.Livery.FlashR	unused	
+Vehicle.LOD.SinglePlayerForceTextureDetail	unused	
+Vehicle.Logic.Impulse.Apply	unused	
+Vehicle.Logic.Scoring.RecentlyHitByPerkTime	unused	
+Vehicle.Lol.BoostHackGO	unused	
+Vehicle.MaxLinearSpeedMph		No car goes faster than this.
+Vehicle.Names.MaxFade	unused	
+Vehicle.Names.MaxFadeDist	unused	
+Vehicle.Names.MaxFontSize	unused	
+Vehicle.Names.MaxScreenSize	unused	
+Vehicle.Names.MinFade	unused	
+Vehicle.Names.MinFadeDist	unused	
+Vehicle.Names.MinFontSize	unused	
+Vehicle.Names.MinScreenSize	unused	
+Vehicle.Particle.ShowScales	unused	
+Vehicle.PartKillPlane	unused	
+Vehicle.Parts.RecreateConstraints	unused	
+Vehicle.Parts.Spring.AngularDampCoeff	unused	
+Vehicle.Parts.Spring.AngularSpringCoeff	unused	
+Vehicle.Parts.Spring.LinearDampCoeff	unused	
+Vehicle.Render.Lighting.GroundColour	unused	
+Vehicle.Render.Lighting.LightColour	unused	
+Vehicle.Render.Lighting.LightElevation	unused	
+Vehicle.Render.Lighting.LightRotation	unused	
+Vehicle.Render.Lighting.SkyColour	unused	
+Vehicle.Render.Material.BumpLevel	unused	
+Vehicle.Render.Material.DamageSpecularIntensity	unused	
+Vehicle.Render.Material.DamageSpecularPower	unused	
+Vehicle.Render.Material.MaxAlpha	unused	
+Vehicle.Render.Material.MaxReflection	unused	
+Vehicle.Render.Material.MinAlpha	unused	
+Vehicle.Render.Material.MinReflection	unused	
+Vehicle.Render.Material.Paint.MaxReflectivity	unused	
+Vehicle.Render.Material.Paint.MinReflectivity	unused	
+Vehicle.Render.Material.Paint.PaintColour1	unused	
+Vehicle.Render.Material.Paint.PaintColour2	unused	
+Vehicle.Render.Material.PaintColour	unused	
+Vehicle.Render.Material.ScratchLevel	unused	
+Vehicle.Render.Material.SpecularIntensity	unused	
+Vehicle.Render.Material.SpecularPower	unused	
+Vehicle.RPMScale	unused	
+Vehicle.SetParams	unused	
+Vehicle.ShowSensorDebug	unused	
+Vehicle.Test.DoFreeze	unused	
+Vehicle.Test.Freeze	unused	
+Vehicle.Test.FreezeIndex	unused	
+Vehicle.UnGhostBackForce	unused	
+Vehicle.UnGhostForceTimer	unused	
+Vehicle.UnGhostPopping	unused	
+Vehicle.UnGhostUpForce	unused	
+Vehicle.Windows.Down	unused	
+Vehicle.Windows.Override	unused	
+Vehicle.Windows.Pos	unused	
+Vehicle.Windows.Up	unused	

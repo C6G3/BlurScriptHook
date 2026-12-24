@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blur natives</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f6f5f3;
+  --surface: #ffffff;
+  --line: #dcd9d4;
+  --text: #1d1f23;
+  --quiet: #646972;
+  --accent: #b84a05;
+  --accent-soft: #fbe9dd;
+  --code: #20508a;
+  --bad: #a3271f;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111317;
+    --surface: #191c22;
+    --line: #2c3038;
+    --text: #e4e6ea;
+    --quiet: #98a0ac;
+    --accent: #ff8a3d;
+    --accent-soft: #3a2415;
+    --code: #92c2f7;
+    --bad: #ff8f86;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+code, .mono { font-family: var(--mono); font-size: 0.93em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+header { padding: 20px 24px 14px; }
+h1 { margin: 0; font-size: 22px; font-weight: 650; }
+header p { margin: 4px 0 0; max-width: 78ch; color: var(--quiet); }
+
+.bar {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+  padding: 10px 24px; background: var(--page); border-block: 1px solid var(--line);
+}
+.kinds { display: flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--surface); }
+.kinds button { border: 0; background: none; padding: 6px 13px; cursor: pointer; }
+.kinds button + button { border-left: 1px solid var(--line); }
+.kinds button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.kinds button:focus-visible { outline-offset: -3px; }
+#search {
+  flex: 1 1 165px; min-width: 0; max-width: 460px; padding: 7px 11px; font: inherit; color: inherit;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 7px;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bar label { display: inline-flex; gap: 6px; align-items: center; color: var(--quiet); }
+input[type="checkbox"] { accent-color: var(--accent); }
+
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; padding: 16px 24px 60px; }
+#groups { position: sticky; top: 70px; align-self: start; max-height: calc(100vh - 90px); overflow-y: auto; }
+#groups button {
+  display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 4px 9px;
+  background: none; border: 0; border-radius: 5px; text-align: left; cursor: pointer;
+}
+#groups button:hover { background: var(--surface); }
+#groups button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#groups span { color: var(--quiet); font-variant-numeric: tabular-nums; font-weight: 400; }
+#count { margin: 0 0 10px; color: var(--quiet); }
+
+article { background: var(--surface); border: 1px solid var(--line); border-bottom-width: 0; }
+article:first-of-type { border-radius: 8px 8px 0 0; }
+article:last-of-type { border-bottom-width: 1px; border-radius: 0 0 8px 8px; }
+article:only-of-type { border-radius: 8px; }
+.row { display: block; width: 100%; padding: 8px 14px; background: none; border: 0; text-align: left; cursor: pointer; }
+.row:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+.head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-family: var(--mono); font-size: 14px; }
+.name { overflow-wrap: anywhere; font-weight: 600; }
+.quiet { color: var(--quiet); font-weight: 400; }
+.returns { color: var(--code); }
+.tag { padding: 0 7px; border: 1px solid var(--line); border-radius: 20px; color: var(--quiet); font: 12px/1.6 "Segoe UI", system-ui, sans-serif; }
+.tag.bad { color: var(--bad); border-color: currentColor; }
+.note { margin-top: 2px; color: var(--quiet); }
+.more { padding: 2px 14px 14px; }
+.more h3 { margin: 12px 0 3px; font-size: 13px; font-weight: 600; color: var(--quiet); }
+.more p { margin: 0; max-width: 85ch; }
+.more pre { margin: 4px 0 0; padding: 8px 11px; overflow-x: auto; background: var(--page); border-radius: 6px; font: 13.5px/1.5 var(--mono); }
+.more .source { color: var(--quiet); font-size: 13px; }
+.more ol { margin: 0; padding-left: 22px; font: 13.5px/1.6 var(--mono); }
+.values { columns: 280px; column-gap: 28px; margin: 6px 0 0; padding: 0; list-style: none; font: 13.5px/1.6 var(--mono); }
+.values li { break-inside: avoid; overflow-wrap: anywhere; }
+.copy { float: right; margin-top: 8px; padding: 3px 11px; background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.none { padding: 30px 0; color: var(--quiet); }
+
+@media (max-width: 760px) {
+  header, .bar, .layout { padding-inline: 14px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #groups { position: static; display: flex; max-height: none; overflow-x: auto; }
+  #groups button { width: auto; white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Blur natives</h1>
+  <p>What scripts can use in Blur (2010, PC) with BlurScriptHook. Press F8 in the game and type a name from
+  this page, or use it in a <code>.lua</code> file.</p>
+</header>
+
+<div class="bar">
+  <div class="kinds" id="kinds" role="group" aria-label="What to show"></div>
+  <input id="search" type="search" placeholder="Search, e.g. repair" aria-label="Search" autocomplete="off" spellcheck="false">
+  <div class="filters">
+    <label><input type="checkbox" id="hide-dead" checked> hide what does nothing on PC</label>
+    <label id="hide-online-label"><input type="checkbox" id="hide-online"> hide online play</label>
+    <label id="described-label"><input type="checkbox" id="described"> only with a description</label>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="groups" aria-label="Groups"></nav>
+  <main>
+    <p id="count" role="status"></p>
+    <div id="list"></div>
+  </main>
+</div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const STEP = 200; // rows added at a time
+
+const TAGS = {
+  empty: ["does nothing on PC", true],
+  unused: ["does nothing on PC", true],
+  save: ["changes your save game", true],
+  race: ["only in a race", false],
+  online: ["online play", false],
+  console: ["Xbox or PlayStation", false],
+  tried: ["tried in the game", false],
+};
+const HOW_TO_USE = {
+  natives: "",
+  variables: "In the console: get <name>, set <name> <value>. In a script: tune[\"<name>\"] reads it, tune[\"<name>\"] = value changes it.",
+  commands: "In the console: run <name>. In a script: tune.run(\"<name>\")",
+  enums: "In the console and in scripts: UIEnums.<group>.<name>",
+};
+const KINDS = { natives: "Natives", variables: "Variables", commands: "Commands", enums: "Enums" };
+
+const page = {};
+for (const id of ["kinds", "search", "hide-dead", "hide-online", "hide-online-label", "described", "described-label", "groups", "count", "list"])
+  page[id] = document.getElementById(id);
+const state = { kind: "natives", group: "", open: "" };
+let shown = [];
+let drawn = 0;
+
+function element(tag, className, text) {
+  const made = document.createElement(tag);
+  if (className) made.className = className;
+  if (text !== undefined) made.textContent = text;
+  return made;
+}
+
+const groupOf = (item) => item.name.split(".")[0];
+const isDead = (item) => (item.tags || []).some((tag) => tag === "empty" || tag === "unused" || tag === "console");
+
+// Which items to show --------------------------------------------------------------------------
+
+function matches(item, words) {
+  const name = item.name.toLowerCase();
+  let inName = true;
+  for (const word of words) {
+    if (name.includes(word)) continue;
+    inName = false;
+    if (!item.text.includes(word)) return 0;
+  }
+  return inName ? 2 : 1;
+}
+
+function find() {
+  const words = page.search.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hideDead = page["hide-dead"].checked;
+  const hideOnline = page["hide-online"].checked && state.kind === "natives";
+  const described = page.described.checked && state.kind !== "enums";
+  const found = [];
+  for (const item of data[state.kind]) {
+    if (hideDead && isDead(item)) continue;
+    if (hideOnline && (item.tags || []).includes("online")) continue;
+    if (described && !item.note) continue;
+    const rank = matches(item, words);
+    if (rank > 0) found.push([rank, item]);
+  }
+  return found.sort((a, b) => b[0] - a[0]).map((entry) => entry[1]); // names first, then notes and values
+}
+
+function update() {
+  const found = find();
+  const counts = new Map();
+  if (state.kind !== "enums")
+    for (const item of found) counts.set(groupOf(item), (counts.get(groupOf(item)) || 0) + 1);
+  if (state.group && !counts.has(state.group)) counts.set(state.group, 0);
+
+  page.groups.replaceChildren();
+  if (counts.size > 0) {
+    const rows = [["", found.length], ...[...counts].sort((a, b) => a[0].localeCompare(b[0]))];
+    for (const [group, count] of rows) {
+      const button = element("button", "", group || "All");
+      button.append(element("span", "", count));
+      button.setAttribute("aria-pressed", group === state.group);
+      button.onclick = () => { state.group = group; update(); };
+      page.groups.append(button);
+    }
+  }
+
+  shown = state.group ? found.filter((item) => groupOf(item) === state.group) : found;
+  drawn = 0;
+  page.count.textContent = HOW_TO_USE[state.kind] ? shown.length + " shown. " + HOW_TO_USE[state.kind] : shown.length + " shown";
+  page.list.replaceChildren();
+  if (shown.length === 0) page.list.append(element("p", "none", "Nothing here has all of these words. Try fewer, or another list above."));
+  drawMore();
+  for (const button of page.kinds.children) button.setAttribute("aria-pressed", button.value === state.kind);
+  page["hide-online-label"].hidden = state.kind !== "natives";
+  page["described-label"].hidden = state.kind === "enums";
+}
+
+function drawMore() {
+  for (const item of shown.slice(drawn, drawn + STEP)) page.list.append(draw(item));
+  drawn = Math.min(drawn + STEP, shown.length);
+}
+
+// One item -------------------------------------------------------------------------------------
+
+function draw(item) {
+  const article = element("article");
+  const row = element("button", "row");
+  const head = element("div", "head");
+  const name = element("span", "name");
+  const cut = item.name.lastIndexOf(".") + 1;
+  if (cut > 0) name.append(element("span", "quiet", item.name.slice(0, cut)));
+  name.append(item.name.slice(cut));
+  if (state.kind === "natives") name.append(element("span", "quiet", "(" + (item.arguments || "") + ")"));
+  head.append(name);
+  if (item.returns) head.append(element("span", "returns", "→ " + item.returns.join(", ")));
+  if (state.kind === "variables") head.append(element("span", "returns", shortValue(item)));
+  if (state.kind === "enums") head.append(element("span", "quiet", item.values.length + " values"));
+  for (const tag of item.tags || []) head.append(element("span", TAGS[tag][1] ? "tag bad" : "tag", TAGS[tag][0]));
+  row.append(head);
+  if (item.note) row.append(element("div", "note", item.note));
+
+  let more = null;
+  const toggle = (open) => {
+    if (open && !more) article.append(more = details(item));
+    if (more) more.hidden = !open;
+    row.setAttribute("aria-expanded", open);
+  };
+  row.onclick = () => {
+    const open = row.getAttribute("aria-expanded") !== "true";
+    toggle(open);
+    history.replaceState(null, "", open ? "#" + item.name : location.pathname + location.search);
+  };
+  toggle(item.name === state.open);
+  article.append(row);
+  if (more) article.append(more);
+  return article;
+}
+
+function shortValue(item) {
+  const value = Array.isArray(item.default) ? item.default.map(shortNumber).join(", ") : shortNumber(item.default);
+  return item.type + (value === "" ? "" : " = " + value);
+}
+
+function shortNumber(value) {
+  if (value === null || value === undefined) return "";
+  return typeof value === "number" ? String(Number(value.toPrecision(6))) : String(value);
+}
+
+function section(parent, title, text) {
+  parent.append(element("h3", "", title));
+  if (text) parent.append(element("p", "", text));
+}
+
+function details(item) {
+  const more = element("div", "more");
+  const copy = element("button", "copy", "Copy");
+  copy.onclick = async () => {
+    await navigator.clipboard.writeText(state.kind === "natives" ? item.name + "(" + (item.arguments || "") + ")" : item.name);
+    copy.textContent = "Copied";
+    setTimeout(() => { copy.textContent = "Copy"; }, 1200);
+  };
+  more.append(copy);
+
+  if (state.kind === "natives") {
+    if (item.arguments) {
+      section(more, "Arguments");
+      const list = element("ol");
+      item.arguments.split(",").forEach((argument, i) => {
+        const name = argument.trim();
+        const types = ((item.types || {})[i + 1] || []).join(" or ");
+        const saysMore = types && types !== name.replaceAll("|", " or ");
+        list.append(element("li", "", saysMore ? name + ": " + types : name));
+      });
+      more.append(list);
+      more.append(element("p", "source", item.own ? "The names are the game's own." : "Worked out from the game's code."));
+    }
+    if (item.wants) section(more, "Fields of the table it takes", item.wants.join(", "));
+    if (item.fields) section(more, "Fields of the table it returns", item.fields.join(", "));
+    if (item.examples) {
+      section(more, "How the game's own scripts call it");
+      for (const example of item.examples) {
+        more.append(element("pre", "", example.code));
+        more.append(element("p", "source", example.file));
+      }
+    }
+    more.append(element("p", "source", "Code at " + item.address));
+  } else if (state.kind === "enums") {
+    const list = element("ul", "values");
+    for (const [name, value] of item.values) {
+      const line = element("li", "", name);
+      line.append(element("span", "quiet", value === null ? "" : " = " + value));
+      list.append(line);
+    }
+    more.append(list);
+  } else {
+    if (item.range) section(more, "Range", shortNumber(item.range[0]) + " to " + shortNumber(item.range[1]));
+    if (item.choices) section(more, "Can be", item.choices.join(", "));
+    section(more, "In the console");
+    const value = item.type === "choice" && item.choices ? item.choices[0] : shortNumber([item.default].flat()[0]) || "...";
+    more.append(element("pre", "", state.kind === "commands" ? "run " + item.name : "set " + item.name + " " + value));
+  }
+  return more;
+}
+
+// Start ----------------------------------------------------------------------------------------
+
+for (const kind of Object.keys(KINDS)) {
+  for (const item of data[kind])
+    item.text = [item.note, (item.fields || []).join(" "), (item.choices || []).join(" "),
+      (item.values || []).map((value) => value[0]).join(" ")].join(" ").toLowerCase();
+  const button = element("button", "", KINDS[kind] + " ");
+  button.append(element("span", "quiet", data[kind].length));
+  button.value = kind;
+  button.onclick = () => { state.kind = kind; state.group = ""; state.open = ""; update(); scrollTo(0, 0); };
+  page.kinds.append(button);
+}
+page.search.oninput = update;
+page["hide-dead"].onchange = update;
+page["hide-online"].onchange = update;
+page.described.onchange = update;
+addEventListener("keydown", (event) => {
+  if (event.key === "/" && document.activeElement !== page.search) {
+    event.preventDefault();
+    page.search.focus();
+    page.search.select();
+  }
+});
+addEventListener("scroll", () => {
+  if (drawn < shown.length && innerHeight + scrollY > document.body.offsetHeight - 1500) drawMore();
+}, { passive: true });
+
+function openFromAddress() { // index.html#Amax.LoadCar
+  const wanted = decodeURIComponent(location.hash.slice(1));
+  const kind = wanted && Object.keys(KINDS).find((name) => data[name].some((item) => item.name === wanted));
+  if (kind) {
+    Object.assign(state, { kind, group: "", open: wanted });
+    page["hide-dead"].checked = page.described.checked = false;
+    page.search.value = wanted;
+  }
+  update();
+}
+addEventListener("hashchange", openFromAddress);
+openFromAddress();
+</script>
+</body>
+</html>
