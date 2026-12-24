@@ -182,11 +182,9 @@ checks the signature of those files.
 In the running game, on 24 December 2026, in a single-player race: the plugin starts, the natives answer
 correctly, and these did what they should: giving and firing power-ups, endless power-ups, repair, going back
 to a remembered place, slow motion, gravity, watching another car, the photo camera, three of the developers'
-cameras, the number of laps, and an add-on car with a 3D model of its own (in the menu and in a whole race).
-`.\tools\blur.ps1 -File tests\race_test.lua` does most of it again with you at the wheel.
-
-Not tried in the running game yet: an add-on's sound, rims, pictures and texts, and choosing it before a race. The game's own
-code reads and finds all of them (`tests\packs.py`).
+cameras and the number of laps. And an add-on car: chosen in the garage, with its own 3D model, name, maker's logo and
+picture, and driven in a race with its own handling and engine sound.
+`.\tools\blur.ps1 -File tests\race_test.lua` does most of the first part again with you at the wheel.
 
 Two things had no effect and are marked so in the reference: extra cars in a career race
 (`Game.Debug.NumAdditionalCars`) and `Vehicle.Components.Damage.ApplyDamage`. Everything else in the reference

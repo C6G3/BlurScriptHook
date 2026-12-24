@@ -121,6 +121,56 @@ struct SoundHandle {
     std::uint16_t version, offset;
 };
 
+/// How the graphs of a sound are wired together, as the game has it in memory. It numbers the parts in the lists,
+/// and a connection knows its ends by their numbers: so what it points at has to be in those lists.
+struct Wiring {
+    template <class T>
+    struct Items {
+        const T* items;
+        int count;
+
+        std::span<const T> all() const { return {items, static_cast<std::size_t>(count)}; }
+        bool has(const T* item) const { return item >= items && item < items + count; }
+    };
+    struct Object {
+        int number;
+        std::uint32_t graph[2];
+    };
+    struct Instance {
+        int number;
+        const char* name;
+        const Object* object;
+    };
+    struct Connector {
+        int number;
+        const Instance* instance;
+        const char* component;
+    };
+    struct Connection {
+        const Connector* from;
+        const Connector* to;
+    };
+
+    std::uint32_t other[2];
+    const char* name;
+    std::uint32_t group[2];
+    Items<Object> objects;
+    std::uint32_t unused[3];
+    Items<Instance> instances;
+    Items<Connector> outputs;
+    Items<Connector> inputs;
+    Items<Connection> connections;
+
+    bool good() const
+    {
+        const auto known = [this](const Connector& connector) { return instances.has(connector.instance); };
+        return std::ranges::all_of(instances.all(), [this](const Instance& instance) { return objects.has(instance.object); })
+            && std::ranges::all_of(outputs.all(), known) && std::ranges::all_of(inputs.all(), known)
+            && std::ranges::all_of(connections.all(), [this](const Connection& connection) { return outputs.has(connection.from) && inputs.has(connection.to); });
+    }
+};
+static_assert(sizeof(Wiring) == 0x48);
+
 /// The file on the disk the game takes for a path of its own, or nothing when it doesn't find one.
 std::string whereGameLooks(void* files, const std::string& path)
 {
@@ -254,6 +304,18 @@ int checkSounds(void* files, Database* database, const std::filesystem::path& fo
     reinterpret_cast<void(__thiscall*)(void*)>(kPrepareSounds)(list);
     const GamePath audio("audio\\");
     reinterpret_cast<bool(__thiscall*)(void*, const GamePath*)>(kNoteSoundFiles)(list, &audio);
+
+    int wired = 0;
+    for (const SoundHandle& handle : at<const GameList<SoundHandle>>(reinterpret_cast<std::uintptr_t>(list) + 0x18).all()) {
+        const auto& wiring = *reinterpret_cast<const Wiring*>(handle.record->data + handle.offset);
+        if (wiring.good()) {
+            ++wired;
+            continue;
+        }
+        std::printf("FAIL  the wiring \"%s\" has connections that lead nowhere, so it plays nothing\n", wiring.name);
+        ++failures;
+    }
+    std::printf("\nok    %d wirings of sounds are connected\n", wired);
 
     std::printf("\n%d sounds of cars and so on, %d of them from add-ons\n", sounds.count, fromAddOns);
     for (const SoundHandle& handle : sounds.all().first(static_cast<std::size_t>(fromAddOns))) {

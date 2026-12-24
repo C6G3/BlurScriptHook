@@ -6,6 +6,10 @@
 Lists may have any length. A reference to another record is written "-> 0x3dc98afc Koenigsegg_CCXR_Stock";
 only the number counts, the name is for you. Where the game keeps something more special than the field
 asks for (a hinge where any joint fits), "@type" names it.
+
+Several fields can point at one thing, and the game relies on that: it numbers the parts of a sound's wiring, and
+the connections between them know only where those parts are. Such a thing is one and the same dict here, and stays
+one when it is written. A JSON file has a copy for every field; that is fine for cars, but not for wirings.
 """
 
 import struct
@@ -35,11 +39,25 @@ def number_in(text):
     return int(text.split()[1], 16)
 
 
+def replace_references(values, changes, seen=None):
+    """Lets values point at other records: {number: new number}."""
+    seen = set() if seen is None else seen
+    if id(values) in seen:
+        return
+    seen.add(id(values))
+    for key, value in values.items() if isinstance(values, dict) else enumerate(values):
+        if isinstance(value, (dict, list)):
+            replace_references(value, changes, seen)
+        elif isinstance(value, str) and value.startswith("-> 0x") and number_in(value) in changes:
+            values[key] = reference(changes[number_in(value)])
+
+
 class _Reader:
     def __init__(self, pack, block, names):
         self.pack, self.block, self.names = pack, block, names
         self.starts = pack.layout_starts(block)
         self.texts = flask_pack.unscramble(block.texts) if pack.version == 2 else block.texts
+        self.known = {}  # (layout, element) -> values, of everything a field can point at
 
     def object(self, type_index, at):
         described = self.pack.types[type_index]
@@ -54,8 +72,17 @@ class _Reader:
         layout, first, count = struct.unpack_from("<HHI", self.block.objects, at)
         if count == 0:
             return []
+        if f.kind == STRUCT:
+            return [self.element(layout, first + i) for i in range(count)]
         size = self.pack.element_size(self.block.layouts[layout])
         return [self.value(f.kind, f.type, self.starts[layout] + (first + i) * size) for i in range(count)]
+
+    def element(self, layout, number):
+        if (layout, number) not in self.known:
+            self.known[layout, number] = values = {}
+            type_index = self.block.layouts[layout][0]
+            values |= self.object(type_index, self.starts[layout] + number * self.pack.types[type_index].size)
+        return self.known[layout, number]
 
     def value(self, kind, type_index, at):
         described = self.pack.types[type_index]
@@ -71,11 +98,11 @@ class _Reader:
         if kind == POINTER:
             if raw == NOTHING:
                 return None
-            layout, element = raw & 0xFFFF, raw >> 16
-            place = self.starts[layout] + element * self.pack.element_size(self.block.layouts[layout])
-            real = self.block.layouts[layout][0]
-            special = {} if real == type_index else {"@type": self.pack.types[real].name}
-            return special | self.object(real, place)
+            values = self.element(raw & 0xFFFF, raw >> 16)
+            real = self.block.layouts[raw & 0xFFFF][0]
+            if real != type_index:
+                values["@type"] = self.pack.types[real].name
+            return values
         if described.primitive == TEXT:
             return self.texts[raw:self.texts.index(b"\0", raw)].decode("latin-1") if self.texts else ""
         number = struct.unpack_from(FORMS[described.primitive], self.block.objects, at)[0]
@@ -109,23 +136,31 @@ class _Builder:
     def __init__(self, pack, number_of):
         self.pack, self.number_of = pack, number_of
         self.layouts, self.parts, self.texts, self.text_at = [], [], bytearray(), {}
+        self.place_of, self.pointers = {}, []  # where things are, and the fields that still have to point at one
 
     def block(self, type_index, values):
-        self.add([(type_index, OBJECTS)], [values])
+        self.add(type_index, OBJECTS, [values])
+        while self.pointers:  # after all lists, because what a field points at can be in one
+            layout, at, expected, value = self.pointers.pop(0)
+            if id(value) not in self.place_of:
+                self.add(self.type_of(value, expected), OBJECTS, [value])
+            number, element = self.place_of[id(value)]
+            struct.pack_into("<HH", self.parts[layout], at, number, element)
         objects = bytearray()
         for part in self.parts:
             objects += b"\0" * (-len(objects) % 4) + part
         texts = bytes(self.texts) + b"\0" * (-len(self.texts) % 4)
         return flask_pack.Block(self.layouts, objects, flask_pack.scramble(texts) if self.pack.version == 2 else texts)
 
-    def add(self, what, items):
-        """A layout with these items; what they point at comes behind it. Returns its number."""
-        (type_index, kind), = what
+    def add(self, type_index, kind, items):
+        """A layout with these items. Returns its number."""
         number, size = len(self.layouts), self.pack.types[type_index].size if kind == OBJECTS else 4
         self.layouts.append((type_index, len(items), kind))
         self.parts.append(bytearray(size * len(items)))
         for i, item in enumerate(items):
             if kind == OBJECTS and self.pack.types[type_index].kind == STRUCT:
+                if self.place_of.setdefault(id(item), (number, i)) != (number, i):
+                    raise ValueError(f"a {self.pack.types[type_index].name} is in two places")
                 self.object(number, type_index, i * size, item)
             else:
                 self.value(number, {OBJECTS: self.pack.types[type_index].kind, POINTERS: POINTER, RECORDS: RECORD}[kind],
@@ -142,7 +177,7 @@ class _Builder:
             if f.is_array:
                 items = values[f.name]
                 kind = {RECORD: RECORDS, POINTER: POINTERS}.get(f.kind, OBJECTS)
-                place = (self.add([(f.type, kind)], items), 0, len(items)) if items else NO_LIST
+                place = (self.add(f.type, kind, items), 0, len(items)) if items else NO_LIST
                 struct.pack_into("<HHI", self.parts[layout], at + f.offset, *place)
             else:
                 self.value(layout, f.kind, f.type, at + f.offset, values[f.name])
@@ -167,7 +202,9 @@ class _Builder:
         elif kind == RECORD:
             raw = NOTHING if value is None else self.number_of(number_in(value), type_index)
         elif kind == POINTER:
-            raw = NOTHING if value is None else self.add([(self.type_of(value, type_index), OBJECTS)], [value])
+            raw = NOTHING
+            if value is not None:
+                self.pointers.append((layout, at, type_index, value))
         elif described.primitive == TEXT:
             if value not in self.text_at:
                 self.text_at[value] = len(self.texts)

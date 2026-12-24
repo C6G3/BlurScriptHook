@@ -208,14 +208,15 @@ def build_car(given):
         graphs = {game.values(graph)["filename"].lower(): graph for _, graph in game.named(SOUND_GRAPH)}
         for ai, users in (("", ("vehicleAudioEntity",)),
                           ("_AI", ("aiVehicleAudioEntity", "aiVehicleAudioEntity_PS3", "aiBossBattleVehicleAudioEntity_PS3"))):
-            wiring = json.dumps(game.values(game.pick(SOUND_WIRING, sound["like"] + ai)))
+            wiring, own_graphs = game.values(game.pick(SOUND_WIRING, sound["like"] + ai)), {}
             for layer in make_sound.LAYERS:
                 if f"audio/dat/{key}_{layer}{ai}.dat".lower() not in files:
                     continue
                 graph = number_for(f"{layer} sound{ai}")
                 sounds[graph] = (SOUND_GRAPH, {"filename": f"{key}_{layer}{ai}.dat"})
-                wiring = wiring.replace(flask_values.reference(graphs[f"{sound['like']}_{layer}{ai}.dat".lower()]), flask_values.reference(graph))
-            wirings[number_for(f"sound wiring{ai}")] = (SOUND_WIRING, json.loads(wiring) | {"name": key + ai})
+                own_graphs[graphs[f"{sound['like']}_{layer}{ai}.dat".lower()]] = graph
+            flask_values.replace_references(wiring, own_graphs)
+            wirings[number_for(f"sound wiring{ai}")] = (SOUND_WIRING, wiring | {"name": key + ai})
             sounds[number_for(f"sound{ai}")] = (SOUND, {"EntityDef": flask_values.reference(list(wirings)[-1])})
             car |= dict.fromkeys(users, flask_values.reference(list(sounds)[-1]))
 
