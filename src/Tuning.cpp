@@ -152,6 +152,7 @@ const std::vector<TuningVariable*>& Tuning::all()
     bool& listChanged = *reinterpret_cast<bool*>(blur::address::kTuningListChanged);
     if (variables_.empty() || listChanged) {
         listChanged = false;
+        ++revision_;
         variables_.clear();
         for (TuningVariable* v = blur::firstTuningVariable(); v != nullptr; v = blur::nextTuningVariable(v))
             variables_.push_back(v);

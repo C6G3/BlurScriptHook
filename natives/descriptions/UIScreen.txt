@@ -1,0 +1,26 @@
+[UIScreen] The screens of the menus: opening and closing them, message windows, and messages from screen to screen. | Jumping to any menu, and finding out where the player is.
+
+AddMessage | Sends a message to all open screens and to the game: a value of UIEnums.Message, UIEnums.GameMessage or another message group, with up to four numbers. It arrives with the next frame. | Doing from a script what a button or an event would do.
+AddMessageNow | The same as UIScreen.AddMessage, but the message arrives at once. | When the next line of your script needs the result.
+AddPopup | Opens a message window from its script file. Hand it true as the second value to replace one that is open. | The game's helper SetupCustomPopup does this for you.
+AddXtRecord | Loads a screen file, so that its elements can be copied with UIButtons.CloneXtGadgetByName. | Using the game's frames and buttons on a screen of your own.
+BlockInputToContext | Stops (true) or allows (false) the keys for a layer of screens. The second value is the layer, one of UIEnums.Context. | Holding a menu while something else is going on.
+CancelPopup | Closes the message window. With a file name another screen opens afterwards. | Closing a waiting message once the work is done.
+Context | Returns the layer of screens your script is running in, or changes it when you hand it one of UIEnums.Context. | Creating elements in the right layer. Put the old one back afterwards.
+EnableControllerInput | Whether controllers and keys work the menus at all. | Short scenes in which nobody should press anything.
+EndScreen | Closes the current screen with its closing animation. | A "back" button for a screen of your own.
+ExitScreen | Closes the current screen at once, without its closing animation. | When a screen has to go immediately.
+GetCurrentScreen | Returns the script file of the screen that is open. | Running your code only in the garage, in a race and so on.
+GetScreenActive | Whether the screen of a layer is fully open: neither opening nor closing. | Waiting before you change something on it.
+GetScreenTimers | Returns how many seconds the current screen takes to open and to close. | Putting the values back after you have changed them.
+IsContextActive | Whether a layer of screens (one of UIEnums.Context) has something open. | Not opening your screen on top of another one.
+IsPopupActive | Whether a message window is open. | Ignoring hotkeys while the player has to answer something.
+Resume | Lets a layer of screens go on after UIScreen.Suspend. | Coming back from a screen on top.
+SetEndFunction | Gives the name of the Lua function that is called when the current screen closes. | The game's own screens never use it; they have a function called End.
+SetInitFunction | Gives the name of the Lua function that is called when the current screen opens. | The game's own screens never use it; they have a function called Init.
+SetInitialScreen | Chooses the screen the game starts with. It counts only while the game starts. | Going straight to the menu.
+SetNextScreen | Opens another menu screen, given by its script file, for example "Ingame\\PhotoMode.lua". The second value is the layer, one of UIEnums.Context. | Jumping to any screen with a key.
+SetPopupTimers | Sets how many seconds a message window takes to open and to close. | Faster messages.
+SetScreenTimers | Sets how many seconds the current screen takes to open and to close. | Faster menus: 0, 0 switches at once.
+SpawnFriendScreen | Opens the friends list. | Needs the online servers; the official ones are gone.
+Suspend | Holds a layer of screens without closing it. | Putting something on top for a while.

@@ -20,10 +20,12 @@
 #include <cstdlib>
 #include <cstring>
 #include <exception>
+#include <filesystem>
 #include <format>
 #include <fstream>
 #include <iterator>
 #include <memory>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -272,6 +274,43 @@ void expect(FakeGame& game, const std::string& text, const std::string& part)
     check(answer.find(part) != std::string::npos, std::format("{:<58} -> {}", text, part.substr(0, part.find('\n'))), answer);
 }
 
+/// The recipes and examples of the reference (natives/recipes.lua, natives/script_helpers.lua): each one runs as a script
+/// of its own, in an imitation of a race, and the keys are pressed that they use.
+void tryExamples(FakeGame& game, const std::string& file)
+{
+    const std::filesystem::path script = "scripts/BlurScriptHook/example.lua";
+    std::string name, code;
+    const auto tryIt = [&] {
+        if (name.empty())
+            return;
+        std::ofstream(script, std::ios::binary) << code;
+        command(game, "reload");
+        for (const int key : {VK_F5, VK_F6, VK_PRIOR, VK_NEXT, VK_HOME, VK_DOWN, VK_UP, VK_RETURN, VK_F6})
+            game.press(key);
+        const std::string scripts = command(game, "scripts");
+        const std::size_t begin = scripts.find("  example.lua");
+        const std::string result = begin == std::string::npos ? scripts : scripts.substr(begin, scripts.find('\n', begin) - begin);
+        // The makers' commands look at the cars, and there are none here.
+        check(result.ends_with(" ok") || result.find("It probably needs a running race") != std::string::npos, name, result);
+        command(game, "reset");
+    };
+    std::istringstream lines(contentOf(file));
+    for (std::string line; std::getline(lines, line);) {
+        if (line.starts_with("--- ")) {
+            tryIt();
+            name = line.substr(4);
+            code.clear();
+        } else if (!line.starts_with("--@ ")) {
+            code += line + "\n";
+        }
+    }
+    tryIt();
+    check(!name.empty(), "all of " + file);
+    std::filesystem::remove(script);
+    std::filesystem::remove("scripts/BlurScriptHook/tuning.ini"); // one of them saves
+    command(game, "reload");
+}
+
 // A keyboard object as the game has it, with a DirectInput device on which W is held down.
 bool s_arrowHeld = false; // and the arrow up as well
 struct HeldKeyboard {
@@ -350,9 +389,13 @@ void run(const std::string& pictures, void* ui)
     std::puts("\nCommands");
     expect(game, "help", "natives [words]");
     expect(game, "help Amax.SpectateVehicle", "Only works while a race is running");
-    expect(game, "help Amax.LoadCar", "Amax.LoadCar(amax_id, [bool])");
+    expect(game, "help Amax.LoadCar", "Amax.LoadCar(amax_id, [bool], [boolean]");
+    expect(game, "help Amax.RepairVehicle", "Use: ");
     expect(game, "natives repair", "Amax.RepairVehicle");
+    expect(game, "natives rev counter", "0 natives with \"rev counter\", and ");
     expect(game, "find vehicle.gravity", "Vehicle.Gravity = -9.8");
+    expect(game, "find drifting", "Vehicle.TransverseGripScale = -1");
+    expect(game, "help Vehicle.Gravity", "How hard cars are pulled down");
     expect(game, "enums ScoringType", "Shunt = 1");
 
     std::puts("\nTuning variables");
@@ -435,6 +478,15 @@ void run(const std::string& pictures, void* ui)
     check(keysPressed() == 2, "and to the game again after closing it");
     s_arrowHeld = false;
     expect(game, "reset", "2 reset");
+
+    std::puts("\nThe recipes and examples of the reference");
+    expect(game, "for name, results in pairs({ GetPlayerVehicleIndex = { 0 }, SpectateVehicle = {}, StartPhotoCam = {}, EndPhotoCam = {}, "
+                 "GetLevelData = { { Laps = 3 } } }) do rawset(Amax, name, function() return unpack(results) end) end "
+                 "rawset(UISystem, 'PlaySound', function() end) rawset(UIScreen, 'GetCurrentScreen', function() return 'Ingame/Hud.lua' end)", "");
+    expect(game, "game.UIEnums.SoundEffect = { RankUp = 1 }", ""); // comes from the game's files, which are not loaded here
+    for (const std::string file : {"examples/recipes.lua", "examples/script_helpers.lua"})
+        tryExamples(game, file);
+    expect(game, "rawset(UIScreen, 'GetCurrentScreen', nil) rawset(UISystem, 'PlaySound', nil)", "");
 
     std::puts("\nGame speed and cameras");
     static char gameObject[0xD00] = {};

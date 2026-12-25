@@ -1,0 +1,20 @@
+[GameData] The lists of the game: cars, makers, events, tracks, cities, drivers and power-ups with their names, pictures and values. | Turning an id into a name, a picture or numbers for a menu of your own.
+
+GetCharacters | Returns all drivers of the career, each with name, id and tag. | Finding the id of a boss or an opponent.
+GetCities | Returns all cities, each with id, name, icon and debug_tag. True as the value includes those that are normally hidden. | The first list of a race menu of your own.
+GetCityData | Returns one city by its id. | Showing the name of a city whose id you know.
+GetEvent | Returns one event by its id with city, route, laps, kind of race and pictures. | Showing details of a race.
+GetEvents | Returns all events of the game, each with event_tag, event_id and event_name. | Looking up the id of any race, even those no menu shows.
+GetManufacturers | Returns all car makers, each with name and id. | The first list of a car menu of your own.
+GetPerks | Returns the power-ups of the game, each with name and id. | A list to choose from in a menu of your own. Perks.Gift.Any.Type and its commands give one to a car.
+GetRaceModes | Returns the kinds of races the game knows, each with name and id. | Telling the kinds of races apart by name.
+GetRouteData | Returns one track by its id. | Showing the name of a track whose id you know.
+GetRoutes | Returns the tracks of a city: name, id, route_number and debug_tag. Hand it the city's id from GameData.GetCities. | The second list of a race menu.
+GetShopItems | Returns a table with the fans of the career profile; the rest of the shop was never finished. | Of little use today.
+GetSplitScreenEvents | Returns the races made for split screen with everything one may change about them. | A split-screen menu of your own.
+GetVehicle | Returns one car by its id with name, maker, class, values and pictures. Without a value it returns all cars, with the id as key. | Showing the name or class of any car, and listing all cars at once.
+GetVehicles | Returns the cars of a maker, or all cars without a value: name, id and icon_name. | The second list of a car menu, or finding the id to give to a race.
+GetWinConditions | Returns the ways a race can be won, each with name and id. | Setting up a race of your own.
+HasVehicleGotStyle | Whether a car exists in a version: the car's name number and the number of the version (0 or 1). | The makers' car menu greys out versions with it.
+POBCheckForUpcomingAchievements | Whether an achievement or sticker is more than three quarters done. | Deciding whether there is something to announce.
+POBGetUpcomingAchievements | Returns the achievements and stickers that are more than three quarters done, with progress and goal. | A "nearly there" message.

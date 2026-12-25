@@ -27,6 +27,9 @@ public:
     /// All variables, sorted by name.
     const std::vector<blur::TuningVariable*>& all();
 
+    /// Another number whenever the game has created or destroyed variables.
+    int revision() { return all(), revision_; }
+
     /// Upper and lower case are the same. Null when there is none.
     blur::TuningVariable* find(std::string_view name);
 
@@ -58,6 +61,7 @@ private:
     void write(blur::TuningVariable& variable, const TuningValue& value);
 
     std::vector<blur::TuningVariable*> variables_;
+    int revision_ = 0;
     std::map<const blur::TuningVariable*, TuningValue> before_;
 };
 

@@ -1,0 +1,48 @@
+[Profile] The players at this PC: who is signed in with which controller, loading and saving, friends. | Finding the main player's controller. The rest is for the game's own start-up and friends screens.
+
+AcceptFriendRequest | Says yes to a friend request. Hand it the number from UIButtons.GetFriendIndex. | Needs the online servers; the official ones are gone.
+ActOnProfileChanges | Whether the game reacts when a player signs in or out. Without a value it tells you, with true or false it changes it. | The loading screens switch it off so that nothing disturbs them.
+AddFriend | Sends a friend request to the name that was typed on the game's keyboard. | Needs the online servers; the official ones are gone.
+AllowAllPadInput | Whether every controller may steer the menus (true) or only the main one (false). | Split screen, where a second player has to press a button first.
+AllowProfileChanges | Left empty in the PC version. | Nothing happens when you call it.
+CancelFriendRequest | Takes back a friend request you have sent. | Needs the online servers; the official ones are gone.
+ClearProfile | Empties the player of a controller in memory (from 0). It does not touch the save on the disk. | Removing a split-screen guest.
+ClearRemotePictureByRef | Forgets the picture of another player that was kept under this number. | Tidying up after a list of friends.
+CloseFriends | Closes the friends list. | When another screen has to take over.
+ContinueAsyncDelete | Goes on with deleting a save. Returns whether it is done and a number for the result. | Ask it every frame after Profile.StartAsyncDelete.
+ContinueAsyncLoad | Goes on with loading a save. Returns whether it is done and a number for the result. | Ask it every frame after Profile.StartAsyncLoad.
+ContinueAsyncSave | Goes on with saving. Returns whether it is done and a number for the result. | Ask it every frame after Profile.StartAsyncSave.
+DeclineFriendRequest | Says no to a friend request. | Needs the online servers; the official ones are gone.
+Flush | Forgets all players who are signed in, as at the start of the game. | The start screen calls it. Do not use it while a career is loaded.
+FlushRemotePictures | Forgets the pictures of all other players. | Freeing memory when you leave multiplayer.
+ForceProfileUpdate | Makes the game look again at who is signed in. | The loading screens call it when they are finished.
+FriendsListBusy | Whether the friends list is working on something. | Not sending a second request too early.
+GetCurrentSaveSize | Returns the size of the save in bytes. | Checking that a save fits.
+GetEnumerationCount | Returns how many saves were found. | The screen in which a save is chosen.
+GetPrimaryPad | Returns the number of the main player's controller (from 0), or -1 when nobody has started yet. | Many functions want this number as their first value.
+GetPrimaryProfilePicture | Left empty in the PC version. | Nothing happens when you call it.
+GetRemoteGamerPictureMap | Returns which stored picture belongs to which player. | Showing pictures in a player list.
+GuideActive | Whether a window of the system lies over the game. | Holding the game while the player is busy elsewhere.
+IsFriendsDisplayed | Whether the friends list is open. | Keeping your own screens out of its way.
+IsFriendsEnabled | Whether the friends list may be opened. | Showing the hint for its key.
+IsValidEnumerationFileType | Whether a save that was found belongs to this game. Saves are counted from 1. | The screen in which a save is chosen.
+JoinSessionInProgress | Joins the game a friend is in. | Needs the online servers; the official ones are gone.
+LockToPad | Left empty in the PC version. | Nothing happens when you call it.
+PadProfileActive | Whether the controller (from 0) has a player. | Seeing how many split-screen players there are.
+PadProfileBlagged | Whether the player of a controller is a guest without a save of their own. | Split screen.
+PadProfileOffline | Whether the player of a controller is signed in without the online service. | Choosing texts for menus.
+PadProfileOnline | Whether the player of a controller is signed in to the online service. | Hiding online items when they would not work.
+PadProfileSignedIn | Whether the player of a controller is signed in at all, online or not. | Split screen.
+ReadPadProfile | Reads name and settings of a controller's player again. | The game calls it after the connection has changed.
+RemoveFriend | Removes a friend from the list. | Needs the online servers; the official ones are gone.
+SendGameInvite | Invites a friend to your game. | Needs the online servers; the official ones are gone.
+SetDefaultUserName | Takes the name of the Windows user as the player's name, without characters the game cannot show. | The game does it when the online connection is closed.
+SetFriendsActive | Allows (true) or forbids (false) opening the friends list. | Keeping it closed while a screen of your own is open.
+SetGameInviteMode | Left empty in the PC version. | Nothing happens when you call it.
+SetPrimaryPad | Makes this controller (from 0) the main one; -1 means nobody. | Split screen, or giving the game to another controller.
+Setup | Prepares the player of a controller, and makes them the main player when there is none yet. | The screens that load a save call it.
+ShowStates | Always false in the PC version. | It was a test switch.
+StartAsyncDelete | Starts to delete the save of a controller's player. Returns whether it could start. | It deletes your save. Leave it alone unless you want exactly that.
+StartAsyncLoad | Starts to load the save of a controller's player. Returns whether it could start. | Then ask Profile.ContinueAsyncLoad every frame.
+StartAsyncSave | Starts to save. Returns whether it could start. | Saving from a script, after you have changed something on purpose. Then ask Profile.ContinueAsyncSave.
+StoreDeviceId | Left empty in the PC version. | Nothing happens when you call it.

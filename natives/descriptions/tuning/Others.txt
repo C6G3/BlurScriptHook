@@ -1,0 +1,249 @@
+[Animation] How figures move.
+[GameMode] The rules of the game modes.
+[Gamesys] The track and the files that belong to it.
+[graphics] The programs of the graphics card.
+[Kanzen] The normal camera of a race, under the name its makers gave it. | A wider or calmer view while driving.
+[Network] The network game.
+[Playstation3] A leftover of the PlayStation version.
+[Render] Fog, the haze in the distance and the sea. | Another mood on a track.
+[SharedActors] Things beside the road that many tracks share.
+[Ui] The moving lights of the loading screens.
+[Util] How the game finds and reads its files.
+
+[Animation.WalkController] Figures that walk.
+EnableFootstepPrediction | true: a figure plans where to put its feet.
+EnableHipLowering | true: a figure goes down a little on uneven ground.
+GroundHeightSmoothing | How softly it follows the ground.
+HipHeightSmoothing | How softly its hips follow.
+StepThreshold | How high a step it can take, in metres.
+
+[ContentServer] The photo and file server. The shipped game does not use these values.
+AreScoreboardsConnected | Was meant to act as if this server were connected.
+InjectError | Was meant to act as if an error had come back.
+InjectErrorEnum | Was meant to act as if an error had come back.
+IsContentServerConnected | Was meant to act as if this server were connected.
+IsFacebookConnected | Was meant to act as if this server were connected.
+IsTwitterConnected | Was meant to act as if this server were connected.
+IsVotingServerConnected | Was meant to act as if this server were connected.
+OverideConnections | Was meant to make these values count.
+
+[Debug] A switch for the menus.
+ShowDevCities | true: the lists of the game also show the makers' test cities.
+
+[DialogueManager] The voices of the career.
+DisableDialogue | true: nobody speaks.
+EnableTimeout | true: a line that waits too long is dropped.
+FinishTimeout_NonPersist | Seconds after which a line counts as finished.
+OvertakeDistance | How near another car must be (metres) for a remark about overtaking.
+PlayAll | Was meant to play all lines.
+
+[DLC] Official add-ons.
+LicenseAllDLC | true: the game treats every add-on it finds as bought.
+NumItemsToEnumerate | Was meant to be how many add-ons are looked for at once.
+
+[DynamicObjects] Things beside the road that move or break.
+ChangeEffectsOnTheFly | true: takes over changed effects while the game runs.
+DisableDynamicCameraFOVMatching | true: effects do not adapt to the width of the view.
+DisplayModelUsage | Was meant to show which models are used.
+EnablePhysics | false: things beside the road stand like walls.
+KillDot | Was meant to say when a fallen thing disappears.
+KillHeight | Was meant to say when a fallen thing disappears.
+
+[DynamicObjects.Objects] Things beside the road.
+Render | true: shows details about them.
+
+[Facebook] Tests of the Facebook connection. The shipped game does not use them.
+InjectError | Was meant to act as if an error had come back.
+InjectErrorEnum | Was meant to act as if an error had come back.
+
+[GameMode.SplitScreen] Split screen.
+ForceShieldsTiedToPickups | true: a car has a Shield as long as it holds a power-up.
+
+[Kanzen.Camera.HollywoodVehicleCamera] The normal camera of a race. | A calmer or wilder view.
+UseEffects | false: no zooming and tilting at speed.
+UseMultiplayerCamera | true: uses the camera of multiplayer, which shows more.
+
+[Kanzen.Camera.HollywoodVehicleCamera.DollyZoom] The zoom when you speed up.
+CorrectionFactor | How far the camera moves to keep the car the same size.
+
+[Kanzen.Camera.HollywoodVehicleCamera.FovScale] The view that gets wider with speed.
+MaxFovScake | How much wider it can get; 0.3 is 30 per cent.
+Scale | How quickly it gets wider. | 0 for a view that never changes.
+
+[Kanzen.Camera.HollywoodVehicleCamera.LookSide] Looking sideways into corners.
+Override | true: OverrideValue counts.
+OverrideValue | How far it looks to the side.
+
+[Kanzen.Camera.HollywoodVehicleCamera.TransX] The car's place from left to right.
+Override | true: OverrideValue counts.
+OverrideValue | How far to the side the camera is.
+
+[Kanzen.Camera.HollywoodVehicleCamera.ViewDir] Where the camera looks.
+Override | From 0 (along the car) to 1 (where the car is going); below 0 the game chooses.
+
+[Mouse] A value the shipped game does not use.
+Sensitivity | Was meant to be how quickly the mouse moves.
+
+[Network.Race.Matchmaking] A switch the shipped game does not use.
+ReturnSessionsInRace | Was meant to find races that have started already.
+
+[Perf] The effects of broken things.
+PhysicalObjectParticleQuality | How many bits fly around, from 0 to 1.
+
+[PerfStats] Numbers about speed on the screen.
+BackingAlpha | Was meant to be how solid the texts and their background are.
+Enable | true: shows the numbers.
+FontAlpha | Was meant to be how solid the texts and their background are.
+
+[PerfStats.Objects] A list of things in memory. The shipped game does not use these values.
+AllowableGrowth | Was meant to be how much more there may be before it warns.
+DisplayDebug | Was meant to show the list.
+FontXPos | Was meant to be its place and size.
+FontYPos | Was meant to be its place and size.
+sFontSize | Was meant to be its place and size.
+
+[PerfStats.Streamer] A list of what is being loaded. The shipped game does not use these values.
+DisplayDebug | Was meant to show the list.
+FontSize | Was meant to be its place and size.
+FontXPos | Was meant to be its place and size.
+FontYPos | Was meant to be its place and size.
+
+[Physics] Broken things of the track.
+MaxPhysicsBodyEventsToProcess | How many hits of one thing count in one picture.
+
+[PhysicsHax] Repairs for the physics.
+ObjectToObjectMassScale | Was meant to change the weight of things against each other.
+StaticActiveHackScale | How hard standing things push back.
+
+[Playstation3.AudioBatchAdd] Sound, in the way it was made for the PlayStation 3.
+Enable | true: sounds are handed over in groups.
+
+[RaceBook] The race book of the career.
+GivePlayerOneMillionDollars | true: a joke of the makers: a million fans on the screen of the race book.
+
+[RaceRules] The rules of a race.
+TimerExpiresStartTime | Seconds before the end from which the clock warns you.
+
+[Render.Fog] Fog. | A foggy race: raise GlobalDensity.
+Colour | The colour of the fog.
+GlobalDensity | How thick the fog is.
+HeightFalloff | How quickly it gets thinner with the height.
+
+[Render.Fog.Atmospheric] The haze of the sky in the distance.
+MieCoeff | How strongly dust in the air glows around the sun.
+MieG | How closely this glow lies around the sun.
+RayleighCoeff | How blue the distance looks.
+SunIntensity | How bright the sun lights the haze.
+
+[Render.Fog.Cylinder] The shape of a column of fog.
+Segments | How round it is.
+
+[Render.Fog.Ellipsoid] The shape of a ball of fog.
+Rings | How finely it is divided from top to bottom.
+Segments | How round it is.
+
+[Render.Fog.Volumes] Clouds of fog the camera can enter.
+CameraInsideEpsilon | How near to its border the camera may come before it counts as inside.
+
+[Render.Ocean.FFT] The waves of the sea. | A stormy sea: raise PhillipsA.
+Gravity | How quickly waves run.
+PhillipsA | How high the waves are.
+Seed | A number that gives the waves their pattern.
+Size | How large a piece of the sea is before it repeats, in metres.
+Wind | The wind over the sea (x, y, z).
+
+[Replays] Replays.
+PlayBackRate | How fast a replay runs: 1 is normal, 0.5 is half as fast.
+
+[RLC] The control of a race (race logic core).
+DelayPositioningVehiclesUntilAIDataLoaded | true: cars are put on the grid only when the track is known.
+DisableAllActorStudioActors | true: the things on the track are not created.
+DisableAllVehicles | Was meant to switch all cars off and on.
+EnableAllVehicles | Was meant to switch all cars off and on.
+ResetVehiclesToSpawn | true: puts all cars back on the starting grid once. The value goes back to false by itself. | The same as Amax.RestartCarsToStartPositions.
+Stamp | true: writes down where the cars stand.
+UseDebugHUD | true: shows the makers' own HUD. | Reading values the game never shows.
+
+[RLC.DebugCamera] Choosing cars while the makers' cameras are on.
+DisableVehicle | true: switches the car VehicleToEnable off.
+EnableVehicle | true: switches the car VehicleToEnable on.
+FocusVehicleIndex | The car the camera is about.
+UpdateVehicleCameraFocus | true: moves the camera to the car FocusVehicleIndex.
+VehicleToEnable | The car the two switches are about; -1 for all.
+
+[RLC.DebugCamera.QuickFireMode] Throwing cars at the track.
+DisableAllVehicles | Was meant to switch all cars off and on.
+EnableAllVehicles | Was meant to switch all cars off and on.
+QuickFireCarDropMode | Drops the cars one after the other in front of the camera.
+
+[RLC.DebugLines] A drawing the shipped game does not have.
+ShowPickupPositions | Was meant to show where pick-ups lie.
+
+[RLC.Pickups] Pick-ups on the road.
+OnlyDestroyPickupIfCanHave | true: a pick-up only disappears for cars that have room for it.
+
+[RLC.TrackPosition] A value the shipped game does not use.
+AutoResetHeightAdjustmentHack_NonPersist | Was meant to change the height at which cars are put back.
+
+[RLC.ZZTheBluePillZZ] Switches behind the commands of RLC.
+DisableAllVehicles | true: takes the controls away from all cars once, as Amax.DisableCarControls does. The value goes back to false by itself. | Freezing the race. EnableAllVehicles lets it go on.
+EnableAllVehicles | true: gives the controls back to all cars once. The value goes back to false by itself. | Letting everybody go after Amax.DisableCarControls, for a start of your own.
+QuickFireCarDropModeActive | true: cars are dropped in front of the camera.
+
+[SharedActors.Components.DamageableElementMgr] Things that break into parts.
+DetachImpulseScale | How far the parts fly.
+NoConstraints | true: parts fall off at once instead of hanging.
+PivotDampedGravityRate | How heavily hanging parts swing.
+
+[SinglePlayer] Shortcuts for the career. All of them change your save.
+CompleteAllTiers | Wins all events of the career. This changes your save.
+RankUp | Raises you to the next rank. This changes your save.
+UnlockAllCars | Raises your fans to the highest rank, which unlocks the cars. This changes your save.
+
+[SpecialFXManager] Effects.
+CullCount | How many times more effects may wait than can be shown.
+
+[SplitScreenMode] Split screen.
+ForceSplitScreenMode | true: acts as if two or more players were there.
+PercentageOfCarsToEliminate | Which part of the cars is thrown out in an elimination race, from 0 to 1.
+
+[Test] Leftover switches of tests.
+AllowBoot | false: the game stops while it starts.
+BloomUpdateEnabled | false: the glow of bright things no longer changes.
+CacheLevelDuringRestart | true: the track stays in memory during a restart.
+CacheResourcesDuringRestart | true: what is loaded stays in memory during a restart.
+ShowBootInfo | Was meant to show what happens while the game starts.
+
+[Test.Debug.*] Free places for tests of the makers. The shipped game does not use these values.
+1 | A free value for a test.
+2 | A free value for a test.
+3 | A free value for a test.
+4 | A free value for a test.
+5 | A free value for a test.
+
+[Test.DoNotUse.Dangerous] Switches the shipped game does not use.
+CriticalFileError | Was meant to act as if a file were broken.
+EnableReadErrorDialogs | Was meant to show messages about files that cannot be read.
+
+[Test.Particle] A test the shipped game does not have.
+ParticleEventIndex | Was meant to choose an effect.
+SpawnParticleEventTestActor | Was meant to show this effect.
+
+[Twitter] Tests of the Twitter connection. The shipped game does not use them.
+InjectError | Was meant to act as if an error had come back.
+InjectErrorEnum | Was meant to act as if an error had come back.
+TimeOutOveride | Was meant to change how long the game waits.
+
+[Util.LogicalFs] How the game reads its pak files.
+SpinEnabled | false: the check VerifySpin stops.
+VerifyPaks | Checks once whether all pak files can be read. | Looking for a damaged file.
+VerifySpin | Checks them again and again.
+
+[Util.LogicalFs.OverlayFs] The order in which files are looked for.
+EnableRamDisk | true: files that are kept in memory come first.
+FileMappingDebug | Was meant to write down where a file was found.
+MasterDiscEmulation | Was meant to act as if the game ran from a disc.
+
+[Util.LogicalFs.PacketZLib] Unpacking the files.
+NumBuffers | How many buffers are used.
+NumTasks | How many pieces are unpacked at the same time.

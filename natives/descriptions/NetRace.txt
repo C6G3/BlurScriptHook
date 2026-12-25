@@ -1,0 +1,80 @@
+[NetRace] The network game behind a multiplayer race, online or on the LAN: searching, hosting, lobby, teams, start and end. | Finding out what a network game is doing.
+
+AreTeamsBalanced | Whether both teams in the lobby have about the same number of players. true when there is no network game. | Asking for a change of teams before a team race starts.
+AreTeamsValid | Whether the teams in the lobby allow a race. true when there is no network game. | Checking a team race before the host starts it.
+CanReturnPlayersToLobby | Whether the host may end the running race and bring everybody back to the lobby. | A "back to lobby" button for the host.
+CanSendGameInvite | Whether an invitation to this game can be sent now. | Hiding an invite button that would not work.
+CanShowWinner | Whether everybody is far enough for the winner screen: false while a player is still in the last phase of the race. | Going to the results at the same moment as all others.
+CanStartCustomRace | Whether the host can start: enough players, everybody ready and with a car. | A start button for a lobby of your own.
+CanStartNextCustomRace | The same check as NetRace.CanStartCustomRace for the next race of a series. | Starting the next race without going back through the menus.
+CanStartResultsCountdown | Whether all players have reached the results, so that the countdown to the next race may begin. | Host tools of your own.
+CanStartResultsWinnner | Whether all players are ready for the winner screen. The name is misspelled in the game (three n). | Host tools of your own.
+CanStartVoting | Whether the vote for the next race can begin: false while players are still on the results screens. | Host tools of your own.
+ChangeLocalPlayerLoadout | Tells the other players which set of mods you use. | Call it after you have changed mods while in a lobby.
+ChangeLocalPlayerState | Tells the other players what you are doing (ready, idle, finished and so on) with a value of UIEnums.Network.PlayerStates. The first value is the controller. | A "ready" button for a lobby of your own.
+ChangeLocalPlayerVehicle | Tells the other players which car you have chosen. The values are the controller and the car's id. | Changing cars in the lobby from a script. Works only for cars that the race allows.
+CheckLanServerNetworkVersion | Compares your game with a race found on the LAN. Returns two numbers, for the program and for the data: 0 fits, 1 the other one is newer, 2 yours is newer, 3 unknown. | Telling a player why a race cannot be joined.
+ContinueCreateOnlineServer | Goes on with creating an online race. Returns whether it is done and whether it worked. | Ask it every frame after NetRace.CreateOnlineServer.
+ContinueOnlineSessionEnumeration | Goes on with the search for online races. Returns whether it is done and how many were found. | Ask it every frame after NetRace.StartOnlineSessionEnumeration.
+CreateLanServer | Opens a race on the LAN with the settings of the table, and returns whether it worked. | Hosting a LAN game with one key.
+CreateOnlineServer | Starts to create an online race. | Needs the online servers; the official ones are gone.
+Delete | Ends the network game and closes the connection. | Leaving a lobby or a race from a script.
+DisconnectIdleLoadingPlayers | Throws out players who hang while the race loads. | The loading screen of the host calls it so that the others need not wait for ever.
+EndPlay | Ends the network race and clears up behind it. Hand it true to go back to the normal kind of play. | The loading screen calls it on the way back to the menus.
+EnoughPlayersFound | Whether the lobby has the number of players the race needs at least. | Showing "waiting for players".
+EnterDisconnecting | Says goodbye to the other players before you leave. | Call it before NetRace.Delete, so that the others see at once that you are gone.
+EnterLobby | Prepares the network game for the lobby. | The lobby screen calls it when it opens.
+EnterRaceLoad | Tells all players that the race is loading now. | Part of starting a race; the game's own screens call it.
+EnterResults | Tells the other players that you are looking at the results. | The winner screen calls it.
+EnterResultsIdle | Tells the other players that you are finished with the results. | The award screen calls it.
+EnterSyncAfterRaceLoad | Tells the other players that your game has loaded the race. | The loading screen calls it; the race starts when all have done so.
+EnumerateLanGames | Starts (true) or stops (false) the search for races on the LAN. | A list of LAN games of your own. Read the number with NetRace.NumLanServersEnumerated.
+FlagInRace | Tells the network game whether a race is running, so that nobody can join in the middle. | The finish screen calls it with false.
+ForceEventTimeout | Ends the running race at once, as if the time was up. For the host. | A "finish the race now" button.
+GetCarClass | Returns the car class of the race in the lobby. | Showing the class icon.
+GetGarageMiniClassFilters | Returns a table with the class the lobby allows, for the small garage. | Showing only cars that are allowed.
+GetLanLobbyList | Returns one entry for each race found on the LAN. The entries are always false; the length of the list is what counts. | Counting LAN games. NetRace.NumLanServersEnumerated does the same.
+GetLobbyState | Returns the state of the lobby as a number, and the seconds left in it. | Showing the countdown of a lobby.
+GetLocalPlayerTeam | Returns the team of the local player as a number. | Choosing team colours.
+GetOnlineLobbyList | Returns true or false for each online race that was found: whether it is running already. | Needs the online servers; the official ones are gone.
+GetSkipNextRaceValues | Returns whether you have voted to skip the next race, how many have done so, and how many may vote. | Showing "2 of 6 want to skip".
+HasRaceFinished | Whether nobody in the network game is still racing. | Knowing when the lobby is open again.
+HasVotingStarted | Whether the vote for the next race has begun. | Opening a voting screen of your own.
+IsEnumeratedOnlineSessionInRace | Whether an online race that was found is running already. Races are counted from 0. | Needs the online servers; the official ones are gone.
+IsEnumeratingLanGames | Whether the search for LAN races is running. | Showing a "searching" sign.
+IsFirstRace | Whether the lobby has not had a race yet. | Greeting players only once.
+IsHost | Whether the local player is the host of the network game. | Letting only the host change settings.
+IsOnlineMode | Whether the network game runs over the online service (true) or on the LAN (false). | Showing the right texts.
+IsPlayerInactive | Whether the game thinks the player has stopped playing. | Warning the player before they are thrown out of the race.
+IsPlayerMigrating | Whether the players are just being moved over to a new host. | Waiting before you change anything in the lobby.
+IsPrivateGame | Whether the race is open only to invited players. | Showing a lock.
+IsRunning | Whether a network game exists at all. | The first check in any script for multiplayer.
+IsSessionMigrating | Whether the network game itself is just changing to a new host. | Waiting before you change anything in the lobby.
+IsStartRaceDataValid | Whether the host's data for the start of the race has arrived. | Loading the race only when everything is known.
+IsTeamGame | Whether the race is run in teams. | Showing team colours only when they are needed.
+JoinLanServer | Joins a race on the LAN by its number in the list (from 0). Returns whether it could be started, and two values about what went wrong. | Joining the first LAN game with one key. Then ask NetRace.MonitorJoinLanServer.
+JoinOnlineServer | Joins an online race by its number in the list (from 0). | Needs the online servers; the official ones are gone.
+LaunchCustomRace | Starts the race for everybody in the lobby. For the host. | A start button of your own. Check NetRace.CanStartCustomRace first.
+LocalPlayerDisconnecting | Whether the local player is just leaving. | Not opening screens that would close again at once.
+MaxPlayerCount | Returns how many players the race can have at most. | Showing "5 of 20 players".
+MaxPlayersFound | Whether the lobby is full. | Starting at once when nobody else can join.
+MonitorJoinLanServer | Goes on with joining a LAN race. Returns whether it is still busy and a number for the result. | Ask it every frame after NetRace.JoinLanServer.
+MonitorJoinOnlineServer | Goes on with joining an online race. Returns whether it is still busy and a number for the result. | Needs the online servers; the official ones are gone.
+NumLanServersEnumerated | Returns how many races were found on the LAN. | Showing that friends are waiting, without opening the LAN menu.
+NumOnlineSessionsEnumerated | Returns how many online races were found. | Needs the online servers; the official ones are gone.
+OnlineJoinFailedNameAvailable | Whether the game knows the name of the player because of whom joining failed. | The game's error message asks it.
+RaceInProgress | Whether a race of this network game is running. | Showing "wait for the race to end" to someone who has just joined.
+RaceStartSynchronised | Whether all players have loaded, so that the race can start. true outside a network game. | The loading screen waits for it.
+ReceivedVotingResults | Whether the host has sent the result of the vote. | Showing the winner of the vote.
+ResetLobbyState | Puts the lobby back to its first state. | Repairing a lobby after the race has been called off.
+SendBeginVoteMessage | Tells all players that the vote for the next race begins. For the host. | Host tools of your own.
+SendLobbyState | Sends the state and the clock of the lobby to all players. For the host. | The lobby screen keeps everybody's countdown alike with it.
+SendNewRaceSettings | Sends the custom race settings to all players. For the host. | Call it after you have changed settings while others are in the lobby.
+SendVoteResults | Counts the votes and sends the result to all players. For the host. | Host tools of your own.
+SetOnlineSessionEnumerationParameters | Says what kind of online race to look for, as a table. | Needs the online servers; the official ones are gone.
+SetRaceParameters | Sets the kind of race the network game is about, from a table. | The playlist screen calls it before it looks for or creates a race.
+StartOnlineSessionEnumeration | Starts the search for online races. | Needs the online servers; the official ones are gone.
+StartPlay | Starts the race after loading. | The loading screen calls it once all players are ready.
+UnrecoverableError | Whether the network game has broken down. | Going back to the menu with a message.
+VoteOnNextRace | Votes for one of the two races that are offered: 0 or 1. | Voting with a key.
+VoteToSkipNextRace | Votes for leaving out the next race. | The PC menus never offer it; try it with a key of your own.

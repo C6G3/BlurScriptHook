@@ -12,7 +12,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -31,7 +30,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -65,7 +63,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -97,7 +94,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -122,7 +118,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -144,7 +139,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -161,7 +155,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -183,7 +176,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -210,7 +202,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -232,7 +223,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -256,7 +246,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -281,7 +270,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -301,7 +289,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -323,7 +310,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -343,7 +329,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -371,7 +356,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -397,7 +381,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -414,7 +397,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -440,7 +422,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -462,7 +443,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -488,7 +468,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "true when the camera may follow that car.",
   "tags": [],
   "examples": [
    {
@@ -510,7 +489,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -532,7 +510,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -556,7 +533,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -583,7 +559,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -601,7 +576,7 @@
  {
   "library": "Amax",
   "name": "ChangeChildrenPanel",
-  "arguments": "id",
+  "arguments": "id, number",
   "from_game": true,
   "types": {
    "1": [
@@ -614,7 +589,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -628,7 +602,7 @@
  {
   "library": "Amax",
   "name": "ChangeColour",
-  "arguments": "id",
+  "arguments": "id, [string], [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -644,7 +618,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -663,7 +636,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -694,7 +666,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -722,7 +693,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -765,12 +735,9 @@
     "number"
    ]
   },
-  "returns": [
-   "value"
-  ],
+  "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -796,7 +763,7 @@
  {
   "library": "Amax",
   "name": "ChangeUiSplineCamera",
-  "arguments": "number, number, [number], [string], [number], [string], [number]",
+  "arguments": "number, number, [number], [string], [number], [string], [number], [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -827,7 +794,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -861,7 +827,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -883,7 +848,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -905,7 +869,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -927,7 +890,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -949,7 +911,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -971,7 +932,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -993,7 +953,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1022,7 +981,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1054,7 +1012,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "console"
@@ -1077,7 +1034,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1101,7 +1057,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1127,7 +1082,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1147,7 +1101,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1177,7 +1130,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1216,7 +1168,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1231,7 +1182,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -1249,7 +1199,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1271,7 +1220,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1294,7 +1242,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1313,7 +1260,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1328,7 +1274,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1348,7 +1293,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1368,7 +1312,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1388,7 +1331,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Takes the controls away from the cars, as before a start.",
   "tags": [
    "race"
   ],
@@ -1412,7 +1354,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1439,7 +1380,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1463,7 +1403,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1484,7 +1423,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1505,7 +1443,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "true hands car 0 to the computer driver. false does nothing, so there is no way back except a restart.",
   "tags": [],
   "examples": [
    {
@@ -1525,7 +1462,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Leaves the photo mode camera.",
   "tags": [
    "tried"
   ],
@@ -1547,7 +1483,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1567,7 +1502,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1586,7 +1520,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Ends the wrecked view and its camera effect.",
   "tags": [],
   "examples": [
    {
@@ -1606,7 +1539,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1621,7 +1553,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1647,7 +1578,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1675,7 +1605,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1695,7 +1624,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1717,7 +1645,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1741,7 +1668,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1760,7 +1686,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1784,7 +1709,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1808,7 +1732,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1830,7 +1753,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1852,7 +1774,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1874,7 +1795,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Fades the sounds of the race out.",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1889,7 +1809,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Fades the sounds of the race in again.",
   "tags": [],
   "examples": [
    {
@@ -1909,7 +1828,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -1933,7 +1851,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1950,7 +1867,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -1962,12 +1878,9 @@
   "arguments": "",
   "from_game": false,
   "types": {},
-  "returns": [
-   "value"
-  ],
+  "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -1987,7 +1900,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2002,7 +1914,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2021,7 +1932,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2041,7 +1951,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -2063,7 +1972,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -2085,7 +1993,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -2111,7 +2018,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -2133,7 +2039,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -2150,7 +2055,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -2178,7 +2082,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2210,7 +2113,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2236,7 +2138,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2267,7 +2168,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2289,7 +2189,7 @@
  {
   "library": "Amax",
   "name": "GetAnimatedCameraParams",
-  "arguments": "number",
+  "arguments": "number, [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -2302,9 +2202,20 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "time",
+   "t0px",
+   "t0py",
+   "t1px",
+   "t1py",
+   "px",
+   "py",
+   "sx",
+   "sy",
+   "anim",
+   "forwards"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2348,7 +2259,6 @@
    "type"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2374,7 +2284,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2395,7 +2304,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2429,7 +2337,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2450,7 +2357,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2476,7 +2382,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "The running combo timer of a local player; 0 when there is none.",
   "tags": [],
   "examples": [
    {
@@ -2496,9 +2401,20 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "name",
+   "ButtonsA",
+   "ButtonsB",
+   "ButtonsX",
+   "ButtonsY",
+   "ButtonsLT",
+   "ButtonsRT",
+   "ButtonsLB",
+   "ButtonsRB",
+   "ButtonsLThumb",
+   "ButtonsRThumb"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2520,7 +2436,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2537,7 +2452,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2555,16 +2469,15 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value",
-   "value",
-   "value",
-   "value",
-   "value",
-   "value"
+   "number",
+   "number",
+   "number",
+   "number",
+   "number",
+   "number"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2589,7 +2502,6 @@
    "name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2611,7 +2523,6 @@
    "route_name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2637,7 +2548,6 @@
    "ShowDamageGraphic"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2659,7 +2569,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "Two true/false values for a local player. Players count from 1.",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2680,7 +2589,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -2699,7 +2607,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -2727,7 +2634,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2748,7 +2654,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -2776,7 +2681,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "tried"
   ],
@@ -2800,13 +2704,12 @@
    ]
   },
   "returns": [
-   "value",
-   "value",
-   "value"
+   "string",
+   "boolean",
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2838,7 +2741,6 @@
    "current_override_loc_id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2859,7 +2761,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -2885,7 +2786,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -2920,7 +2820,6 @@
    "Handicap"
   ],
   "table_arguments": [],
-  "note": "The settings of the current race: route, race mode, number of cars, laps...",
   "tags": [
    "tried"
   ],
@@ -2948,7 +2847,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2970,7 +2868,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -2987,7 +2884,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3009,7 +2905,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3035,7 +2930,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3057,7 +2951,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3079,7 +2972,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -3103,7 +2995,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3124,7 +3015,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3146,7 +3036,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "How many cars are in the race. In the menus it is 1, for the car in the background.",
   "tags": [
    "race",
    "tried"
@@ -3171,7 +3060,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3191,9 +3079,29 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "gamma",
+   "difficulty",
+   "auto_pickup",
+   "ctrl_index",
+   "camera_index",
+   "quality",
+   "fx_vol",
+   "music_type",
+   "music_vol",
+   "voice_vol",
+   "menu_vol",
+   "output",
+   "room",
+   "dynamic",
+   "music_mode",
+   "lfe",
+   "speaker_fl",
+   "speaker_fr",
+   "speaker_rr",
+   "speaker_rl"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3219,7 +3127,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3236,7 +3143,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3260,7 +3166,6 @@
    "index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3277,7 +3182,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3298,7 +3202,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "Which car a local player drives. Players count from 0 here: the game's own scripts pass 0.",
   "tags": [
    "tried"
   ],
@@ -3322,7 +3225,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3346,7 +3248,6 @@
    "Name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3373,7 +3274,6 @@
    "ReChallengesComplete"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -3404,7 +3304,6 @@
    "fans"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3416,12 +3315,9 @@
   "arguments": "",
   "from_game": false,
   "types": {},
-  "returns": [
-   "value"
-  ],
+  "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -3440,12 +3336,9 @@
   "arguments": "",
   "from_game": false,
   "types": {},
-  "returns": [
-   "value"
-  ],
+  "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3471,7 +3364,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3497,7 +3389,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "Engine speed of a local player, from 0 to 1. Players count from 1.",
   "tags": [
    "race",
    "tried"
@@ -3522,7 +3413,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3543,7 +3433,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3565,7 +3454,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3599,7 +3487,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "Returns the developer mode, after setting it when you pass true or false.",
   "tags": [],
   "examples": [
    {
@@ -3630,7 +3517,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3661,11 +3547,11 @@
    "team",
    "ai_driver",
    "ai_avatar_id",
+   "mods",
    "type",
    "category"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "tried"
   ],
@@ -3681,7 +3567,7 @@
  {
   "library": "Amax",
   "name": "GetStickerInformation",
-  "arguments": "location, quadrant",
+  "arguments": "location, quadrant, number",
   "from_game": true,
   "types": {
    "1": [
@@ -3701,7 +3587,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3731,7 +3616,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3763,7 +3647,6 @@
    "index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -3782,7 +3665,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -3809,13 +3691,12 @@
    ]
   },
   "returns": [
-   "value",
-   "value",
-   "value"
+   "string",
+   "boolean",
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3838,7 +3719,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -3863,7 +3743,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "race"
   ],
@@ -3874,7 +3753,7 @@
  {
   "library": "Amax",
   "name": "GetWreckedSequenceDuration",
-  "arguments": "",
+  "arguments": "number",
   "from_game": true,
   "types": {
    "1": [
@@ -3886,7 +3765,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3912,11 +3790,11 @@
   ],
   "fields": [
    "wrecker",
+   "mods",
    "type",
    "category"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3938,7 +3816,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3960,7 +3837,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -3984,7 +3860,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "race"
   ],
@@ -4008,7 +3883,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4025,7 +3899,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4048,7 +3921,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4063,7 +3935,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -4086,7 +3957,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4113,7 +3983,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4134,7 +4003,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4152,7 +4020,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4170,7 +4037,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4187,7 +4053,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4210,7 +4075,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4233,7 +4097,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4248,7 +4111,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -4270,7 +4132,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4290,7 +4151,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -4312,7 +4172,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "console"
@@ -4337,7 +4196,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4354,12 +4212,9 @@
   "arguments": "arg1",
   "from_game": false,
   "types": {},
-  "returns": [
-   "value"
-  ],
+  "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4381,7 +4236,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -4405,7 +4259,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -4429,7 +4282,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4451,7 +4303,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4473,7 +4324,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4495,7 +4345,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -4519,7 +4368,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4541,7 +4389,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4563,7 +4410,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "true while the game is paused.",
   "tags": [
    "tried"
   ],
@@ -4587,7 +4433,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4609,7 +4454,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4626,7 +4470,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4643,7 +4486,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4665,7 +4507,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4682,7 +4523,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4704,7 +4544,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -4725,7 +4564,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4754,7 +4592,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4782,7 +4619,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -4810,7 +4646,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4824,7 +4659,7 @@
  {
   "library": "Amax",
   "name": "LoadCar",
-  "arguments": "amax_id, [bool]",
+  "arguments": "amax_id, [bool], [boolean], [number], [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -4846,7 +4681,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Loads a car into the garage scene by its id in the game's data.",
   "tags": [],
   "examples": [
    {
@@ -4878,7 +4712,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4905,7 +4738,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4937,7 +4769,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4961,7 +4792,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -4983,7 +4813,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5005,7 +4834,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5024,7 +4852,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5043,7 +4870,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5062,9 +4888,60 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
-  "table_arguments": [],
-  "note": "",
+  "fields": [
+   "gamma",
+   "resolution",
+   "aa",
+   "fullscreen",
+   "vsync",
+   "graphics_quality",
+   "difficulty",
+   "auto_pickup",
+   "ctrl_index",
+   "camera_index",
+   "quality",
+   "fx_vol",
+   "music_type",
+   "music_vol",
+   "voice_vol",
+   "menu_vol",
+   "output",
+   "room",
+   "dynamic",
+   "music_mode",
+   "lfe",
+   "speaker_fl",
+   "speaker_fr",
+   "speaker_rr",
+   "speaker_rl"
+  ],
+  "table_arguments": [
+   "gamma",
+   "graphics_quality",
+   "resolution",
+   "fullscreen",
+   "aa",
+   "vsync",
+   "difficulty",
+   "auto_pickup",
+   "ctrl_index",
+   "camera_index",
+   "quality",
+   "fx_vol",
+   "music_type",
+   "music_vol",
+   "voice_vol",
+   "menu_vol",
+   "output",
+   "room",
+   "dynamic",
+   "music_mode",
+   "lfe",
+   "speaker_fl",
+   "speaker_fr",
+   "speaker_rr",
+   "speaker_rl"
+  ],
   "tags": [],
   "examples": [
    {
@@ -5094,7 +4971,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5109,7 +4985,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -5137,7 +5012,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5158,7 +5032,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5184,7 +5057,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5208,7 +5080,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5232,7 +5103,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5254,7 +5124,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5278,7 +5147,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5300,7 +5168,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "console"
   ],
@@ -5325,7 +5192,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "console"
   ],
@@ -5344,7 +5210,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "console"
   ],
@@ -5370,7 +5235,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "console"
   ],
@@ -5392,7 +5256,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5417,7 +5280,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5442,7 +5304,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5464,7 +5325,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5481,7 +5341,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5505,7 +5364,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5524,7 +5382,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "The game calls it for the winner's car after a multiplayer race. It gives no health back; firing the power-up Repair does.",
   "tags": [
    "race"
   ],
@@ -5546,7 +5403,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5566,7 +5422,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5590,7 +5445,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -5605,7 +5459,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5632,7 +5485,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5668,7 +5520,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -5700,7 +5551,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Puts all cars back on the starting grid.",
   "tags": [
    "race"
   ],
@@ -5723,7 +5573,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5751,7 +5600,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5777,7 +5625,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5805,7 +5652,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5832,7 +5678,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5856,7 +5701,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5882,7 +5726,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Sends one of the game's internal messages by its number. Unknown numbers do nothing.",
   "tags": [],
   "examples": [
    {
@@ -5920,7 +5763,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5948,7 +5790,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -5976,7 +5817,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -6004,7 +5844,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -6033,7 +5872,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -6055,7 +5893,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6094,7 +5931,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6130,7 +5966,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 2,
@@ -6139,7 +5974,7 @@
  {
   "library": "Amax",
   "name": "SetColourPickerFromRespray",
-  "arguments": "id, id_xt, index",
+  "arguments": "id, id_xt, index, boolean",
   "from_game": true,
   "types": {
    "1": [
@@ -6158,7 +5993,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6192,7 +6026,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6216,7 +6049,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6263,7 +6095,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6287,7 +6118,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6319,7 +6149,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6343,7 +6172,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6369,7 +6197,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "save"
   ],
@@ -6392,12 +6219,9 @@
     "number"
    ]
   },
-  "returns": [
-   "value or nil"
-  ],
+  "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -6416,7 +6240,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -6438,7 +6261,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6462,7 +6284,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6498,7 +6319,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Sets the strength of the full-screen fade.",
   "tags": [],
   "examples": [
    {
@@ -6522,7 +6342,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6543,12 +6362,9 @@
   "arguments": "",
   "from_game": false,
   "types": {},
-  "returns": [
-   "value"
-  ],
+  "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6572,7 +6388,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6596,7 +6411,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6620,7 +6434,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6644,7 +6457,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6668,7 +6480,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6688,7 +6499,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6708,7 +6518,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6728,7 +6537,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6752,7 +6560,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Splits the picture into this many views.",
   "tags": [
    "race"
   ],
@@ -6782,7 +6589,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -6810,8 +6616,16 @@
   },
   "returns": [],
   "fields": [],
-  "table_arguments": [],
-  "note": "",
+  "table_arguments": [
+   "brightness",
+   "contrast",
+   "saturation",
+   "hint_amount",
+   "shutter_angle",
+   "max_shutter_angle",
+   "idepth",
+   "aperture"
+  ],
   "tags": [],
   "examples": [
    {
@@ -6837,7 +6651,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6865,7 +6678,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6889,7 +6701,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6920,7 +6731,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6948,7 +6758,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -6983,16 +6792,15 @@
    "ShieldSlots",
    "HealthSlots"
   ],
-  "note": "Prepares a race from a table with EventID, Vehicle, Difficulty, PickupSlots...",
   "tags": [],
   "examples": [
    {
-    "code": "Amax.SetupDebugRace(UIGlobals.DebugEvent)",
-    "file": "Screens\\Loading\\PrepLoading.lua"
-   },
-   {
     "code": "Amax.SetupDebugRace({ Difficulty = 1, PickupSlots = 3, HealthSlots = 5, Vehicle = 5392512, ShieldSlots = 6, EventID = 4597671 })",
     "file": "Screens\\Debug\\DebugScreen.lua"
+   },
+   {
+    "code": "Amax.SetupDebugRace(UIGlobals.DebugEvent)",
+    "file": "Screens\\Loading\\PrepLoading.lua"
    }
   ],
   "calls": 3,
@@ -7007,7 +6815,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7043,7 +6850,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7071,7 +6877,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -7090,7 +6895,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7116,7 +6920,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -7133,7 +6936,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7155,7 +6957,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -7172,7 +6973,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7194,7 +6994,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7221,7 +7020,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -7238,7 +7036,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -7255,7 +7052,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -7272,7 +7068,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7292,7 +7087,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Ends the running cut scene.",
   "tags": [
    "race"
   ],
@@ -7313,7 +7107,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7335,7 +7128,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7359,7 +7151,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7384,7 +7175,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7409,7 +7199,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7434,7 +7223,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7458,9 +7246,12 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "id",
+   "avatar",
+   "name"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7487,7 +7278,6 @@
    "position"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7509,7 +7299,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7531,7 +7320,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7553,7 +7341,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7575,7 +7362,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7597,7 +7383,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7619,7 +7404,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7641,7 +7425,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7663,7 +7446,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7685,7 +7467,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -7709,7 +7490,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "tried"
   ],
@@ -7733,7 +7513,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7757,7 +7536,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -7775,7 +7553,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7799,7 +7576,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "In a single-player race, the second result is your position. The first is the text for the lights it earns.",
   "tags": [
    "tried"
   ],
@@ -7815,7 +7591,7 @@
  {
   "library": "Amax",
   "name": "Speakers",
-  "arguments": "number",
+  "arguments": "number, [number], [number], [number], [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -7842,7 +7618,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7876,7 +7651,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7900,7 +7674,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Lets the camera follow the car with this index. The index of your own car brings it back.",
   "tags": [
    "race",
    "tried"
@@ -7925,7 +7698,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -7951,7 +7723,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -7971,7 +7742,7 @@
  {
   "library": "Amax",
   "name": "StartAnimatedCamera",
-  "arguments": "number, [bool], [number], [number]",
+  "arguments": "number, [bool], [number], [number], [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -7993,7 +7764,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -8027,7 +7797,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -8047,7 +7816,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8073,7 +7841,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8103,7 +7870,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8125,7 +7891,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Switches to the photo mode camera.",
   "tags": [
    "tried"
   ],
@@ -8149,7 +7914,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -8173,7 +7937,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8195,7 +7958,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8217,7 +7979,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8243,7 +8004,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8258,7 +8018,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Sends the message that starts the race.",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8277,7 +8036,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8303,7 +8061,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8322,7 +8079,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8352,7 +8108,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8382,7 +8137,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8412,7 +8166,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8440,7 +8193,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8465,7 +8217,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -8493,7 +8244,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -8525,7 +8275,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8544,7 +8293,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "console"
   ],
@@ -8566,7 +8314,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8588,7 +8335,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8610,7 +8356,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8634,7 +8379,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8658,7 +8402,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8680,7 +8423,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8704,7 +8446,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8719,7 +8460,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "save"
   ],
@@ -8740,9 +8480,15 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
-  "table_arguments": [],
-  "note": "",
+  "fields": [
+   "Username",
+   "Password"
+  ],
+  "table_arguments": [
+   "Username",
+   "Password",
+   "License"
+  ],
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8760,8 +8506,33 @@
   },
   "returns": [],
   "fields": [],
-  "table_arguments": [],
-  "note": "",
+  "table_arguments": [
+   "gamma",
+   "graphics_quality",
+   "resolution",
+   "fullscreen",
+   "aa",
+   "vsync",
+   "difficulty",
+   "auto_pickup",
+   "ctrl_index",
+   "camera_index",
+   "quality",
+   "fx_vol",
+   "music_type",
+   "music_vol",
+   "voice_vol",
+   "menu_vol",
+   "output",
+   "room",
+   "dynamic",
+   "music_mode",
+   "lfe",
+   "speaker_fl",
+   "speaker_fr",
+   "speaker_rr",
+   "speaker_rl"
+  ],
   "tags": [],
   "examples": [
    {
@@ -8793,7 +8564,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8808,7 +8578,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -8837,9 +8606,38 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
-  "table_arguments": [],
-  "note": "",
+  "fields": [
+   "IsCustom",
+   "Throttle",
+   "Brake",
+   "EBrake",
+   "ChangeView",
+   "RearView",
+   "Pause",
+   "SwitchPerk",
+   "Fire",
+   "Drop",
+   "PowerUpFwd",
+   "PowerUpBwd",
+   "SteerLeft",
+   "SteerRight"
+  ],
+  "table_arguments": [
+   "IsCustom",
+   "Throttle",
+   "Brake",
+   "EBrake",
+   "ChangeView",
+   "RearView",
+   "Pause",
+   "SwitchPerk",
+   "Fire",
+   "Drop",
+   "PowerUpFwd",
+   "PowerUpBwd",
+   "SteerLeft",
+   "SteerRight"
+  ],
   "tags": [],
   "examples": [
    {
@@ -8870,8 +8668,33 @@
   },
   "returns": [],
   "fields": [],
-  "table_arguments": [],
-  "note": "",
+  "table_arguments": [
+   "gamma",
+   "graphics_quality",
+   "resolution",
+   "fullscreen",
+   "aa",
+   "vsync",
+   "difficulty",
+   "auto_pickup",
+   "ctrl_index",
+   "camera_index",
+   "quality",
+   "fx_vol",
+   "music_type",
+   "music_vol",
+   "voice_vol",
+   "menu_vol",
+   "output",
+   "room",
+   "dynamic",
+   "music_mode",
+   "lfe",
+   "speaker_fl",
+   "speaker_fr",
+   "speaker_rr",
+   "speaker_rl"
+  ],
   "tags": [],
   "examples": [
    {
@@ -8897,7 +8720,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8919,7 +8741,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8934,7 +8755,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -8958,7 +8778,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "true when the debug HUD is on.",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8975,7 +8794,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -8990,7 +8808,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -9013,7 +8830,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -9042,7 +8858,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -9066,8 +8881,9 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
-  "tags": [],
+  "tags": [
+   "empty"
+  ],
   "examples": [],
   "calls": 0,
   "address": "0x0075CD60"
@@ -9081,7 +8897,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -9102,7 +8917,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -9130,7 +8944,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Does nothing in the shipped game; the plugin's print() writes to the console.",
   "tags": [
    "empty"
   ],
@@ -9151,7 +8964,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9180,7 +8992,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9213,7 +9024,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9241,7 +9051,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9265,7 +9074,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9287,7 +9095,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9309,7 +9116,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9337,7 +9143,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9361,7 +9166,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9389,7 +9193,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9417,7 +9220,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9460,7 +9262,6 @@
    "rechallenge"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9497,7 +9298,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9524,7 +9324,6 @@
    "type"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9551,7 +9350,6 @@
    "type"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9575,7 +9373,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9594,7 +9391,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9613,7 +9409,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9641,7 +9436,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9669,7 +9463,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9693,7 +9486,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9721,7 +9513,6 @@
    "passed_param"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9748,7 +9539,6 @@
    "index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9771,7 +9561,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9797,7 +9586,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9836,7 +9624,6 @@
    "avg_attempts_them"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9860,7 +9647,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9884,7 +9670,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9908,7 +9693,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9936,7 +9720,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9968,7 +9751,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -9992,7 +9774,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10016,7 +9797,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10040,7 +9820,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10064,7 +9843,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10095,7 +9873,6 @@
    "total"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10121,7 +9898,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10143,7 +9919,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10168,7 +9943,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10190,7 +9964,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10214,7 +9987,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10236,7 +10008,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10258,7 +10029,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10284,7 +10054,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10310,7 +10079,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10339,7 +10107,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10365,7 +10132,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10398,7 +10164,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10420,7 +10185,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10442,7 +10206,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10471,7 +10234,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10493,7 +10255,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -10526,7 +10287,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10552,7 +10312,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10582,7 +10341,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -10614,7 +10372,6 @@
    "tag"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10645,7 +10402,6 @@
    "icon_name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10680,7 +10436,6 @@
    "icon_name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10704,9 +10459,20 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "event_tag",
+   "event_id",
+   "event_name",
+   "route_tag",
+   "route_id",
+   "route_name",
+   "route_type",
+   "city_tag",
+   "city_id",
+   "city_name",
+   "city_icon_name"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10744,7 +10510,6 @@
    "event_name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10769,7 +10534,6 @@
    "id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10794,7 +10558,6 @@
    "id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -10814,7 +10577,6 @@
    "id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -10839,7 +10601,6 @@
    "id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10870,7 +10631,6 @@
    "route_number"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10898,7 +10658,6 @@
    "total_fans"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -10934,7 +10693,6 @@
    "city_name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -10958,9 +10716,29 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "id",
+   "class",
+   "tag",
+   "name",
+   "name_full",
+   "icon",
+   "sheet",
+   "acceleration",
+   "speed",
+   "stability",
+   "difficulty",
+   "strength",
+   "style",
+   "respray",
+   "man_tag",
+   "man_name",
+   "man_texture",
+   "man_texture_square",
+   "ability",
+   "has_parent"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11002,7 +10780,6 @@
    "icon_name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11031,7 +10808,6 @@
    "id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11055,7 +10831,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11089,7 +10864,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11105,6 +10879,7 @@
    "table"
   ],
   "fields": [
+   "stickers",
    "achievement_location",
    "description",
    "sticker_progress",
@@ -11113,7 +10888,6 @@
    "sticker_index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11127,7 +10901,7 @@
  {
   "library": "GameProfile",
   "name": "ClearGameProfile",
-  "arguments": "padNo",
+  "arguments": "padNo, [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -11140,7 +10914,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Empties a profile.",
   "tags": [
    "save"
   ],
@@ -11174,7 +10947,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11197,7 +10969,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11221,8 +10992,9 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
-  "tags": [],
+  "tags": [
+   "empty"
+  ],
   "examples": [],
   "calls": 0,
   "address": "0x00C15270"
@@ -11236,7 +11008,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11251,7 +11022,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -11268,7 +11038,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Deletes the save game.",
   "tags": [
    "save"
   ],
@@ -11283,11 +11052,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11311,7 +11079,6 @@
    "index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11333,7 +11100,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11350,7 +11116,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11365,7 +11130,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11387,7 +11151,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11400,11 +11163,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value or nil"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11421,7 +11183,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11438,7 +11199,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11459,7 +11219,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "save"
   ],
@@ -11476,7 +11235,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11505,7 +11263,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11527,7 +11284,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11546,7 +11302,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -11567,7 +11322,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11601,7 +11355,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11625,7 +11378,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -11652,7 +11404,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11686,7 +11437,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -11704,7 +11454,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11726,7 +11475,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11752,7 +11500,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11778,7 +11525,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -11807,7 +11553,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11833,7 +11578,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -11860,7 +11604,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11886,7 +11629,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11903,7 +11645,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11932,7 +11673,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11958,7 +11698,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -11982,7 +11721,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12010,7 +11748,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12034,7 +11771,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12064,7 +11800,6 @@
    "index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12094,7 +11829,6 @@
    "index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12121,7 +11855,6 @@
    "index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12150,7 +11883,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12178,7 +11910,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12197,7 +11928,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12221,7 +11951,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12240,7 +11969,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12264,7 +11992,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12288,7 +12015,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12305,7 +12031,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12322,7 +12047,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12347,7 +12071,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12371,7 +12094,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12392,7 +12114,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12414,7 +12135,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12440,7 +12160,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12478,7 +12197,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12516,7 +12234,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12546,7 +12263,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12567,7 +12283,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12595,7 +12310,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12617,7 +12331,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -12646,7 +12359,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12668,7 +12380,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -12695,7 +12406,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12723,7 +12433,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12740,7 +12449,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12766,7 +12474,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12796,7 +12503,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12816,11 +12522,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12840,11 +12545,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12865,7 +12569,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12891,7 +12594,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12917,7 +12619,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12947,7 +12648,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -12975,7 +12675,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13003,7 +12702,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13025,7 +12723,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13051,7 +12748,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13068,7 +12764,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13085,7 +12780,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13106,7 +12800,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13132,7 +12825,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13156,7 +12848,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13179,7 +12870,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13213,7 +12903,6 @@
    "pack"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13254,7 +12943,6 @@
    "pack"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13290,6 +12978,7 @@
   ],
   "fields": [
    "index",
+   "slots",
    "name",
    "desc",
    "icon_name",
@@ -13299,7 +12988,6 @@
    "can_use"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13326,7 +13014,6 @@
    "type"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13353,7 +13040,6 @@
    "unlocked"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13377,7 +13063,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13399,9 +13084,11 @@
   "returns": [
    "table"
   ],
-  "fields": [],
+  "fields": [
+   "repeat_offender",
+   "winner"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13417,7 +13104,7 @@
  {
   "library": "Multiplayer",
   "name": "GetCarChallenges",
-  "arguments": "class",
+  "arguments": "class, boolean",
   "from_game": true,
   "types": {
    "1": [
@@ -13441,10 +13128,14 @@
    "unlocked",
    "rank_needed",
    "progress",
-   "complete"
+   "complete",
+   "repeat_offender",
+   "type",
+   "tier",
+   "tiers",
+   "winner"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13472,7 +13163,7 @@
  {
   "library": "Multiplayer",
   "name": "GetCarChallengeUnlocks",
-  "arguments": "",
+  "arguments": "[number]",
   "from_game": true,
   "types": {
    "1": [
@@ -13482,7 +13173,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13509,7 +13199,6 @@
    "progress"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13535,9 +13224,14 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "type",
+   "tier",
+   "tiers",
+   "progress",
+   "complete"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13569,7 +13263,6 @@
    "local_player"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13588,7 +13281,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13607,7 +13299,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13631,12 +13322,12 @@
   ],
   "fields": [
    "type",
+   "slots",
    "icon_name",
    "pack",
    "empty"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13664,7 +13355,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13699,7 +13389,6 @@
    "city_icon"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13723,7 +13412,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13747,7 +13435,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13775,7 +13462,6 @@
    "debug_tag"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13817,7 +13503,6 @@
    "random_powerups"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13845,7 +13530,6 @@
    "time_step"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13861,7 +13545,7 @@
  {
   "library": "Multiplayer",
   "name": "GetCustomRaceRoutes",
-  "arguments": "id(num)",
+  "arguments": "id(num), number",
   "from_game": true,
   "types": {
    "1": [
@@ -13882,7 +13566,6 @@
    "point_to_point"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13908,9 +13591,28 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "game_mode",
+   "city_id",
+   "route_id",
+   "laps",
+   "time",
+   "class",
+   "damage",
+   "respawn",
+   "timeout",
+   "mods",
+   "upgrades",
+   "lock_host",
+   "ai",
+   "ai_padding",
+   "handicap",
+   "random_powerups",
+   "powerup_respawn",
+   "powerups",
+   "_handle"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13935,7 +13637,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13958,7 +13659,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -13986,7 +13686,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14012,9 +13711,13 @@
   "returns": [
    "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "cars",
+   "rank",
+   "garage",
+   "team_restrictions"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14046,7 +13749,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14070,11 +13772,17 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value or nil"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "id",
+   "random",
+   "icon_sheet",
+   "icon_name",
+   "colour_man",
+   "colour"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14102,7 +13810,6 @@
    "statistic"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14126,7 +13833,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14154,7 +13860,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14182,7 +13887,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14206,7 +13910,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14225,7 +13928,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14248,7 +13950,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14276,7 +13977,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14300,11 +14000,20 @@
    ]
   },
   "returns": [
-   "value or nil"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "empty",
+   "ref",
+   "racing",
+   "local_player",
+   "rank",
+   "legend",
+   "party_host",
+   "party_member",
+   "team"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14328,7 +14037,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14352,7 +14060,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14376,7 +14083,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14399,7 +14105,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14423,7 +14128,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14447,7 +14151,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14476,7 +14179,6 @@
    "events"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14503,7 +14205,6 @@
    "id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14525,7 +14226,6 @@
    "category"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14544,7 +14244,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14571,7 +14270,6 @@
    "image_name"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14611,7 +14309,6 @@
    "city_icon"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14653,7 +14350,6 @@
    "new"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14683,19 +14379,25 @@
    "fans",
    "previous_fans",
    "maxed",
+   "unlocks",
+   "abilities",
    "name",
    "desc",
    "slot",
    "icon",
    "sheet",
+   "cars",
    "id",
+   "packs",
+   "features",
+   "playlists",
    "texture",
+   "upgrades",
    "challenge",
    "tier",
    "type"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14722,12 +14424,16 @@
    "table or nil"
   ],
   "fields": [
+   "unlocks",
+   "abilities",
    "name",
    "icon",
-   "sheet"
+   "sheet",
+   "cars",
+   "packs",
+   "features"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14758,7 +14464,6 @@
    "pad_index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14793,7 +14498,6 @@
    "pad_index"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14812,7 +14516,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14835,6 +14538,9 @@
    "table or nil"
   ],
   "fields": [
+   "numFans",
+   "ChallengeName",
+   "ChallengeReward",
    "Reward",
    "Type",
    "Tier",
@@ -14842,7 +14548,6 @@
    "Total_Fans"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14873,7 +14578,6 @@
    "num_awards"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14901,7 +14605,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14937,7 +14640,6 @@
    "position"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14961,7 +14663,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -14980,11 +14681,14 @@
    ]
   },
   "returns": [
-   "value or nil"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "players_loading",
+   "players_racing",
+   "loading"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15009,6 +14713,7 @@
   "fields": [
    "num_players",
    "player_index",
+   "standings",
    "racing",
    "finished",
    "timeout",
@@ -15020,7 +14725,6 @@
    "ai_avatar_id"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15044,7 +14748,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15080,7 +14783,6 @@
    "team_bonus"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15108,7 +14810,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15133,7 +14834,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15161,7 +14861,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15192,7 +14891,6 @@
    "colour"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15216,7 +14914,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15242,7 +14939,6 @@
    "pos"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15266,7 +14962,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15300,7 +14995,6 @@
    "draw"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15327,11 +15021,13 @@
    "table or nil"
   ],
   "fields": [
+   "abilities",
    "name",
-   "icon"
+   "icon",
+   "cars",
+   "packs"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15354,7 +15050,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15382,7 +15077,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15407,7 +15101,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15432,7 +15125,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15458,7 +15150,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15482,7 +15173,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15501,7 +15191,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15525,7 +15214,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15549,7 +15237,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15568,7 +15255,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15592,7 +15278,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15611,7 +15296,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15635,7 +15319,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15657,7 +15340,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15688,7 +15370,6 @@
    "fans_needed"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15726,7 +15407,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15748,7 +15428,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -15768,7 +15447,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15797,7 +15475,6 @@
    "Legend"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15821,7 +15498,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15848,6 +15524,7 @@
    "table or nil"
   ],
   "fields": [
+   "playlists",
    "name",
    "description",
    "filename",
@@ -15855,7 +15532,6 @@
    "sheet"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15886,18 +15562,22 @@
    "table or nil"
   ],
   "fields": [
+   "unlocks",
+   "abilities",
    "name",
    "description",
    "icon",
    "sheet",
    "category",
+   "cars",
    "id",
    "style",
    "class",
-   "name_full"
+   "name_full",
+   "packs",
+   "features"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15935,7 +15615,6 @@
    "rankUp"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15957,7 +15636,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -15979,7 +15657,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16003,7 +15680,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16035,7 +15711,6 @@
    "maxed"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16059,7 +15734,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16083,7 +15757,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16106,7 +15779,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16134,7 +15806,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16156,7 +15827,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16167,7 +15837,7 @@
  {
   "library": "Multiplayer",
   "name": "SetAbilityLoadout",
-  "arguments": "loadout(num)",
+  "arguments": "loadout(num), arg2, boolean",
   "from_game": true,
   "types": {
    "1": [
@@ -16183,7 +15853,6 @@
    "empty",
    "type"
   ],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16209,7 +15878,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16225,7 +15893,7 @@
  {
   "library": "Multiplayer",
   "name": "SetCurrentLoadOutType",
-  "arguments": "newLoadOutType",
+  "arguments": "newLoadOutType, boolean",
   "from_game": true,
   "types": {
    "1": [
@@ -16238,7 +15906,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16260,7 +15927,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16286,7 +15952,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16312,7 +15977,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16346,7 +16010,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16368,7 +16031,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16396,7 +16058,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16418,7 +16079,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16440,7 +16100,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16469,7 +16128,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16497,7 +16155,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16521,7 +16178,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16549,7 +16205,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16574,12 +16229,12 @@
   "fields": [
    "num_players",
    "player",
+   "list",
    "index",
    "state",
    "join_ref"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16603,7 +16258,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16627,7 +16281,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16651,7 +16304,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16675,7 +16327,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16699,7 +16350,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16725,7 +16375,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16759,7 +16408,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16776,7 +16424,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16801,7 +16448,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16825,7 +16471,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16847,7 +16492,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16873,7 +16517,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16899,7 +16542,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16921,7 +16563,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16943,7 +16584,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16967,7 +16607,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -16993,7 +16632,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17017,7 +16655,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17041,7 +16678,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17065,7 +16701,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17093,7 +16728,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17117,7 +16751,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17146,7 +16779,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17170,7 +16802,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17194,7 +16825,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17222,7 +16852,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17248,7 +16877,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17270,7 +16898,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17294,7 +16921,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17318,7 +16944,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17337,7 +16962,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17356,7 +16980,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17380,7 +17003,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17404,7 +17026,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17428,7 +17049,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17452,7 +17072,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17476,7 +17095,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17500,7 +17118,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17519,7 +17136,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17543,7 +17159,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17562,7 +17177,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17588,7 +17202,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17617,7 +17230,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17654,7 +17266,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17683,7 +17294,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17708,7 +17318,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17733,7 +17342,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17761,7 +17369,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17785,7 +17392,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17807,7 +17413,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17829,7 +17434,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17855,7 +17459,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17875,11 +17478,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17901,7 +17503,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17923,7 +17524,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17945,7 +17545,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17967,7 +17566,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -17989,7 +17587,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18011,7 +17608,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18037,7 +17633,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18067,7 +17662,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18089,7 +17683,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18113,7 +17706,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18137,7 +17729,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18161,7 +17752,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18181,7 +17771,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18205,7 +17794,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18229,7 +17817,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18250,7 +17837,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18269,7 +17855,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18293,7 +17878,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18316,7 +17900,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18335,7 +17918,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18355,11 +17937,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18383,7 +17964,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18407,7 +17987,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18426,7 +18005,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18450,7 +18028,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18470,11 +18047,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18498,7 +18074,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18522,7 +18097,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18546,7 +18120,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18566,11 +18139,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18600,7 +18172,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18628,7 +18199,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18654,7 +18224,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18678,7 +18247,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18698,11 +18266,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "number"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18722,11 +18289,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "boolean"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18746,7 +18312,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18775,7 +18340,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18803,7 +18367,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18827,7 +18390,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18846,7 +18408,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18870,7 +18431,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18894,7 +18454,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18918,7 +18477,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18940,7 +18498,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18962,7 +18519,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -18973,7 +18529,7 @@
  {
   "library": "NetRace",
   "name": "SendLobbyState",
-  "arguments": "num",
+  "arguments": "num, number",
   "from_game": true,
   "types": {
    "1": [
@@ -18986,7 +18542,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19008,7 +18563,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19030,7 +18584,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19056,9 +18609,8 @@
   "returns": [],
   "fields": [],
   "table_arguments": [
-   "quick_search\");\n    iVar5 = DAT_011b455c;\n    if (iVar6 == 1) {\n      uVar11 = 0;\n      uVar10 = 0;\n      uVar9 = 0;\n      uVar8 = 0;\n      uVar7 = (**(code **)(*piVar3 + 0x2c))(0"
+   "quick_search"
   ],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19084,7 +18636,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19108,7 +18659,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19130,7 +18680,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19154,7 +18703,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19180,7 +18728,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19206,7 +18753,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19223,7 +18769,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19247,7 +18792,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online",
    "save"
@@ -19272,7 +18816,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19296,7 +18839,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19324,7 +18866,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19348,7 +18889,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19381,11 +18921,10 @@
    ]
   },
   "returns": [
-   "value or nil"
+   "number"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19413,7 +18952,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19439,7 +18977,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19467,7 +19004,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19497,7 +19033,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19521,7 +19056,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19551,7 +19085,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19575,7 +19108,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19599,7 +19131,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19623,7 +19154,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19648,7 +19178,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19670,7 +19199,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19694,7 +19222,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19716,7 +19243,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19740,7 +19266,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19764,7 +19289,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19788,7 +19312,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19815,7 +19338,6 @@
    "leader"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19834,7 +19356,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19866,7 +19387,6 @@
    "muted"
   ],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19892,7 +19412,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19916,7 +19435,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19950,7 +19468,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19974,7 +19491,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -19998,7 +19514,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20022,7 +19537,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20046,7 +19560,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20075,7 +19588,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20106,7 +19618,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20128,7 +19639,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online",
    "save"
@@ -20157,7 +19667,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20176,7 +19685,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20193,7 +19701,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20219,7 +19726,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20249,7 +19755,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20272,7 +19777,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20294,7 +19798,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -20319,7 +19822,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20341,7 +19843,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20363,7 +19864,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20382,7 +19882,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20402,11 +19901,10 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "number"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20430,7 +19928,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20454,7 +19951,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20476,7 +19972,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20498,7 +19993,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20520,7 +20014,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20551,7 +20044,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20573,7 +20065,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -20598,7 +20089,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20630,7 +20120,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20654,7 +20143,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20678,7 +20166,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20700,7 +20187,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -20727,7 +20213,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -20754,7 +20239,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -20781,7 +20265,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -20812,7 +20295,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20840,7 +20322,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -20864,7 +20345,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20890,7 +20370,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -20920,7 +20399,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -20950,7 +20428,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -20976,7 +20453,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21008,7 +20484,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21032,7 +20507,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21057,7 +20531,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21080,7 +20553,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21103,7 +20575,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21127,7 +20598,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21149,7 +20619,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21169,7 +20638,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21189,7 +20657,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21211,7 +20678,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21235,7 +20701,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21257,7 +20722,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21279,7 +20743,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21299,7 +20762,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -21323,7 +20785,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21345,7 +20806,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21367,7 +20827,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21391,7 +20850,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21419,7 +20877,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21443,7 +20900,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21467,7 +20923,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -21507,7 +20962,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21537,7 +20991,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -21558,7 +21011,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -21579,7 +21031,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21607,7 +21058,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21631,7 +21081,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21659,7 +21108,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21685,7 +21133,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21707,7 +21154,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21731,7 +21177,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -21761,7 +21206,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty",
    "online"
@@ -21783,7 +21227,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21809,7 +21252,7 @@
  {
   "library": "Profile",
   "name": "Setup",
-  "arguments": "padNo",
+  "arguments": "padNo, [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -21822,7 +21265,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21856,7 +21298,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -21877,7 +21318,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21907,7 +21347,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21937,7 +21376,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -21961,8 +21399,9 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
-  "tags": [],
+  "tags": [
+   "empty"
+  ],
   "examples": [
    {
     "code": "Profile.StoreDeviceId(UIGlobals.ProfileSaveIndex)",
@@ -21985,7 +21424,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Adds the fans of the current race to your total.",
   "tags": [
    "save"
   ],
@@ -22005,11 +21443,25 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "index",
+   "id",
+   "name",
+   "bio",
+   "unlocked",
+   "defeated",
+   "demands",
+   "kind",
+   "complete",
+   "progress",
+   "target",
+   "value",
+   "vehicle_id",
+   "vehicle_ability"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22029,7 +21481,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22049,7 +21500,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "save"
   ],
@@ -22075,7 +21525,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "save"
   ],
@@ -22097,7 +21546,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "save"
   ],
@@ -22118,7 +21566,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Marks an event as completed.",
   "tags": [
    "save"
   ],
@@ -22140,7 +21587,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Raises your fans to the next rank.",
   "tags": [
    "save"
   ],
@@ -22159,11 +21605,33 @@
    ]
   },
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "kind",
+   "event",
+   "eventId",
+   "unlocked",
+   "new",
+   "state",
+   "difficulty",
+   "lastVehicle",
+   "totalStars",
+   "maxStars",
+   "fanParBest",
+   "fanParTarget",
+   "fanParComplete",
+   "pointsBest",
+   "timeBest",
+   "fanRunComplete",
+   "tier",
+   "tierId",
+   "restriction",
+   "carClass",
+   "description",
+   "carList"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22202,7 +21670,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22233,7 +21700,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22251,11 +21717,21 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "rank",
+   "rankProgress",
+   "fans",
+   "totalStars",
+   "maxStars",
+   "lastVehicle",
+   "lastSessionTier",
+   "lastSessionBossUnlocked",
+   "lastSessionBossDefeated",
+   "lastSessionRankedUp"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22279,7 +21755,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22311,7 +21786,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22341,11 +21815,19 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "id",
+   "method",
+   "bossId",
+   "order",
+   "rank",
+   "fans",
+   "unlocked",
+   "new"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22365,7 +21847,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Starts a new career in the current profile.",
   "tags": [
    "save"
   ],
@@ -22385,11 +21866,22 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "kind",
+   "tierId",
+   "tier",
+   "bossId",
+   "eventId",
+   "event",
+   "boss",
+   "rank",
+   "vehicleId",
+   "method",
+   "modId"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22407,11 +21899,16 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "index",
+   "name",
+   "fans",
+   "vehicles",
+   "mods"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22429,11 +21926,24 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "tier",
+   "tierId",
+   "name",
+   "unlocked",
+   "starRequirement",
+   "totalStars",
+   "maxStars",
+   "availableStars",
+   "new",
+   "events",
+   "containsNewEvents",
+   "incompleteEvents",
+   "bossId"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22451,11 +21961,21 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "kind",
+   "bossId",
+   "tier",
+   "tierId",
+   "score",
+   "lightsNeeded",
+   "rank",
+   "current_fans",
+   "next_rank_fans",
+   "previous_rank_fans"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22473,11 +21993,19 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "id",
+   "method",
+   "bossId",
+   "order",
+   "rank",
+   "fans",
+   "unlocked",
+   "new"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22495,11 +22023,14 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value"
+   "table or nil"
   ],
-  "fields": [],
+  "fields": [
+   "unlocks",
+   "cars",
+   "id"
+  ],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22528,7 +22059,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22563,7 +22093,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22581,7 +22110,7 @@
  {
   "library": "UIButtons",
   "name": "AddButton",
-  "arguments": "table",
+  "arguments": "table, [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -22596,12 +22125,30 @@
   ],
   "fields": [],
   "table_arguments": [
-   "subtype\");\n  if (iVar2 == 3) {\n    FUN_00af42f0(L",
-   "type"
+   "subtype",
+   "type",
+   "layer",
+   "pos",
+   "size",
+   "justify",
+   "locked",
+   "value",
+   "colour_style",
+   "textures",
+   "parent_attach",
+   "blend_mode",
+   "effect_index",
+   "text",
+   "panel",
+   "scale",
+   "name"
   ],
-  "note": "Creates a text, picture or button on the current screen from a table that describes it.",
   "tags": [],
   "examples": [
+   {
+    "code": "UIButtons.AddButton({ type = UIEnums.ButtonTypes.TEXT, layer = UIEnums.Layer.TOP, justify = UIEnums.Justify.BottomCentre, parent_attach = UIEnums.Justify.BottomCentre, pos = { x = 0, y = -20, z = 0 }, size = { x = 0, y = 14, z = 0 }, colour_style = \"!96 255 255 255\", text = UIText.CMN_INTERNAL_USE })",
+    "file": "Screens\\GuiBank.lua"
+   },
    {
     "code": "UIButtons.AddButton(arg1.Gadget)",
     "file": "Screens\\Debug\\DebugItemBase.lua"
@@ -22612,10 +22159,6 @@
    },
    {
     "code": "UIButtons.AddButton(SCUI.elements[SCUI.name_to_index._stencil_write_on])",
-    "file": "Screens\\Multiplayer\\MpSplitscreenCarSelect.lua"
-   },
-   {
-    "code": "UIButtons.AddButton(SCUI.elements[SCUI.name_to_index._stencil_read_off])",
     "file": "Screens\\Multiplayer\\MpSplitscreenCarSelect.lua"
    }
   ],
@@ -22631,7 +22174,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -22648,7 +22190,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -22665,7 +22206,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -22692,7 +22232,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -22721,7 +22260,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22764,7 +22302,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -22773,7 +22310,7 @@
  {
   "library": "UIButtons",
   "name": "AddListItem",
-  "arguments": "num(id), num(id)",
+  "arguments": "num(id), num(id), [number], [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -22792,7 +22329,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22824,7 +22360,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -22845,7 +22380,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22859,7 +22393,7 @@
  {
   "library": "UIButtons",
   "name": "AddTableRow",
-  "arguments": "id, id",
+  "arguments": "id, id, number",
   "from_game": true,
   "types": {
    "1": [
@@ -22875,7 +22409,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -22910,7 +22443,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -22925,7 +22457,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -22942,7 +22473,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -22963,7 +22493,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -22985,7 +22514,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23024,7 +22552,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -23033,7 +22560,7 @@
  {
   "library": "UIButtons",
   "name": "ChangeColour",
-  "arguments": "ID,colour",
+  "arguments": "ID,colour, [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -23049,7 +22576,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23081,7 +22607,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -23105,7 +22630,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23144,7 +22668,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23186,7 +22709,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23234,7 +22756,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -23259,7 +22780,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23285,7 +22805,7 @@
  {
   "library": "UIButtons",
   "name": "ChangeOrientation",
-  "arguments": "num,table",
+  "arguments": "num,table, number, number",
   "from_game": true,
   "types": {
    "1": [
@@ -23309,7 +22829,6 @@
    "roty",
    "rotz"
   ],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23335,7 +22854,7 @@
  {
   "library": "UIButtons",
   "name": "ChangePanel",
-  "arguments": "ID, panel",
+  "arguments": "ID, panel, [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -23351,7 +22870,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23383,7 +22901,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -23416,7 +22933,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23461,7 +22977,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23493,7 +23008,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -23520,7 +23034,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23559,7 +23072,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23599,7 +23111,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23640,8 +23151,12 @@
   },
   "returns": [],
   "fields": [],
-  "table_arguments": [],
-  "note": "",
+  "table_arguments": [
+   "filename",
+   "name",
+   "pos",
+   "size"
+  ],
   "tags": [],
   "examples": [
    {
@@ -23653,12 +23168,12 @@
     "file": "Screens\\Shared\\Blurb.lua"
    },
    {
-    "code": "UIButtons.ChangeTexture(Fd_GetCriteriaIconInfo(arg2.kind).tex, 0, Fd_Get(\"fd_list_icon_2\"))",
-    "file": "Screens\\SpGuiBank.lua"
-   },
-   {
     "code": "UIButtons.ChangeTexture({ filename = \"PHOTOMODE\" }, 0, GUI.ids[GUI.Current_Selection].image)",
     "file": "Screens\\Profile\\AsyncEnumerate.lua"
+   },
+   {
+    "code": "UIButtons.ChangeTexture({ filename = Ps3Installer_Images[Ps3Installer_ImageIndex] }, 0, arg1)",
+    "file": "Screens\\Intro\\Ps3Installer.lua"
    }
   ],
   "calls": 80,
@@ -23667,7 +23182,7 @@
  {
   "library": "UIButtons",
   "name": "ChangeTextureUV",
-  "arguments": "id:num, index:num, u:num, v:num",
+  "arguments": "id:num, index:num, u:num, v:num, [number], [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -23692,7 +23207,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23728,7 +23242,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23754,7 +23267,7 @@
  {
   "library": "UIButtons",
   "name": "CloneXtGadgetByName",
-  "arguments": "string, string",
+  "arguments": "string, string, [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -23772,7 +23285,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23808,7 +23320,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -23831,7 +23342,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23860,7 +23370,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -23898,7 +23407,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -23922,7 +23430,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -23943,7 +23450,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -23971,7 +23477,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -23988,7 +23493,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24017,7 +23521,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24057,7 +23560,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24083,7 +23585,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24104,7 +23605,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24144,7 +23644,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24184,7 +23683,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24218,7 +23716,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24238,12 +23735,11 @@
    ]
   },
   "returns": [
-   "value",
-   "value"
+   "number",
+   "number"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24281,7 +23777,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24321,7 +23816,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24359,7 +23853,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24380,7 +23873,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24406,7 +23898,7 @@
  {
   "library": "UIButtons",
   "name": "GetStaticTextLength",
-  "arguments": "num(id)",
+  "arguments": "num(id), [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -24421,7 +23913,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24459,7 +23950,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24485,7 +23975,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24509,7 +23998,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -24532,7 +24020,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24576,7 +24063,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24606,7 +24092,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24627,7 +24112,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24651,7 +24135,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24689,7 +24172,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24710,7 +24192,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24731,7 +24212,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24761,7 +24241,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24785,7 +24264,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24806,7 +24284,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24841,7 +24318,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24860,7 +24336,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24890,7 +24365,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24899,7 +24373,7 @@
  {
   "library": "UIButtons",
   "name": "NodeListScan",
-  "arguments": "num(id)",
+  "arguments": "num(id), [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -24912,7 +24386,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24940,7 +24413,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -24964,7 +24436,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -24973,7 +24444,7 @@
  {
   "library": "UIButtons",
   "name": "PrivateTimeLineActive",
-  "arguments": "id(num), name(string), [active(bool)]",
+  "arguments": "id(num), name(string), [active(bool)], [number], [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -24995,7 +24466,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25027,7 +24497,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -25051,7 +24520,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25060,7 +24528,7 @@
  {
   "library": "UIButtons",
   "name": "RenderBranchScan",
-  "arguments": "number",
+  "arguments": "number, [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -25073,7 +24541,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25103,7 +24570,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25139,7 +24605,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25158,7 +24623,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25172,7 +24636,7 @@
  {
   "library": "UIButtons",
   "name": "SetActive",
-  "arguments": "num,bool,[bool]",
+  "arguments": "num,bool,[bool], [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -25191,7 +24655,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25233,7 +24696,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25272,7 +24734,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25299,7 +24760,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25323,7 +24783,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25359,7 +24818,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -25380,7 +24838,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25405,7 +24862,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25424,7 +24880,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25442,7 +24897,7 @@
  {
   "library": "UIButtons",
   "name": "SetNodeItemLocked",
-  "arguments": "num(id), num(index), bool(locked)",
+  "arguments": "num(id), num(index), bool(locked), [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -25461,7 +24916,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25500,7 +24954,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25528,7 +24981,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25555,7 +25007,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25582,7 +25033,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25612,7 +25062,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25648,7 +25097,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25679,7 +25127,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25688,7 +25135,7 @@
  {
   "library": "UIButtons",
   "name": "SetSelected",
-  "arguments": "num,bool",
+  "arguments": "num,bool, [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -25704,7 +25151,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25743,7 +25189,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25782,7 +25227,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25821,7 +25265,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25843,7 +25286,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25865,7 +25307,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -25887,7 +25328,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25918,7 +25358,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -25942,7 +25381,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -25959,7 +25397,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -25976,7 +25413,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26000,7 +25436,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26022,7 +25457,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26044,7 +25478,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26066,7 +25499,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26091,7 +25523,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26127,7 +25558,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26146,7 +25576,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26172,7 +25601,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26194,7 +25622,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26227,7 +25654,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26265,7 +25691,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26301,7 +25726,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26337,7 +25761,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26371,7 +25794,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "console"
   ],
@@ -26412,7 +25834,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26444,7 +25865,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26459,7 +25879,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26480,8 +25899,8 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
+   "empty",
    "online"
   ],
   "examples": [
@@ -26506,8 +25925,9 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
-  "tags": [],
+  "tags": [
+   "empty"
+  ],
   "examples": [
    {
     "code": "UIHardware.ShowParty360(...)",
@@ -26529,7 +25949,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26569,7 +25988,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26607,7 +26025,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26631,7 +26048,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26653,7 +26069,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26668,7 +26083,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26685,7 +26099,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26702,7 +26115,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26719,7 +26131,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26738,7 +26149,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26753,7 +26163,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26772,7 +26181,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -26787,7 +26195,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26804,7 +26211,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -26837,7 +26243,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26885,7 +26290,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26907,7 +26311,7 @@
  {
   "library": "UIScreen",
   "name": "AddPopup",
-  "arguments": "str",
+  "arguments": "str, [boolean]",
   "from_game": true,
   "types": {
    "1": [
@@ -26920,7 +26324,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26951,7 +26354,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -26978,7 +26380,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27005,7 +26406,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27031,7 +26431,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27058,7 +26457,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27077,7 +26475,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27105,7 +26502,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27126,7 +26522,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "The script file of the screen that is open.",
   "tags": [
    "tried"
   ],
@@ -27166,7 +26561,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27193,7 +26587,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27214,7 +26607,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27248,7 +26640,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27272,7 +26663,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27308,7 +26698,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27327,7 +26716,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27346,7 +26734,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27377,7 +26764,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Opens another menu screen, given by its script file.",
   "tags": [],
   "examples": [
    {
@@ -27416,7 +26802,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27446,7 +26831,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27478,7 +26862,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "online"
   ],
@@ -27504,7 +26887,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27545,7 +26927,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27586,7 +26967,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27624,7 +27004,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27649,7 +27028,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27671,7 +27049,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27686,7 +27063,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27705,7 +27081,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27729,7 +27104,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27751,7 +27125,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27769,13 +27142,12 @@
   "from_game": false,
   "types": {},
   "returns": [
-   "value",
-   "value",
-   "value"
+   "boolean",
+   "number",
+   "number"
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27797,7 +27169,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27829,7 +27200,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27875,7 +27245,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27884,7 +27253,7 @@
  {
   "library": "UISystem",
   "name": "InitMovie",
-  "arguments": "slot,str,bool,[num]",
+  "arguments": "slot,str,bool,[num], [boolean], [boolean], [number]",
   "from_game": true,
   "types": {
    "1": [
@@ -27912,7 +27281,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27950,7 +27318,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -27972,7 +27339,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -27991,8 +27357,8 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
+   "empty",
    "console"
   ],
   "examples": [],
@@ -28012,7 +27378,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Runs one of the scripts packed in the game, for example \"Screens\\\\GuiBank.lua\".",
   "tags": [],
   "examples": [
    {
@@ -28050,7 +27415,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -28072,7 +27436,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -28104,7 +27467,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "Plays a menu sound: one of UIEnums.SoundEffect.",
   "tags": [],
   "examples": [
    {
@@ -28158,7 +27520,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -28182,7 +27543,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -28213,7 +27573,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -28241,7 +27600,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -28265,7 +27623,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -28282,7 +27639,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -28299,7 +27655,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -28316,7 +27671,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [
    "empty"
   ],
@@ -28337,7 +27691,6 @@
   "returns": [],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -28363,7 +27716,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [
    {
@@ -28385,7 +27737,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,
@@ -28402,7 +27753,6 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "note": "",
   "tags": [],
   "examples": [],
   "calls": 0,

@@ -1,0 +1,8 @@
+[OldAI] The first version of the computer drivers. The shipped game does not use these values.
+
+[OldAI.Car] The first version of the computer drivers. The shipped game does not use these values.
+ABS | Was meant to be the help for braking.
+TC | Was meant to be the help against spinning wheels.
+
+[OldAI.Debug.Damage] A switch the shipped game does not use.
+Nudge | Was meant to push a car a little.

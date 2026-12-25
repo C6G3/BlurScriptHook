@@ -8,10 +8,11 @@ Blur's menus and HUD are written in Lua, and the engine offers them 1,103 functi
 also left 3,297 tuning variables and 103 commands of their own in the game, and it still reads most of
 them. The plugin runs inside that same Lua, so the console and your scripts can use all of it.
 
-**Look things up: open `[game folder]\scripts\BlurScriptHook\natives.html`** in your browser (here it is
-[`natives/index.html`](natives/index.html)). It has every function, variable and command, with search.
+**Look things up: [c6g3.github.io/BlurScriptHook](https://c6g3.github.io/BlurScriptHook/)** explains every function,
+variable, command and enum: what it does, what it is good for and how to call it. It has a search and more than 30 scripts
+to copy. Without internet, the same page is `[game folder]\scripts\BlurScriptHook\natives.html`.
 
-![The reference](docs/natives.png)
+[![The reference](docs/natives.png)](https://c6g3.github.io/BlurScriptHook/)
 
 ## Install
 
@@ -60,10 +61,10 @@ Things to type into the console:
 | | |
 | --- | --- |
 | `help` | all commands |
-| `natives vehicle` | functions with "vehicle" in their name |
-| `help Amax.RepairVehicle` | everything about one function or variable |
+| `natives repair` | functions that have to do with "repair" |
+| `help Amax.RepairVehicle` | what one function or variable does, and how it is used |
 | `Amax.GetNumVehicles()` | calls a function and shows what it returns |
-| `find gravity` | variables with "gravity" in their name |
+| `find gravity` | variables that have to do with "gravity" |
 | `set Vehicle.Gravity -3` | changes one; `reset Vehicle.Gravity` takes it back |
 | `save` | keeps your changes for the next start |
 | `speed 0.3` | slow motion; `speed 1` is normal |
@@ -83,7 +84,8 @@ The Tab key completes names, the arrow up brings back earlier lines.
 | `Camera2.CameraChoice` | the developers' cameras, for example `FlyCamera`; `GameFeed` is normal |
 | `Cheats.NumEventLaps` | laps of the next race |
 
-All of these were tried in the game. The reference marks them with "tried in the game".
+All of these were tried in the game. The [reference](https://c6g3.github.io/BlurScriptHook/) marks them with "tried in the
+game", and has many more.
 
 ## Your own scripts
 
@@ -104,9 +106,11 @@ end)
 
 `trainer.lua` is switched on when you install. The other examples have a `_` in front of their name,
 which switches a script off: `_hello.lua` (start here), `_slow_motion.lua`, `_hud.lua` and
-`_watch_screens.lua`.
+`_watch_screens.lua`. The [reference](https://c6g3.github.io/BlurScriptHook/) has more to copy, from a rev counter to a menu
+of your own.
 
-Besides Lua itself and all natives, a script has:
+Besides Lua itself and all natives, a script has these (examples for each are in the reference, under
+[Script helpers](https://c6g3.github.io/BlurScriptHook/#helpers)):
 
 | | |
 | --- | --- |
@@ -149,7 +153,8 @@ cameras and the number of laps. That was version 0.7; since then, the add-on car
 
 Two things had no effect and are marked so in the reference: extra cars in a career race
 (`Game.Debug.NumAdditionalCars`) and `Vehicle.Components.Damage.ApplyDamage`. Everything else in the reference
-follows from reading the game's code and may turn out differently.
+follows from reading the game's code and may turn out differently. The examples there were run with the game's own Lua, but
+outside the running game.
 
 ## Thanks
 

@@ -1,0 +1,35 @@
+[Game] Switches for the whole game.
+CaptureCubeMapFarDistance | How far the pictures of the surroundings reach, in metres.
+CaptureOneFrameCubeMap | true: takes such a picture once.
+CheckForSorceryDataExportsWhileRunning | Was meant to load changed game data while the game runs.
+DebugPlaneY | How high the test floor is.
+DevMode | The developers' mode.
+DisableVehicleVisualDamage | true: cars get no dents and scratches. | Clean cars for pictures.
+EnableGroundPlane | true: puts an endless test floor below the track.
+EnableLutRamPak | true: the tables for colours come from one file.
+MaxPhysicsUpdates | How many steps of the physics one picture may take at most. | Raise it when the game runs in slow motion below 15 pictures a second.
+NumFramesToUnPauseFor | Was meant to let a paused game run for this many pictures.
+PreviouslyOnBlurEnabled | false: no "Previously on Blur" recap when you go on playing. | Getting into the game faster.
+RemoveMinorCharactersFromRaces | true: races against a boss have no other drivers. | One against one.
+ResetGlobalFade | Takes a black screen away.
+SlowDownTimeScale | How slow the developers' slow motion is.
+TimeStep50Hz | true: the game counts with 50 pictures a second instead of 60.
+UpdateMotionBlurOnFrameSkip | Was meant to change the movement blur at low speed.
+UpdateStreamerOnLoadingScreen | true: the track goes on loading behind the loading screen.
+
+[Game.Crowd.Effects.CameraFlashes] The flashes of the spectators' cameras.
+SpawnRate | How many flashes there are.
+WaitTimeLower | The least seconds between them.
+WaitTimeUpper | The most seconds between them.
+
+[Game.Debug] Races of the makers' test menu.
+LoadLargestVehicles | true: the largest cars are loaded, to test the memory.
+NumAdditionalCars | Extra cars in a race that scripts set up. A career race takes no notice. | More opponents: set it in the menu before a race.
+
+[Game.RaceLogicCore.RaceIntro] The rolling start. The shipped game does not use these values.
+UseForAllRace | Was meant to start every race this way.
+VehicleSpeed | Was meant to be the speed of the cars.
+
+[Game.Streaming] Loading the track while you drive.
+StreamBehind | true: the parts behind you are loaded as well.
+UseFutureCamera | true: the game guesses where you will be, and loads ahead.

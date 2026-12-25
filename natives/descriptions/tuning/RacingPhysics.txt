@@ -1,0 +1,37 @@
+[RacingPhysics] The driving engine of the game.
+
+[RacingPhysics.Bikes] Motorbikes. The driving engine of the game knows them, but the shipped game has none.
+BikeGroundOffset | Was meant to lift the bike off the ground.
+BikeLiftDamping | How calmly the bike is held upright.
+BikeLiftOffset | How high the bike is held.
+BikeLiftOnJump | How hard it is held upright in the air.
+KneeRollTolerance | Was meant to say when a knee touches the road.
+LoadBikeDynamics | true: the settings of bikes are loaded.
+MaxSteeringTorque | How hard the handlebar can be turned.
+NoLeanOnOddNumberedBikes | true: every second bike does not lean.
+RiderPresent | true: a rider sits on the bike.
+SlipSpeed | From this speed on a slipping wheel counts.
+SteeringPower | How strongly it steers.
+TractionControlPower | Was meant to be the help against spinning wheels.
+WheelRotationScale | How much turning wheels keep the bike upright.
+
+[RacingPhysics.Bikes.Integration] How exactly bikes are worked out.
+EulerSpeed | Below this speed the simplest way is used.
+MidpointSpeed | Below this speed the middle way is used.
+
+[RacingPhysics.Cars] The driving of cars.
+LoadCarDynamics | true: the settings of cars are loaded.
+UpdateCentreOfMass | true: works out the centre of mass of the cars again, all the time.
+
+[RacingPhysics.Cars.Network] Cars of other players in a network race.
+CarNetworkJumpToPredicted | Was meant to move a car straight to where it should be.
+PatchAroundDeath | true: repairs the path of a car that has been wrecked.
+ResetRoundTrip | true: measures the delay to the other players again.
+RunCatchUp | true: cars that lag behind catch up softly.
+UseShortestSlerp | true: cars turn the shorter way round.
+
+[RacingPhysics.Collision] The shape of the cars.
+MakeCollisionObjectMoreCarShaped | true: a shape closer to a real car; false: a simple box.
+
+[RacingPhysics.ReplaySystem] A value the shipped game does not use.
+BikeNetworkJumpTolerance | Was meant to be how far a bike may be out of place.

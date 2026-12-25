@@ -4,8 +4,8 @@
 
 Reads your own Blur.exe and what the two research programs wrote into the research folder:
 natives_decompiled.c (Ghidra, tools/ghidra) and tuning_raw.json, scripts_raw.json (blur_dump).
-Writes natives/natives.json, natives/tuning.json, natives/enums.json and the short list that is
-built into the plugin, src/generated/natives.txt.
+Writes natives/natives.json, natives/tuning.json and natives/enums.json. The texts that explain them are in
+natives/descriptions; tools/make_page.py puts both together.
 """
 
 import collections
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import lua_calls
 from blur_exe import BlurExe, split_words
-from native_notes import ONLINE_LIBRARIES, ONLINE_WORDS, TRIED, WITHOUT_EFFECT, changes_save, note_of
+from native_facts import CHANGES_SAVE, FIELDS, ONLINE_LIBRARIES, ONLINE_WORDS, RETURNS, TRIED, WANTS, WITHOUT_EFFECT
 
 PROJECT = Path(__file__).resolve().parent.parent
 LUA_TYPES = {1: "boolean", 2: "pointer", 3: "number", 4: "string", 5: "table", 6: "function", 7: "userdata"}
@@ -90,6 +90,21 @@ def corrected(given, types):
     return ",".join(parts)
 
 
+def has_table(call):
+    return any(isinstance(argument, lua_calls.Table) and argument.fields for argument in call.arguments)
+
+
+def with_forgotten(given, types, calls):
+    """The game's own text leaves out arguments that its code reads. In brackets when the game's scripts leave them out, too."""
+    known = len(given.split(",")) if given.strip() else 0
+    counts = [len(call.arguments) for _, call in calls if lua_calls.UNKNOWN not in call.arguments]
+    parts = [given] if known else []
+    for i in range(known + 1, max(types, default=0) + 1):
+        kind = "|".join(sorted(types[i])) if types.get(i) else f"arg{i}"
+        parts.append(kind if counts and min(counts) >= i else f"[{kind}]")
+    return ", ".join(parts)
+
+
 def results_of(code, calls):
     counts = {int(n, 0) for n in re.findall(r"return (0x[0-9a-f]+|\d+);", code)}
     most = max(counts, default=0)
@@ -123,39 +138,43 @@ def describe_native(exe, library, name, code, calls):
     if given is None:
         given = ", ".join("|".join(sorted(types[i])) if types.get(i) else f"arg{i}" for i in range(1, count + 1))
     else:
-        given = corrected(given, types)
-    fields = [quoted_or_address(exe, field) for helper, field in re.findall(r"\b(FUN_00af4\w+)\(L,([^,]+),", code)
-              if helper in SET_FIELD]
-    wanted = [quoted_or_address(exe, field) for helper, field in re.findall(r"\b(FUN_00af4\w+)\(L,([^,]+),", code)
-              if helper in GET_FIELD]
+        given = with_forgotten(corrected(given, types), types, calls)
+    full_name = f"{library}.{name}"
+    named = [(helper, quoted_or_address(exe, field))
+             for helper, field in re.findall(r'\b(FUN_00af4\w+)\(L,("(?:[^"\\]|\\.)*"|[\w&]+)[,)]', code)]
+    fields = FIELDS[full_name].split() if full_name in FIELDS else [field for helper, field in named if helper in SET_FIELD]
+    wanted = WANTS.get(full_name, "").split() + [field for helper, field in named if helper in GET_FIELD]
+    for _, call in calls:  # and what the game's scripts write into a table they hand over
+        wanted += [field for argument in call.arguments if isinstance(argument, lua_calls.Table) for field in argument.fields
+                   if field.isidentifier()]
     examples = collections.Counter()
     for file, call in calls:
         text = f"{library}.{name}({', '.join(lua_calls.show(a) for a in call.arguments)})"
-        if len(text) <= 180:
+        if len(text) <= (400 if has_table(call) else 180):
             examples[(text, file)] += 1
     distinct = {}
-    for (text, file), times in sorted(examples.items(), key=lambda e: (e[0][0].count("..."), -e[1], len(e[0][0]))):
+    for (text, file), times in sorted(examples.items(), key=lambda e: (e[0][0].count("..."), " = " not in e[0][0], -e[1], len(e[0][0]))):
         distinct.setdefault(text, file)
     words = split_words(name)
     tags = []
-    if does_nothing(code) or f"{library}.{name}" in WITHOUT_EFFECT:
+    if does_nothing(code) or full_name in WITHOUT_EFFECT:
         tags.append("empty")
     if library in ONLINE_LIBRARIES or any(w in words for w in ONLINE_WORDS):
         tags.append("online")
     if words.startswith("ps3") or "ps3" in words or "trophies" in words or "xbox" in words:
         tags.append("console")
-    if changes_save(f"{library}.{name}"):
+    if full_name in CHANGES_SAVE:
         tags.append("save")
     if "+ 0xa10) != 0" in code or "+ 0xa10) == 0" in code or "+ 0x9fc) != 0" in code or "DAT_011be748 + 0x5c) != 0" in code:
         tags.append("race")
-    if f"{library}.{name}" in TRIED:
+    if full_name in TRIED:
         tags.append("tried")
     return {
         "library": library, "name": name, "arguments": given, "from_game": bool(texts and signature_text(code, name)[0] is not None),
         "types": {str(i): sorted(t) for i, t in sorted(types.items())},
-        "returns": results_of(code, calls), "fields": [f for f in dict.fromkeys(fields) if f],
+        "returns": RETURNS.get(full_name, results_of(code, calls)), "fields": [f for f in dict.fromkeys(fields) if f],
         "table_arguments": [f for f in dict.fromkeys(wanted) if f],
-        "note": note_of(f"{library}.{name}", tags), "tags": tags,
+        "tags": tags,
         "examples": [{"code": text, "file": file} for text, file in list(distinct.items())[:4]],
         "calls": len(calls),
     }
@@ -188,9 +207,7 @@ def tuning_reference(exe, raw):
         if kind == 0x500:
             row["choices"] = [name for _, name in v["choices"]]
             row["default"] = next((name for value, name in v["choices"] if value == v["default"]), None)
-        if note := note_of(v["name"]):
-            row["note"] = note
-        if changes_save(v["name"]):
+        if v["name"] in CHANGES_SAVE:
             row["save"] = True
         if v["name"] in TRIED:
             row["tried"] = True
@@ -234,21 +251,7 @@ def main(exe_path, research):
     out = PROJECT / "natives"
     out.mkdir(exist_ok=True)
     for file, content in (("natives.json", natives), ("tuning.json", tuning), ("enums.json", enums)):
-        (out / file).write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    # name, arguments, returns, tags, note, examples - separated by tabs
-    lines = []
-    for n in natives:
-        examples = " \x01 ".join(e["code"] for e in n["examples"][:3])
-        lines.append("\t".join((f"{n['library']}.{n['name']}", n["arguments"], ", ".join(n["returns"]),
-                                " ".join(t for t in n["tags"] if t != "tried"), n["note"], examples)).replace("\n", " "))
-    lines.append("")  # then the tuning variables with something to say
-    for v in tuning:
-        flags = " ".join(f for f, on in (("unused", not v["used"]), ("save", v.get("save"))) if on)
-        if flags or v.get("note"):
-            lines.append("\t".join((v["name"], flags, v.get("note", ""))))
-    target = PROJECT / "src/generated/natives.txt"
-    target.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        (out / file).write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(natives)} natives, {len(tuning)} tuning variables, {len(enums)} groups of UIEnums")
     print(f"described by the game itself: {sum(n['from_game'] for n in natives)}; with real examples: {sum(bool(n['examples']) for n in natives)}; "
           f"empty on PC: {sum('empty' in n['tags'] for n in natives)}")

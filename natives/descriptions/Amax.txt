@@ -1,0 +1,374 @@
+[Amax] The heart of the game; Amax was the makers' own name for Blur. Races and cars, cameras, what stands on the screen, photos, sound, options and the old sharing features. | Nearly everything about a running race.
+
+AddBlurb | Starts a new "blurb", the message about a race result that the game offered to post on Facebook or Twitter. The argument is the kind of news. | Of no use today: the services behind it are gone.
+AddBlurbMessage | Takes the text a player has typed into a text box (its gadget number) as the text of the blurb. | Only for the old Facebook and Twitter screens. To read a text box of your own, look at the UIButtons functions.
+AddCursor | Shows or hides the typing cursor in a text gadget: gadget, position, on or off. | For a text field in a menu of your own.
+AddNewFriend | Was meant to add a friend by name; the PC version left it empty. | Nothing happens when you call it.
+AmaxWorldLayerExists | Tells whether the 3D world of a race exists. | Check it before you call anything that needs a race: false in the menus, true while a track is loaded.
+AmericanRegion | true when the game runs as the American edition. | Choosing miles or American spelling in your own texts.
+AreAllSplitScreenHumanPlayersEliminated | In split screen: true when every player at this PC is out of the race. | Ending a split-screen mode of your own when nobody is left.
+AreAllSplitScreenHumanPlayersWrecked | In split screen: true when the cars of all players at this PC are wrecked at the moment. | Showing one message for everybody instead of one for each player.
+AssignCallback | Gives a certain kind of gadget the name of a Lua function to call. | For menus of your own that use that gadget; the game's scripts never do it this way.
+AutoSelectAnimatedCamera | Picks one of the prepared camera flights around a car: the index of the car, and the player whose picture it is for. | The winner's screen uses it to show the winning car. Use it in a race for a cinematic view of any car.
+BGMusicCheck | Looks at a number and does nothing with it. | Of no use.
+BlendAnimatedCamera | Fades from one camera flight to another: how strong (0 to 1), the player, the index of the camera. | The flight around the grid before a race uses it. Try it for intro scenes of your own.
+BootFinished | Tells the game that its start-up screens are over. | The logo screens call it once. Not needed in scripts.
+BootUiSceneReady | true once the 3D scene behind the start screen has loaded. | Waiting for the background before you show something in front of it.
+CacheGlobalAnimationResources | Left empty in the PC version. | Nothing happens when you call it.
+CanPlayGameModeVideo | Whether one of the career's films (UIEnums.SPVideoConfig) may still be shown to this player. | The game plays each intro film only once; this is how it knows.
+CanQuickRestart | Whether the current race may be restarted from the pause menu. | Offering "restart" in a menu of your own only when it works.
+CanShareInLobby | Always false on the PC. | Of no use: sharing in the lobby was never switched on here.
+CanShareSticker | Whether a sticker (by its place in the list) is earned, so that it could be posted. | Finding out which stickers a player has, even though posting them no longer works.
+CanShowPreviouslyOnBlur | Whether the game may show its "Previously on Blur" film about the career so far. | The start screen asks it. Rarely needed elsewhere.
+CanSpectateVehicle | true when the camera may follow the car with this index. | Ask before Amax.SpectateVehicle, so that you skip cars that are out of the race.
+CanUseShare | Whether the player's account may post things online. | Of no use today: the services behind it are gone.
+CanViewUserContent | Whether the player's account may see photos and texts of others. | Only matters for the old online features.
+CarouselScan | Makes a carousel (the turning main menu) look for its entries again. | Call it after you have added entries to a carousel of your own.
+ChangeChildrenLayer | Moves everything that hangs on a gadget to another drawing layer: gadget, layer. | Bringing a whole group of a menu in front of or behind another one.
+ChangeChildrenPanel | Moves everything that hangs on a gadget to another panel of the screen: gadget, panel. | Showing a group of gadgets in another part of the screen, for example in one player's half.
+ChangeColour | Changes a colour of one special kind of gadget: gadget, name of the colour, how fast. | The game's scripts never call it. For normal gadgets use UIButtons.ChangeColour.
+ChangeEnvironmentSettings | true gives the 3D scene of the menus the light of the garage, false gives it back. | For a scene of your own around the car in the garage.
+ChangeLocationNodeActor | Ties a gadget that follows a place in the 3D scene to another place, by name ("Sp_2b"). | Letting a label or picture of your own hang at a certain spot of the menu's 3D world.
+ChangeText | Changes the text of a gadget: gadget, then a text number (UIText...) or a string. | The simplest way to put your own words into a text of the HUD or a menu.
+ChangeUiCamera | Moves the camera of the menus to a named place ("Sp_3"): name, how long the flight takes in seconds, how it speeds up. | Looking at the car in the garage from another side, or flying to another part of the menu world.
+ChangeUiSplineCamera | Sends the menu camera along a curve between named places, with times and speeds for the parts of the way. | Longer camera flights through the menu world than Amax.ChangeUiCamera can do.
+CheckChromeVehicleGarageCheat | Whether a car (by its id) has the chrome paint of the garage cheat. | Finding out if the chrome cheat is on for a car.
+CheckIsCommunityNewsNew | Whether there is community news that this player hasn't seen. | Of no use today: the news came from servers that are gone.
+CheckIsDLCNew | Whether there is news about extra content that this player hasn't seen. | Of no use today: the news came from servers that are gone.
+CheckIsNewsNew | Whether there is general news that this player hasn't seen. | Of no use today: the news came from servers that are gone.
+CheckScoreboardToLookAt | Which scoreboard the player looked at last. | Lets a leaderboard screen open where the player left it.
+CheckSinglePlayerStickers | Looks whether the career has earned new stickers, and gives them out. | The career menu calls it. Your progress may change, so leave it alone unless you mean it.
+CheckSpScoreboardType | Which kind of single-player scoreboard was open last (UIEnums.SPScoreboardTypes). | Lets a leaderboard screen open where the player left it.
+CheckStickerProgress | Adds to the progress of a sticker: its kind (UIEnums.StickerType), and how much (1 if you leave it out). | The game calls it when something has been achieved. It counts for real, so it changes your progress.
+CleanPS3Install | Only for the PlayStation 3. | Nothing happens on the PC.
+ClearBlurbMessage | Empties the text of the blurb. | Only for the old Facebook and Twitter screens.
+ClearFacebookStory | Was meant to delete a prepared Facebook post; does nothing on the PC. | Of no use.
+ClearTweet | Was meant to delete a prepared tweet; does nothing on the PC. | Of no use.
+ContinueCreateStatsOnlyMatchingSession | Goes on with signing in to the server for leaderboards. Returns whether it is finished, and whether it worked. | Needs the online servers; the official ones are gone.
+CreateBlurb | Writes a blurb of a certain kind for a network (0 or 1, 2 for both). | Of no use today: the services behind it are gone.
+CreateBlurbFromIndex | Makes a blurb again from the list of old ones: network, index. | Of no use today: the services behind it are gone.
+CreateNewFacebookStory | Left empty in the PC version. | Nothing happens when you call it.
+CreateNewTweet | Starts an empty tweet. | Of no use today: Twitter no longer answers the game.
+CreateUiResources | Loads the 3D scene and pictures that the menus need. | The loading screen calls it on the way back from a race. Calling it elsewhere can crash the game.
+DebugCutSceneEnd | A leftover of the developers' cut-scene test; always gives the same two values. | Of no use.
+DebugCutSceneStart | A leftover of the developers' cut-scene test; does nothing. | Of no use. For cut scenes look at the CutScene variables.
+DeleteStatsOnlyMatchingSession | Signs out from the server for leaderboards. | Needs the online servers; the official ones are gone.
+DeleteTextureBundle | Lets go of the bundle of menu pictures that was loaded last. | The loading screen of a multiplayer race calls it to save memory. Pictures of the menu disappear.
+DestroyUiResources | Lets go of the 3D scene and pictures of the menus, before a race loads. | Not for scripts: menus without their resources can crash the game.
+DisableCarControls | Takes the controls away from the cars, as before a start. | Freezing everybody for a countdown or an ending of your own. RLC.ZZTheBluePillZZ.EnableAllVehicles gives them back. Works only in a race.
+DistanceFromDriverFailing | In a fan demand about keeping close to somebody: true while you are too far away. | Showing a warning in a HUD of your own.
+DividingLineBetweenQuadrants | On the page with stickers: whether there is a line between two quarters of the picture. | Only useful for rebuilding the sticker page.
+EditFacebookStory | Puts the text of a Facebook post into the edit box. | Of no use today: Facebook no longer answers the game.
+EditTweet | Puts the text of a tweet into the edit box. | Of no use today: Twitter no longer answers the game.
+EnableAIControl | true hands your car to the computer driver. false does nothing, so there is no way back except a restart. | Watching the computer drive your car, or a demo mode. Only in a race.
+EndPhotoCam | Leaves the camera of the photo mode. | After Amax.StartPhotoCam, to go on with the race.
+EndPlayStatsOnlyMatchingSession | Signs out from the server for leaderboards after a single-player race. | Needs the online servers; the official ones are gone.
+EndSubtitles | Takes the subtitles of the speaker off the screen. | Cleaning up the screen before you show something of your own.
+EndWreckedEffect | Ends the wrecked view and its camera effect for a local player (0 is the first one). | The wrecked screen calls it when the car is back. Handy if the effect stays on the screen after a script has repaired the car.
+EnsureVehicleStateValid | Brings the state of all cars in order: positions, laps and who is still in the race. | After a script has moved or repaired cars. Only in a race.
+EnterNetworkLoad | Tells the network code that a race starts to load, so that others wait for this PC. | The loading screens call it. Not for scripts.
+EventOwnerState | How well an event of the career is done, by its id: not tried, passed, best result, fan demand and so on, as a number. | Showing the progress of the career in a menu of your own.
+ExitNetworkLoad | Tells the network code that loading is over. | The loading screens call it. Not for scripts.
+FacebookAuthenticate | Signs in to Facebook. | Of no use today: Facebook no longer answers the game.
+FacebookCheckPublisherFile | Looks for the file that allows posting to Facebook. | Of no use today: Facebook no longer answers the game.
+FacebookGetNumStories | How many Facebook posts are prepared. | Of no use today: Facebook no longer answers the game.
+FacebookHasPublisherFile | Whether posting to Facebook was allowed. | Of no use today: Facebook no longer answers the game.
+FacebookIsRegistered | Whether a Facebook account is linked. | Of no use today: Facebook no longer answers the game.
+FacebookPublisherFileCheckFinished | Whether the check of Amax.FacebookCheckPublisherFile is over. | Of no use today: Facebook no longer answers the game.
+FacebookUnAuthenticate | Signs out from Facebook. | Of no use today: Facebook no longer answers the game.
+FacebookUnRegister | Takes the link to a Facebook account away. | Of no use today: Facebook no longer answers the game.
+FadeDownIngameAudio | Fades the sounds of the race out. | Quiet for a message, a menu or a film of your own. Amax.FadeUpIngameAudio brings them back.
+FadeUpIngameAudio | Fades the sounds of the race in again. | After Amax.FadeDownIngameAudio.
+FakeOpenFriendsList | Opens the friends list as if the player had pressed its button. | Only useful for the old online menus.
+FanDemandsInRace | Whether the current race has fan demands, the little tasks that turn up on the road. | Showing or hiding a HUD of your own for them. Only in a race.
+FansInRace | Always true. | Of no use.
+FillStreamer | Tells the game to load the parts of a track that are near, so that nothing is missing when the picture appears. | The loading screens call it until the track is ready.
+FinishIntro | Ends the introduction before a race. | Going straight to the start. Only while the introduction runs.
+FinishOutro | Ends the scene after a race. | Going straight to the results. Only while that scene runs.
+FireLastGasp | Fires the last power-up of a local player whose time runs out ("last gasp"): 0 is the first player. | The HUD calls it at the last moment. Only in a race.
+GameDataLogBrightnessChanged | A note for the developers' statistics; empty in the PC version. | Nothing happens when you call it.
+GameDataLogControllerLayoutChanged | A note for the developers' statistics; empty in the PC version. | Nothing happens when you call it.
+GameDataLogDifficultySelected | A note for the developers' statistics; empty in the PC version. | Nothing happens when you call it.
+GameDataLogDisplaySettings | A note for the developers' statistics; empty in the PC version. | Nothing happens when you call it.
+GameDataLogRetry | A note for the developers' statistics; empty in the PC version. | Nothing happens when you call it.
+GameInviteStarted | Prepares the game for joining somebody who has sent an invitation: ends what is running. | The menus call it. Not for scripts.
+GammaCorrection | The brightness of the picture. With a number (0 to 10, 5 is normal) it sets it; without one it returns the value in use. | Making dark tracks brighter, or fading the whole picture by changing it a little in every frame.
+GetAchievementDetails | Reads the player's achievements from the profile. | The start screen calls it once. Afterwards the other achievement functions have something to tell.
+GetAchievementScore | How many points the achievement behind a sticker is worth. The stickers count from 0. | A list of stickers of your own.
+GetAchievementTextureInfo | Which picture belongs to a sticker: the number of the picture sheet, and the place on it. | Drawing the pictures of stickers in a menu of your own, with UIButtons.ChangeTextureUV.
+GetAnimatedCameraParams | The settings of a prepared camera flight (UIEnums.AnimatedCameraSequenceType): how long it takes, how it fades and so on. nil if there is none. | Planning texts and sounds to fit the flight before the start of a race.
+GetBlurbs | A list of the messages about race results that wait to be posted: index and type of each. | Of no use today: the services behind them are gone.
+GetCheckboxState | Whether a checkbox gadget is ticked. | Reading the choice of a player in a menu of your own.
+GetCityIconName | The name of the picture for a city, by its id. | Showing the city of a race next to its name. The id comes from Amax.GetLevelData().City.
+GetCityName | The number of the text with a city's name, by the city's id. | Give the result to Amax.ChangeText to write the name in the player's language.
+GetColourPalette | Which set of colours a colour picker shows. | For a paint menu of your own.
+GetComboTimer | How much time is left on the combo of a local player; 0 when there is none. | A combo bar of your own, or a script that reacts to long combos.
+GetControllerConfigs | All layouts for the gamepad that the options offer, as a list of tables. | Showing which button does what.
+GetCurrentCarClass | The class of the car that was chosen last: 0 to 3 for A to D. | Rules of your own such as "only class D".
+GetCurrentCarID | The id of the player's car in the current race. | Give it to GameData.GetVehicle to learn everything about the car, or react to one special car.
+GetCurrentDebugEventID | Reads the event that the developers' test menu saved in debug_event.dat: event, car and more. | Only for the developers' test menu.
+GetCurrentEvent | Name and icon of the career event that is running. | A title for a HUD of your own.
+GetDebugEvent | Name and icon of the current event, with the names of its city and route. | The loading screen shows it. Good for a title such as "Shoreditch, London".
+GetDebugHudSettings | Which parts of the developers' HUD are on. In this version all three answers are false. | Of no use.
+GetDrivingAssists | Two true/false values: the driving aids that a local player has switched on. Players count from 1. | Fair rules for a competition: checking that nobody drives with aids.
+GetFacebookStoryType | Always 0 on the PC. | Of no use.
+GetFacebookTimeout | How long the game waits for Facebook, in seconds. | Of no use today: Facebook no longer answers the game.
+GetFailRuleString | The text that explains how a certain kind of event is failed. | Showing the rules of an event in a menu of your own.
+GetFriendsIDFromIndex | The id of a friend, by his place in the friends list. | Only useful for the old online features.
+GetGameMode | The kind of game that is running, as a number: compare it with UIEnums.GameMode. | Let a script do different things in the career, in multiplayer and in split screen.
+GetGameModeVideoFile | The file of one of the career's films (UIEnums.SPVideoConfig), and two values about how it is shown. | Playing one of the films in a screen of your own, with UISystem.InitMovie.
+GetHudConfig | What the HUD of the current event shows: target, lap timer, lap counter and so on. | Building a HUD of your own that shows the same.
+GetLastGaspTime | How many seconds the "last gasp" of a local player still has. | The countdown in a HUD of your own.
+GetLeaderboardVehicleId | The id of the car in a row of the leaderboard. | Showing the cars of the best players. Only where a leaderboard was loaded.
+GetLevelData | The settings of the current race as a table: city, route, race mode, number of cars, laps, viewports and, for every car, its maker, model and driver. | The best way to find out what is going on: "if Amax.GetLevelData().Laps == 3 then ...".
+GetMaxSpinnerItemSize | How wide the widest entry of a spinner gadget is. | Making a menu of your own as wide as its longest text.
+GetMessagePopup | Left empty in the PC version. | Of no use.
+GetMovieVolume | How loud films are played, from the player's sound settings. | Give it to UISystem.InitMovie when you play a film.
+GetMultiplayerOptions | The player's multiplayer settings as one number. | Only useful for rebuilding the options menu.
+GetNumberOfAchievements | How many sticker pages (achievements) there are: 0 counts all, 1 and 2 only some of them. | For a sticker menu of your own.
+GetNumberOfPeopleInRaceSummaryResults | How many players are in the summary after a series of multiplayer races. | Looping over the results in a screen of your own.
+GetNumFriends | How many friends the player has, as far as the list has been read. | Only useful for the old online features.
+GetNumRules | How many rules the current event has. | Going through them with Amax.HasPassedRule.
+GetNumStickersInAchievement | How many stickers belong to one page. Pages count from 0. | For a sticker menu of your own.
+GetNumVehicles | How many cars are in the race. In the menus it is 1, for the car in the background. | The end of every loop over the cars: "for car = 0, Amax.GetNumVehicles() - 1 do ... end".
+GetNumViewports | Into how many views the picture is split: 1 to 4. | Placing a HUD of your own once for each player at this PC.
+GetOptionsDefaults | A table with the original values of all settings in the options menu. | Looking up what "normal" is, or putting a setting back.
+GetPassRuleString | The text that explains how a certain kind of event is won. | Showing the goal of an event in a menu of your own.
+GetPCKeyboard | The number of the keyboard layout that Windows uses, as text: "00000409" is English (USA). | Showing the right letters for keys on other keyboards.
+GetPlayersToBeEliminated | In a race with eliminations: a table with the cars that go out next. | Warning the players in a HUD of your own.
+GetPlayerToBeEliminated | In a race with eliminations: the index of the car that goes out next, -1 if there is none. | Marking the last car, or following it with the camera.
+GetPlayerVehicleIndex | Which car a local player drives. Players count from 0 here: the game's own scripts pass 0. | Finding "your" car among all cars, above all in multiplayer, where it isn't always 0.
+GetPlayMode | How the current game is played, as a number: compare it with UIEnums.PlayMode. | Telling a game for one player from split screen, LAN and online.
+GetPOBDLCInfo | Names for the page about extra content in "Previously on Blur"; only made-up test values are left. | Of no use.
+GetPOBFriendDemandInfo | Numbers for the page about challenges in "Previously on Blur"; only made-up test values are left. | Of no use.
+GetRaceRewards | Was meant to give the rewards of a car after a race; count and fans are always 0. | Of no use. For fans look at the SinglePlayer functions.
+GetRecommendedVehicles | Was meant to name cars that suit an event; empty in the PC version. | Nothing comes back.
+GetReplayFilesFromHDD | Was meant to list recorded races; the PC version finds none. | Of no use.
+GetResprayColour | The colour of a paint by its id, as text ("ffrrggbb"). | Showing a paint in a menu of your own.
+GetRevs01 | Engine speed of a local player, from 0 to 1. Players count from 1. | A rev counter of your own, or shift lights: "if Amax.GetRevs01(1) > 0.95 then ...".
+GetRivalsEnabled | true when the current race is a duel against a boss. | A HUD of your own that looks different in boss races.
+GetRouteName | The number of the text with a route's name, by the route's id. | Give the result to Amax.ChangeText. The id comes from Amax.GetLevelData().Route.
+GetScreenResolution | Width and height of the picture; with a number, those of that entry in the list of resolutions. | Placing things exactly to the pixel, or a graphics menu of your own.
+GetSetDebugDevMode | Returns the developer mode, after setting it when you pass true or false. | Switching on what the developers had for testing.
+GetShouldLoadDefaultCar | The id of the car for the start screen, and whether it has to be loaded. | The start screen gives it to Amax.LoadCar.
+GetSpectateVehicleData | Who drives a car: rank, legend, team, whether it is the computer, his picture, and his mods. | Name plates or a list of all drivers in a HUD of your own.
+GetStickerInformation | How far a sticker is: progress so far, what is needed, and whether it is earned. Arguments: page and place, both from 0. | Progress bars for stickers in a menu of your own.
+GetTierFromBossId | Which part of the career a boss belongs to, by his id. | Showing the right boss for a tier.
+GetTweets | A list of the prepared tweets. | Of no use today: Twitter no longer answers the game.
+GetTwitterTimeout | How long the game waits for Twitter, in seconds. | Of no use today: Twitter no longer answers the game.
+GetUnlocksVideoFile | The film that is shown when a tier or a boss is unlocked: its file, and two values about how it is shown. | Playing one of these films in a screen of your own, with UISystem.InitMovie.
+GetVehicleByID | In spite of its name it takes no id: it returns the numbers of the maker and of the car that were chosen last. | Finding out what a player has just picked in the garage.
+GetViewportVelocities | Five numbers about the car in a local player's view: speeds forward, sideways and up, and turning. Players count from 1. | A speedometer, a drift meter or camera effects of your own. Only in a race.
+GetWreckedSequenceDuration | How many seconds the wrecked scene of a local player takes (0 is the first one). | Timing your own message to that scene.
+GetWreckerModLoadout | The mods of the driver who wrecked a local player, with type and category, and who it was. | A "wrecked by ..." message with more details.
+GraphicAACount | How many settings for smooth edges (antialiasing) the graphics card offers. | A graphics menu of your own.
+GraphicResolutionCount | How many screen resolutions the graphics card offers. | Going through them with Amax.GetScreenResolution.
+HandleUISceneReady | Tells the game that the scene of the menus is ready to be shown. | The loading screen calls it. Not for scripts.
+Has321Started | true from the moment the countdown before the start runs. | Starting something of your own together with "3, 2, 1".
+HasBeenPlayingSpGameLatest | Whether the player's last game was the career. | How the start screen decides what to offer first.
+HasFailedScriptedCamera | A leftover; always false. | Of no use.
+HasIntroMessage | Left empty in the PC version. | Nothing comes back.
+HasNewStickers | Whether there are stickers the player hasn't looked at. Pass true or false to set the mark yourself. | A "new" mark in a menu of your own.
+HasPassedCutScene | A leftover; always false. | Of no use.
+HasPassedRule | Whether a rule of the current event is fulfilled. Rules count from 1. | Showing ticks behind the goals of an event while the race goes on.
+HasPassedScriptedCamera | A leftover; always false. | Of no use.
+HasRestartScriptedCamera | A leftover; always false. | Of no use.
+HasSinglePlayerRival | Whether a friend is set as rival for the career's scores. | Only useful with the old online features.
+HasStartCutScene | A leftover; always false. | Of no use.
+HasStartScriptedCamera | A leftover; always false. | Of no use.
+InitFacebook | Starts the part of the game that talks to Facebook. | Of no use today: Facebook no longer answers the game.
+InitialiseAdverts | Starts the part of the game that showed advertising on the walls beside the tracks. | Not for scripts. The adverts came from a service that is gone.
+InitTwitter | Starts the part of the game that talks to Twitter. | Of no use today: Twitter no longer answers the game.
+InstallTrophies | Only for the PlayStation 3. | Nothing happens on the PC.
+IsBootPreCachingComplete | true once the game has read everything it wants to have ready when it starts. | The logo screens wait for it.
+IsCodeValid | Was meant to check a code for extra content; it isn't in the PC version any more. | Of no use.
+IsEnumeratingFriends | true while the friends list is being read. | Only useful for the old online features.
+IsFriendCompareReading | true while results of friends are being read. | Only useful for the old online features.
+IsFrontEndLoading | true while the menus load after a race. | Waiting before you show something in the menus.
+IsGameModeMultiplayer | true in every kind of multiplayer: split screen, LAN and online. | Switching a script off in games with others.
+IsGameModeNetworked | true when others play on other PCs, in a LAN or online. | Leave the race alone then: changes on one PC only would make the game drift apart.
+IsGameModeOnline | true in an online game (not in a LAN). | Switch scripts that change the race off then.
+IsGameModeRanked | true in an online game that counts for ranks. | Only matters for the old online play.
+IsGameModeSplitScreen | true in split screen. | Placing a HUD of your own for more than one player.
+IsGamePaused | true while the game is paused. | Stop your own timers and texts while it is true.
+IsInstallerScreenEnabled | Whether the installer of the consoles would be shown. | Of no use on the PC.
+IsLoadingSegEnabled | Whether a loading film of the consoles would be shown. | Of no use on the PC.
+IsMpTimeoutActive | true while the countdown runs that ends a multiplayer race after the winner has finished. | Showing "hurry up" in a HUD of your own.
+IsNetworkRace | true when the current race is played over a network. | Leave the race alone then: changes on one PC only would make the game drift apart.
+IsRaceDestruction | true in a career event where cars have to be destroyed. | A HUD of your own that counts wrecks.
+IsRaceMpDestruction | true in the multiplayer mode Motor Mash. | A HUD of your own that counts hits and not places.
+IsSinglePlayerRaceTimed | true when the career event is against the clock. | Showing or hiding a clock of your own.
+isSpeakerSelected | Whether a loudspeaker is chosen in the picture of the sound options. | Only useful for rebuilding that menu.
+IsStickerInQuadrantComplete | Whether one of the four parts of a sticker page is earned: page and part. | For a sticker menu of your own.
+KickedOutOfGame | Left empty in the PC version. | Nothing happens when you call it.
+LastGaspModeActive | true while a local player drives his "last gasp", the seconds after the time is up. 0 is the first player. | A warning in a HUD of your own.
+LoadCar | Loads a car into the garage scene by its id in the game's data. A second argument true shows it with the paint for multiplayer. | Showing any car behind a menu, also an add-on car: "Amax.LoadCar(id)". The ids come from SinglePlayer.VehicleInfo().
+LoadLockedCarModel | Shows the covered car that stands for a locked one in the garage. | For a garage menu of your own.
+LoadTextureClone | Copies a menu picture onto a surface in the 3D scene: name of the picture, number of the surface. | The lobby shows the picture of the route on a screen this way. You can put any picture of the menus there.
+LoadUnlockCodes | Reads the codes for extra content. | A leftover of a screen that the PC version doesn't use.
+LockPhotoCamControls | true holds the camera of the photo mode still. | After Amax.StartPhotoCam, when your own script or menu needs the sticks.
+MP_GetTimeout | How many seconds are left until a multiplayer race ends for those who haven't finished. | The countdown in a HUD of your own.
+NeedFacebookAuthenticate | Whether the player would have to sign in to Facebook. | Of no use today: Facebook no longer answers the game.
+NeedTwitterAuthenticate | Whether the player would have to sign in to Twitter. | Of no use today: Twitter no longer answers the game.
+NumRulesActive | How many rules of the event are being watched right now. | A look behind the scenes of an event; Amax.GetNumRules gives all of them.
+Options | All settings of the options menu as a table. With a table it stores them, with nil it puts the defaults back. | Read it, change one field and give the table back, for example the volume of the music.
+OutroPrepared | true once the scene after the race is ready. | Waiting with a results screen of your own.
+ParseHDDForReplays | Left empty in the PC version. | Nothing happens when you call it.
+PlayerHasECM | Whether a local player drives with the mod "ECM", which scrambles the power-ups of others. 0 is the first player. | Showing the active mods in a HUD of your own.
+PlayerHasJumpTheGun | Whether a local player drives with the mod "Jump the Gun". 0 is the first player. | Showing the active mods in a HUD of your own.
+PlayerHasLastGasp | Whether a local player drives with the mod "Last Gasp". 0 is the first player. | Showing the active mods in a HUD of your own.
+PlayPostEventCheer | Takes a number and does nothing with it. | Of no use.
+PlayVoiceMailMessage | Plays one of the messages that people leave for you in the career, and returns its number. | Hearing the voices of the bosses again.
+PopulateAchievementName | Writes the name of a sticker page into a text gadget: page, gadget. | For a sticker menu of your own.
+PostRaceSinglePlayer | Counts the results of a career race: fans, lights, unlocks. | The results screen calls it once. Calling it again changes your progress, so don't.
+Ps3InstallerProgress | Only for the PlayStation 3; always 0. | Of no use on the PC.
+Ps3NeedsInstall | Only for the PlayStation 3. | Of no use on the PC.
+Ps3PollInstaller | Only for the PlayStation 3. | Of no use on the PC.
+Ps3PrimeInstaller | Only for the PlayStation 3. | Of no use on the PC.
+PublishFacebookStory | Posts a message to Facebook. | Of no use today: Facebook no longer answers the game.
+PumpFacebookCurrentTask | Goes on with what the game asked Facebook. Returns whether it still works on it, and an error number. | Of no use today: Facebook no longer answers the game.
+PumpTwitterCurrentTask | Goes on with what the game asked Twitter. Returns whether it still works on it, and an error number. | Of no use today: Twitter no longer answers the game.
+ReadEventOwnerStats | Reads the friends' best results for the events of the career. | Needs the online servers; the official ones are gone.
+RemainingTweetSpace | How many letters still fit into the tweet. | Of no use today: Twitter no longer answers the game.
+RenderUIScene | Whether the 3D scene of the menus is being drawn. | Checking if there is something behind your menu.
+RepairVehicle | Repairs how a car looks, by its index. It gives no health back; firing the power-up Repair does. | A clean car for photos or the winner's scene. Only in a race.
+RequestRivalRemotePicture | Asks for the picture of the friend who is the rival. | Needs the online servers; the official ones are gone.
+ResetChromeVehicleGarageCheat | Takes the chrome paint of the garage cheat off all cars. | Going back to the normal paint without leaving the garage.
+ResetSubtitle | Empties a text gadget that shows subtitles. | For a subtitle line of your own.
+ResetViewpointVisibility | Shows the cars and drivers again in all views after a camera flight had hidden some. | After Amax.BlendAnimatedCamera or Amax.AutoSelectAnimatedCamera, if your own car is missing.
+ResolveAiHud | Ties the name plates over the computer's cars to a gadget of the HUD: two gadgets. | The HUD does it once when a race starts.
+ResprayCar | Paints a car in the colour of a colour picker, or puts its saved paint back (-1): gadget, car id, whether it is for multiplayer. Returns the paint and its colour. | The garage's paint shop. Use it for a paint menu of your own.
+RestartCarsToStartPositions | Puts all cars back on the starting grid. | A quick new start without loading. With Amax.DisableCarControls and RLC.ZZTheBluePillZZ.EnableAllVehicles you can add a countdown of your own. Only in a race.
+ScoreboardGetRowLegend | The legend level of the player in a row of the leaderboard. | Only with the old online leaderboards.
+ScoreboardGetRowRank | The rank of the player in a row of the leaderboard. | Only with the old online leaderboards.
+ScoreboardLookAt | Chooses which leaderboard the next functions are about. | Only with the old online leaderboards.
+ScoreboardNumCurrentRows | How many rows of the leaderboard are here. | Only with the old online leaderboards.
+ScoreboardReadComplete | Whether the leaderboard has arrived, and how many rows it has. | Only with the old online leaderboards.
+ScoreboardWriteComplete | Whether a result has been sent to the leaderboard. | Only with the old online leaderboards.
+SendMessage | Sends one of the game's internal messages by its number (UIEnums.GameFlowMessage...). Unknown numbers do nothing. | Steering the game itself: "Amax.SendMessage(UIEnums.GameFlowMessage.UnPause)" goes on after a pause, "QuitRace" leaves the race.
+SessionScoreboardGetRowLegend | The legend level of the player in a row of the scoreboard for the players you have met in this session. | A list of the players in your party, in a screen of your own.
+SessionScoreboardGetRowRank | The rank of the player in a row of the session's scoreboard. | A list of the players in your party, in a screen of your own.
+SessionScoreboardIsMe | true if a row of the session's scoreboard is the player at this PC. | Marking your own row.
+SessionScoreboardTeam | The team of the player in a row of the session's scoreboard. | Colouring the rows by team.
+SetCheckboxState | Ticks a checkbox gadget, or takes the tick away. | For a menu of your own.
+SetChickletsValue | Fills a row of little bars, such as those for speed and grip in the garage: gadget, value. | Showing the stats of a car in a menu of your own.
+SetColourPalette | Chooses which set of colours a colour picker shows (0 or 1). | For a paint menu of your own.
+SetColourPaletteLocked | Marks colours of a colour picker as locked or free: the gadget, then true or false for each. | For a paint menu of your own.
+SetColourPickerFromRespray | Puts the mark of a colour picker onto a paint: gadget, id of the paint, its number, whether it is for multiplayer. | For a paint menu of your own that starts at the car's present colour.
+SetConvertReplayIndex | A leftover of the developers' replays; always answers false. | Of no use.
+SetCurrentCar | Makes a car (by its id) the one that the player drives in the next race. | Choosing a car without the garage: also one that isn't unlocked, or an add-on car.
+SetCurrentDebugEventID | Saves an event for the developers' test menu in debug_event.dat: six numbers. | Only for the developers' test menu.
+SetCurrentEvent | Makes an event (by its id) the current one: its leaderboard, its goals. | Before you show something about an event in a menu of your own.
+SetCurrentSpTier | Chooses the tier of the career that is shown. The first one is 1. | Opening the menu of events at another tier.
+SetDebugEvent | Marks the race as one of the developers' test races, or not. | After Amax.SetupDebugRace; the game's test menu switches it off for normal races.
+SetDLCUnlocked | Unlocks a pack of extra content by its number, in the save game. | Changes your save, so the plugin refuses it while ProtectSave is on.
+SetEditCutsceneIndex | A leftover of the developers' cut-scene tool. | Of no use.
+SetFriendCompare | Takes the friend in a row of the leaderboard as the one to compare your results with. | Only with the old online leaderboards.
+SetFrontEndLoaded | Tells the game that the menus have finished loading. | The loading screen calls it. Not for scripts.
+SetGameMode | Switches to another kind of game: one of UIEnums.GameMode. | Before you set up a race from the menus, for example "Amax.SetGameMode(UIEnums.GameMode.SinglePlayer)". Not during a race.
+SetGlobalFade | Sets the strength of the full-screen fade: 0 is black, 1 is the normal picture. | Fading to black and back around a jump or a scene of your own.
+SetLoadingScreen | Switches the turning loading sign on or off. | When a script of yours takes a while. Don't forget to switch it off again.
+SetLoadReplayIndex | A leftover of the developers' replays. | Of no use.
+SetLoadStateBackToLobby | Tells the loading code that it goes back to the lobby after a race. | The loading screens call it. Not for scripts.
+SetLoadStateBackToUI | Tells the loading code that it goes back to the menus after a race. | The loading screens call it. Not for scripts.
+SetLoadStateIntoRace | Tells the loading code that it goes into a race. | The loading screens call it. Not for scripts.
+SetLoadStateIntoUI | Tells the loading code that it goes into the menus. | The loading screens call it. Not for scripts.
+SetMultiplayerOptions | Stores the player's multiplayer settings, as one number. | Only useful for rebuilding the options menu.
+SetNewCommunityNewsId | Marks the community news as read. | Of no use today: the news came from servers that are gone.
+SetNewDlcId | Marks the news about extra content as read. | Of no use today: the news came from servers that are gone.
+SetNewNewsId | Marks the general news as read. | Of no use today: the news came from servers that are gone.
+SetNumViewports | Splits the picture into this many views. | Trying split screen in a race, or one big picture for a scene. Only in a race.
+SetOnlineRanked | Chooses whether an online game counts for ranks. | Needs the online servers; the official ones are gone.
+SetPhotoFilters | Applies the filters of the photo mode: a table with the values of the sliders, and the gadget of the colour picker. | Changing the look of the whole picture: brightness, contrast, colour. Use it after Amax.StartPhotoCam.
+SetPlayingSpGameLatest | Remembers whether the career was played last. | The start screen uses it to decide what to offer first.
+SetPlayMode | Chooses how the next game is played: one of UIEnums.PlayMode. | Before you set up a multiplayer game from the menus.
+SetSPEvent | Chooses the career event that starts next, by its id. | Starting a certain event from a menu of your own. The ids are in SinglePlayer.GameInfo().
+SetSplitscreenKeyboards | Chooses which players in split screen use the keyboard. Without numbers it finds out by itself. | When two players share one PC with one gamepad.
+SetUICarToMultiplayer | Shows the car behind the menus with its paint for multiplayer (true) or for the career (false). | After you have changed the paint in one of the two.
+SetupDebugRace | Prepares a race from a table with EventID, Vehicle, Difficulty, PickupSlots, ShieldSlots and HealthSlots. | Starting an event with any car and as many power-ups as you like: "Amax.SetupDebugRace({EventID = ..., Vehicle = ..., PickupSlots = 3})", then go to the loading screen as the game's test menu does.
+SetupRace | Prepares the race from what was chosen in the menus; the developers' menu passes a table with city, route, laps and so on. | The way from a menu into a race. For the fields of the table see Amax.GetLevelData.
+SetupResults | Ends the race and works out the results. With a table it takes the places from there. | The developers' "quit and win": finishing a race at once with the places you want. It counts for the career.
+SetVehicleByID | Chooses the maker (by its id) that the garage shows. | Opening a garage menu at a certain maker.
+SetVideoPlayedBitInProfile | Remembers that one of the career's films was shown, so that it doesn't come again. | Skipping the intro films for good.
+ShouldDisablePosition | Whether the place of the player is hidden at the moment, as in some split-screen modes. | A HUD of your own that hides it, too.
+ShouldDisplayPumpkin | true around Halloween, when a pumpkin turns up in the menus. | A little something of your own for that day.
+ShouldPlayCutScene | A leftover; always false. | Of no use.
+ShowAiNames | Whether the names of the computer drivers are shown above their cars. | A HUD of your own that follows the same setting.
+ShowCameraHelpers | Always false: the developers' help lines for the camera are not in this version. | Of no use.
+ShowFanScoring | Shows or hides the points for fans in the HUD, with two switches. | A clean picture, for screenshots or a HUD of your own.
+ShowMidPointHelp | Whether the hint in the middle of the very first event is due. | Of little use elsewhere.
+ShowMpTimer | Whether the clock of the multiplayer mode should be shown now. | A clock of your own that follows the game's.
+ShowRevs | Always false: the rev counter was taken out of the HUD. | Build your own with Amax.GetRevs01.
+SkipCutscene | Ends the running cut scene. | Going straight to the action. Only in a race.
+SliderUpdateArrows | Updates the arrows beside a slider gadget after its values have changed. | For a menu of your own with a slider.
+SP_BossRaceState | How a duel with a boss stands for the player, as text: "win" or "lose". | A HUD of your own for boss races.
+SP_CheckpointRaceParams | The times or points that earn lights in a checkpoint event: for 3, 4 and 5 lights. | A HUD of your own that shows what is still possible.
+SP_CheckpointRaceState | How a checkpoint event stands: the lights it would earn now, the time or points, and two true/false values about the state. | A HUD of your own for checkpoint events.
+SP_DestructionRaceState | How a destruction event stands: text for the lights, wrecks so far, time left, and whether it is won. | A HUD of your own for destruction events.
+SP_FanDemandRaceState | How an event about fans stands: text for the lights, fans so far, time left, and whether it is won. | A HUD of your own for such events.
+SP_GetCharacterFromVehicle | A table about the career character who drives a car, by the car's index: name, picture and so on. nil if it is nobody special. | Showing the boss or rival behind a car.
+SP_GetLevelResult | The result of the career event that has just ended: state, other goals that were reached, the big fan demand and the position. | A results screen of your own.
+SP_IsBossBattleFD | true when a friend's challenge for a boss race is being driven. | Letting a HUD of your own follow the kind of event.
+SP_IsBossRace | true in a duel against a boss. | Letting a HUD of your own follow the kind of event.
+SP_IsCheckpointFD | true when a friend's challenge for a checkpoint event is being driven. | Letting a HUD of your own follow the kind of event.
+SP_IsCheckpointRace | true in a checkpoint event of the career. | Letting a HUD of your own follow the kind of event.
+SP_IsDestructionFD | true when a friend's challenge for a destruction event is being driven. | Letting a HUD of your own follow the kind of event.
+SP_IsDestructionRace | true in a destruction event of the career. | Letting a HUD of your own follow the kind of event.
+SP_IsFanDemandFD | true when a friend's challenge for a fan event is being driven. | Letting a HUD of your own follow the kind of event.
+SP_IsFanDemandRace | true in an event of the career that is about fans. | Letting a HUD of your own follow the kind of event.
+SP_IsFriendDemand | true when the race is a challenge from a friend, of any kind. | Letting a HUD of your own follow the kind of event.
+SP_IsStreetRace | true in an ordinary race of the career. | Letting a HUD of your own follow the kind of event.
+SP_IsStreetRaceFD | true when a friend's challenge for an ordinary race is being driven. | Letting a HUD of your own follow the kind of event.
+SP_ParamsFD | The goal of a friend's challenge: its kind as text, and two numbers for it. | A HUD of your own for challenges.
+SP_StateFD | Whether the two goals of a friend's challenge are met at the moment. | A HUD of your own for challenges.
+SP_StreetRaceState | In a single-player race, the second result is your position. The first is the text for the lights it earns. | A position display of your own: "local _, place = Amax.SP_StreetRaceState()".
+Speakers | Where the loudspeakers stand in the picture of the sound options: with only the gadget it returns the four values, with four numbers it sets them. | Only useful for rebuilding that menu.
+SpectatedVehicleIsEliminated | true if the car with this index is out of the race. | Jumping to the next car while you watch others.
+SpectateVehicle | Lets the camera follow the car with this index. The index of your own car brings it back. | Watching the others, or a TV view of the race: change the index every few seconds. Only in a race.
+SPScooreboardWriteSuccess | Whether a career result was sent to the leaderboard without an error. | Needs the online servers; the official ones are gone.
+SPScoreboardWriteComplete | Whether sending a career result to the leaderboard is over. | Needs the online servers; the official ones are gone.
+StartAnimatedCamera | Starts a prepared camera flight (UIEnums.AnimatedCameraSequenceType): its number, whether it loops, the car, the player's view. | The intro before a race is made of these. Use it for cinematic views of the track or a car.
+StartCreateStatsOnlyMatchingSession | Begins to sign in to the server for leaderboards. | Needs the online servers; the official ones are gone.
+StartFriendEnumeration | Begins to read the friends list. | Only useful for the old online features.
+StartFriendScoreboardRead | Asks for the leaderboard among friends, from a row on. | Needs the online servers; the official ones are gone.
+StartLobbyScoreboardRead | Asks for the leaderboard among the players in the lobby, from a row on. | Needs the online servers; the official ones are gone.
+StartPhotoCam | Switches to the photo mode camera. | Free screenshots in the middle of a race. Amax.EndPhotoCam goes back.
+StartPlayStatsOnlyMatchingSession | Signs in to the server for leaderboards for a single-player race. | Needs the online servers; the official ones are gone.
+StartScoreboardRead | Asks for the worldwide leaderboard, from a row on. | Needs the online servers; the official ones are gone.
+StartScoreboardWrite | Sends the result of a multiplayer race to the leaderboard. | Needs the online servers; the official ones are gone.
+StartSPScoreboardWrite | Sends the result of a career event to the leaderboard. | Needs the online servers; the official ones are gone.
+StartSubtitles | Starts the subtitles that belong to a spoken text, by its name. | For scenes of your own that use the game's voices.
+StartTheRace | Sends the message that starts the race. | Skipping the countdown, or starting by yourself after Amax.DisableCarControls.
+StartYouScoreboardRead | Asks for the leaderboard around the player's own place. | Needs the online servers; the official ones are gone.
+StopVoiceMailMessage | Stops a voice message that Amax.PlayVoiceMailMessage has started, by its number. | When the player skips the message.
+StoreFacebookPassword | Takes the password for Facebook. | Don't use it: the game sends it in an old way, and Facebook no longer answers anyway.
+StoreFacebookUsername | Takes the name for Facebook. | Of no use today: Facebook no longer answers the game.
+StoreTwitterPassword | Takes the password for Twitter. | Don't use it: the game sends it in an old way, and Twitter no longer answers anyway.
+StoreTwitterUsername | Takes the name for Twitter. | Of no use today: Twitter no longer answers the game.
+StreamerBlocksLoad | Whether loading waits until the parts of the track are here. | A look behind the scenes of the loading screen.
+TakePhoto | Takes a photo of the race: the player's view, and two switches (with or without the HUD, and whether it is a small one). | Snapshots at the finish or at a jump, made by your script. They appear among the game's photos.
+Toggle | Switches a toggle gadget to its other state. | For a menu of your own with on/off entries.
+ToggleIngameScoreboard | Shows or hides the scoreboard gadget of a multiplayer race. | For a HUD of your own in multiplayer.
+TrophiesInstalled | Always true on the PC; only the PlayStation 3 needed it. | Of no use.
+Tweet | Sends a tweet. | Of no use today: Twitter no longer answers the game.
+TwitterAuthenticate | Signs in to Twitter. | Of no use today: Twitter no longer answers the game.
+TwitterCheckPublisherFile | Looks for the file that allows posting to Twitter. | Of no use today: Twitter no longer answers the game.
+TwitterHasPublisherFile | Whether posting to Twitter was allowed. | Of no use today: Twitter no longer answers the game.
+TwitterPublisherFileCheckFinished | Whether the check started with Amax.TwitterCheckPublisherFile is over. | Of no use today: Twitter no longer answers the game.
+TwitterUnAuthenticate | Signs the player out of Twitter. | Of no use today: Twitter no longer answers the game.
+UIWorldLayerExists | Whether the 3D world behind the menus exists. | Check it before you change something in the menu scene.
+UnlockViperCheat | Unlocks the chrome Viper, the car behind one of the game's cheat codes. This changes your save. | Getting the cheat car without the code. The plugin refuses it while ProtectSave is on.
+UpdateAccountDetails | Without arguments it returns the player's stored account details as a table; with a table it stores them. | Only the old online sign-in used it.
+UpdateAudioOptions | Stores the sound settings from a table and applies them at once. | Changing volumes while the game runs. Take the table from Amax.Options, change it and hand it back.
+UpdateCameraActor | Sends a mode number to the camera of the menu scene. | Trying out other modes of the menu camera. The game's own scripts never call it.
+UpdateCheckStart | Left empty in the PC version. | Nothing happens when you call it.
+UpdateCustomKeyboardControls | Without arguments it returns the player's own key settings as a table (IsCustom, Throttle, Brake and so on); with a table it stores them. | A key menu of your own.
+UpdateGraphicsOptions | Stores the graphics settings from a table and applies them at once. | Changing the resolution or effects from a script.
+UpdateSessionLeaderboard | Works out the scoreboard of the players met in this session and returns the number of rows. | Call it before the SessionScoreboard functions.
+UpdateSubtitles | Goes on with the subtitles that are running. | Call it every frame after Amax.StartSubtitles.
+UploadPhotoToFacebook | Sends the last photo to Facebook. | Of no use today: Facebook no longer answers the game.
+UseDebugHud | true when the debug HUD is switched on. | Drawing test information of your own only when it is wanted.
+ValidGoalInRace | Whether the current race has a goal that can be shown and checked. | A HUD of your own that shows the goal of the event.
+ViewPhotoSearchGamerCard | Left empty in the PC version. | Nothing happens when you call it.
+ViewPhotoTop20GamerCard | Left empty in the PC version. | Nothing happens when you call it.
+WaitForStreamer | true while the game is still loading the parts of the track that are near the camera. | The game's loading screens wait until it is false, together with Amax.FillStreamer.

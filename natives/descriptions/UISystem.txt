@@ -1,0 +1,31 @@
+[UISystem] What all menus share: sounds, films, the width of texts, the mouse, the clock and the drawing itself. | Menu sounds, hiding everything that is drawn over the picture, and placing texts exactly.
+
+AllowedToPlayMovie | Always true in the PC version. | Nothing you can use it for.
+ClearStringStore | Forgets all texts stored with UIButtons.StoreString. | Before you fill a list with new texts of your own.
+DestroyMovie | Ends a film and frees its place (from 0). | Call it when a screen with a film closes.
+DestroyTextures | Throws away all pictures the menu screens have loaded. | Pictures on open screens disappear, so use it only between screens.
+EnableMovieLooping | Whether a film starts again when it is over. The values are the film's place and true or false. | Films in the background of a menu.
+GetMouseState | Returns three values: whether the mouse is there, and its x and y. The screen counts 640 by 480, whatever the resolution. | Menus of your own that follow the mouse.
+GetNumStringLetters | Returns how many letters a text has. Hand it a text or a number from UIText. | Writing a text out letter by letter.
+GetNumStringLines | Returns how many lines a text needs. The values are the text, the height, the width of the box and the font style. | Making a box as high as its text.
+GetStringLength | Returns how wide a text will be. The values are the text, the height and the font style. | Centring a text or putting an icon behind it.
+InitMovie | Loads a film into a place: the place (from 0), the name of the film and whether it repeats, then optional values. | Showing one of the game's films in a menu.
+IsPanel3D | Whether a drawing panel (a value of UIEnums.Panel) belongs to the 3D scene. | Choosing sizes that fit the panel.
+ItalicMatrix | Returns the number the game uses to slant its texts. | The game's scripts never use it.
+LaunchXboxGuide | Did open the guide of the Xbox; it does nothing on the PC. | Nothing happens when you call it.
+LoadLuaScript | Runs one of the scripts packed in the game, for example "Screens\\GuiBank.lua". | Making the functions of another screen available to your own.
+MakeNumberString | Turns a whole number into a text with separators, such as "12,500". | Showing fans and points like the game does.
+PauseMovie | Holds a film (true) or lets it go on (false). The first value is its place. | Films in menus.
+PlaySound | Plays a menu sound: one of UIEnums.SoundEffect. | Giving your menu or hotkey a sound.
+RemapMovieTracks | Says which speakers the six sound tracks of a film go to. | The game uses it to choose the language of a film.
+Render | Switches the drawing of all menus and the HUD on or off. | Clean screenshots and videos: false hides everything, true brings it back.
+SetAsBackgroundMovie | Whether a film is drawn behind everything else. | Films in the background of a menu.
+SetCameraScale | Changes how large a drawing panel is shown: true, the panel and the factor; or false, the panel and two numbers for its place. | Fitting menus to very wide screens.
+SetDestroyTexture | Left empty in the PC version. | Nothing happens when you call it.
+SetDestroyTextures | Left empty in the PC version. | Nothing happens when you call it.
+SystemMessageNoCable | Left empty in the PC version. | Nothing happens when you call it.
+SystemMessageNotSignedIn | Left empty in the PC version. | Nothing happens when you call it.
+SystemQuitGame | Closes the game when you hand it true. | An "exit to Windows" key.
+TextureValid | Whether a picture with this name is loaded. | Check it before UIButtons.ChangeTexture.
+Ticks | Returns a clock in seconds with fractions, counted from the start of the PC. | Measuring time in a script: take it twice and subtract.
+UseMouseInput | Whether the player is using the mouse in the menus. | Showing mouse hints instead of buttons.

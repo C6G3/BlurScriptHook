@@ -1,0 +1,13 @@
+[UIHardware] Windows and questions that belong to the system: typing a text, signing in, looking for saves. Little of it does something on the PC. | A window for typing a text, and finding out whether the picture is wide.
+
+FindXbox360SaveLocation | Asks where to save, as the Xbox did. On the PC it says at once that a place was found. | The game's save screens call it.
+OnPopupKeyboardClose | Takes over (true) or throws away (false) what was typed in a message window. The first value is the text field's id. | Message windows of your own with a text field.
+ProfileEnumerate | Looks for the saves of a controller's player. | The game's load screen does it.
+ReturnToDemoLauncher | Left empty in the PC version. | Nothing happens when you call it.
+ShowFriends360 | Did open the friends list of the Xbox; it does nothing on the PC. | Nothing happens when you call it.
+ShowParty360 | Did open the party list of the Xbox; it does nothing on the PC. | Nothing happens when you call it.
+SpaceLeftOnDevice | Always returns 0 and false in the PC version. | Nothing you can use it for.
+StartKeyboard | Opens the game's window for typing a text: the player's number, the text to start with, a default, a title, a description and the largest number of letters. | Asking the player for a name.
+StartPlayersUI | Did open the players list of the Xbox; it does nothing useful on the PC. | Nothing you can use it for.
+StartSigninUI | Did open the sign-in window of the Xbox for up to four players. | Nothing you can use it for.
+WideScreen | Whether the picture is wide (16:9 or more). | Placing HUD elements for both shapes of screen.

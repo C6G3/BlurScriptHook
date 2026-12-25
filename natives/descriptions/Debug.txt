@@ -1,0 +1,6 @@
+[Debug] What is left of the makers' debugging help. | Nothing in scripts. For messages take print() or notify().
+
+BeginNamedEvent | Marks the start of a piece of work for the makers' measuring tools. | Nothing happens when you call it.
+EndNamedEvent | Marks the end of a piece of work for the makers' measuring tools. | Nothing happens when you call it.
+IncrementMemoryTag | Tells the game's memory whether what follows belongs to the race ("game") or the menus ("ui"). | The loading screens use it. Leave it alone.
+Print | Left empty in the shipped game. | Use print() in a script: the plugin writes it to the console.

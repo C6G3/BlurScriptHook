@@ -29,6 +29,8 @@ Copy-Item (Join-Path $PSScriptRoot "scripts\*.lua") $scripts
 foreach ($script in Get-ChildItem (Join-Path $project "scripts\BlurScriptHook") -Filter *.lua) {
     Copy-Item $script.FullName (Join-Path $scripts $script.Name.TrimStart("_"))  # all of them switched on
 }
+$examples = New-Item (Join-Path $rig "examples") -ItemType Directory
+Copy-Item (Join-Path $project "natives\*.lua") $examples  # what the reference shows; each one becomes a script for a moment
 
 Push-Location $rig
 try {

@@ -1,0 +1,922 @@
+[Graphics] Everything that makes the picture: light, effects, smoke and sparks, the screen itself, and the makers' tools for looking at all that. | A different look, or finding out what costs speed.
+
+[Graphics.Debug] Tools for looking at pictures and surfaces.
+ArtTextureSizeHelper | true: replaces the pictures of the world with ones that show their size.
+ClearPersistentDebug | Removes drawings that stay on the screen.
+ReloadTextures | Was meant to load all pictures again.
+
+[Graphics.Debug.TextureViewer] A viewer for all loaded pictures. | Enable = true shows every picture the game has in memory.
+DumpTextureList | Was meant to write a list of them.
+Enable | true: opens the viewer.
+
+[Graphics.Debug.TextureViewer.Options] How the viewer looks.
+1x1OffsetSpeed | Was meant to change its look.
+1x1OffsetX | Moves a picture that is shown in full size.
+1x1OffsetY | Moves a picture that is shown in full size.
+Background | Was meant to change its look.
+Border | Was meant to change its look.
+FullScreenBorder | Was meant to change its look.
+Index | The number of the picture that is chosen.
+InfoStart | Was meant to change its look.
+LookForName | Was meant to sort or filter the list.
+ShowOnlyNonStreamedTextures | Was meant to sort or filter the list.
+ShowOnlySelectedTexture | true: shows the chosen picture alone.
+ShowOnlyStreamedTextures | Was meant to sort or filter the list.
+SizeX | How many pictures stand side by side.
+SizeY | Was meant to be how many stand below each other.
+SortByName | Was meant to sort or filter the list.
+SortBySize | Was meant to sort or filter the list.
+Speed | How quickly the list scrolls.
+
+[Graphics.Debug.WorldSamplerStates] How sharp the surfaces of the world are drawn. | Sharper roads: OverrideSamplerStates and OverrideAlbedo = true, AlbedoFilterMode = Anisotropic, AlbedoMaxAniso = 16.
+AlbedoFilterMode | The kind of smoothing for this layer: Point is coarse, Anisotropic is sharpest.
+AlbedoLodBias | Below 0 this layer is sharper in the distance, above 0 softer.
+AlbedoMaxAniso | How sharp this layer stays at a flat angle, up to 16.
+EmissiveFilterMode | The kind of smoothing for this layer: Point is coarse, Anisotropic is sharpest.
+EmissiveLodBias | Below 0 this layer is sharper in the distance, above 0 softer.
+EmissiveMaxAniso | How sharp this layer stays at a flat angle, up to 16.
+OverrideAlbedo | true: the values for the colours count.
+OverrideAllWithAlbedo | true: all layers use the values for the colours.
+OverrideEmissive | true: the values for glowing parts count.
+OverrideSamplerStates | The main switch: true makes these values count.
+OverrideSpecular | true: the values for shining parts count.
+OverrideTangentNormal | true: the values for bumps count.
+SpecularFilterMode | The kind of smoothing for this layer: Point is coarse, Anisotropic is sharpest.
+SpecularLodBias | Below 0 this layer is sharper in the distance, above 0 softer.
+SpecularMaxAniso | How sharp this layer stays at a flat angle, up to 16.
+TangentNormalFilterMode | The kind of smoothing for this layer: Point is coarse, Anisotropic is sharpest.
+TangentNormalLodBias | Below 0 this layer is sharper in the distance, above 0 softer.
+TangentNormalMaxAniso | How sharp this layer stays at a flat angle, up to 16.
+
+[Graphics.Debug.WorldTextures] Replacing the surfaces of the world by one colour. | A track in plain white: OverrideTextures and OverrideAlbedo = true.
+AlbedoColour | The colour everything gets with OverrideAlbedo.
+EmissiveColour | The glow everything gets with OverrideEmissive.
+OverrideAlbedo | true: replaces the colours.
+OverrideEmissive | true: replaces what glows.
+OverrideSpecular | true: replaces what shines.
+OverrideTangentNormal | true: replaces the bumps.
+OverrideTextures | The main switch: true makes these values count.
+SpecularB | The shine everything gets with OverrideSpecular (three parts, 0 to 255).
+SpecularG | The shine everything gets with OverrideSpecular (three parts, 0 to 255).
+SpecularR | The shine everything gets with OverrideSpecular (three parts, 0 to 255).
+TangentNormalVector | The direction of the surface everything gets with OverrideTangentNormal.
+
+[Graphics.Deferred.Prepass] The first step of the lighting.
+DepthBounds | Was meant to save work with small lights.
+LightCameraBias | How early a light counts as being around the camera.
+
+[Graphics.Display.Debug] Tests of the memory of the graphics card.
+BreakOnMemoryStomping | Was meant to stop the game when memory is overwritten.
+BreakOnMemoryStompingTestAfter | true: damages memory on purpose, to try the check. The game can crash.
+BreakOnMemoryStompingTestBefore | true: damages memory on purpose, to try the check. The game can crash.
+BreakOnMemoryStompingTestEnd | true: damages memory on purpose, to try the check. The game can crash.
+BreakOnMemoryStompingTestMiddle | true: damages memory on purpose, to try the check. The game can crash.
+BreakOnMemoryStompingTestStart | true: damages memory on purpose, to try the check. The game can crash.
+
+[Graphics.Display.FontRender] The letters of the makers' texts.
+3DFontMaxSize | The largest and the smallest size of letters in the world.
+3DFontMinSize | The largest and the smallest size of letters in the world.
+3DFontWinSize | The size of letters in the world as a whole.
+U1 | Moves the point that is taken from the picture with the letters.
+V1 | Moves the point that is taken from the picture with the letters.
+W1 | Moves the point that is taken from the picture with the letters.
+
+[Graphics.Display.Quad] Pictures that cover the whole screen.
+HalfPixelOffset | true: moves them by half a point, so that they stay sharp.
+X | Moves them by a part of the screen.
+Y | Moves them by a part of the screen.
+
+[Graphics.Display.Render.CommandBufferRender] Lists of what is sent to the graphics card.
+ShowCommandBufferRender | true: shows them.
+Size | Was meant to change the look of the list.
+Transparency | Was meant to change the look of the list.
+
+[Graphics.Display.Render.HeapRender] The memory of the graphics card.
+ShowHeapRender | true: shows it.
+SizePerLine | Was meant to change the look of the list.
+Transparency | Was meant to change the look of the list.
+
+[Graphics.Display.Render.MemoryRender] The use of memory.
+ShowMemoryRender | true: shows it.
+Transparency | How dark the background is.
+
+[Graphics.Display.Render.ResourceRender] What lies in the memory of the graphics card.
+ShowResourceRender | true: shows it.
+Size | Was meant to change the look of the list.
+Transparency | How dark the background is.
+Type | Was meant to change the look of the list.
+X | Was meant to change the look of the list.
+Y | Was meant to change the look of the list.
+
+[Graphics.Display.Render.SystemRender] Details about the system.
+Offset | Was meant to move the list.
+ShowSystemRender | true: shows them.
+Transparency | How dark the background is.
+
+[Graphics.Display.Render.TextureRender] Loaded pictures.
+After | Was meant to change the look of the list.
+Before | Was meant to change the look of the list.
+Center | Was meant to change the look of the list.
+Count | Was meant to change the look of the list.
+CurrPage | Was meant to change the look of the list.
+Details | Was meant to change the look of the list.
+Index | Was meant to change the look of the list.
+Info | Was meant to change the look of the list.
+Mode | Was meant to change the look of the list.
+Offset | Was meant to change the look of the list.
+PageSize | Was meant to change the look of the list.
+ShowTextureRender | true: shows them.
+TexIndex | Was meant to change the look of the list.
+Transparency | Was meant to change the look of the list.
+
+[Graphics.Display.Render.TimingRender] How long each step of drawing takes. | ShowTimingRender = true shows what costs speed.
+BarHeight | The size and place of the bars.
+BarMarker | The size and place of the bars.
+BarsFade | How dark the background is.
+CPUDepth | How deep into the steps of the processor it goes.
+CPULevel | How deep into the steps of the processor it goes.
+CPUOffsetY | Moves the list down.
+CPUResetPeaks | true: forgets the highest values.
+CPUShowPeaks | true: shows the highest values.
+CPUUpdateStats | false: holds the values.
+Depth2 | How deep into the steps the second list goes.
+Enable2 | true: the second list is taken.
+FontPosX | The place and size of the text.
+FontPosY | The place and size of the text.
+FontSize | The place and size of the text.
+GPUDepth | How deep into the steps of the graphics card it goes.
+GPULevel | How deep into the steps of the graphics card it goes.
+GPUOffsetY | Moves the list down.
+GPUResetPeaks | true: forgets the highest values.
+GPUShowPeaks | true: shows the highest values.
+GPUUpdateStats | false: holds the values.
+GraphWidth | The size and place of the bars.
+GraphX | The size and place of the bars.
+GraphY | The size and place of the bars.
+Level2 | How deep into the steps the second list goes.
+RollUp | true: folds the bars together.
+ShowHelp | true: explains the list.
+ShowTimingRender | true: shows the list.
+ShowTimings | What is shown: texts or bars, processor (CPU) or graphics card (GPU).
+TextFade | How dark the background is.
+
+[Graphics.Display.ResourceBundler] A switch the shipped game does not use.
+ShowTextureNames | Was meant to show the names of pictures.
+
+[Graphics.Display.Window] A switch the shipped game does not use.
+ForceClearDepth | true: at the start of a picture the depth is always emptied together with the colours.
+
+[Graphics.Display2] Checks of the memory of the graphics card.
+MemoryGuardBlocksCheckInfoOnAlloc | Was meant to switch a check on.
+MemoryGuardBlocksCheckInfoOnFree | Was meant to switch a check on.
+MemoryGuardBlocksCheckOnAlloc | Was meant to switch a check on.
+MemoryGuardBlocksCheckOnFree | Was meant to switch a check on.
+MemoryGuardBlocksCheckSize | How large the checked borders are.
+MemoryGuardBlocksEnable | Was meant to switch a check on.
+
+[Graphics.Dynamic] Smoke, dust, cloth and other moving effects.
+FlushJobs | true: the work for them is started at once.
+LodFadeStart | From which part of their reach on they fade out, from 0 to 1.
+TimeScale | How fast effects run: 1 is normal, 0 holds them still. | Frozen smoke for pictures.
+
+[Graphics.Dynamic.Build] Making the effects.
+UseJobQueue | true: they are made beside the rest.
+
+[Graphics.Dynamic.Cloth] Cloth.
+Enable | Was meant to switch cloth on.
+
+[Graphics.Dynamic.Cloth.Physics] How cloth moves.
+DebugRender | Was meant to show how it is worked out.
+EnableFastNormalUpdate | true: the light on it is worked out in the quick way.
+EnableUpdate | false: cloth stands still.
+EnableVerletCloth | true: cloth is worked out in the usual way.
+InverseConstraintIterations | How many more rounds keep it in shape.
+MaxMinorTimeStep | Was meant to be the longest step in time.
+RecalcVerletConstraints | true: works out the threads again.
+ShearCriticalDeformationRate | How far it may be pulled askew before it is pulled back.
+SortVerletConstraints | true: the threads are worked out in a fixed order.
+StretchCriticalDeformationRate | How far it may be stretched before it is pulled back.
+VerletBendStrength | How stiff it is against bending.
+VerletClothDamping | How long it goes on moving; 1 is longest.
+VerletConstraintIterations | How many rounds keep it in shape.
+VerletShearStrength | How stiff it is against being pulled askew.
+VerletStretchStrength | How stiff it is against stretching.
+WindAverageVelocityX | Was meant to be the wind.
+WindAverageVelocityY | Was meant to be the wind.
+WindAverageVelocityZ | Was meant to be the wind.
+WindNoiseTimeOffsetX | Was meant to be how uneven the wind is.
+WindNoiseTimeOffsetY | Was meant to be how uneven the wind is.
+WindNoiseTimeOffsetZ | Was meant to be how uneven the wind is.
+WindNoiseTimeScale | Was meant to be how uneven the wind is.
+WindNoiseVelocityScale | Was meant to be how uneven the wind is.
+
+[Graphics.Dynamic.DebugGraphics] Drawings of the effects.
+BlockBounds | true: shows the boxes around effects, when the drawings are on.
+BlockBounds2D | Was meant to change these drawings.
+DepthEnable | Was meant to change these drawings.
+Lights | true: shows the lights of effects, when the drawings are on.
+Render | Was meant to change these drawings.
+
+[Graphics.Dynamic.DebugInfo] Details about the effects.
+Effect | Was meant to choose an effect.
+PrintTextureNames | Was meant to write down their pictures.
+Show | true: shows how many effects there are.
+
+[Graphics.Dynamic.Gather] Collecting the effects of a picture.
+MaxBlocksPerBatch | How many pieces are drawn together.
+MaxDrawBatches | Was meant to be how many groups there can be.
+SortEffects | true: they are drawn from far to near.
+UseBatching | Was meant to save work.
+UseCullMode | Was meant to save work.
+UseStateManager | true: saves work between two effects.
+
+[Graphics.Dynamic.Light] The glare of lights.
+DisplayQuery | true: shows how the game checks whether a light can be seen.
+DoVisibilityOnScreen | Was meant to switch this check on.
+DoVisibilityQuery | Was meant to switch this check on.
+FreezeOcclusionQueries | true: holds the results of this check.
+GlobalOffsetX | Moves the glare of all lights.
+GlobalOffsetY | Moves the glare of all lights.
+IntensityScale | How bright the glare is. | 0 switches it off, 2 gives a night full of glare.
+OffsetX | Was meant to move the glare of one light.
+OffsetY | Was meant to move the glare of one light.
+
+[Graphics.Dynamic.Materials] The surfaces of effects. The shipped game does not use these values.
+RemoveUnusedTextures | Was meant to change how they are drawn.
+UseBlending | Was meant to change how they are drawn.
+Wireframe | Was meant to change how they are drawn.
+
+[Graphics.Dynamic.Particle] Smoke, dust and sparks.
+Gather | false: no smoke, dust and sparks at all. | More speed on a slow PC.
+LimitScreenSize | true: clouds of smoke cannot fill the whole screen.
+MultiThreadedEffectUpdate | true: they are worked out beside the rest.
+MultiThreadedEmittterUpdate | true: the sources of smoke, sparks and dust are worked out on several processor cores.
+MultiThreadedSpawn | true: they are worked out beside the rest.
+Quality | Was meant to be how much smoke there is.
+QualityOverride | Was meant to be how much smoke there is.
+SortSpawningEmitters | true: the nearest sources come first.
+TimeScale | Was meant to be how fast they move.
+VertexBuildBatchesPerTask | How many groups of particles a processor core gets at a time.
+
+[Graphics.Dynamic.Particle.Build] A switch the shipped game does not use.
+SortParticles | Was meant to draw them from far to near.
+
+[Graphics.Dynamic.Particle.Emitters] The sources of smoke and dust. The shipped game does not use these values.
+Cull | Was meant to change how they start.
+DeferredSpawn | Was meant to change how they start.
+Spawn | Was meant to change how they start.
+
+[Graphics.Dynamic.Particle.Materials] How smoke and marks on the ground are drawn.
+DecalClipDiffScale1 | Where marks on the ground end at edges.
+DecalClipDiffScale2 | Where marks on the ground end at edges.
+DecalClipScale1 | Where marks on the ground end at edges.
+DecalClipScale2 | Where marks on the ground end at edges.
+DecalYOffset | Was meant to lift marks off the ground.
+SoftParticleBias | Was meant to be how softly smoke ends at walls.
+UseBlending | Was meant to change how smoke is drawn.
+UseDecalShader | true: marks follow the shape of the ground.
+UseDiffuseMap | Was meant to change how smoke is drawn.
+UseNormalMap | Was meant to change how smoke is drawn.
+UseSoftParticles | true: smoke ends softly at walls and at the ground.
+
+[Graphics.Dynamic.Particle.Physics] Bits that bounce.
+SleepSpeedSq | Bits slower than this (squared) come to rest.
+
+[Graphics.Dynamic.Particle.Wind] Wind for smoke. The shipped game does not use these values.
+RandomAnimSpeed | Was meant to be how uneven the wind is.
+RandomX | Was meant to be how uneven the wind is.
+RandomY | Was meant to be how uneven the wind is.
+RandomZ | Was meant to be how uneven the wind is.
+X | Was meant to be the direction and strength of the wind.
+Y | Was meant to be the direction and strength of the wind.
+Z | Was meant to be the direction and strength of the wind.
+
+[Graphics.Dynamic.Strip] The coloured streaks behind lamps and power-ups.
+DebugInfo | true: shows details about them.
+Enable | Was meant to switch them on.
+
+[Graphics.Dynamic.Strip.DebugGraphics] A switch the shipped game does not use.
+Render | Was meant to show the streaks as lines.
+
+[Graphics.Effect.Heightfield] Rings on water.
+Damping | How long rings last; 1 is for ever.
+Speed | How fast they spread.
+
+[Graphics.Effect.Ocean] The sea.
+Choppiness | How pointed the waves are.
+HeightMapSize | How large a piece of the sea is before it repeats.
+TimeScale | How fast the waves move.
+Wireframe | true: draws it as lines.
+
+[Graphics.Effect.PostProcess.DepthOfField] Depth of field, like a real lens. | Set the Override values to true first.
+Aperture | How strongly things out of focus are blurred.
+Enable | false: everything is sharp.
+FocalLength | The length of the lens, in metres.
+MinCoC | The smallest blur.
+OverrideAperture | true: Aperture counts.
+OverridePlaneInFocus | true: PlaneInFocus counts.
+PlaneInFocus | How far away it is sharp, in metres.
+
+[Graphics.Effect.PostProcess.DepthOfFieldClassify] Another way of depth of field.
+Classify | true: sharp parts are left out, which saves work.
+FocalDistance | How far away it is sharp, in metres.
+FocalScale | How large the sharp area is.
+
+[Graphics.Effect.PostProcess.DepthOfFieldFgBg] Depth of field with a near and a far part.
+BaseOverride | true: Distance0 and Distance1 count.
+Distance0 | How the blur grows.
+Distance1 | How the blur grows.
+FarClipScale | How far away the blur reaches.
+FarEndDistance | From this distance on (metres) everything is fully blurred.
+FarScale | How strongly far things are blurred.
+FarStartDistance | From this distance on (metres) things start to blur.
+MaxCoC | The strongest blur.
+NearEndDistance | Up to this distance (metres) near things are a little blurred.
+NearStartDistance | Up to this distance (metres) near things are fully blurred.
+Override | true: the distances here count.
+
+[Graphics.Effect.PostProcess.DepthOfFieldSimple] A simple depth of field.
+FocalPoint | How far away it is sharp, in metres.
+FocalScale | How large the sharp area is, in metres.
+
+[Graphics.Effect.PostProcess.MotionBlurId] Movement blur of single things.
+MaxVelocity | How long the blur can get.
+
+[Graphics.Effect.PostProcess.MotionBlurVelocity] Movement blur of the whole picture.
+Scale | How strong it is. | 0 for a sharp picture at speed.
+
+[Graphics.Effects.Track] The tracks of the tyres.
+AngleThreshold | How bent the ground may be for a track to stay on it.
+
+[Graphics.Framework] The window and the settings of the graphics. | Changing the picture while the game runs.
+GraphicalDetail | The quality from the graphics menu, as a number.
+Multisample | How smooth edges are.
+Resolution | The size of the picture.
+ViewSetup | How the screen is divided for split screen.
+Vsync | true: pictures wait for the screen, so that they never tear.
+Windowed | true: the game runs in a window. | Playing beside other programs.
+
+[Graphics.Framework.Render] The empty picture before anything is drawn.
+ClearColour | Its colour.
+ClearColourBuffer | true: every picture starts with this colour.
+GrabBackBufferColour | Was meant for tests.
+GrabBackBufferDepth | Was meant for tests.
+GrabWindowBufferColour | Was meant for tests.
+GrabWindowBufferDepth | Was meant for tests.
+ShowFps | true: shows how many pictures per second the game makes. | Measuring speed without another program.
+ShowGraphicsRingbufferUsage | Was meant for tests.
+
+[Graphics.FX] The programs of the graphics card (shaders).
+PatchedShaderCaching | Was meant to change how they are used.
+ShaderType | Which version is loaded. The shipped game only has Speed.
+UploadAllSharedBindings | Was meant to change how they are used.
+
+[Graphics.Fx] The programs of the graphics card (shaders).
+DumpGlobalBindings | Writes down which values they share.
+
+[graphics.fx] The programs of the graphics card (shaders).
+ReloadableFx | Whether they can be loaded again while the game runs.
+
+[Graphics.Game] The whole picture.
+Gamma | How bright dark parts are: a higher number is brighter. | A track that is too dark.
+
+[Graphics.Game.LightPrepass] The light of the lamps in the world.
+DepthBounds | Was meant to save work.
+Enable | false: lamps give no light.
+LightCameraBias | How early a lamp counts as being around the camera.
+MaskBefore | Was meant to save work.
+MaskDistance | Was meant to save work.
+Scale | How far lamps reach.
+ScreenSizeStencilThreshold | How large a light must look to be cut out exactly.
+ShowDepth | Was meant to show steps of this work.
+ShowDepthThreshold | Was meant to show steps of this work.
+ShowLighting | Was meant to show steps of this work.
+ShowNormals | Was meant to show steps of this work.
+SPU | Was meant to save work.
+
+[Graphics.Portal] What can be seen from where, in buildings and tunnels.
+UseDeferredTracer | true: this is worked out in one go.
+
+[Graphics.Portal.Debug.Blockers] Walls that hide what is behind them.
+ShowBlockers | true: shows them.
+
+[Graphics.Portal.Debug.Coder] Tests of these rooms.
+MaxRecursionLevels | How many rooms deep the game looks.
+ShowGrid | true: shows the grid they lie in.
+ShowSpaces | true: shows the rooms.
+SpaceIndex | The room that is shown.
+TestBorderX | Makes the view smaller for a test.
+TestBorderY | Makes the view smaller for a test.
+
+[Graphics.Portal.Debug.Rays] How the game looks through the rooms.
+ShowRays | true: shows it.
+
+[Graphics.Portal.Debug.Traversal] The way through the rooms.
+DebugRoomIndex | The room the camera counts as being in; -1 leaves it to the game.
+DrawOnlyVisibleRooms | true: shows only rooms that can be seen.
+HightlightRoom | true: marks the room of the camera.
+MinProjectedArea | Openings that look smaller than this are left out.
+RenderPortalsAsSolidPolygons | true: fills them instead of drawing lines.
+RenderRoomIndex | The room that is shown; -1 for all.
+RenderRoomsAsSolidPolygons | true: fills them instead of drawing lines.
+RoomPolygonIndex | The wall of the room that is shown; -1 for all.
+SetWorldRoomBit | Was meant to choose the world outside.
+ShowDebugRoomsNames | true: writes their names.
+ShowDebugViewPoly | true: shows the part of the view that is left.
+ShowPortals | true: shows the openings.
+ShowRooms | true: shows the rooms.
+
+[Graphics.Render] Drawing. The shipped game does not use these values.
+Quality | Was meant to be how fine everything is drawn.
+ScreenShotMode | Was meant to choose what a screenshot shows.
+
+[Graphics.Render.Deferred] Light and shadow that are added at the end.
+OnlyDistant | true: only the light from far away is drawn.
+
+[Graphics.Render.Deferred.BlobShadows] The soft shadows of things that move.
+AllShadowCastersRange | Up to which part of the distance all things throw one.
+Enable | false: no such shadows.
+FadeSpeed | How quickly they appear and fade.
+ImposterShadowSizeX | How large the simple shadow of distant cars is.
+ImposterShadowSizeY | How large the simple shadow of distant cars is.
+MaxExtraBlurCount | How often they are made softer.
+ScreenXOffset | Where the shadows the camera needs most are.
+ScreenYOffset | Where the shadows the camera needs most are.
+ShadowCasterReductionFactor | How quickly fewer things throw one with the distance.
+ShowCollisionMesh | Was meant to show where they fall.
+ShowShadowCasters | true: shows what throws one.
+ShowShadowMatrices | true: shows from where they are worked out.
+
+[Graphics.Render.Deferred.DropShadows] The shadows right below things.
+DisableBlendInDropShadows | true: they appear at once.
+DropShadowsMaxDistant | Up to which distance they are drawn, in metres.
+DropShadowsMinSize | Things smaller than this throw none.
+Enable | false: no such shadows.
+ShowDropShadows | true: shows how they are worked out.
+ShowDropShadowTiles | true: shows how they are worked out.
+
+[Graphics.Render.DepthBuffer] The depth of the picture as colours.
+Distance | How far it reaches, in metres.
+ShowBands | true: repeats the colours, to see small differences.
+
+[Graphics.Render.Font] Texts of the makers.
+Enabled | false: none of them are drawn.
+
+[Graphics.Render.Geometry.InfiniteGrid] The endless grid below test scenes.
+Factor | How it fades in the distance.
+Forward | How it fades in the distance.
+Power | How it fades in the distance.
+Render0 | Was meant to switch one of its parts.
+Render1 | Was meant to switch one of its parts.
+Render2 | Was meant to switch one of its parts.
+Render3 | Was meant to switch one of its parts.
+Render4 | Was meant to switch one of its parts.
+Scale | How it fades in the distance.
+
+[Graphics.Render.Grid] A small grid for test scenes.
+Show | true: it is shown.
+Size | How many lines it has.
+
+[Graphics.Render.Lights] Eight free lights for test scenes. | DebugUpdate must be true for the values to count.
+DebugRender | true: shows where they are.
+DebugUpdate | true: the values of Light0 to Light7 count.
+
+[Graphics.Render.Lights.Light#] Light number # for test scenes. | Set Enabled to true, then place and colour it.
+B | One part of its colour: red (R), green (G) or blue (B).
+Enabled | true: it shines.
+G | One part of its colour: red (R), green (G) or blue (B).
+Intensity | How bright it is.
+R | One part of its colour: red (R), green (G) or blue (B).
+Radius | How far it reaches, in metres.
+Show | true: marks its place.
+X | Where it is.
+Y | Where it is.
+Z | Where it is.
+
+[Graphics.Render.Misc.CubeMapRender] Showing a picture of the surroundings.
+ClearColour | true: starts with an empty picture.
+Scale | Was meant to be how large it is.
+
+[Graphics.Render.Misc.CubeMapSaver] Saving a picture of the surroundings.
+Scale | How large it is shown.
+
+[Graphics.Render.Misc.TextureRender] Showing a picture.
+ClearColour | true: starts with an empty picture.
+
+[Graphics.Render.Movie] Films.
+BinkAudioMutexWait | Milliseconds a film waits for its sound.
+DisableAudio | Was meant to switch the sound or picture of films.
+DisableRender | Was meant to switch the sound or picture of films.
+EnableSound | Was meant to switch the sound or picture of films.
+
+[Graphics.Render.PostProcess] Effects over the finished picture. | Enable = false shows the picture without any of them.
+Enable | false: none of these effects.
+LookupTable | false: the colours are not changed to the mood of the track. | More natural colours.
+
+[Graphics.Render.PostProcess.*] An effect over the finished picture.
+Enable | false: this effect is off, wherever the game uses it.
+
+[Graphics.Render.PostProcess.BoxBlur] A simple blur, used by other effects.
+
+[Graphics.Render.PostProcess.Depth] The depth of the picture as shades of grey.
+
+[Graphics.Render.PostProcess.EdgeAntiAliasing] Smoother edges.
+DepthFactor | How much differences in depth count as an edge.
+NormalFactor | How much bends of a surface count as an edge.
+Weight | How strongly edges are smoothed.
+
+[Graphics.Render.PostProcess.GaussianBlur] A soft blur, used by other effects.
+
+[Graphics.Render.PostProcess.GaussianScale] A soft way of making the picture smaller, used by other effects.
+
+[Graphics.Render.PostProcess.Greyscale] The picture in shades of grey.
+
+[Graphics.Render.PostProcess.HDR] Brightness, glow and colours of the finished picture. | The strongest set of values for giving the game another look.
+Blockiness | Breaks the picture into squares, as in a bad video, from 0 to 1.
+ColourCorrection | false: the colours are not changed to the mood of the track.
+ColourSep | Pulls the colours apart at the edges, from 0 to 1.
+Enable | false: no glow and no change of brightness.
+FakeAA | true: a cheap way of smoothing edges.
+FakeAABiasX | How far this smoothing reaches.
+FakeAABiasY | How far this smoothing reaches.
+LuminanceScale | How bright the picture is as a whole; a lower number is brighter.
+ScreenOverlay | How strongly the effect of a damaged screen is laid over the picture, from 0 to 1.
+ShowNoise | true: shows the noise that hides steps between colours.
+TemporalDither | true: this noise hides steps between colours, for example in the sky.
+
+[Graphics.Render.PostProcess.HDR.Bloom] The glow around bright things. | Enable = false for a clear picture without glow.
+Downsamples | How many times the glow is spread wider.
+DownsampleScale0 | How much wider this step of the glow is, with Override.
+DownsampleScale1 | How much wider this step of the glow is, with Override.
+DownsampleScale2 | How much wider this step of the glow is, with Override.
+DownsampleScale3 | How much wider this step of the glow is, with Override.
+Enable | false: no glow.
+Freeze | true: the glow stays as it is.
+Override | 1: the values here count.
+PointFilter | true: a coarse glow, as a test.
+Scale0 | How strong this step of the glow is, with Override.
+Scale1 | How strong this step of the glow is, with Override.
+Scale2 | How strong this step of the glow is, with Override.
+Scale3 | How strong this step of the glow is, with Override.
+Show | true: shows the glow alone.
+SunScale | How strongly the sun glows.
+
+[Graphics.Render.PostProcess.HDR.Bloom.Feedback] A glow that lasts, so that lights leave trails.
+Add | How much each picture adds.
+Fade | How much is left from the picture before: 1 fades slowest.
+Offset | How far the glow moves outwards with each picture.
+
+[Graphics.Render.PostProcess.HDR.Bloom.Ghost] Mirrored spots of bright lights, as in a lens.
+Enable | false: no such spots.
+Scale0 | Was meant to be how large one of these spots is.
+Scale1 | Was meant to be how large one of these spots is.
+Scale2 | Was meant to be how large one of these spots is.
+Scale3 | Was meant to be how large one of these spots is.
+
+[Graphics.Render.PostProcess.HDR.Exposure] The brightness, as on a camera. | A darker or brighter game: Override = true, Exposure = 0.5 or 2.
+Exposure | How bright the picture is; 1 is normal.
+Override | true: Exposure counts.
+Show | true: shows the brightness as a number.
+
+[Graphics.Render.PostProcess.HDR.LargeScreenshot] Photos in several parts.
+BloomBright | How strong the glow is in such a photo.
+MoveX | Which part is taken.
+MoveY | Which part is taken.
+Zoom | How far it is enlarged.
+
+[Graphics.Render.PostProcess.HDR.Luminance] The eyes of the camera: it gets used to dark and bright places.
+Adjustment | Makes the picture brighter or darker than the camera would.
+Calculate | false: it no longer gets used to the light. | The same brightness all the time.
+Reset | true: starts anew at once.
+Show16x16 | true: shows this step of the measuring.
+Show1x1 | true: shows this step of the measuring.
+Show4x4 | true: shows this step of the measuring.
+Show64x64 | true: shows this step of the measuring.
+ShowAdapted | true: shows this step of the measuring.
+ShowWeight | true: shows this step of the measuring.
+WeightScale | How much the middle of the picture counts.
+WeightX | Which point of the picture counts most, from 0 to 1.
+WeightY | Which point of the picture counts most, from 0 to 1.
+
+[Graphics.Render.PostProcess.HDR.Parameters] The basic values of the picture. | Brighter nights: raise ExposureMax.
+BloomDeviation | How wide the glow is.
+BloomOffset | How far the glow is shifted.
+BloomThreshold | How bright something must be to glow.
+ExposureAdaptSpeed | How quickly the camera gets used to dark and bright places.
+ExposureMax | The brightest the picture is made.
+ExposureMin | The darkest the picture is made.
+Gamma | How bright dark parts are: a higher number is brighter.
+MiddleGrey | How bright a normal scene should look, from 0 to 1.
+Override | Was meant to make these values count.
+
+[Graphics.Render.PostProcess.MotionBlur] Movement blur. | Enable = false for sharp pictures at any speed.
+AlphaScale | How strongly it covers the picture.
+BlurDynamicObjects | true: cars are blurred as well.
+CentreWeight | How much of the sharp picture is left.
+DownsampleStencilRegisterCount | Was meant for consoles.
+Enable | false: no movement blur.
+NoiseScale | How grainy it is.
+PCScalar | How long the blur is on the PC.
+ShutterAngle | How long the blur is, from 0 to 1.
+UseAlternateBuffer | true: another way of storing the picture.
+
+[Graphics.Render.PostProcess.MotionBlurDoF] Movement blur and depth of field in one step.
+BlurDynamicObjects | true: cars are blurred as well.
+BlurScale | How strong it is.
+CentreWeight | How much of the sharp picture is left.
+EdgeFactor | How sharply it ends at edges.
+Enable | true: it is used.
+EnableDoF | Was meant to switch the depth of field.
+FocalLength | The length of the lens.
+MaxCoC | The strongest blur of things out of focus.
+NoiseScale | How grainy it is.
+ShutterAngle | How long the movement blur is, from 0 to 1.
+UseAlternateBuffer | true: another way of storing the picture.
+
+[Graphics.Render.PostProcess.Sepia] The picture in brown tones, like an old photo.
+
+[Graphics.Render.PostProcess.Static] Noise like on an old television.
+Amount | How strong it is, from 0 to 1. | A bit of grain for videos: 0.1.
+
+[Graphics.Render.PostProcess.SunRays] Rays of the sun behind buildings and trees.
+MaskScale | Was meant to be how strongly they are cut out.
+
+[Graphics.Render.Reduced] Smoke in a smaller picture. The shipped game does not use these values.
+Downsample16RegisterCount | Was meant for consoles.
+Downsample4RegisterCount | Was meant for consoles.
+Enable | Was meant for consoles.
+
+[Graphics.Render.RenderState.Depth] The depth as colours, for tests.
+Density | How quickly it gets dark.
+Enable | Was meant to change it.
+NearDistance | Was meant to change it.
+
+[Graphics.Render.RenderState.Fog] A simple fog.
+Colour | Its colour.
+
+[Graphics.Render.RenderState.HeightFog] Fog near the ground. The shipped game does not use these values.
+Density | Was meant to change it. Render.Fog is the fog of the game.
+Enable | Was meant to change it. Render.Fog is the fog of the game.
+FallOff | Was meant to change it. Render.Fog is the fog of the game.
+Height | Was meant to change it. Render.Fog is the fog of the game.
+
+[Graphics.Render.Resolution] Drawing in tiles. The shipped game does not use these values.
+Tiled_Enable_Deferred_Colour | Was meant for consoles.
+Tiled_Enable_Deferred_Depth | Was meant for consoles.
+Tiled_Override_Deferred_Colour | Was meant for consoles.
+Tiled_Override_Deferred_Depth | Was meant for consoles.
+
+[Graphics.Render.ShadowMap] The large shadows of the sun.
+Bias | Was meant to keep shadows off the things that throw them.
+Epsilon | Was meant to keep shadows off the things that throw them.
+FarClip | How far behind the view the sun's shadows are worked out.
+NearClip | How far in front of the view they are worked out.
+Power | Was meant to keep shadows off the things that throw them.
+UseDepthStencilTexture | true: the usual way of storing them.
+ViewSize | How large the area with shadows is.
+
+[Graphics.Render.ShadowMap.Trapezoid] Finer shadows near the camera.
+Delta | How much finer they are near the camera.
+FarClipFurthest | Up to which distance they reach when the camera is far from the ground, in metres.
+FarClipNearest | Up to which distance they reach when the camera is near the ground, in metres.
+FarClipPower | How quickly it changes between these two.
+ForceOff | Was meant to switch it.
+ForceOn | Was meant to switch it.
+LightFarOffset | How far along the light things still throw shadows.
+LightNearOffset | How far along the light things still throw shadows.
+NearClip | From which distance on there are shadows, in metres.
+Xi | How much finer they are near the camera.
+
+[Graphics.Render.Sky] The sky.
+Depth | How far away it is drawn.
+Enabled | Was meant to switch it.
+Height | How high it is.
+Offset | Moves it up or down.
+RingCount | How finely its dome is divided.
+SegmentCount | How finely its dome is divided.
+Wireframe | Was meant to switch it.
+
+[Graphics.Render.Sky.*] A kind of sky. | A brighter or greyer sky.
+BlackHeight | How high its dark lower edge reaches.
+BlackSize | How soft this edge is.
+Contrast | How strong the difference between bright and dark is.
+FogAlpha | How strongly haze covers its lower part.
+FogPower | How quickly this haze ends.
+FogTop | How high this haze reaches.
+Intensity | How bright it is. | 0.2 for a dark sky, 3 for a glowing one.
+Rotation | Turns it: 1 is a full turn.
+Saturation | How colourful it is: 0 is grey.
+
+[Graphics.Render.Sky.MultiTextured] A sky of two layers.
+BgIntensity | How bright the back layer is.
+FgIntensity | How bright the front layer, the clouds, is.
+
+[Graphics.Render.Sky.Preetham] A sky that is worked out from the place of the sun.
+Turbidity | How hazy the air is.
+
+[Graphics.Render.SkyDome] The older sky.
+BlackHeight | How high its dark lower edge reaches.
+BlackSize | How soft this edge is.
+Enabled | false: it is not drawn.
+FogAlpha | How strongly haze covers its lower part.
+FogPower | How quickly this haze ends.
+FogTop | How high this haze reaches.
+Height | How high it is.
+Intensity | How bright it is.
+Offset | Moves it up or down.
+RingCount | How finely its dome is divided.
+Rotation | Turns it: 1 is a full turn.
+SegmentCount | How finely its dome is divided.
+Wireframe | Was meant to show it as lines.
+
+[Graphics.Render.Stats.Display] Numbers about drawing.
+Alpha | How solid they are; 0 hides them.
+ColA | One part of their colour.
+ColB | One part of their colour.
+ColG | One part of their colour.
+ColR | One part of their colour.
+DimX | How large they are.
+DimY | How large they are.
+PosX | Where they are.
+PosY | Where they are.
+
+[Graphics.Render.Texture.RenderUtils] Showing pictures of the surroundings.
+Face | Which of the six sides is shown.
+RenderAllCubeMapFaces | true: shows all six.
+Slice | Which layer of a picture with depth is shown.
+
+[Graphics.RenderingData] The models of the track.
+Trace | Was meant to write down what is loaded.
+
+[Graphics.RenderingData.Render] A switch the shipped game does not use.
+RenderWireframe | Was meant to draw the track as lines.
+
+[Graphics.RenderingData.Streaming] Loading the track piece by piece while you drive. | MemoryLimit_Mb higher keeps more of the track loaded, so that less appears late.
+CacheSize_Mb | How much is kept in reserve, in megabytes.
+ForceUnloadChunk | Throws this piece out; -1 for none.
+ForceUnloadIfNotRequested | true: pieces nobody needs are thrown out at once.
+FreeMemoryBuffer_Mb | How much memory always stays free, in megabytes.
+HighestChunkToLoad | Loads pieces up to this number only; -1 for all.
+MaxMbPerSecond | How much is loaded per second at most, in megabytes.
+MaxStreamerUpdateTime | How long loading may take in one picture, in millionths of a second.
+MemoryLimit_Mb | How much memory the track may use, in megabytes.
+StepDownBuffer_Mb | How much is freed at once when the memory is full, in megabytes.
+UpdateStreamerChunks | false: nothing is loaded or thrown out.
+
+[Graphics.RenderingData.Streaming.Debug] A list of these pieces.
+ChunkDebugIndex | The piece that is shown; -1 for all.
+ChunkDebugIndexOffset | From which piece the list begins.
+OnlyShowLoaded | true: lists loaded pieces only.
+ShowDebug | true: shows the list.
+ShowPvsCellsAbove_Mb | Marks places that need more memory than this.
+
+[Graphics.RenderingData.Streaming.Requests] What is needed next.
+RoomIndex | Acts as if the camera were in this room; -1 is off.
+StreamEverything | true: everything near is loaded, not only what can be seen.
+UpdateStreamerRequests | false: the wishes stay as they are.
+
+[Graphics.SceneGraph] The list of everything that can be drawn. | Seeing further or drawing faster: DrawDistanceScale.
+AbstractNodesMax | Draws at most this many things of this kind; -1 for all.
+AbstractNodeStart | Leaves out the things of this kind before this number.
+DisablePortalList | true: rooms do not count for what is drawn.
+DrawDistanceScale | How far away everything is drawn: 1 is normal, 0.5 half as far. | More speed on a slow PC.
+InstancesMax | Draws at most this many things of this kind; -1 for all.
+InstanceStart | Leaves out the things of this kind before this number.
+ModelInstancesMax | Draws at most this many things of this kind; -1 for all.
+ModelInstanceStart | Leaves out the things of this kind before this number.
+MultiThreadedGather | true: what is to be drawn is collected beside the rest.
+MultiThreadedRender | true: drawing itself runs beside the rest.
+PortalListUseJobQueue | true: rooms are worked out beside the rest.
+PrimitivesMax | Draws at most this many things of this kind; -1 for all.
+PrimitiveStart | Leaves out the things of this kind before this number.
+ShowMemoryUsage | true: shows how much memory the list needs.
+UseLightCulling | true: lights nobody can see are left out.
+Wireframe | true: draws the world as lines.
+
+[Graphics.SceneGraph.Bounds] The boxes around everything that is drawn. | ShowRenderNodes = true and ShowNames = true: finding out what a thing on the track is called.
+DrawDistance | true: shows up to which distance each thing is drawn.
+ShowNames | true: writes the names of the things.
+ShowRenderNodes | true: shows the boxes.
+
+[Graphics.SceneGraph.Bounds.Nodes] What gets a box with ShowRenderNodes.
+DynamicEffect | true: smoke and other effects.
+InstancePaletteIds | true: also writes the numbers of repeated things.
+Instances | true: small repeated things.
+Lights | true: lights.
+ModelInstances | true: models such as houses and trees.
+Primitives | true: single pieces.
+
+[Graphics.SceneGraph.DebugRender] More drawings of the makers.
+Enable | true: shows them.
+LightManager | true: shows the lights, with Enable.
+ParticleManager | true: shows the effects, with Enable.
+RenderListNode | true: shows what is drawn together, with Enable.
+
+[Graphics.SceneGraph.DebugRender.ParticleManager] What is shown about effects.
+Emitters | true: where they come from.
+Info | true: how many there are.
+MemoryInfo | Was meant to show how much memory they need.
+
+[Graphics.SceneGraph.Gather] Collecting what is to be drawn.
+FlatListMultiView | true: one list serves the main picture, mirror and reflections.
+
+[Graphics.SceneGraph.Light] How lights fade.
+BeginFade | From which part of its reach on a light fades in the distance, from 0 to 1.
+NearCull | Was meant to leave out lights behind the camera.
+NearCullOverride | Was meant to leave out lights behind the camera.
+NearFade | Over how many metres a light fades when it gets behind the camera.
+
+[Graphics.SceneGraph.RenderingData.RenderList] Sharing the work of drawing.
+MultiThreadedThreshold | From how many lists on the work is shared.
+RenderListsPerTask | How many lists each worker gets.
+
+[Graphics.SceneGraph.RenderList] One list of things to draw.
+ShowIndex | Draws only this list; -1 for all.
+
+[Graphics.SceneGraph.RenderPasses] The kinds of things that are drawn one after the other. | Set one to false to see the game without it.
+Alpha | false: no glass and other see-through things.
+AlphaVehicleFlares | false: no glare of car lamps.
+AnimatedObjectPunch | false: no moving things with holes.
+AnimatedObjectSolid | false: no moving things.
+CharacterAlpha | false: no see-through parts of figures.
+CharacterPunch | false: no hair and other parts of figures with holes.
+CharacterSolid | false: no figures.
+Decal | false: no pictures on walls and roads.
+DynamicObjectSolid | false: no things beside the road that can be knocked over.
+EffectDecal | false: no marks on the ground.
+Ghost | false: no see-through cars.
+Punch | false: no fences, leaves and other things with holes.
+PunchInPrepass | true: things with holes take part in the first step.
+Racification | false: no barriers and signs that belong to a race.
+Refract | false: no shimmering of hot air and Shocks.
+Shadows | false: no shadows.
+Sky | false: no sky.
+Solid | false: no solid things of the track.
+TwoDimensional | false: no menus and no HUD.
+VehicleAlpha | false: no windows of cars.
+VehicleSolid | false: no bodies of cars. | A race of invisible cars.
+
+[Graphics.SceneGraph.Scheduling] How the work is weighed when it is shared.
+AbstractCost | How much a thing of this kind counts.
+InstanceCost | How much a thing of this kind counts.
+MinimumCostPerTask | How much work is worth a worker of its own.
+ModelInstanceCost | How much a thing of this kind counts.
+PrimitiveCost | How much a thing of this kind counts.
+
+[Graphics.SceneGraph.Sorting] The order of drawing.
+DepthSort | true: things are sorted by distance.
+UseBackFront | true: see-through things are drawn from far to near.
+UseFrontBack | true: solid things are drawn from near to far.
+
+[Graphics.SceneGraph.Static] The things of the track that never move.
+UseCache | true: the list is kept from picture to picture.
+UsePortals | true: things in rooms nobody can see are left out.
+UsePvs | true: things that cannot be seen from here are left out.
+
+[Graphics.Techniques] The ways surfaces are drawn.
+Override | true: one way is used for everything, as a test.
+
+[Graphics.WorldRender] Light of the track.
+GroupIndex | Was meant to draw one group of the track.
+LightInfoGlobalPosition | Where the text about the sun is written.
+RenderLevelLightExtraInfo | true: shows more about the lights of the track.
+RenderLevelLightExtraInfoDistant | Up to which distance this is shown, in metres.
+RenderLevelLightInfo | true: shows the lights of the track.
+
+[Graphics.WorldRender.Debug] Tests with the track.
+Chunk | Was meant to draw one piece of the track.
+DefaultMatrixParamsToIdentity | true: replaces missing values of surfaces.
+
+[Graphics.WorldRender.LightSamplePoints] The points at which light is stored for cars and figures.
+RenderLightSamplePoints | Was meant to show them.
+RenderLightSamplers | Was meant to show them.
+RenderModels | true: shows a ball at each point, lit by its light.
+
+[Graphics.WorldRender.LightSamplePoints.Settings] How these points are shown.
+LightSamplePointDrawDistance | Was meant to change how they are shown.
+LightSamplePointSize | Was meant to change how they are shown.
+LightSamplePointValues | Was meant to change how they are shown.
+LightSamplersDrawDistance | Was meant to change how they are shown.
+LightSamplersSize | Was meant to change how they are shown.
+ModelDrawDistance | Up to which distance the balls are shown, in metres.
+RenderLightSamplerValues | Was meant to change how they are shown.
+
+[Graphics.WorldRender.LocalisedCubemaps] The stored pictures of the surroundings that cars and wet roads mirror.
+RenderCubemapLocations | Was meant to show where they are.
+RenderCubemapZones | Was meant to show where they are.
+RenderModels | true: shows a mirroring ball at each place.
+ShowNames | Was meant to show where they are.
+
+[Graphics.WorldRender.LocalisedCubemaps.Settings] How they are shown.
+DrawDistance | Was meant to be up to which distance they are shown.
+ModelDrawDistance | Up to which distance the balls are shown, in metres.
+
+[Graphics.WorldRender.PVS] What can be seen from each place of the track.
+ForceCell | Acts as if the camera were in this place; -1 is off.
+LoadSamplePoints | true: also loads the points this was worked out from.
+Render | true: shows the places.
+ShowCellIndex | true: writes their numbers.
+ShowNumberOfSamplePoints | true: writes how many points each has.
+
+[Graphics.WorldRender.Pvs] What can be seen from each place of the track.
+FreezePvs | true: holds what is seen now, even when the camera moves on. | Looking at what the game leaves out.

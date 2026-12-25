@@ -1,0 +1,130 @@
+[UIButtons] The things a screen is made of: texts, pictures, buttons, lists and what moves them. | Menus and HUD elements of your own. Every element has an id, which UIButtons.AddButton returns; the other functions want it.
+
+AcceptingUserInput | Without a value it tells whether the player is typing into a text field; with true or false it switches typing on or off. | Text fields of your own, and ignoring hotkeys while the player types.
+ActivateTableElement | Switches the chosen row of a table on or off. The first value is the table's id. | Settings tables like the one for custom races.
+AddButton | Creates a text, picture or button on the current screen from a table that describes it, and returns its id. | The basis of every menu or HUD element you make. Keep the id: all other UIButtons functions need it.
+AddColumn | Left empty in the PC version. | Nothing happens when you call it. For tables use UIButtons.AddTableCol.
+AddEffect | Left empty in the PC version. | Nothing happens when you call it.
+AddExtraParams | Left empty in the PC version. | Nothing happens when you call it.
+AddGraphData | Adds a point to a graph: the graph's id and two numbers. | Drawing a curve such as speed over time. The game's own scripts never use it.
+AddItem | Adds a choice to a list or spinner: the element's id, a value of your own, the text, and whether the text is a number the game should show as data. | Filling a menu. The value comes back from UIButtons.GetSelection.
+AddItemHelp | Adds the help text for a choice of a list. | A line of explanation under a menu.
+AddListItem | Puts an element into a list that scrolls: the id of the list and the id of the element. A third number adds space. | Long lists such as scoreboards.
+AddSpacer | Left empty in the PC version. | Nothing happens when you call it.
+AddTableCol | Starts a new column in a table. | Tables with several columns, like the one for custom races.
+AddTableRow | Adds an element as a new row to the last column of a table: the table's id, the element's id and, if you like, a height. | Filling a table you have made.
+AddTexture | Left unfinished in the PC version: it reads its values and does nothing. | Use UIButtons.ChangeTexture instead.
+AddTimer | Left empty in the PC version. | Nothing happens when you call it. For clocks use the timers of UIScreen.
+BlockSpaceDebounce | Makes the game ignore the space bar once, until it is let go. | Keeping the key press that opened a text field out of the text.
+CanWeProcede | Whether the choice the player is on in this menu may be used. | Ignoring a choice that is locked.
+ChangeAlpha | Changes how see-through an element is: 0 is invisible, 1 is solid. | Fading things in and out on a HUD.
+ChangeButton | Changes an existing element: hand it a table like the one for UIButtons.AddButton and the element's id. | Changing several properties at once.
+ChangeColour | Changes the colour of an element. Hand it the name of a game colour such as "Main_2", or your own as "!255 200 80 0" (alpha, red, green and blue from 0 to 255). A third number (0 to 3) colours one corner only. | Highlighting. The game's own colours are Main_0 to Main_2, Main_Black, Main_White, Support_0 to Support_4 and Dark_White.
+ChangeEffect | Left empty in the PC version. | Nothing happens when you call it. Use UIButtons.ChangeEffectIndex.
+ChangeEffectIndex | Changes the drawing effect of an element by its number (0 to 15). | Effects such as glowing or additive drawing. Copy the numbers from the game's own icons.
+ChangeJustification | Changes which point of the screen or of its parent an element is placed from, with a value of UIEnums.Justify. | Keeping a HUD element in a corner on every screen shape.
+ChangeLayer | Changes the drawing order of an element: higher numbers are drawn later, on top. Hand it true as the third value to change everything inside it as well. | Bringing a text in front of a picture.
+ChangeMouseBoundingBox | Sets the area in which an element reacts to the mouse: the id and four numbers for its edges. | Buttons whose picture is smaller or larger than the area you may click.
+ChangeMouseClickable | Switches whether an element reacts to the mouse. The third value, such as UIEnums.ControlMessageType.CtrlButton_B, says which button a click stands for. | Making a text or picture clickable.
+ChangeOrientation | Turns an element: the id and three angles in degrees (x, y, z), or a table with rotx, roty and rotz. | Arrows, needles and tilted texts.
+ChangePanel | Moves an element to another drawing panel, with a value of UIEnums.Panel. Hand it true as the third value to take along everything inside it. | Switching between flat (2D) drawing and drawing in the 3D scene.
+ChangePivots | Left empty in the PC version. | Nothing happens when you call it.
+ChangePosition | Moves an element: the id, then x, y and z. With true as the fifth value the numbers are added to the old position. Leave out a number with nil to keep it. | Moving HUD elements, small animations.
+ChangeScale | Changes the size of an element by factors for x, y and, if you like, z. 1 is the normal size. | Making something bigger without changing what it contains.
+ChangeScalePivots | Left empty in the PC version. | Nothing happens when you call it.
+ChangeSize | Changes the width and height of an element. | Frames and bars.
+ChangeSizeX | Changes only the width of an element. | Progress bars: width = full width * part done.
+ChangeText | Changes the text of an element. Hand it the id and either your own text, a number from UIText, or the name of one of the game's text buffers. | Showing anything on the screen, every frame if you like.
+ChangeTexture | Changes a picture of an element: a table such as { filename = "name" }, the number of the picture layer (counted from 0) and the element's id. | Swapping images. The picture must be loaded.
+ChangeTextureUV | Chooses which part of a picture is shown: the id, the layer (from 0), then u and v, and if you like the width and height of the part. | Picking one icon out of a sheet of icons.
+ClearItems | Removes all choices from a list or spinner. | Filling it again with new choices.
+CloneXtGadgetByName | Makes a copy of an element from a screen file, by the file's name and the element's name, and returns the id of the copy. | Reusing the game's own frames, rows and buttons in your screen. The file must be loaded.
+CloseCurrentItem | Closes the entry of a list that is folded open. | Lists whose rows open to show details.
+DummyLerpMatrixCopy | Makes a moving marker of a screen take over the place of another marker. | The loading screens use it for their camera flight.
+FindChildByName | Looks for a part of an element by its name and returns the part's id. | Changing one text inside a copied frame.
+FindTopMostDummy | Goes from an element up through its parents to the topmost holder and returns that holder's id. | Finding the frame a button belongs to.
+GetAlpha | Returns the alpha (how solid it is) of the four corners of an element, from 0 to 255. | Reading a value before you fade an element.
+GetFriendIndex | Returns the number of the friend that is chosen in a friends list. | The game's friends list hands it to the invite and join functions.
+GetItemString | Returns the text an element shows now. | Reading what stands in a text or a text field.
+GetKeyInput | Returns the name of the key that is being pressed, or an empty text. | A screen in which the player chooses keys.
+GetNodeID | Returns the id of an entry in a scrolling list or table. Hand it the list's id and the number of the entry. | Changing one row of a list.
+GetOrientation | Returns the three angles of an element in degrees. | Turning something further from where it is.
+GetPanel | Returns the drawing panel of an element (a value of UIEnums.Panel). | Checking whether something is drawn flat or in the 3D scene.
+GetParent | Returns the id of the element this one is attached to, or nil. | Finding the list entry behind something the mouse has clicked.
+GetPosition | Returns x, y and z of an element. | Remembering a place before you move something.
+GetScale | Returns the three scale factors of an element. | Putting a size back after an animation.
+GetScrollDelta | Returns the scroll movement of a scrolling element as a number. | The game's own scripts never use it.
+GetSelection | Returns the value of the choice the player is on: the value you gave it in UIButtons.AddItem. A second number asks for the values of several columns at once. | The most important function of a menu: ask it when the player presses the button.
+GetSelectionIndex | Returns the number of the choice the player is on, counted from 0. | When you need the place in the list rather than its value.
+GetSize | Returns width, height and depth of an element. | Lining things up next to each other.
+GetSliderValue | Returns the value of a slider. | Volume and similar settings.
+GetStaticTextHeight | Returns the height of a text as it is drawn. | Fitting a box around a text of several lines.
+GetStaticTextLength | Returns the width of a text as it is drawn. True as the second value measures it with its scale. | Placing something right behind a text.
+GetTableSelection | Returns the number of the row the player is on in a table. | Settings tables like the one for custom races.
+GetTextInputActive | Whether the player is typing into a text field. | Ignoring hotkeys while the player types.
+GetTimer | Left empty in the PC version. | Nothing happens when you call it.
+GetType | Returns the kind of an element as a number, for example 5 for a text or 29 for a scrolling list. | Finding out what the mouse has clicked.
+GetUserInputString | Returns what the player has typed so far, cut to the length you allow. With true as the second value it returns stars, as for a password. | Text fields of your own. Switch typing on with UIButtons.AcceptingUserInput first.
+GetVariableText | Turns the name of a game text or text buffer into the text it stands for now. | Reading values such as lap or position that the game only offers as text.
+GetX | Returns the x position of an element. | Placing something beside it.
+GetXtVar | Returns a variable of a screen element, for example "colour_first", which its own animation or script works with. | Reading what a copied frame of the game is set to.
+GetY | Returns the y position of an element. | Placing something above or below it.
+GetZ | Returns the z position of an element. | Elements in a 3D panel.
+IsActive | Whether an element is switched on. | Switching a message on only when it is not showing yet.
+IsCurrentItemUnlocked | Whether the choice the player is on may be used. | Ignoring a choice that is locked.
+IsItemStringEmpty | Whether a choice of a list has no text. Hand it the list's id and the number of the choice. | Skipping empty rows.
+IsSelected | Whether an element is the chosen one. | Reacting only while a list has the focus.
+LerpColour | Mixes two colours and returns the four parts of the result. The third value says how far: 0 is the first colour, 1 the second. | Fading from one colour to another, for example green to red.
+LockNode | Locks an entry of a scrolling list so that it cannot be chosen. | Headings and empty rows in a list.
+MirrorCheck | Always false in the PC version: nothing in the game sets it. | Nothing you can use it for.
+NodeListScan | Collects the choices for a scrolling list from the elements inside it, as they are set up in the screen file. | Call it once after you have put the entries together.
+NodeListSort | Sorts a scrolling list by the keys set with UIButtons.SetNodeSortKey. | Sorting a list by name, time or points.
+OpenCurrentItem | Folds open the entry the player is on in a list. | Lists whose rows show details.
+PrivateTimeLineActive | Starts (true) or stops (false) an animation of one single element: its id, the name of the animation, on or off and, if you like, a start time. | Playing an animation in one copy of an element while the others stand still.
+RefreshItems | Left empty in the PC version. | Nothing happens when you call it.
+RemoveSubscriber | Takes an element off the list of those who are told about an event. | The game's scripts never use it.
+RenderBranchScan | Reads the parts of an element that shows a 3D model again. | Call it after you have changed what hangs below such an element.
+ReplaceTimeLineLabel | Gives an animation of an element another name, so that it starts together with that one. | Letting a copied frame follow an animation name of your own.
+ResetCurrentItem | Puts a list back to its first choice. | Opening a menu from the top again.
+ResetTextPrint | Lets a text appear letter by letter again from its start. | Hints that are written out on the screen.
+SetActive | Shows or hides an element. True as the third value does the same to everything inside it. | The usual way to switch HUD parts on and off.
+SetAlphaIntensity | Sets how solid and how bright an element is: the id, alpha and intensity. Leave one out with nil to keep it. | Dimming or making something glow.
+SetBlockInput | Stops a scrolling list from reacting to the keys, or lets it react again. | While something else, such as a key test, needs the input.
+SetCameraDolly | Switches a numbered camera movement on or off. | The game's scripts never use it.
+SetCurrentItemByID | Moves a list to the entry with this id. Returns whether it worked: false when the entry is locked or not in the list. | Choosing the entry the mouse has clicked.
+SetInGame | Left empty in the PC version. | Nothing happens when you call it.
+SetMenuDropDown | Moves on in a list as its drop-down style does. | The game's scripts never use it.
+SetMenuItemActive | Switches one choice of a list on or off. Choices are counted from 0. | Greying out something that is not possible now.
+SetNextItem | Moves a list or spinner to the next choice. | Buttons of your own to page through choices.
+SetNodeItemLocked | Locks or frees an entry of a scrolling list. With true as the fourth value the entry is looked up by its value instead of its number (from 0). | Entries that the player cannot use yet.
+SetNodeListStyle | Chooses how a scrolling list looks and moves, as a number. | The game's scripts never use it.
+SetNodeSortKey | Gives an entry of a list the number it is sorted by. | Call it for every entry, then UIButtons.NodeListSort.
+SetNodeValue | Gives a list entry its value, the one UIButtons.GetSelection returns later. | Lists that you put together from copied elements.
+SetPad | Says which controller (from 0) works an element. | Split screen: each player has a menu of their own.
+SetParent | Attaches an element to another one: the id, the parent's id and a place from UIEnums.Justify. Without a parent it is set free. | Building HUD groups that move together.
+SetPreviousItem | Moves a list or spinner to the choice before. | Buttons of your own to page through choices.
+SetProgressBarPosition | Fills a progress bar: 0 is empty, 1 is full. | Loading, fans, health.
+SetSelected | Marks an element as chosen, or takes the mark away. | Moving the focus between two lists.
+SetSelection | Moves a list to the choice with this value. | Opening a menu on the setting that is in use.
+SetSelectionByIndex | Moves a list to a choice by its number, counted from 0. | Going back to the place the player was at.
+SetSliderPosition | Moves the bar of a slider that follows a list. | The game's scripts never use it.
+SetSliderValue | Sets the value of a slider. | Opening a settings menu with the values in use.
+SetTableSelection | Moves a table to a row. | Opening a settings table where the player left it.
+SetTextBoxLimit | Sets how many letters fit into a text field. | Names and messages with a limited length.
+SetTextInputActive | Starts or ends typing in a text field. | Text fields of your own.
+SetTimer | Left empty in the PC version. | Nothing happens when you call it.
+SetTimerDuration | Left empty in the PC version. | Nothing happens when you call it.
+SetTimerStart | Left empty in the PC version. | Nothing happens when you call it.
+SetUserString | Puts a text into the typing line, unless it is the same as the placeholder text. | Starting a text field with a text that is already there.
+SetWaveFrequency | Sets how close together the waves of a wave line are. | Moving lines like those behind the game's menus.
+SetWaveIntensity | Sets how high the waves of a wave line are. | Calm or wild lines, for example with the music.
+SetWaveSpeed | Sets how fast a wave line moves. | Moving lines like those behind the game's menus.
+SetXtVar | Sets a variable of a screen element, for example "max_value", which its own animation or script works with. | Steering the game's own frames after you have copied them.
+SetZEnable | Switches whether elements in the 3D scene can cover each other by depth. | Repairing wrong overlaps in a 3D menu.
+SkipTextPrint | Shows a text that is appearing letter by letter at once in full. | When the player presses a button to skip.
+StartKeyboard | Opens the keyboard on the screen for typing with a controller. | Text fields for players without a keyboard.
+StoreString | Stores a text of your own under a number, so that lists can show it. | The debug screens fill their lists this way: store the text, then hand its number to UIButtons.AddItem.
+SwapColour | Replaces a colour by another one in an element and everything inside it. Colours are names or "!alpha red green blue". | Giving a copied frame your own colours in one go.
+TableElementActivated | Whether a row of the table is switched on for changing. | Settings tables like the one for custom races.
+TimeLineActive | Starts (true) or stops (false) an animation of the current screen by its name. A number as the third value sets the time it starts from. | Fading a screen or a hint in and out with the game's own animations.
+UnlockNode | Makes a locked entry of a scrolling list available again. | The opposite of UIButtons.LockNode.

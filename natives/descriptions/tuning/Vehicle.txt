@@ -1,0 +1,925 @@
+[Vehicle] Cars: how they drive, hit and look. | Trying out how cars behave.
+AngularDampingCoefficient | Was meant to calm turning cars down.
+BlendToBumperGhostDistance | When the camera gets nearer to a car than this (metres), the car becomes see-through.
+BlendToBumperGhostTime | Seconds the car takes to become see-through then.
+BlobShadowUnderwaterFactor | How much the shadow below a car fades under water.
+ConstraintCar | true: the wheels hold the car upright, so that it cannot fall on its roof. | false lets cars tumble.
+ConstraintCarAngle | How far a car may lean (degrees) before it is held upright.
+DashBoardDriverLightColour | The colour of the light on the driver in the cockpit view.
+DebugModel | true: shows details about the model of the cars.
+DefaultGhostAlpha | How solid a car looks that others can drive through, from 0 to 1.
+DeferredLogicUpdate | true: part of the cars' work is spread over the frame.
+DeferredRaytraces | true: the search for the ground below the cars runs beside the rest.
+DeferredUpdate | true: the update of the cars runs beside the rest.
+DeferredVehicleReset | true: putting cars back on the track waits for a good moment.
+DisableAITorqueForces | true: computer cars get no help in turning.
+DisableHeadlightCovers | true: the covers of pop-up headlights are not drawn. It counts for cars that are created afterwards.
+DisableIntWindows | true: windows are not drawn from the inside. It counts for cars that are created afterwards.
+DisablePerformanceModifiers | true: damage and mods do not change how cars drive.
+DrawStartPosition | true: shows the starting places.
+EliminatedHideTimer | Seconds before a car that is out of the race disappears.
+GhostedText | true: shows a text at cars that are see-through.
+GhostTransitionTime | Seconds a car takes to become see-through.
+Gravity | How hard cars are pulled down. -9.8 is the real world. | -4 gives long jumps, -15 glues the cars to the road.
+HeavyToUltraCarScale | How much harder the heavier car pushes when cars of these two weights hit each other. 1 means no difference. | Making heavy cars stronger or weaker in a crash.
+HoGResetMatrices | true: a car that is put back on the track also gets its wheels straightened.
+KillPlane | A car that falls below this height is put back on the track.
+LightFlareQueryOffset | How far in front of a lamp the game checks whether you can see it.
+LightFlareSizeScalar | Was meant to change the size of the glare of lamps.
+LightToHeavyCarScale | How much harder the heavier car pushes when cars of these two weights hit each other. 1 means no difference. | Making heavy cars stronger or weaker in a crash.
+LightToMediumCarScale | How much harder the heavier car pushes when cars of these two weights hit each other. 1 means no difference. | Making heavy cars stronger or weaker in a crash.
+LightToUltraCarScale | How much harder the heavier car pushes when cars of these two weights hit each other. 1 means no difference. | Making heavy cars stronger or weaker in a crash.
+MaxLinearSpeedMph | No car goes faster than this. It counts for cars that are created afterwards. | Raise it before a race for wild speeds.
+MediumToHeavyCarScale | How much harder the heavier car pushes when cars of these two weights hit each other. 1 means no difference. | Making heavy cars stronger or weaker in a crash.
+MediumToUltraCarScale | How much harder the heavier car pushes when cars of these two weights hit each other. 1 means no difference. | Making heavy cars stronger or weaker in a crash.
+ParticleExposure | How bright dust and smoke at the cars are.
+PartKillPlane | Was meant to be the height below which lost parts disappear.
+RPMScale | Was meant to change the revs of the engine.
+SetParams | Was meant to take over new values.
+ShowLogicActorDebugPoints | true: shows points the game uses for the cars' logic.
+ShowSensorDebug | Was meant to show what computer drivers see.
+SHScale | How bright the light of the surroundings on the cars is.
+TestCollisionDamping | true: tests softer hits.
+TransverseGripScale | How much sideways grip all cars have: 1 is normal, 0 is ice; -1 leaves it to the car. | 0.3 for a drifting race, 2 for cars on rails.
+TryToHandleNetworkJumpInVehicleActor | true: smooths out the jumps of other players' cars in a network race.
+UnGhostBackForce | Was meant to be a push when a car becomes solid inside another one.
+UnGhostForceTimer | Was meant to be how long this push lasts.
+UnGhostPopping | Was meant to switch this push on.
+UnGhostUpForce | Was meant to be how hard this push lifts the car.
+WheelRadiusPaddingForReset | How much higher (metres) a car is set down when it is put back on the track.
+
+[Vehicle.BodyShake] A test that shakes the body of a car. | Trying out how a shake looks.
+Duration | Seconds the shake lasts.
+Frequency | How quickly it shakes.
+Go | true: shakes the car once.
+RangeX | How far it shakes sideways.
+RangeY | How far it shakes up and down.
+RangeZ | How far it shakes forwards and back.
+
+[Vehicle.BodyShake.Damage] The shaking of a car that is badly damaged. | Set Override to true, then the other values count.
+DamageShakeScale | How strong the shaking is, from 0 to 1.
+Frequency | How quickly it shakes.
+MaxVehicleSpeedRange | Was meant to be the speed at which it shakes most.
+MinVehicleSpeed | Was meant to be the speed from which it shakes.
+Override | true: the values here count instead of those of the car.
+RangeX | How far it shakes sideways.
+RangeY | How far it shakes up and down.
+RangeZ | How far it shakes forwards and back.
+
+[Vehicle.BodyShake.Damage.Parts] The rattling of loose parts such as the bonnet.
+AddTorque | false: loose parts do not rattle.
+AmbientTorque | How much they always rattle.
+Enable | Was meant to switch the rattling on.
+MaxVehicleSpeedRange | Was meant to be the speed at which they rattle most.
+MinVehicleSpeed | Was meant to be the speed from which they rattle.
+OverrideParams | Was meant to make the values here count.
+ScaleOverride | Was meant to be the strength of the rattling.
+SurfaceTorqueScale | How much more they rattle on a rough road.
+
+[Vehicle.Collision] What happens when cars touch.
+DisplayGamePlayImpulses | true: shows the force of each hit.
+DrawPartShapeInstantly | Was meant to draw the shapes of the parts.
+EnableDeformableCollisionMesh | true: dents also change the shape that other cars touch.
+Margin | Was meant to be the gap between two shapes.
+NormalisedMassValue | The weight (kg) every car counts with when the force of a hit is worked out.
+NormaliseImpactImpulse | true: the weight of the cars does not count for the force of a hit. | false lets heavy cars hit harder.
+
+[Vehicle.CollisionImpulse] An extra push when cars hit each other. The shipped game does not use it.
+Enable | Was meant to switch the push on.
+Power | Was meant to be its strength.
+
+[Vehicle.Collisions] The shapes with which cars touch the world.
+BuoyancyCoefficient | Was meant to say how well cars float.
+EnableNewVehicleToVehicleCollisionMesh | true: cars touch each other with a finer shape. It counts for cars that are created afterwards.
+EnableSkirt | Was meant to add a wider shape around the car.
+HandleTunneling | true: the game makes sure that fast cars do not fly through walls.
+MaxAngularVelocity | How fast a car can spin at most. | Lower it for cars that hardly spin.
+SetCollisions | true: takes over VehicleCollisions for all cars.
+ToggleSkirt | Was meant to switch the wider shape on and off.
+VehicleCollisions | Whether cars can touch each other. Set SetCollisions to true afterwards to make it count. | Practice races without contact.
+
+[Vehicle.Component.Parts] The loose parts of a car.
+Collision | false: loose parts touch nothing.
+
+[Vehicle.Components] The systems a car is made of.
+DisableVehicleGameplayDamage | true: cars lose no health. | Races in which nobody can be wrecked.
+
+[Vehicle.Components.Abilities] The mods of a car.
+UseNetworkVersion | true: mods work as in an online race.
+
+[Vehicle.Components.AIController] What computer cars do when no human player is near them.
+ForceHumanOutOfRange | true: the game acts as if no human player were near.
+FrontAngle | How wide (degrees) the area in front of a player is that counts as near.
+FrontDistance | How far ahead of a player (metres) counts as near.
+OutOfRangeGhostingEnabled | true: computer cars far away from players do not bump into each other.
+RearDistance | How far behind a player (metres) counts as near.
+
+[Vehicle.Components.Damage] The health of cars. | Harder or softer crashes.
+AllowDamageMultiplier | true: some cars and modes take more or less damage than others.
+ApplyDamage | Should damage the car Vehicle.Components.Damage.VehicleIdx, but no health was lost when it was tried.
+BitchAboutInvalidHealthPointMultipliers | Was meant to complain about wrong values in the data.
+DamageToApply | How much ApplyDamage takes away.
+FatallyDamage | Was meant to wreck the car at once.
+FrontalCollisionAngle | How straight you have to hit something for it to count as head-on. 1 is exactly straight.
+FrontalCollisionUprightDot | How upright the thing must stand for it to count as a wall.
+MaxSpeed | A crash at this speed (mph) does the full damage.
+MinSpeed | Crashes below this speed (mph) do no damage. | Raise it and small bumps cost nothing.
+RepairDamage | Repairs the car Vehicle.Components.Damage.VehicleIdx.
+SpeedRatio | How much of the speed has to be lost for a crash to count.
+SwipeThreshold | How hard you have to brush along something for it to do damage.
+VehicleIdx | The car for RepairDamage and ApplyDamage. It counts from 1.
+
+[Vehicle.Components.Drafting] The slipstream: the pull behind another car. | A stronger slipstream makes for closer races.
+ActiveTimer | Seconds the pull goes on after you have left the slipstream.
+Angle | How exactly you have to be behind the other car. 1 is straight behind.
+Boost | How hard the slipstream pulls.
+Distance | How near you have to be to the other car, in metres.
+KickInSpeed | How fast you have to be, in mph.
+KickInTimer | Seconds you have to stay behind before the pull starts.
+MaxSpeed | Above this speed (mph) it no longer pulls.
+VehicleAheadKickInSpeed | How fast the car in front has to be, in mph.
+
+[Vehicle.Components.HandOfGod] The help that puts a car back on the track, called Hand of God by the makers.
+DeghostInitialDistCheckSquared | Was meant to say how far away others must be before the car becomes solid again.
+DrawLastKnownResetMatrix | true: shows the place a car would be put back to.
+Enabled | false: cars are never put back. | Leaving the track to look around.
+NormalDotProductThreshold | How flat the ground must be for a car to be put there.
+SloMoCutOutTime | When the slow motion ends, in seconds before the car is back.
+SnapCameraTime | When the camera jumps to the new place, in seconds before the car is back.
+TriggerHandOfGod | Puts your car back on the road, as after driving off the track. | A "put me back" key.
+
+[Vehicle.Components.NewScoring] Tests of the messages for overtaking and hitting.
+GiveOvertake | true: acts as if you had overtaken someone.
+GiveShunt | true: acts as if you had hit someone with a Shunt.
+GiveWreck | true: acts as if you had wrecked someone.
+OnlyLogPLayer | Was meant to choose whose points are written down.
+UIScreenTimer | Seconds such a message stays on the screen.
+
+[Vehicle.Components.PlayerRubberBanding] The help for players who are far behind in multiplayer, often called rubber banding. | Fair races without help.
+DisablePlayerRubberBanding | true: nobody gets this help.
+DrawRubberBandGroupsOnRaceLine | true: shows the groups the players are sorted into.
+ShowGroupSizes | true: shows how big the groups are.
+ShowRubberBandingImpulse | true: shows how hard the help pushes.
+ShowRubberBandingModifier | true: shows how much help each car gets.
+SmoothingValueForSnapCases | How softly the help changes when the order changes suddenly.
+
+[Vehicle.Components.Statistics] What the game counts for each car.
+EndOfLapPercent | From this part of the lap on (0 to 1) the game expects the finish line.
+VehicleOvertakeTimer | Seconds you have to stay in front before it counts as overtaking.
+
+[Vehicle.Components.Targetting] Warnings about power-ups.
+WarningRange | Was meant to be the distance of the warning.
+
+[Vehicle.Damage] How cars get dented, scratched and broken. It is about the looks; the health is in Vehicle.Components.Damage. | Cars that fall apart, or that always stay clean.
+ClampToEdge | Was meant to keep dents inside the body.
+ClipImpactPosition | true: keeps the point of a hit inside the body of the car.
+DebugColourToAdd | A test colour.
+DeformTransitionPeriod | Seconds a dent takes to appear; 0 is at once.
+DisableSPUDamage | true: new dents are not worked out any more.
+MaxCachedEvents | Was meant to be how many hits a car remembers.
+MaxCollisionImpulse | Was meant to be the hardest hit that still counts.
+MaxContactPoints | Was meant to be how many points of a hit count.
+MaxImpactEvents | How many dents a car can have.
+MaxXDisplacement | Was meant to be how far the sides can be pushed in.
+MaxYDisplacement0 | How far the lowest part of the body can be bent up or down, in metres.
+MaxYDisplacement1 | How far the middle of the body can be bent up or down, in metres.
+MaxYDisplacement2 | How far the roof can be bent up or down, in metres.
+MaxZDisplacement | Was meant to be how far the front and rear can be pushed in.
+MinImpactRadius | The smallest area a dent can have, in metres.
+MinImpactSize | Hits weaker than this leave nothing at all.
+MinImpactSizeForDeformation | Hits weaker than this leave no dents.
+MinImpactSizeForPartDamage | Hits weaker than this damage no parts.
+MinImpactSizeForScraping | Hits weaker than this leave no scratches.
+NonDamageZoneMaxX | How far to the side the inner zone reaches that never gets dents, in metres.
+NonDamageZoneMaxY | Was meant to be how high and how deep the inner zone reaches that never gets dents.
+NonDamageZoneMaxZ | How far to the front and rear the inner zone reaches that never gets dents, in metres.
+NonDamageZoneMinX | How far to the side the inner zone reaches that never gets dents, in metres.
+NonDamageZoneMinY | Was meant to be how high and how deep the inner zone reaches that never gets dents.
+NonDamageZoneMinZ | How far to the front and rear the inner zone reaches that never gets dents, in metres.
+ResetVolume | true: takes all dents out of the cars.
+SaveTexture | Was meant to write the scratches to a file.
+SetupNodes | true: builds the grid that holds the dents again.
+ThrowAwayNegativeImpulses | Was meant to ignore hits that pull instead of push.
+TreatEachContactPointAsSeparate | true: every point of a hit leaves a dent of its own; false makes one of them all.
+
+[Vehicle.Damage.Behaviours.*] When lights and windows are whole again.
+ImpactSize | Was meant to say how hard a hit has to be to break glass.
+RepairHealthThreshold | How much health (0 to 1) a car needs for them to be repaired.
+
+[Vehicle.Damage.Code] Dents that the game works out while you drive.
+BaseDamageLevelMaxDisplacement | How deep the dents of a lightly damaged car can be.
+DrivableCrumpleZoneScale | How far the front and rear of a car can be pushed in while it still drives.
+RenderYOffset | How high above the car the test drawing is.
+UpdateDeformationInformationFromSorcery | true: reads the settings of the dents from the car's data again.
+UseSorceryBasedControl | Was meant to choose where the settings of the dents come from.
+
+[Vehicle.Damage.Code.Art] Dents that the artists prepared.
+MinDeformAmount | The least that a hit shows of them.
+MinScratchAmount | The least that a hit shows of the scratches.
+
+[Vehicle.Damage.Code.ControlPoints] How far single parts of the body can be bent.
+BonnetMaxMovement | How far the bonnet can be pushed in, in metres.
+BonnetMovementRange | How large the bent area of the bonnet is.
+BootMaxMovement | Was meant for the boot: how far it can be pushed in.
+BootMovementRange | Was meant for the boot: how large the bent area is.
+BumperMaxMovement | How far a bumper can be pushed in, in metres.
+BumperMovementRange | How large the bent area of a bumper is.
+ControlPoint0OffsetX | Moves the first point of the chosen part, for tests.
+ControlPoint0OffsetY | Moves the first point of the chosen part, for tests.
+ControlPoint0OffsetZ | Moves the first point of the chosen part, for tests.
+ControlPoint1OffsetX | Moves the second point of the chosen part, for tests.
+ControlPoint1OffsetY | Moves the second point of the chosen part, for tests.
+ControlPoint1OffsetZ | Moves the second point of the chosen part, for tests.
+ControlPoint2OffsetX | Moves the third point of the chosen part, for tests.
+ControlPoint2OffsetY | Moves the third point of the chosen part, for tests.
+ControlPoint2OffsetZ | Moves the third point of the chosen part, for tests.
+Override | true: the values here count instead of those of the car.
+PartCode | The part the ControlPoint values move.
+PartSubCode | Which one of these parts: left, right, front...
+UpdateControlPoint | true: moves the chosen part by the ControlPoint values.
+WingMaxMovement | How far a wing can be pushed in, in metres.
+WingMovementRange | How large the bent area of a wing is.
+
+[Vehicle.Damage.Code.Scratch] The scratches in the paint.
+Amount | Was meant to be how strong scratches are.
+Bleed | How far a scratch spreads.
+DotThreshold | How straight a hit has to be to leave a scratch.
+ScaleDirX | How much scratches run along the car.
+VelocityFactor | How much longer scratches get with speed.
+
+[Vehicle.Damage.Code.Stages] The four stages of damage.
+Stage | Was meant to choose a stage for tests.
+
+[Vehicle.Damage.Code.Stages.Stage#] Stage # of the damage.
+MaxMovement | How far the body can be pushed in at stage #, in metres.
+
+[Vehicle.Damage.Code.Wheels] Burst tyres and lost wheels.
+ActuallyBurstTyre | Was meant to burst a tyre at once.
+ActuallyLoseWheel | Was meant to take a wheel off at once.
+DisableDamage | true: wheels are never damaged.
+DisplacementToBurstTyre | How deep a dent beside the wheel must be to burst its tyre.
+DisplacementToKnockOff | How deep a dent beside the wheel must be to tear it off.
+PretendBurstTyre | Was meant to show a burst tyre.
+SeparationRatioForTyreBurst | How far the wheel must be pushed aside for its tyre to burst.
+SeparationRatioForWheelKnockOff | How far the wheel must be pushed aside to come off.
+TyreToBurst | Was meant to choose the tyre.
+
+[Vehicle.Damage.Code.Wheels.Particles] The sparks and tracks of a bare rim.
+RimMarkWidth | How wide the track of a bare rim is.
+RimTrackOffset | Was meant to move the track sideways.
+RimTracksMaxVelocity | The speed at which the track is strongest.
+RimTracksMinVelocity | The speed from which a track appears.
+SparksMaxVelocity | Was meant to be the speed with the most sparks.
+SparksMinVelocity | Was meant to be the speed from which sparks appear.
+
+[Vehicle.Damage.Constraints] How parts hang on the car.
+Setup | true: parts can come loose and swing.
+
+[Vehicle.Damage.Debug] The makers' tools for looking at dents.
+ArtDeformRadiusScale | Makes the area of a dent larger or smaller.
+ArtDeformScale | Makes dents deeper or flatter. | 0 keeps the body in shape.
+ArtScratchRadiusScale | Makes the area of a scratch larger or smaller.
+ArtScratchScale | Makes scratches stronger or weaker. | 0 keeps the paint clean.
+ClearCachedEvents | true: forgets the last hits.
+CodeScale | Makes the dents that the game works out deeper or flatter.
+CurrentLayer | Which layer of the drawing is shown; -1 for all.
+CurrentLengthNode | Which row along the car is shown; -1 for all.
+CurrentWidthNode | Which row across the car is shown; -1 for all.
+DrawCollisionVertices | true: shows the points of the shape that touches the world.
+DrawVolume | true: shows the grid that holds the dents.
+ImpactPosYHack | true: moves the point of a hit to the height of the grid.
+ModifyVolume | true: the NodeOffset values bend the grid.
+NodeOffsetX | How far ModifyVolume moves the chosen points of the grid.
+NodeOffsetY | How far ModifyVolume moves the chosen points of the grid.
+NodeOffsetZ | How far ModifyVolume moves the chosen points of the grid.
+NumOfLastImportantEvents | How many of the last hits are shown.
+NumOfLastImportantPlanes | How many of the last hit areas are shown.
+RayTracePartCode | Was meant to choose a part for tests.
+RayTraceSubCode | Was meant to choose which one of these parts.
+RenderCachedImpactEvents | true: shows the last hits, when DrawVolume is on.
+RenderNodeLattice | true: shows the lines of the grid, when DrawVolume is on.
+RenderNodesAsDebugColour | Was meant to colour the grid.
+UpdateVolumeTexture | true: sends the grid to the graphics card again.
+
+[Vehicle.Damage.Effects] The smoke of a damaged engine.
+EngineSmokeSpeedBlendMin | The speed at which light smoke starts to turn into heavy smoke.
+EngineSmokeSpeedBlendRange | How much faster it has to be until it is all heavy smoke.
+
+[Vehicle.Damage.Effects.*] A kind of engine smoke. The shipped game does not use these values.
+Intensity | Was meant to be how thick the smoke is.
+OverrideIntensity | Was meant to make Intensity count.
+Reload | Was meant to load the effect again.
+
+[Vehicle.Damage.Fatal] What happens when a car is wrecked. The shipped game does not use these values.
+EnableFatalDamageCamera | Was meant to switch to a camera of its own.
+FakeFatalDamageParticles | Was meant to show the explosion for tests.
+
+[Vehicle.Damage.Helpers] Test values the shipped game does not use.
+FakeArtDamage | Was meant to show dents without a crash.
+FakeArtDeformLevel | Was meant to say how strong these dents are.
+FakeArtScratchLevel | Was meant to say how strong these scratches are.
+
+[Vehicle.Damage.Impact] What a hit may do to a car. | Set DetachParts, DetachWheels and KnockOutLights to true and cars fall apart.
+BreakLights | true: hits can break the lights.
+BurstTyres | true: hits can burst tyres.
+DamageImpactSize | How large the damaged area of a hit is, in metres.
+DeformEllipseDepth | How deep the damaged area reaches into the car.
+DeformEllipseWidth | How wide the damaged area is.
+DeformPanels | true: hits leave dents.
+DetachParts | true: hits can tear parts off.
+DetachWheels | true: hits can tear wheels off.
+DislodgeParts | true: hits can loosen parts, so that they swing.
+EffectImpactSize | How large the area with sparks and dust is.
+FatalDamage | true: every hit does the damage of a wreck.
+FilterArtDeformScale | How much of the artists' dents is shown, from 0 to 1.
+FilterCodeDeformScale | How much of the dents that the game works out is shown, from 0 to 1. | Try 1 for deeper dents.
+KnockOutLights | true: hits can knock lights out of the car.
+Scratch | true: hits leave scratches.
+
+[Vehicle.Damage.Lights] Broken lamps.
+BreakThreshold | How hard a hit has to be to break a lamp.
+DamageImpactThreshold | Was meant to say how hard a hit has to be to damage a lamp.
+DimScale | How bright a damaged lamp still is.
+FlickerFrequency | How often a damaged lamp flickers, from 0 to 1.
+FlickerMaxScale | How bright a flickering lamp gets at most.
+FlickerMinValue | How dark a flickering lamp gets at least.
+FlickerThreshold | How hard a hit has to be to make a lamp flicker.
+FlickerTime | Seconds a lamp flickers after a hit.
+IntensityScale | Was meant to change how bright all lamps are.
+KnockOutThreshold | How hard a hit has to be to knock a lamp out.
+MaxNoise | How uneven the flickering is at most.
+MinNoise | How uneven the flickering is at least.
+SafeTime | Seconds after a repair in which lamps cannot break.
+
+[Vehicle.Damage.NEW.Parts] Damage of single parts.
+ImpactRadius | How far around a hit parts are damaged, compared with its normal size.
+
+[Vehicle.Damage.Particles] The bits that fly off in a crash.
+MeshSpawnReduction | How much fewer bits fly off with each hit.
+
+[Vehicle.Damage.Parts] Doors, bonnets, bumpers and wheels that come loose. | Set AllowDetaching to true and parts fall off for good.
+AllowDetaching | true: parts can fall off.
+AllowHinging | true: parts can come loose on one side and swing.
+DamageAmount | How much damage a part takes from one hit.
+DetachedWheelRadiusScale | Was meant to change the size of a lost wheel.
+DisablePartDamage | true: parts take no damage.
+EnableFlapping | true: loose parts flap while you drive.
+EnablePhysics | true: loose parts move by themselves.
+FatalDamageKnockWheelsOff | Was meant to take the wheels off a wrecked car.
+FindClosest | Was meant to damage only the nearest part.
+ImpactSizeToDetach | How hard a hit has to be to tear a part off.
+ImpactSizeToHinge | How hard a hit has to be to loosen a part.
+LetWheelsFallOff | Was meant to allow wheels to come off.
+OnlyKnockOneWheelOff | Was meant to take off one wheel at most.
+PostStabilise | true: loose parts are kept from trembling.
+RadiusHack | Was meant to correct the area of a hit.
+RadiusScale | Was meant to change the area of a hit.
+WindowDamageImpactThreshold | Was meant to say how hard a hit has to be to break a window.
+WindowDamageThreshold | How much damage a window takes before it breaks.
+
+[Vehicle.Damage.Parts.Constraints] Tests of how loose parts swing.
+DebugBehaviour | Shows how the parts hang on the car.
+PartCode | Was meant to choose a part.
+SubCode | Was meant to choose which one of these parts.
+
+[Vehicle.Damage.Perf] How often dents are worked out again. | Higher numbers save computing time.
+UpdatesBetweenInfoTextureUpdates | Frames between two updates of the scratches.
+UpdatesBetweenVolumeTextureUpdates | Frames between two updates of the dents.
+
+[Vehicle.Damage.RadeonHack] Limits for the grid that holds the dents.
+MaxDeform | A lower number makes dents deeper.
+MaxScratch | A lower number makes scratches stronger.
+
+[Vehicle.Damage.Repair] What the power-up Repair and the reset put right. | Cars that keep their dents all race long.
+AlwaysRepairGlass | true: windows are whole again after every repair.
+AlwaysRepairLights | true: lamps are whole again after every repair.
+AlwaysRepairWheels | true: wheels are whole again after every repair.
+Amount | Was meant to be how much is repaired.
+AmountScale | Was meant to change how much is repaired.
+OverrideAmount | Was meant to make Amount count.
+RepairDeformationOnly | true: only dents are repaired, scratches stay.
+RepairMorphTargets | true: the dents of the artists are taken back.
+RepairParts | true: loose parts are fixed again.
+RepairScratches | true: scratches go away.
+TransitionPeriod | Seconds the repair takes to be seen.
+
+[Vehicle.Damage.Replay] Stored states of the damage, for replays.
+KeepStateUpToDate | true: the game keeps a copy of the dents.
+Repair | true: repairs the dents of the cars once.
+RestoreState | true: puts the stored dents back.
+SaveState | true: stores the dents as they are now.
+
+[Vehicle.Damage.Scrape] A test that scrapes along a car.
+DirX | The direction of the scrape: sideways (X), up (Y) and along the car (Z).
+DirY | The direction of the scrape: sideways (X), up (Y) and along the car (Z).
+DirZ | The direction of the scrape: sideways (X), up (Y) and along the car (Z).
+PosX | The point where the scrape starts, from 0 to 1 across the car.
+PosY | The point where the scrape starts, from 0 to 1 across the car.
+PosZ | The point where the scrape starts, from 0 to 1 across the car.
+Simulate | true: scrapes along the cars as long as it is on.
+
+[Vehicle.Damage.Texture] The size of the grid that holds the dents. It counts for cars that are created afterwards.
+Depth | Points across the car.
+Height | Points from the bottom to the roof.
+Width | Points along the car.
+
+[Vehicle.Damage.Wheels.PerformanceModifiers] What a damaged wheel does to the driving. | Set EnableSteeringPull to true and damaged cars pull to one side.
+EnableSteeringPull | true: a car with a damaged wheel pulls to that side.
+LoseTyre | true: the wheel WheelIndex loses its tyre.
+LoseWheel | true: the wheel WheelIndex comes off.
+PullAmount | How strongly the car pulls to the side.
+PullNoise | How uneven the pulling is.
+TyreLossFrictionScale | How much a wheel without a tyre brakes.
+TyreLossGripScale | How much grip a wheel without a tyre has; 1 is normal.
+TyreLossSteeringPullScale | How strongly a lost tyre pulls to the side.
+Update | true: works the values out again.
+WheelIndex | The wheel LoseTyre and LoseWheel are about, from 0 to 3.
+WheelLossFrictionScale | How much a lost wheel brakes.
+WheelLossGripScale | How much grip is left at a lost wheel; 1 is normal.
+WheelLossSteeringPullScale | How strongly a lost wheel pulls to the side.
+
+[Vehicle.Debug] The makers' tools for looking at the parts of a car.
+ActivatePhysicsObject | true: the chosen part starts to move by itself.
+DeactivatePhysicsObject | true: the chosen part stops moving by itself.
+DrawTriangleCache | true: shows the ground the cars feel.
+ExplodeParts | Was meant to blow the parts apart.
+HeadlightYOffset | How high the text about the headlights is.
+HidePart | true: hides the chosen part.
+LocCode | Which one of the parts: left, right, front...
+MasterDebugSwitch_Actor | true: shows details about the cars.
+MasterDebugSwitch_ActorNumber | The car these details are about; -1 for all.
+MasterDebugSwitch_Model | true: shows details about the model of the cars.
+MovePart | true: moves the chosen part by the PartPos and PartRot values.
+PartCode | The part these tools are about.
+PartPosX | How far MovePart moves the part.
+PartPosY | How far MovePart moves the part.
+PartPosZ | How far MovePart moves the part.
+PartRotY | How far MovePart turns the part.
+PartVelocityScale | Was meant to be how fast the part flies off.
+ReattachPartOnDeactivate | true: a part that stops moving goes back to its place.
+RenderHeadlightInfo | true: shows details about the headlights.
+UnHidePart | true: shows the chosen part again.
+
+[Vehicle.Debug.Network] Tests for online races.
+FakeDropOut | true: acts as if the player of the car had left the race.
+VehicleStatus | true: shows the state of the cars of other players.
+
+[Vehicle.Debug.Output] Lists for the makers.
+PrintPhysicsParts | true: writes a list of the loose parts.
+
+[Vehicle.DebugRender] Drawings on the cars for the makers.
+AxisHelperHeight | How high above the car the axes are drawn.
+DrawConstraints | true: shows how the parts hang on the car.
+DrawHelperAxis | true: shows the axes of the car.
+DrawMeshSpawners | true: shows where bits fly off in a crash.
+DrawSorceryConstraints | true: shows how the parts hang on the car in the game's data.
+MasterDraw | The main switch for all drawings of this group.
+
+[Vehicle.DoNotTouchMe] A switch the shipped game does not use.
+CreateConstraints | Was meant to create the hinges of the parts.
+
+[Vehicle.DrawDistance] How far away the parts of a car are still drawn. | Higher numbers keep distant cars complete; lower ones are faster. Set Vehicle.DrawDistances.Update to true afterwards.
+BonnetFactor | How far this part is drawn, for each metre of its size.
+BonnetMinDraw | This part is drawn at least up to this distance, in metres.
+BootFactor | How far this part is drawn, for each metre of its size.
+BootMinDraw | This part is drawn at least up to this distance, in metres.
+BumperBackFactor | How far this part is drawn, for each metre of its size.
+BumperBackMinDraw | This part is drawn at least up to this distance, in metres.
+BumperFrontFactor | How far this part is drawn, for each metre of its size.
+BumperFrontMinDraw | This part is drawn at least up to this distance, in metres.
+DefaultFactor | How far all other parts are drawn, for each metre of their size.
+DefuaultMinDraw | All other parts are drawn at least up to this distance, in metres.
+DoorFactor | How far this part is drawn, for each metre of its size.
+DoorMinDraw | This part is drawn at least up to this distance, in metres.
+ExteriorFactor | How far this part is drawn, for each metre of its size.
+ExteriorMinDraw | This part is drawn at least up to this distance, in metres.
+InteriorFactor | How far this part is drawn, for each metre of its size.
+InteriorMinDraw | This part is drawn at least up to this distance, in metres.
+LightFactor | How far this part is drawn, for each metre of its size.
+LightMinDraw | This part is drawn at least up to this distance, in metres.
+MirrorFactor | How far this part is drawn, for each metre of its size.
+MirrorMinDraw | This part is drawn at least up to this distance, in metres.
+WheelFactor | How far this part is drawn, for each metre of its size.
+WheelMinDraw | This part is drawn at least up to this distance, in metres.
+WindowFactor | How far this part is drawn, for each metre of its size.
+WindowMinDraw | This part is drawn at least up to this distance, in metres.
+WingFactor | How far this part is drawn, for each metre of its size.
+WingMinDraw | This part is drawn at least up to this distance, in metres.
+
+[Vehicle.DrawDistances] Takes over the values of Vehicle.DrawDistance.
+Update | true: the cars take over the values of Vehicle.DrawDistance.
+
+[Vehicle.Effects] Dust, light and other effects of the cars.
+EnableLog | Was meant to write down the effects.
+
+[Vehicle.Effects.DirtLayer] The dirt that settles on a car.
+UpdateFromSorcery | Was meant to read the settings from the game's data again.
+
+[Vehicle.Effects.DirtLayer.*] The dirt that settles on a car. | Set Override to true, then Scale says how dirty all cars are.
+Colour | Was meant to be the colour of the dirt.
+Duration | Was meant to be the seconds a car needs to get fully dirty.
+MinSpeed | Was meant to be the speed from which a car gets dirty.
+Override | true: Scale counts instead of the time you have been driving.
+Scale | How dirty the cars are, from 0 to 1.
+StartTime | Was meant to be when the dirt starts.
+
+[Vehicle.Effects.Emp] The sparks over a car that was hit by a Shock.
+DebugTrigger | true: starts the sparks for a test.
+Duration | Seconds the sparks last.
+Probability | How likely a new spark is, from 0 to 1.
+
+[Vehicle.Effects.Exhaust] The exhaust.
+DrawEmitters | Was meant to show where the smoke comes from.
+
+[Vehicle.Effects.Headlight] The light the headlights throw on the road.
+CutsceneNearCull | The nearest a car may be to the camera in a cut scene and still throw light, in metres.
+GlobalCullDistance | Cars further away than this (metres) throw no light, with the best graphics. | Raise it to see the lights of distant cars.
+GlobalCullDistanceLOD | The same distance with the lowest graphics.
+GlobalIntensityScale | How bright the light of all headlights is. | Brighter night races.
+GlobalNearCull | How near to the camera a car may be and still throw light, with the best graphics.
+GlobalNearCullLOD | The same with the lowest graphics.
+UseCutsceneNearCull | true: CutsceneNearCull counts all the time.
+
+[Vehicle.Effects.Headlights] The settings of the headlights in the game's data.
+UpdateFromSorcery | true: reads them again.
+
+[Vehicle.Effects.HighSpeed] The shaking and blurring of the picture at high speed.
+Damping | How smoothly the effect follows the speed.
+MaxVel | The speed at which the effect is strongest.
+Reset | true: the effect jumps to its value at once.
+Value | A fixed strength for the effect from 0 to 1; -1 leaves it to the speed. | 0 switches the effect off.
+
+[Vehicle.Effects.Impacts] The shaking of the picture after many small bumps.
+SmallImpactAccumulatorDecayRate | How quickly the shaking fades.
+SmallImpactAccumulatorMax | How strong it can get.
+SmallImpactAccumulatorScale | How much it counts beside harder hits.
+SmallImpactAccumulatorShow | Was meant to show the value.
+SmallImpactAccumulatorStep | How much each small bump adds.
+SmallImpactAccumulatorThreshold | Below this value nothing shakes.
+SmallImpactAccumulatorValue | Was meant to show the value.
+SmallImpactDamping | How smoothly the shaking follows.
+SmallImpactDecayDelay | Seconds before it starts to fade.
+SmallImpactEffectValue | Was meant to show the strength of the effect.
+SmallImpactImpulseMax | Bumps harder than this are not small ones.
+SmallImpactImpulseMin | Bumps weaker than this do not count.
+SmallImpactMaxVelocity | The speed at which the shaking is strongest.
+SmallImpactMinVelocity | The speed from which there is any shaking.
+
+[Vehicle.Effects.Landing] What happens when a car lands after a jump.
+CameraImpulse | Was meant to be how hard the camera is shaken.
+GroundForceToTrigger | How hard a wheel has to hit the ground for dust and sparks.
+SuspensionDistanceToTrigger | How far a spring has to be pressed for dust and sparks, in metres.
+TriggerCameraEffect | Was meant to test the shake of the camera.
+TriggerDust | Was meant to test the dust.
+TriggerEffect | Was meant to test the whole effect.
+TriggerSparks | Was meant to test the sparks.
+TriggerWaterBob | Was meant to test landing in water.
+TriggerWaterSplash | Was meant to test the splash.
+YOffset | How high above the ground the dust appears.
+
+[Vehicle.Effects.LightTrails] The coloured streaks behind the rear lights. The shipped game does not use these values.
+DrawEmitters | Was meant to show where the streaks start.
+Enable | Was meant to switch the streaks on.
+Reload | Was meant to load the effect again.
+
+[Vehicle.Effects.RoughTerrain] The shaking of the picture on a rough road.
+Damping | How smoothly the shaking follows the road.
+Display | true: shows the value on the screen.
+MaxSpeed | The speed at which it shakes most.
+Reset | true: the shaking jumps to its value at once.
+Scale | How rough the road has to be for the strongest shaking; a lower number shakes more.
+Value | A fixed strength from 0 to 1; -1 leaves it to the road. | 0 switches the shaking off.
+
+[Vehicle.Effects.Wheel] Dust, smoke and the glow of the rims.
+CarLocal | true: the effects are sized with the car's own values.
+ContactMinSpeed | How fast a car has to be for the dust when a wheel touches the ground again.
+ContactTimeScale | Seconds in the air after which this dust is strongest.
+ForwardDirX | The direction in which dust flies when you drive forwards.
+ForwardDirY | The direction in which dust flies when you drive forwards.
+ForwardDirZ | The direction in which dust flies when you drive forwards.
+ReverseDirX | The direction in which dust flies when you drive backwards.
+ReverseDirY | The direction in which dust flies when you drive backwards.
+ReverseDirZ | The direction in which dust flies when you drive backwards.
+RimLightCullDistant | How far away the glow of the rims is still drawn, in metres.
+RimLightIntensityFactor | How bright the glow of the rims is. | Stronger rim lights at night.
+RimLightOffsetX | Moves the glow away from the middle of the wheel.
+RimLightOffsetY | Moves the glow away from the middle of the wheel.
+RimLightOffsetZ | Moves the glow away from the middle of the wheel.
+RimLightRadius | How far the glow reaches, in metres.
+SlideFactorScale | How much smoke sliding makes.
+SpeedScale | How much the effects grow with the speed.
+SpinFactorScale | How much smoke spinning wheels make.
+TyreTrackEnable | false: tyres leave no tracks.
+UpdateDirection | Was meant to take over the directions.
+
+[Vehicle.FlightControl] Calming cars in the air.
+Enabled | true: the game slows the turning of a car in the air, so that it lands on its wheels more often.
+ForceOn | Was meant to do this all the time.
+WorldSpace | Was meant to choose how the turning is measured.
+
+[Vehicle.Functional.*] Opening parts of the cars. | Set the angle first, then SetPosition to true.
+Angle | How far the bonnet opens, in degrees.
+LeftAngle | How far the left door opens, in degrees.
+RightAngle | How far the right door opens, in degrees.
+SetPosition | true: opens this part of the cars to the angle.
+
+[Vehicle.GamePhysicsMechanics] Small rules on top of the real physics.
+WallDragCoefficient | How much a car is braked when it rubs along a wall. | 0 lets you slide along walls.
+
+[Vehicle.GamePhysicsMechanics.CarToCar] Cars against cars.
+TunnelThresholdSpeed | How fast two cars have to approach for the game to check that they do not pass through each other.
+
+[Vehicle.GamePhysicsMechanics.CollsionStore] A record of the last hits of a car.
+Render | true: shows the hits.
+StoreCollisions | Was meant to keep the hits.
+Vehicle | The car it is about.
+
+[Vehicle.GamePhysicsMechanics.Constraint] The force that keeps cars upright.
+ConstraintTimeOnGround | Seconds on the ground after which the force is let go.
+DrawConstraint | true: shows whether the force is at work.
+LowSpeedThreshold | Below this speed the force is let go.
+
+[Vehicle.GamePhysicsMechanics.GroundedDownForce] An extra push downwards just after landing. | Cars that stick to the road after a jump.
+Enable | true: cars get this push.
+NeedsAllWheelsOnGroundToApply | true: only when all four wheels touch the ground.
+
+[Vehicle.GamePhysicsMechanics.InFlightDownForce] An extra push downwards in the air.
+Enable | false: cars fly further, because nothing pushes them down. | Longer jumps.
+
+[Vehicle.GamePhysicsMechanics.WallRiding] The rules that keep cars from driving up walls.
+BaumgarteOverride | How hard a car is pushed out of the wall.
+CosAngle | How steep the ground has to be to count as a wall.
+EnableFix2 | true: these rules are at work. | Try false for driving along walls.
+MinimumPenetration | How deep a car may be in the wall before it is pushed out.
+NormalDotUpThreshold2 | How steep the ground has to be for the second rule.
+VehicleUpAngle | How far the car has to lean.
+YVelocityThreshold | How fast it has to climb.
+
+[Vehicle.Ghost] Cars that others can drive through.
+EndOfRaceClearUpIndex | Was meant to choose a car for a test.
+ForceEndOfRaceClearUp | Was meant to test what happens at the end of a race.
+SilentRunningDed | Was meant for the mod Silent Running.
+
+[Vehicle.Ghost.GraphicalActor] How see-through a car looks. | Choose the car with IndexToGhost and Ghost, then set UpdateGhostiness to true.
+DeGhostedAlpha | How solid a normal car looks, from 0 to 1.
+Ghost | true: UpdateGhostiness makes the car see-through; false: solid.
+GhostedAlpha | How solid a see-through car looks, from 0 to 1.
+HideFullyGhostedCar | true: a car that is fully see-through is not drawn at all.
+IndexToGhost | The car it is about; 0 is your own.
+MoveFullyGhostedCarOutOfAlphaPass | true: saves work with cars nobody can see.
+TransitionTime | Seconds the change takes.
+UpdateGhostiness | true: changes the look of the car once.
+
+[Vehicle.Ghost.LogicActor] Whether a car can be driven through. The shipped game does not use these values.
+Ghost | Was meant to say whether the car can be driven through.
+GhostedAlpha | Was meant to say how solid it looks.
+GhostTime | Was meant to be the seconds it lasts.
+IndexToGhost | Was meant to choose the car.
+UpdateGhostiness | Was meant to take the values over.
+
+[Vehicle.GripLoss] The grip a car loses after a hard hit from another car. | Set Scale to 1 and hits no longer make you slide.
+DrawGripLoss | true: marks cars that have lost their grip.
+DrawNoGripLoss | true: marks cars with full grip.
+GripLossTimer | Seconds the grip is gone.
+GripRecoverTimer | Seconds until the grip is back after that.
+MinImpluseToTriggerHeavy | How hard a heavy car has to be hit to lose its grip.
+MinImpluseToTriggerLight | How hard a light car has to be hit to lose its grip.
+MinImpluseToTriggerMedium | How hard a middling car has to be hit to lose its grip.
+Scale | How much grip is left after the hit: 0 is none, 1 is all of it.
+
+[Vehicle.HeroLight] The soft light that makes your own car stand out.
+DefaultColour | The colour of the light.
+DefaultOffsetX | Where the light hangs, seen from the car.
+DefaultOffsetY | Where the light hangs, seen from the car.
+DefaultOffsetZ | Where the light hangs, seen from the car.
+DefaultRadius | How far the light reaches, in metres.
+Enable | false: no such light.
+
+[Vehicle.Hud] A simple rev counter for the makers.
+CentreX | Where it is on the screen.
+CentreY | Where it is on the screen.
+Draw | true: shows it.
+NeedleLength | How long the needle is.
+NeedleMaxAngle | The angle of the needle at full revs.
+NeedleRestAngle | The angle of the needle when the engine rests.
+
+[Vehicle.Impact] A value the shipped game does not use.
+Duration | Was meant to be the seconds a hit is felt.
+
+[Vehicle.InitialState] How cars look when they are created. | Set them in the menu, before the race loads.
+DamageLevel | How dented new cars are, from 0 to 1. | A race with wrecks.
+NightLights | true: cars have their lights on at night.
+ScratchLevel | How scratched new cars are, from 0 to 1.
+
+[Vehicle.Lights] The lamps of the cars.
+AuxFlareIntensity | How bright the glare of the extra lamps is.
+DefaultBreakColour | The colour of the light the brake lamps throw.
+DefaultBreakOffsetY | Where this light hangs, seen from the rear of the car.
+DefaultBreakOffsetZ | Where this light hangs, seen from the rear of the car.
+DefaultRadius | How far this light reaches, in metres.
+DefaultRearColour | The colour of the light the rear lamps throw.
+DefaultReverseColour | The colour of the light the reversing lamps throw.
+DisableFlares | Was meant to switch off the glare of all lamps.
+DynamicLightCullDistant | How far away this light is still drawn, in metres.
+LightFlareExtraAngle | From how far to the side the glare of a lamp can be seen.
+LightFlareFarDistant | Up to which distance (metres) the glare is drawn in full, with the best graphics.
+LightFlareFarDistantBadPerf | The same distance with the lowest graphics.
+UseNewMethod | true: lamps are drawn the newer way.
+
+[Vehicle.Lights.SelfRearLights] The light your own rear lamps throw on your own car.
+BreakColour | Its colour while you brake.
+ReverseColour | Its colour while you reverse.
+
+[Vehicle.LightTrails] A switch the shipped game does not use.
+Update | Was meant to take over new settings for the streaks behind the lamps.
+
+[Vehicle.Livery] Pictures on the paint of a car. The editor for them was never finished.
+BlendScale | How strongly the picture covers the paint.
+Expose | true: draws the picture on the car again.
+FlashB | Was meant to be the colour in which the chosen picture flashes.
+FlashG | Was meant to be the colour in which the chosen picture flashes.
+FlashR | Was meant to be the colour in which the chosen picture flashes.
+
+[Vehicle.Livery.Debug] Values the shipped game does not use.
+DisplayCanvasTexture | Was meant to show the picture on the screen.
+PosX | Was meant to be its place on the screen.
+PosY | Was meant to be its place on the screen.
+
+[Vehicle.Livery.Edit] The makers' unfinished editor for pictures on the paint.
+AddLayer | true: adds a layer.
+ClearAll | Was meant to remove everything.
+ClearCanvas | true: empties the picture.
+CopyLayer | true: copies the chosen layer.
+CurrentCanvas | Was meant to choose the side of the car.
+DemoteLayer | Was meant to move the layer down.
+FlashMaxTime | Was meant to be how long the chosen layer flashes.
+FlashMinTime | Was meant to be how long the chosen layer flashes.
+FlipHorizontal | true: turns the layer over from left to right.
+FlipVertical | true: turns the layer over from top to bottom.
+ForceLookAt | Was meant to turn the camera to the picture.
+LiveryColour | The colour of the layer.
+LiveryPositionX | Where the layer is.
+LiveryPositionY | Where the layer is.
+LiveryRotationZ | Was meant to turn the layer.
+LiverySizeX | How large the layer is.
+LiverySizeY | How large the layer is.
+MirrorHorizontal | true: also puts the layer on the other side.
+MirrorVertical | true: also puts the layer upside down on the other half.
+NextLayer | true: goes to the next layer.
+PasteLayer | true: puts the copied layer in.
+PreviousLayer | true: goes to the layer before.
+PromoteLayer | Was meant to move the layer up.
+RemoveLayer | true: removes the chosen layer.
+RenderCanvas | Was meant to draw the picture.
+TextureIndex | Was meant to choose the shape of the layer.
+UpdateCanvas | Was meant to draw the picture again.
+
+[Vehicle.Livery.FileManagement] Switches the shipped game does not use.
+Load | Was meant to load a picture.
+Save | Was meant to save a picture.
+
+[Vehicle.LOD] How finely the cars are drawn: 10 is best. | Better looking opponents, or more speed on a slow PC. The numbers count for the next race.
+DebugAiDetail | The detail of computer cars in a race of the makers' test menu.
+DebugPlayerDetail | The detail of your own car in a race of the makers' test menu.
+EnableTextureLod | true: distant cars get smaller pictures.
+MultiplayerLocalDetail | The detail of your own car in multiplayer.
+MultiplayerRemoteDetail | The detail of all other cars in multiplayer.
+SinglePlayerForceTextureDetail | Was meant to force the size of the pictures.
+SinglePlayerNonFocusDetail | The detail of all other cars in the career. | Set it to 10 for opponents as fine as your own car.
+
+[Vehicle.LOD.Dynamcis] How exactly the driving of distant cars is worked out.
+DyanmicsLodLowSteps | How many steps per frame distant cars get.
+DynamicsLodDistanceThreshold | Cars nearer than this (metres) are worked out exactly.
+DynamicsLodThreshold | How many cars are always worked out exactly.
+NumVehicleThreshold | From this number of cars on the game starts to save.
+ScaleNumHighResBasedOnNumVehicles | true: the more cars there are, the fewer are worked out exactly.
+SmartSetIntegrationType | true: the game saves work with distant cars.
+
+[Vehicle.Logic] What the game remembers about each car.
+RecentlyOvertakenReportTime | Seconds a car counts as having just been overtaken.
+
+[Vehicle.Logic.Impulse] How a wrecked car is thrown into the air. | Higher numbers for wilder wrecks.
+AngularVelMin | The least it tumbles around each axis.
+AngularVelMultiplier | How much chance adds to that.
+Apply | Was meant to test the throw.
+UpVel | How fast it is thrown up.
+
+[Vehicle.Logic.Scoring] A value the shipped game does not use.
+RecentlyHitByPerkTime | Was meant to be how long a hit counts for the points.
+
+[Vehicle.Lol] When the hidden push that helps a car (rubber banding) may work.
+BoostHackGO | Was meant to test the push.
+DisableBoostWhenBraking | true: no push while you brake.
+MaxSpeed | The speed from which the push has its full strength.
+MinDot | How straight along the road the car must be going.
+MinSpeed | Below this speed there is no push.
+MinSteer | How far you may steer before the push is gone.
+
+[Vehicle.Materials.Paint] The colours below the paint.
+OverrideDamageColours | true: the two colours below are used for every car.
+ScuffColour | The colour of light scratches.
+UndercoatColour | The colour of deep scratches.
+UseFirstPaintJobFound | true: every car gets the first paint of its list.
+
+[Vehicle.Names] The names above the cars. The shipped game does not use these values.
+MaxFade | Was meant to be how see-through a name can get.
+MaxFadeDist | Was meant to be the distances between which a name fades.
+MaxFontSize | Was meant to be the size of the letters.
+MaxScreenSize | Was meant to be how large the car looks when its name changes size.
+MinFade | Was meant to be how see-through a name can get.
+MinFadeDist | Was meant to be the distances between which a name fades.
+MinFontSize | Was meant to be the size of the letters.
+MinScreenSize | Was meant to be how large the car looks when its name changes size.
+
+[Vehicle.Paint] The paint of resprayed cars.
+ResprayMetallicity | How metallic the paint is, from 0 to 1. | 0 for a flat paint, 1 for a strong shine.
+
+[Vehicle.Particle] How much dust and smoke cars make when they look small on the screen. | Lower numbers for more dust, higher ones for more speed.
+DisableAllScreenSize | Cars that look smaller than this part of the screen make none at all.
+DisableDefferedEventsScreenSize | Cars that look smaller than this make no bits and sparks.
+DisableFrontScreenSize | Cars that look smaller than this make none at the front wheels.
+EnableScaling | false: every car makes its full dust and smoke.
+FullEmitScreenSize | Cars that look larger than this make the full amount.
+FullLifeScreenSize | The dust of cars that look larger than this lasts its full time.
+ReducedEmitScale | How much is left right after a car has been put back on the track.
+ReducedEmitScaleTimer | Seconds this lasts.
+ShowScales | Was meant to show these values.
+TotalScreenSizeEmitScale | How much is made when many cars fill the screen.
+TotalScreenSizeEmitScaleEnd | From where to where the amount is lowered as cars fill the screen.
+TotalScreenSizeLifeScale | How long dust lasts when many cars fill the screen.
+TotalScreenSizeLifeScaleBegin | From where to where this time is shortened as cars fill the screen.
+TotalScreenSizeLifeScaleEnd | From where to where this time is shortened as cars fill the screen.
+TotalScreenSizeScaleEmitBegin | From where to where the amount is lowered as cars fill the screen.
+
+[Vehicle.Parts] A switch the shipped game does not use.
+RecreateConstraints | Was meant to build the hinges of the parts again.
+
+[Vehicle.Parts.Spring] How loose parts swing.
+AngularDampCoeff | Was meant to say how quickly turning stops.
+AngularSpringCoeff | Was meant to say how hard parts are turned back.
+LinearDampCoeff | Was meant to say how quickly moving stops.
+LinearSpringCoeff | How hard loose parts are pulled back to their place.
+
+[Vehicle.Racing] Rolling.
+ApplyRollingFrictionScale | true: each car rolls with the resistance set in its own data.
+
+[Vehicle.Render.Debug] Drawing for the makers.
+DisplayModels | true: shows details about the drawn models of the cars.
+
+[Vehicle.Render.Lighting] Test light for the cars. The shipped game does not use these values.
+GroundColour | Was meant to be the light from the ground.
+LightColour | Was meant to be the main light.
+LightElevation | Was meant to be how high the main light is.
+LightRotation | Was meant to be where the main light comes from.
+SkyColour | Was meant to be the light from the sky.
+
+[Vehicle.Render.Material] Test values for the surface of the cars.
+BumpLevel | Was meant to be how rough the surface looks.
+DamageSpecularIntensity | Was meant to be how much damaged paint shines.
+DamageSpecularPower | Was meant to be how sharp this shine is.
+LocCode | Which one of the parts: left, right, front...
+MaxAlpha | Was meant to be how solid the part looks.
+MaxReflection | Was meant to be how much the part mirrors.
+MinAlpha | Was meant to be how solid the part looks.
+MinReflection | Was meant to be how much the part mirrors.
+PaintColour | Was meant to be the colour of the paint.
+PartCode | The part these values are about.
+ScratchLevel | Was meant to be how scratched the part looks.
+SpecularIntensity | Was meant to be how much the surface shines.
+SpecularPower | Was meant to be how sharp the shine is.
+UpdateDynamicMaterials | true: the cars take their surfaces from the game's data again.
+
+[Vehicle.Render.Material.Paint] Test values for the paint.
+MaxReflectivity | Was meant to be how much the paint mirrors.
+MinReflectivity | Was meant to be how much the paint mirrors.
+PaintColour1 | Was meant to be a colour of the paint.
+PaintColour2 | Was meant to be a colour of the paint.
+PaintJobIndex | The paint UpdateFromXt gives to the cars, by its place in the car's list.
+UpdateFromXt | true: gives the cars the paint PaintJobIndex.
+UpdateMaterialTexture | true: makes the picture with the paint again.
+
+[Vehicle.ShowRoom] The car in the garage.
+SteerAngle | How far its front wheels are turned, from -1 to 1. | 0 for straight wheels on pictures.
+
+[Vehicle.Test] Switches the shipped game does not use.
+DoFreeze | Was meant to freeze a car.
+Freeze | Was meant to say whether it is frozen or let go.
+FreezeIndex | Was meant to choose the car.
+
+[Vehicle.Wheels] The wheels of the cars.
+RenderClipHackMaxSuspensionTravel | How far a wheel may sink into the body on the screen, in metres. | Set UpdateMaxTravel to true afterwards.
+UpdateMaxTravel | true: the cars take over RenderClipHackMaxSuspensionTravel.
+UpdateScale | true: the cars take over the size of their wheels from the game's data again.
+
+[Vehicle.Wheels.Blur] When spinning rims become a blur.
+MaxSpinVelocity | From this turning speed on the rim is fully blurred.
+MinSpinVelocity | From this turning speed on the blur begins.
+Override | true: Scale counts for all wheels.
+Scale | How blurred the rims are, from 0 to 1. | 0 for sharp rims on pictures at speed.
+
+[Vehicle.Windows] The side windows.
+Down | Was meant to open them.
+Override | Was meant to make Pos count.
+Pos | Was meant to be how far they are open.
+Up | Was meant to close them.
+UpdateFromSorcery | true: the cars take over the windows from the game's data again.

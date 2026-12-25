@@ -199,18 +199,26 @@ struct HostFunctions {
         return 1;
     }
 
+    /// A list of names, and how many of them have the words in the name itself.
+    template <class Items>
+    static int pushFound(lua::State* L, const Items& items, std::string_view words)
+    {
+        lua::createtable(L, 0, 0);
+        int count = 0;
+        int named = 0;
+        for (const auto* item : items) {
+            pushText(L, item->name);
+            lua::rawseti(L, -2, ++count);
+            named += hasWords(item->name, words) ? 1 : 0;
+        }
+        lua::pushinteger(L, named);
+        return 2;
+    }
+
     static int findNatives(lua::State* L, ScriptHost& host)
     {
         const std::string_view words = text(L, 1);
-        lua::createtable(L, 0, 0);
-        int count = 0;
-        for (const NativeInfo& native : host.natives_.all()) {
-            if (!hasWords(native.name, words))
-                continue;
-            pushText(L, native.name);
-            lua::rawseti(L, -2, ++count);
-        }
-        return 1;
+        return pushFound(L, host.natives_.search(words), words);
     }
 
     static int nativeInfo(lua::State* L, ScriptHost& host)
@@ -218,7 +226,7 @@ struct HostFunctions {
         const NativeInfo* native = host.natives_.find(text(L, 1));
         if (native == nullptr)
             return 0;
-        for (const std::string_view part : {native->arguments, native->returns, native->tags, native->note})
+        for (const std::string_view part : {native->arguments, native->returns, native->tags, native->what, native->use})
             pushText(L, part);
         lua::createtable(L, 0, 0);
         int count = 0;
@@ -226,7 +234,7 @@ struct HostFunctions {
             pushText(L, example);
             lua::rawseti(L, -2, ++count);
         }
-        return 5;
+        return 6;
     }
 
     static int suggest(lua::State* L, ScriptHost& host)
@@ -240,16 +248,11 @@ struct HostFunctions {
 
     // Tuning variables
 
+    /// words, true to look into the descriptions as well
     static int tuneFind(lua::State* L, ScriptHost& host)
     {
         const std::string_view words = text(L, 1);
-        lua::createtable(L, 0, 0);
-        int count = 0;
-        for (const blur::TuningVariable* found : host.tuning_.search(words)) {
-            lua::pushstring(L, found->name);
-            lua::rawseti(L, -2, ++count);
-        }
-        return 1;
+        return pushFound(L, lua::toboolean(L, 2) != 0 ? host.findVariables(words) : host.tuning_.search(words), words);
     }
 
     static int tuneGet(lua::State* L, ScriptHost& host)
@@ -335,7 +338,7 @@ struct HostFunctions {
         return 1;
     }
 
-    /// value, kind, the game's own value, range or choices, changed?, unused?, note, changes the save?
+    /// value, kind, the game's own value, range or choices, changed?, unused?, changes the save?, what it is, its use
     static int tuneInfo(lua::State* L, ScriptHost& host)
     {
         const blur::TuningVariable* found = host.tuning_.find(trimmed(text(L, 1)));
@@ -358,9 +361,10 @@ struct HostFunctions {
         pushText(L, range);
         lua::pushboolean(L, host.tuning_.changed(*found));
         lua::pushboolean(L, note != nullptr && note->has("unused"));
-        pushText(L, note != nullptr ? note->note : std::string_view());
         lua::pushboolean(L, note != nullptr && note->has("save"));
-        return 8;
+        pushText(L, note != nullptr ? note->what : std::string_view());
+        pushText(L, note != nullptr ? note->use : std::string_view());
+        return 9;
     }
 
     /// Changes the game's speed when there is an argument, and returns it.
@@ -845,6 +849,18 @@ std::vector<std::string> ScriptHost::commandWords() const
 }
 
 bool ScriptHost::isScriptThread() const { return scriptThread_ != 0 && scriptThread_ == GetCurrentThreadId(); }
+
+std::vector<blur::TuningVariable*> ScriptHost::findVariables(std::string_view words)
+{
+    std::vector<blur::TuningVariable*> found = tuning_.search(words);
+    if (trimmed(words).empty())
+        return found; // that was all of them
+    for (blur::TuningVariable* variable : tuning_.all())
+        if (const TuningNote* note = natives_.tuningNote(variable->name);
+            note != nullptr && hasWords(note->line, words) && !hasWords(variable->name, words))
+            found.push_back(variable);
+    return found;
+}
 
 void ScriptHost::checkAllowed(std::string_view tuningName) const
 {

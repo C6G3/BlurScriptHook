@@ -28,20 +28,24 @@ NativeList::NativeList(std::string_view text)
         if (line.empty())
             break;
         NativeInfo& native = natives_.emplace_back();
+        native.line = line;
         native.name = takeUntil(line, '\t');
         native.arguments = takeUntil(line, '\t');
         native.returns = takeUntil(line, '\t');
         native.tags = takeUntil(line, '\t');
-        native.note = takeUntil(line, '\t');
+        native.what = takeUntil(line, '\t');
+        native.use = takeUntil(line, '\t');
         while (!line.empty())
             native.examples.push_back(trimmed(takeUntil(line, '\x01')));
     }
     while (!text.empty()) {
         std::string_view line = takeUntil(text, '\n');
         TuningNote& note = tuning_.emplace_back();
+        note.line = line;
         note.name = takeUntil(line, '\t');
         note.flags = takeUntil(line, '\t');
-        note.note = line;
+        note.what = takeUntil(line, '\t');
+        note.use = line;
     }
     std::ranges::stable_sort(natives_, byName);
     std::ranges::stable_sort(tuning_, byName);
@@ -49,6 +53,16 @@ NativeList::NativeList(std::string_view text)
 
 const NativeInfo* NativeList::find(std::string_view name) const { return lookUp(natives_, name); }
 const TuningNote* NativeList::tuningNote(std::string_view name) const { return lookUp(tuning_, name); }
+
+std::vector<const NativeInfo*> NativeList::search(std::string_view words) const
+{
+    std::vector<const NativeInfo*> found;
+    for (const NativeInfo& native : natives_)
+        if (hasWords(native.line, words))
+            found.push_back(&native);
+    std::ranges::stable_partition(found, [words](const NativeInfo* native) { return hasWords(native->name, words); });
+    return found;
+}
 
 std::string_view NativeList::suggestion(std::string_view name) const
 {

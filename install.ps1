@@ -75,6 +75,9 @@ else {
     Write-Host "copied   $settings"
 }
 
+Copy-Item (Join-Path $PSScriptRoot "natives\index.html") (Join-Path $own "natives.html") -Force
+Write-Host "copied   $(Join-Path $own 'natives.html')"
+
 foreach ($script in Get-ChildItem (Join-Path $source "BlurScriptHook") -Filter *.lua) {
     $name = $script.Name.TrimStart("_")
     # A script is switched on or off by the _ in front of its name, so look for both.

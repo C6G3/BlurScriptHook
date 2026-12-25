@@ -1,0 +1,31 @@
+[CutScene] Films made with the game's own graphics.
+
+[CutScene.General] Films made with the game's own graphics.
+DisplayCameraCuts | Was meant to show where the camera changes.
+ExitCutScene | Ends the running cut scene. | Skipping what cannot be skipped.
+
+[CutScene.Lights] The four lights of a cut scene. The shipped game does not use these values.
+Colour0 | Was meant to be the colour of this light.
+Colour1 | Was meant to be the colour of this light.
+Colour2 | Was meant to be the colour of this light.
+Colour3 | Was meant to be the colour of this light.
+Elevation0 | Was meant to be how high this light stands, in degrees.
+Elevation1 | Was meant to be how high this light stands, in degrees.
+Elevation2 | Was meant to be how high this light stands, in degrees.
+Elevation3 | Was meant to be how high this light stands, in degrees.
+Heading0 | Was meant to be from where this light shines, in degrees.
+Heading1 | Was meant to be from where this light shines, in degrees.
+Heading2 | Was meant to be from where this light shines, in degrees.
+Heading3 | Was meant to be from where this light shines, in degrees.
+OverrideColour0 | Was meant to make this colour count.
+OverrideColour1 | Was meant to make this colour count.
+OverrideColour2 | Was meant to make this colour count.
+OverrideColour3 | Was meant to make this colour count.
+OverrideDirection0 | Was meant to make this direction count.
+OverrideDirection1 | Was meant to make this direction count.
+OverrideDirection2 | Was meant to make this direction count.
+OverrideDirection3 | Was meant to make this direction count.
+Wrap0 | Was meant to be how softly this light reaches round things.
+Wrap1 | Was meant to be how softly this light reaches round things.
+Wrap2 | Was meant to be how softly this light reaches round things.
+Wrap3 | Was meant to be how softly this light reaches round things.

@@ -1,0 +1,26 @@
+[GameProfile] The save game and what belongs to it: difficulty, help messages, paint colours, the race book and official add-ons. Take care: some of these change or empty the save. | Finding out what the player has chosen or unlocked. The rest is for the game's own loading screens.
+
+ClearGameProfile | Empties the profile of a controller's player (from 0): career, multiplayer progress and settings go back to the start. This changes your save. | The game does it before it loads a save. The plugin refuses it while ProtectSave is on.
+ClearRaceDifficulty | Forgets the difficulty that was chosen for one race only. | The loading screen calls it on the way back to the menus.
+ContinueDLC | Goes on with looking for official add-ons (DLC). Returns whether it is done and whether something was found. | Ask it every frame after GameProfile.StartDLC.
+CreateEvent | Left unfinished in the PC version: it reads its table and does nothing. | Nothing happens when you call it.
+DebugLoadGame | Loads an old test save of the makers, if there is one. | Leave it alone: it replaces the profile in memory.
+DebugSaveGame | Left empty in the PC version. | Nothing happens when you call it.
+DeleteSaveGame | Deletes the old test save of the makers. This removes a save. | Leave it alone. The plugin refuses it while ProtectSave is on.
+DoesSaveGameExist | Whether the old test save of the makers exists. Your normal save is not meant. | Of little use today.
+GetResprays | Returns the paint colours of the cars, each with the car's id and the number of the colour. Hand it true for multiplayer, false for the career. | Showing or copying the player's colours.
+HasLinkCode | Whether the player has a code for the old Blur website. | Of no use today: the website is gone.
+HasPassedEvent | Whether the career event just driven was won. | Choosing what happens after a race.
+InitPrimary | Prepares the profile of the main player. | The start screen calls it.
+IsFinalEvent | Always false in the PC version. | Nothing you can use it for.
+IsSaveGameValid | Whether the old test save of the makers can be read. | Of little use today.
+MoveToNextEvent | Whether the career should go on to the next event after this one. | The game's own screens never ask it.
+RaceBookAppsLocked | Returns the numbers of the parts of the race book (photos, stickers and so on) that are still locked. | A menu of your own that hides them too.
+RaceBookUnlockApp | Unlocks a part of the race book by its number and returns whether it was locked before. This changes your save. | The plugin refuses it while ProtectSave is on.
+RetryingEvent | Tells the profile that the same event is driven again, so that it is not counted as a new one. | Call it before you restart a career race from a script.
+SeenHelpPopup | Returns whether a help message (0 to 31) has been shown; with true or false as the second value it sets the mark. | Showing help again, or never.
+SetSaveInfoInterfacePhotos | Gets the game ready to load or save photos. | The game's save screens call it.
+SetSaveInfoInterfaceProfile | Gets the game ready to load or save a profile. | The game's save screens call it.
+SP_EquippedAbility | Returns the mod you have fitted in the career, or fits another one when you hand it a number (-1 for none). | Changing the mod with a key before a race.
+SP_SeenGarageModPopup | Returns whether the hint about mods in the garage has been shown; with a number it sets the mark. | Showing or hiding that hint.
+StartDLC | Starts to look for official add-ons (DLC). | The game does it at the start.

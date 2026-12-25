@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blur natives</title>
+<title>Blur natives: functions, variables and commands for scripts</title>
+<meta name="description" content="Every function, variable, command and enum that Lua scripts can use in Blur (2010, PC): what it does, what it is good for and how to call it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blur natives">
+<meta property="og:description" content="Every function, variable, command and enum that Lua scripts can use in Blur (2010, PC): what it does, what it is good for and how to call it.">
+<meta property="og:url" content="https://c6g3.github.io/BlurScriptHook/">
+<meta property="og:image" content="https://c6g3.github.io/BlurScriptHook/natives.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151820'/%3E%3Cpath d='M6 22 26 8' stroke='%23ff8a3d' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M6 27 20 17' stroke='%235aa9ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme: light dark;
   --page: #f6f5f3;
   --surface: #ffffff;
+  --sunken: #f1efec;
   --line: #dcd9d4;
   --text: #1d1f23;
-  --quiet: #646972;
-  --accent: #b84a05;
+  --quiet: #5f656e;
+  --accent: #b04604;
   --accent-soft: #fbe9dd;
   --code: #20508a;
+  --string: #2c6b3a;
+  --good: #1f6b3a;
   --bad: #a3271f;
   --mono: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
 }
@@ -22,334 +33,824 @@
   :root {
     --page: #111317;
     --surface: #191c22;
+    --sunken: #12151a;
     --line: #2c3038;
     --text: #e4e6ea;
-    --quiet: #98a0ac;
+    --quiet: #a0a7b3;
     --accent: #ff8a3d;
     --accent-soft: #3a2415;
     --code: #92c2f7;
+    --string: #a5d6a1;
+    --good: #8fd3a0;
     --bad: #ff8f86;
   }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
-code, .mono { font-family: var(--mono); font-size: 0.93em; }
+html { scroll-padding-top: 112px; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+code { font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.quiet { color: var(--quiet); font-weight: 400; }
 
-header { padding: 20px 24px 14px; }
-h1 { margin: 0; font-size: 22px; font-weight: 650; }
-header p { margin: 4px 0 0; max-width: 78ch; color: var(--quiet); }
+header, .bar, .layout, footer { padding-inline: max(24px, calc(50vw - 660px)); }
+header { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; padding-block: 22px 16px; }
+h1 { font-size: 25px; font-weight: 700; letter-spacing: -0.01em; }
+h1 a { color: inherit; text-decoration: none; }
+header p { margin-top: 2px; color: var(--quiet); }
+header nav { display: flex; gap: 10px; }
+header nav a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; }
+header nav a:hover { border-color: var(--accent); }
+header nav a:first-child { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 600; }
 
 .bar {
-  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
-  padding: 10px 24px; background: var(--page); border-block: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  padding-block: 10px; background: var(--page); border-block: 1px solid var(--line);
 }
-.kinds { display: flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--surface); }
-.kinds button { border: 0; background: none; padding: 6px 13px; cursor: pointer; }
-.kinds button + button { border-left: 1px solid var(--line); }
-.kinds button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.kinds button:focus-visible { outline-offset: -3px; }
+#kinds { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+#kinds a { padding: 6px 12px; color: inherit; text-decoration: none; white-space: nowrap; }
+#kinds a + a { border-left: 1px solid var(--line); }
+#kinds a:hover { color: var(--accent); }
+#kinds a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#kinds a.nothing { opacity: 0.45; }
+#kinds a:focus-visible { outline-offset: -3px; }
+#kinds span { font-variant-numeric: tabular-nums; }
 #search {
-  flex: 1 1 165px; min-width: 0; max-width: 460px; padding: 7px 11px; font: inherit; color: inherit;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 7px;
+  flex: 1 1 200px; min-width: 0; max-width: 420px; padding: 7px 12px; font: inherit; color: inherit;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
 }
-.filters { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.bar label { display: inline-flex; gap: 6px; align-items: center; color: var(--quiet); }
+#filters { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+#filters label { display: inline-flex; gap: 6px; align-items: center; color: var(--quiet); }
 input[type="checkbox"] { accent-color: var(--accent); }
 
-.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; padding: 16px 24px 60px; }
-#groups { position: sticky; top: 70px; align-self: start; max-height: calc(100vh - 90px); overflow-y: auto; }
-#groups button {
-  display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 4px 9px;
-  background: none; border: 0; border-radius: 5px; text-align: left; cursor: pointer;
+/* The start page */
+.layout { padding-block: 20px 60px; }
+.start > section { margin-bottom: 40px; }
+.start h2 { margin-bottom: 12px; font-size: 19px; font-weight: 650; }
+.start h3 { font-size: 15.5px; font-weight: 650; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; counter-increment: step; }
+.steps h3::before { content: counter(step) ". "; color: var(--accent); }
+.steps p { margin: 4px 0 8px; }
+.lists { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.lists a { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 16px; padding: 11px 18px; color: inherit; text-decoration: none; }
+.lists a + a { border-top: 1px solid var(--line); }
+.lists a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.lists strong { color: var(--accent); font-weight: 650; }
+.know { display: grid; gap: 7px; padding-left: 20px; max-width: 92ch; }
+.group-title { margin: 24px 0 10px; color: var(--quiet); }
+.recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.recipe { padding: 14px 18px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.recipe header { display: flex; gap: 10px; padding: 0; align-items: baseline; justify-content: space-between; }
+.recipe p { margin: 3px 0 0; }
+.recipe pre { max-height: 300px; }
+
+/* The lists */
+.columns { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+.columns.wide { grid-template-columns: minmax(0, 1fr); }
+#groups { position: sticky; top: 108px; align-self: start; max-height: calc(100vh - 124px); overflow-y: auto; }
+#groups a {
+  display: flex; justify-content: space-between; gap: 8px; padding: 3px 10px;
+  border-radius: 6px; color: inherit; text-decoration: none; overflow-wrap: anywhere;
 }
-#groups button:hover { background: var(--surface); }
-#groups button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#groups a:hover { background: var(--surface); }
+#groups a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#groups a.inside { margin-left: 14px; font-size: 14px; }
 #groups span { color: var(--quiet); font-variant-numeric: tabular-nums; font-weight: 400; }
-#count { margin: 0 0 10px; color: var(--quiet); }
+.about { margin-bottom: 16px; max-width: 85ch; }
+.about h2 { font-size: 20px; }
+#count { margin-bottom: 10px; color: var(--quiet); }
+.part { margin: 26px 0 8px; max-width: 85ch; }
+.part:first-child { margin-top: 0; }
+.part h3 { font: 650 14.5px var(--mono); }
 
 article { background: var(--surface); border: 1px solid var(--line); border-bottom-width: 0; }
-article:first-of-type { border-radius: 8px 8px 0 0; }
-article:last-of-type { border-bottom-width: 1px; border-radius: 0 0 8px 8px; }
-article:only-of-type { border-radius: 8px; }
-.row { display: block; width: 100%; padding: 8px 14px; background: none; border: 0; text-align: left; cursor: pointer; }
+article:first-child, .part + article { border-radius: 10px 10px 0 0; }
+article:last-child, article.last { border-bottom-width: 1px; border-radius: 0 0 10px 10px; }
+article:only-child, .part + article.last, .part + article:last-child { border-radius: 10px; }
+article.open { border-color: var(--accent); border-bottom-width: 1px; }
+article.open + article { border-top-width: 0; }
+.row { padding: 8px 16px 9px; cursor: pointer; }
 .row:hover .name { text-decoration: underline; text-underline-offset: 3px; }
 .head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-family: var(--mono); font-size: 14px; }
-.name { overflow-wrap: anywhere; font-weight: 600; }
-.quiet { color: var(--quiet); font-weight: 400; }
-.returns { color: var(--code); }
-.tag { padding: 0 7px; border: 1px solid var(--line); border-radius: 20px; color: var(--quiet); font: 12px/1.6 "Segoe UI", system-ui, sans-serif; }
+.name { padding: 0; background: none; border: 0; font: 600 14px var(--mono); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.value { color: var(--code); overflow-wrap: anywhere; }
+.tag { padding: 0 8px; border: 1px solid var(--line); border-radius: 20px; color: var(--quiet); font: 12px/1.6 "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
 .tag.bad { color: var(--bad); border-color: currentColor; }
-.note { margin-top: 2px; color: var(--quiet); }
-.more { padding: 2px 14px 14px; }
-.more h3 { margin: 12px 0 3px; font-size: 13px; font-weight: 600; color: var(--quiet); }
-.more p { margin: 0; max-width: 85ch; }
-.more pre { margin: 4px 0 0; padding: 8px 11px; overflow-x: auto; background: var(--page); border-radius: 6px; font: 13.5px/1.5 var(--mono); }
+.tag.good { color: var(--good); border-color: currentColor; }
+.what { margin-top: 1px; max-width: 95ch; }
+.more { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 10px 16px; padding: 6px 16px 16px; border-top: 1px dashed var(--line); }
+.more dt { color: var(--quiet); }
+.more dd { max-width: 95ch; min-width: 0; }
+.more ol { padding-left: 20px; }
 .more .source { color: var(--quiet); font-size: 13px; }
-.more ol { margin: 0; padding-left: 22px; font: 13.5px/1.6 var(--mono); }
-.values { columns: 280px; column-gap: 28px; margin: 6px 0 0; padding: 0; list-style: none; font: 13.5px/1.6 var(--mono); }
-.values li { break-inside: avoid; overflow-wrap: anywhere; }
-.copy { float: right; margin-top: 8px; padding: 3px 11px; background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
-.copy:hover { border-color: var(--accent); color: var(--accent); }
-.none { padding: 30px 0; color: var(--quiet); }
 
+.code { position: relative; margin-top: 8px; }
+.more .code:first-child { margin-top: 0; }
+pre {
+  margin: 0; padding: 9px 74px 9px 12px; overflow: auto; tab-size: 4;
+  background: var(--sunken); border: 1px solid var(--line); border-radius: 8px; font: 13.5px/1.5 var(--mono);
+}
+pre a { color: inherit; text-decoration: underline dotted; }
+pre a:hover { color: var(--accent); }
+.word { color: var(--accent); }
+.text { color: var(--string); }
+.number { color: var(--code); }
+.comment { color: var(--quiet); }
+.copy {
+  position: absolute; top: 6px; right: 6px; padding: 1px 10px; font-size: 13px; color: var(--quiet);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+
+.meanings { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 1px 18px; }
+.values { columns: 250px; column-gap: 28px; padding: 0; list-style: none; }
+.values li { break-inside: avoid; overflow-wrap: anywhere; }
+.meanings + .values { margin-top: 12px; }
+.found { margin-bottom: 32px; }
+.found h2 { margin-bottom: 8px; font-size: 17px; }
+.all { display: inline-block; margin-top: 8px; }
+.none { padding: 30px 0; color: var(--quiet); }
+footer { padding-block: 18px 40px; border-top: 1px solid var(--line); color: var(--quiet); }
+footer p { max-width: 100ch; }
+
+@media (max-width: 1000px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .recipes { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
-  header, .bar, .layout { padding-inline: 14px; }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  header, .bar, .layout, footer { padding-inline: 14px; }
+  .bar { position: static; }
+  #kinds { width: 100%; overflow-x: auto; }
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .meanings { grid-template-columns: max-content minmax(0, 1fr); }
+  .meanings span { grid-column: 1 / -1; margin-bottom: 6px; }
   #groups { position: static; display: flex; max-height: none; overflow-x: auto; }
-  #groups button { width: auto; white-space: nowrap; }
+  #groups a { white-space: nowrap; }
+  #groups a.inside { margin-left: 0; }
+  .lists a, .more { grid-template-columns: minmax(0, 1fr); }
+  .more { gap: 2px; }
+  .more dt { margin-top: 8px; }
 }
 </style>
 </head>
 <body>
 <header>
-  <h1>Blur natives</h1>
-  <p>What scripts can use in Blur (2010, PC) with BlurScriptHook. Press F8 in the game and type a name from
-  this page, or use it in a <code>.lua</code> file.</p>
+  <div>
+    <h1><a href="#start">Blur natives</a></h1>
+    <p>What Lua scripts can use in Blur (2010, PC): what it does, what it is good for and how to call it.</p>
+  </div>
+  <nav aria-label="Links">
+    <a href="https://github.com/C6G3/BlurScriptHook/releases/latest">Get BlurScriptHook</a>
+    <a href="https://github.com/C6G3/BlurScriptHook">GitHub</a>
+  </nav>
 </header>
 
 <div class="bar">
-  <div class="kinds" id="kinds" role="group" aria-label="What to show"></div>
-  <input id="search" type="search" placeholder="Search, e.g. repair" aria-label="Search" autocomplete="off" spellcheck="false">
-  <div class="filters">
+  <nav id="kinds" aria-label="Lists"></nav>
+  <input id="search" type="search" placeholder="Search everything, e.g. gravity" aria-label="Search" autocomplete="off" spellcheck="false">
+  <div id="filters">
     <label><input type="checkbox" id="hide-dead" checked> hide what does nothing on PC</label>
     <label id="hide-online-label"><input type="checkbox" id="hide-online"> hide online play</label>
-    <label id="described-label"><input type="checkbox" id="described"> only with a description</label>
+    <label><input type="checkbox" id="only-tried"> only what was tried in the game</label>
   </div>
 </div>
 
-<div class="layout">
-  <nav id="groups" aria-label="Groups"></nav>
-  <main>
-    <p id="count" role="status"></p>
-    <div id="list"></div>
-  </main>
-</div>
+<main class="layout">
+  <noscript>This page needs JavaScript: it puts the lists together in your browser.</noscript>
+
+  <div id="start" class="start" hidden>
+    <section>
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li>
+          <h3>Get the plugin</h3>
+          <p>The functions are inside the game; <a href="https://github.com/C6G3/BlurScriptHook/releases/latest">BlurScriptHook</a>
+          opens the door to them. Close Blur and unpack the zip into <code>[game folder]</code>, where <code>Blur.exe</code> is.</p>
+        </li>
+        <li>
+          <h3>Try something</h3>
+          <p>Press <strong>F8</strong> in the game and type a line from this page. This one makes all cars light:</p>
+          <div class="code" data-code="set Vehicle.Gravity -3"></div>
+          <p><code>reset</code> takes everything back. <code>help Vehicle.Gravity</code> says what something does.</p>
+        </li>
+        <li>
+          <h3>Keep it</h3>
+          <p>Write it into a text file that ends in <code>.lua</code>, put that into
+          <code>[game folder]\scripts\BlurScriptHook</code> and type <code>reload</code> in the console.</p>
+          <div class="code" data-code='on_key("F6", function()
+    tune["Vehicle.Gravity"] = -3
+end)'></div>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What is here</h2>
+      <div class="lists" id="lists"></div>
+    </section>
+
+    <section>
+      <h2>Good to know</h2>
+      <ul class="know">
+        <li>Cars count from 0. In the single-player game you are car 0; <code>Amax.GetPlayerVehicleIndex(0)</code> knows it for sure.</li>
+        <li>Most functions about cars only work while a race is running. Outside one, the plugin catches the crash and shows a message.</li>
+        <li>Nothing stays: when you start the game again, every variable has the game's own value. <code>save</code> in the console
+        keeps your changes.</li>
+        <li><span class="tag bad">changes your save game</span> The plugin refuses these until you allow them in
+        <code>BlurScriptHook.ini</code> (<code>ProtectSave=0</code>).</li>
+        <li><span class="tag bad">does nothing on PC</span> The makers left it empty, or the finished game never looks at it. Such entries are hidden
+        until you ask for them.</li>
+        <li><span class="tag good">tried in the game</span> It was tried in a race and did what it says. All other descriptions come from reading the game's
+        code: most will be right, but you may be the first to try.</li>
+        <li>In an online session the plugin pauses, so nothing here works there.</li>
+      </ul>
+    </section>
+
+    <section id="recipes">
+      <h2>Ready to copy</h2>
+      <p>Each of these is a whole script. Click a name in the code to read about it.</p>
+    </section>
+  </div>
+
+  <div id="overview" hidden></div>
+
+  <div id="columns" class="columns" hidden>
+    <nav id="groups" aria-label="Groups"></nav>
+    <div>
+      <div id="about" class="about"></div>
+      <p id="count" role="status"></p>
+      <div id="list"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Found out with <a href="https://github.com/C6G3/BlurScriptHook">BlurScriptHook</a>, a free plugin for Blur.
+  Blur belongs to Activision; this page has nothing to do with them and contains no files of the game.</p>
+</footer>
 
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 "use strict";
 const data = JSON.parse(document.getElementById("data").textContent);
-const STEP = 200; // rows added at a time
+const STEP = 150; // rows added at a time
 
 const TAGS = {
-  empty: ["does nothing on PC", true],
-  unused: ["does nothing on PC", true],
-  save: ["changes your save game", true],
-  race: ["only in a race", false],
-  online: ["online play", false],
-  console: ["Xbox or PlayStation", false],
-  tried: ["tried in the game", false],
+  tried: ["tried in the game", "good"],
+  race: ["only in a race", ""],
+  save: ["changes your save game", "bad"],
+  empty: ["does nothing on PC", "bad"],
+  unused: ["does nothing on PC", "bad"],
+  console: ["Xbox or PlayStation", ""],
+  online: ["online play", ""],
 };
-const HOW_TO_USE = {
-  natives: "",
-  variables: "In the console: get <name>, set <name> <value>. In a script: tune[\"<name>\"] reads it, tune[\"<name>\"] = value changes it.",
-  commands: "In the console: run <name>. In a script: tune.run(\"<name>\")",
-  enums: "In the console and in scripts: UIEnums.<group>.<name>",
+const KINDS = {
+  natives: ["Natives", "Functions of the game. They tell you what is going on, move cameras, open menus and draw on the screen.",
+    "Type one into the console (F8), or use it in a script."],
+  variables: ["Variables", "Numbers and switches with which the makers tuned the game: gravity, power-ups, cars, cameras, graphics.",
+    "In the console: set and reset. In a script: tune[\"Name\"] = value."],
+  commands: ["Commands", "Things to start, such as giving yourself a power-up or going back to a remembered place.",
+    "In the console: run. In a script: tune.run(\"Name\")."],
+  enums: ["Enums", "Names for numbers that some natives want, such as the sounds of the menus.",
+    "In the console and in scripts: UIEnums.Group.Name."],
+  helpers: ["Script helpers", "What the plugin adds for your scripts: keys, waiting, drawing, reading and changing variables.",
+    "They work in scripts and in the console."],
 };
-const KINDS = { natives: "Natives", variables: "Variables", commands: "Commands", enums: "Enums" };
+const TYPES = { bool: "true/false", int: "whole number", float: "number", choice: "choice", text: "text", colour: "colour", vector3: "3 numbers" };
 
 const page = {};
-for (const id of ["kinds", "search", "hide-dead", "hide-online", "hide-online-label", "described", "described-label", "groups", "count", "list"])
-  page[id] = document.getElementById(id);
-const state = { kind: "natives", group: "", open: "" };
-let shown = [];
+for (const node of document.querySelectorAll("[id]")) page[node.id] = node;
+const state = { kind: "start", group: "", open: "" };
+const index = new Map(); // what stands behind # in the address -> [kind, item]
+let shown = []; // the rows of the list: items, and the headings of the parts
 let drawn = 0;
 
-function element(tag, className, text) {
+function element(tag, className, ...content) {
   const made = document.createElement(tag);
   if (className) made.className = className;
-  if (text !== undefined) made.textContent = text;
+  made.append(...content);
   return made;
 }
 
-const groupOf = (item) => item.name.split(".")[0];
-const isDead = (item) => (item.tags || []).some((tag) => tag === "empty" || tag === "unused" || tag === "console");
-
-// Which items to show --------------------------------------------------------------------------
-
-function matches(item, words) {
-  const name = item.name.toLowerCase();
-  let inName = true;
-  for (const word of words) {
-    if (name.includes(word)) continue;
-    inName = false;
-    if (!item.text.includes(word)) return 0;
-  }
-  return inName ? 2 : 1;
+function link(address, className, ...content) {
+  const made = element("a", className, ...content);
+  made.href = "#" + address;
+  return made;
 }
 
-function find() {
-  const words = page.search.value.toLowerCase().split(/\s+/).filter(Boolean);
-  const hideDead = page["hide-dead"].checked;
-  const hideOnline = page["hide-online"].checked && state.kind === "natives";
-  const described = page.described.checked && state.kind !== "enums";
+const partOf = (item) => item.name.slice(0, item.name.lastIndexOf("."));
+const isTuning = (kind) => kind === "variables" || kind === "commands";
+const groupOf = (kind, item) => kind === "helpers" ? item.group : kind === "enums" ? "" : item.name.split(".")[0];
+const hasTag = (item, ...tags) => tags.some((tag) => (item.tags || []).includes(tag));
+const isDead = (item) => hasTag(item, "empty", "unused", "console");
+const words = () => page.search.value.toLowerCase().split(/\s+/).filter(Boolean);
+const number = (value) => value.toLocaleString("en");
+
+// Text and code ----------------------------------------------------------------------------------
+
+/// The entry a name in a text or in code means: "Amax.LoadCar", "UIEnums.GameMode.SinglePlayer", "on_key".
+function entryOf(name) {
+  if (index.has(name)) return name;
+  const shorter = name.startsWith("UIEnums.") ? name.split(".").slice(0, 2).join(".") : "";
+  return index.has(shorter) ? shorter : "";
+}
+
+/// A description: names of entries become links, code in quotes becomes code. Variables of the same part go by their
+/// last name: "The sticker chosen in Sticker."
+function rich(text, part = "") {
+  const made = document.createDocumentFragment();
+  let last = 0;
+  for (const match of text.matchAll(/"([^"]+)"|\b[A-Za-z]\w*(?:\.\w+)+|\b([a-z]\w+)\([\w.]*\)|\b[A-Z]\w+/g)) {
+    const [whole, quoted, helper] = match;
+    const neighbour = part && match.index > 0 && index.has(part + "." + whole) ? part + "." + whole : "";
+    const target = neighbour || entryOf(helper || whole);
+    if (quoted !== undefined ? !/[()=[\]{}]|^\w+\.\w+/.test(quoted) : !target) continue; // only a word
+    made.append(text.slice(last, match.index));
+    last = match.index + whole.length;
+    if (quoted === undefined) {
+      made.append(link(target, "", element("code", "", whole)));
+      continue;
+    }
+    const code = element("code");
+    addCode(code, quoted);
+    made.append(code);
+  }
+  made.append(text.slice(last));
+  return made;
+}
+
+const LUA = /(--[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(and|do|else|elseif|end|false|for|function|if|in|local|nil|not|or|return|then|true|while)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*(?:\.\w+)*)/g;
+const COMMANDS = /^(?:set|get|run|reset|speed|help)\b/;
+
+/// Lua, or a line for the console, with links to the entries it uses.
+function addCode(parent, text) {
+  let last = 0;
+  const put = (content) => parent.append(content);
+  for (const match of text.matchAll(LUA)) {
+    const [whole, comment, string, word, number, name] = match;
+    put(text.slice(last, match.index));
+    last = match.index + whole.length;
+    const target = entryOf(string ? string.slice(1, -1) : name || "");
+    if (comment) put(element("span", "comment", comment));
+    else if (string && target) put(element("span", "text", '"', link(target, "", string.slice(1, -1)), '"'));
+    else if (string) put(element("span", "text", string));
+    else if (word) put(element("span", "word", word));
+    else if (number) put(element("span", "number", number));
+    else if (target) put(link(target, "", name));
+    else if (match.index === 0 && COMMANDS.test(text)) put(element("span", "word", name));
+    else put(name);
+  }
+  put(text.slice(last));
+}
+
+function codeBlock(text) {
+  const box = element("div", "code");
+  fillCode(box, text);
+  return box;
+}
+
+function fillCode(box, text) {
+  const pre = element("pre");
+  addCode(pre, text);
+  const copy = element("button", "copy", "Copy");
+  copy.type = "button";
+  copy.onclick = async () => {
+    copy.textContent = await copyText(text) ? "Copied" : "Press Ctrl+C";
+    setTimeout(() => { copy.textContent = "Copy"; }, 1500);
+  };
+  box.append(pre, copy);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch { // a page from the disk may not use the clipboard in every browser
+    const field = element("textarea", "", text);
+    document.body.append(field);
+    field.select();
+    const done = document.execCommand("copy");
+    field.remove();
+    return done;
+  }
+}
+
+// Which items to show ----------------------------------------------------------------------------
+
+/// 0 when a word is missing; more when the words are in the name.
+function rankOf(item, wanted) {
+  const name = item.searchName;
+  if (wanted.every((word) => name.includes(word))) {
+    const leaf = name.slice(name.lastIndexOf(".") + 1);
+    return leaf === wanted.join("") || name === wanted.join("") ? 5 : wanted.every((word) => leaf.includes(word)) ? 4 : 3;
+  }
+  if (wanted.every((word) => name.includes(word) || item.searchText.includes(word))) return 2;
+  return wanted.every((word) => name.includes(word) || item.searchText.includes(word) || item.searchPart.includes(word)) ? 1 : 0;
+}
+
+function find(kind) {
+  const wanted = words();
+  const filtered = kind !== "enums" && kind !== "helpers";
   const found = [];
-  for (const item of data[state.kind]) {
-    if (hideDead && isDead(item)) continue;
-    if (hideOnline && (item.tags || []).includes("online")) continue;
-    if (described && !item.note) continue;
-    const rank = matches(item, words);
+  for (const item of data[kind]) {
+    if (filtered && page["hide-dead"].checked && isDead(item)) continue;
+    if (filtered && page["only-tried"].checked && !hasTag(item, "tried")) continue;
+    if (kind === "natives" && page["hide-online"].checked && hasTag(item, "online")) continue;
+    const rank = rankOf(item, wanted);
     if (rank > 0) found.push([rank, item]);
   }
-  return found.sort((a, b) => b[0] - a[0]).map((entry) => entry[1]); // names first, then notes and values
+  return found.sort((a, b) => b[0] - a[0]).map((entry) => entry[1]);
+}
+
+function addressOfList(kind = state.kind, group = state.group) {
+  const wanted = page.search.value.trim();
+  return kind + (group ? "/" + group : "") + (wanted ? "?" + encodeURIComponent(wanted) : "");
 }
 
 function update() {
-  const found = find();
+  const isStart = state.kind === "start";
+  const wanted = words();
+  const found = Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, find(kind)]));
+
+  const everything = wanted.length === 0 && !page["hide-online"].checked && !page["only-tried"].checked;
+  page.kinds.replaceChildren(tab("start", "Start", ""));
+  for (const kind of Object.keys(KINDS)) page.kinds.append(tab(kind, KINDS[kind][0], (everything ? data : found)[kind].length));
+  page.start.hidden = !isStart || wanted.length > 0;
+  page.overview.hidden = !isStart || wanted.length === 0;
+  page.columns.hidden = isStart;
+  page.filters.hidden = page.start.hidden === false || state.kind === "enums" || state.kind === "helpers";
+  page["hide-online-label"].hidden = state.kind !== "natives" && !isStart;
+  page.search.placeholder = isStart ? "Search everything, e.g. gravity" : "Search " + KINDS[state.kind][0].toLowerCase();
+
+  if (isStart) showOverview(found);
+  else showList(found[state.kind]);
+}
+
+function tab(kind, label, count) {
+  const made = link(addressOfList(kind, ""), count === 0 ? "nothing" : "", label);
+  if (count !== "") made.append(" ", element("span", "quiet", number(count)));
+  if (kind === state.kind) made.setAttribute("aria-current", "page");
+  return made;
+}
+
+/// The best finds of every list, on the start page.
+function showOverview(found) {
+  const some = 8;
+  page.overview.replaceChildren();
+  if (page.overview.hidden) return;
+  const wanted = words();
+  const recipes = data.recipes.filter((recipe) => wanted.every((word) => recipe.searchText.includes(word)));
+  if (recipes.length > 0) {
+    const list = element("ul", "know", ...recipes.map((recipe) => element("li", "", link(recipe.key, "", recipe.name), ". ", rich(recipe.what))));
+    page.overview.append(element("section", "found", element("h2", "", "Ready to copy"), list));
+  }
+  for (const [kind, items] of [["helpers", found.helpers], ...Object.entries(found).filter(([kind]) => kind !== "helpers")]) {
+    if (items.length === 0) continue;
+    const section = element("section", "found", element("h2", "", KINDS[kind][0]));
+    const list = element("div");
+    for (const item of items.slice(0, some)) list.append(draw(kind, item, true));
+    section.append(list);
+    if (items.length > some) section.append(link(addressOfList(kind, ""), "all", "All " + items.length + " in " + KINDS[kind][0]));
+    page.overview.append(section);
+  }
+  if (!page.overview.firstChild) page.overview.append(nothingFound());
+}
+
+const nothingFound = () => element("p", "none", "Nothing has all of these words. Try fewer, or the word the game uses: its files say vehicle for car, " +
+  "perk for power-up, Blindfire for Bolt, Bomb for Mine and Nitrous for Nitro.");
+
+function showList(found) {
+  const kind = state.kind;
+  const searching = words().length > 0;
+  showGroups(found);
+
+  const inGroup = (item) => kind === "helpers" ? item.group === state.group : item.name.startsWith(state.group + ".");
+  const items = state.group ? found.filter(inGroup) : found;
+  page.about.replaceChildren();
+  const about = kind === "natives" ? data.libraries[state.group] : data.parts[state.group] || data.groups[state.group];
+  if (about && kind !== "helpers") {
+    page.about.append(element("h2", "", state.group), element("p", "", rich(about.what || "")));
+    if (about.use) page.about.append(element("p", "quiet", "Use: ", rich(about.use)));
+  }
+  const hidden = page["hide-dead"].checked && !searching && data[kind].filter((item) => isDead(item) && (!state.group || inGroup(item))).length;
+  page.count.textContent = number(items.length) + " shown" + (hidden ? ", " + number(hidden) + " that do nothing on PC are hidden" : "") + ". " + KINDS[kind][2];
+
+  shown = isTuning(kind) && !searching ? withHeadings(items) : items;
+  drawn = 0;
+  page.list.replaceChildren();
+  if (shown.length === 0) page.list.append(nothingFound());
+  drawMore();
+}
+
+/// The variables sorted by the parts they belong to, with a heading for every part.
+function withHeadings(items) {
+  const parts = new Map();
+  for (const item of items) {
+    const part = partOf(item);
+    if (!parts.has(part)) parts.set(part, []);
+    parts.get(part).push(item);
+  }
+  const rows = [];
+  for (const [part, inside] of [...parts].sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()))) {
+    rows.push({ heading: part });
+    rows.push(...inside);
+  }
+  return rows;
+}
+
+function showGroups(found) {
+  const kind = state.kind;
   const counts = new Map();
-  if (state.kind !== "enums")
-    for (const item of found) counts.set(groupOf(item), (counts.get(groupOf(item)) || 0) + 1);
-  if (state.group && !counts.has(state.group)) counts.set(state.group, 0);
+  const add = (group) => counts.set(group, (counts.get(group) || 0) + 1);
+  const top = state.group.split(".")[0];
+  const current = state.group.split(".").slice(0, 2).join("."); // the list on the left goes two steps deep
+  if (kind !== "enums")
+    for (const item of found) {
+      add(groupOf(kind, item));
+      const names = item.name.split(".");
+      if (isTuning(kind) && names[0] === top && names.length > 2) add(names[0] + "." + names[1]); // the parts of the open group
+    }
+  if (current && !counts.has(current)) counts.set(current, 0);
 
   page.groups.replaceChildren();
-  if (counts.size > 0) {
-    const rows = [["", found.length], ...[...counts].sort((a, b) => a[0].localeCompare(b[0]))];
-    for (const [group, count] of rows) {
-      const button = element("button", "", group || "All");
-      button.append(element("span", "", count));
-      button.setAttribute("aria-pressed", group === state.group);
-      button.onclick = () => { state.group = group; update(); };
-      page.groups.append(button);
-    }
+  page.groups.hidden = counts.size === 0;
+  page.columns.classList.toggle("wide", counts.size === 0);
+  const rows = kind === "helpers" ? [...counts] : [...counts].sort((a, b) => a[0].toLowerCase().localeCompare(b[0].toLowerCase()));
+  for (const [group, count] of [["", found.length], ...rows]) {
+    const inside = isTuning(kind) && group.includes(".");
+    const made = link(addressOfList(kind, group), inside ? "inside" : "", inside ? group.split(".")[1] : group || "All", element("span", "", number(count)));
+    if (group === current) made.setAttribute("aria-current", "true");
+    page.groups.append(made);
   }
-
-  shown = state.group ? found.filter((item) => groupOf(item) === state.group) : found;
-  drawn = 0;
-  page.count.textContent = HOW_TO_USE[state.kind] ? shown.length + " shown. " + HOW_TO_USE[state.kind] : shown.length + " shown";
-  page.list.replaceChildren();
-  if (shown.length === 0) page.list.append(element("p", "none", "Nothing here has all of these words. Try fewer, or another list above."));
-  drawMore();
-  for (const button of page.kinds.children) button.setAttribute("aria-pressed", button.value === state.kind);
-  page["hide-online-label"].hidden = state.kind !== "natives";
-  page["described-label"].hidden = state.kind === "enums";
 }
 
-function drawMore() {
-  for (const item of shown.slice(drawn, drawn + STEP)) page.list.append(draw(item));
-  drawn = Math.min(drawn + STEP, shown.length);
+function drawMore(upTo = drawn + STEP) {
+  while (drawn < Math.min(upTo, shown.length)) {
+    const row = shown[drawn++];
+    if (row.heading === undefined) {
+      page.list.append(draw(state.kind, row, !isTuning(state.kind) || words().length > 0));
+      continue;
+    }
+    if (row.heading === state.group) continue; // stands above the list already
+    if (page.list.lastChild) page.list.lastChild.classList.add("last");
+    const about = data.parts[row.heading];
+    page.list.append(element("div", "part", element("h3", "", row.heading), element("p", "quiet", rich(about.what || ""))));
+  }
 }
 
-// One item -------------------------------------------------------------------------------------
+// One entry --------------------------------------------------------------------------------------
 
-function draw(item) {
+function draw(kind, item, fullName) {
   const article = element("article");
-  const row = element("button", "row");
-  const head = element("div", "head");
-  const name = element("span", "name");
-  const cut = item.name.lastIndexOf(".") + 1;
-  if (cut > 0) name.append(element("span", "quiet", item.name.slice(0, cut)));
-  name.append(item.name.slice(cut));
-  if (state.kind === "natives") name.append(element("span", "quiet", "(" + (item.arguments || "") + ")"));
-  head.append(name);
-  if (item.returns) head.append(element("span", "returns", "→ " + item.returns.join(", ")));
-  if (state.kind === "variables") head.append(element("span", "returns", shortValue(item)));
-  if (state.kind === "enums") head.append(element("span", "quiet", item.values.length + " values"));
-  for (const tag of item.tags || []) head.append(element("span", TAGS[tag][1] ? "tag bad" : "tag", TAGS[tag][0]));
+  const row = element("div", "row");
+  const name = element("button", "name");
+  name.type = "button";
+  const leafAt = kind === "helpers" ? 0 : item.name.lastIndexOf(".") + 1;
+  if (fullName && leafAt > 0) name.append(element("span", "quiet", item.name.slice(0, leafAt)));
+  name.append(item.name.slice(leafAt));
+  if (kind === "natives") name.append(element("span", "quiet", "(" + (item.arguments || "") + ")"));
+  const head = element("div", "head", name);
+  if (item.returns) head.append(element("span", "value", "→ " + item.returns.join(", ")));
+  if (kind === "variables") head.append(element("span", "value", describeValue(item)));
+  if (kind === "enums") head.append(element("span", "quiet", item.values.length + (item.values.length === 1 ? " value" : " values")));
+  for (const tag of item.tags || []) head.append(element("span", "tag " + TAGS[tag][1], TAGS[tag][0]));
   row.append(head);
-  if (item.note) row.append(element("div", "note", item.note));
+  const part = isTuning(kind) ? partOf(item) : "";
+  if (item.what) row.append(element("p", "what", rich(item.what, part)));
+  if (part && fullName) row.append(element("p", "what quiet", rich(data.parts[part].what || "")));
+  const values = kind === "enums" ? item.values.map((value) => value[0]).filter((value) => words().some((word) => value.toLowerCase().includes(word))) : [];
+  if (values.length > 0) row.append(element("p", "", element("code", "quiet", values.slice(0, 12).join(", "))));
+  article.append(row);
 
   let more = null;
   const toggle = (open) => {
-    if (open && !more) article.append(more = details(item));
+    if (open && !more) article.append(more = details(kind, item));
     if (more) more.hidden = !open;
-    row.setAttribute("aria-expanded", open);
+    article.classList.toggle("open", open && kind !== "helpers"); // those are open from the start
+    name.setAttribute("aria-expanded", open);
   };
-  row.onclick = () => {
-    const open = row.getAttribute("aria-expanded") !== "true";
+  row.onclick = (event) => {
+    if (event.target.closest("a") || getSelection().toString()) return; // following a link, or marking a text
+    const open = !more || more.hidden;
     toggle(open);
-    history.replaceState(null, "", open ? "#" + item.name : location.pathname + location.search);
+    state.open = open ? item.key : "";
+    history.replaceState(null, "", "#" + (open ? item.key : addressOfList()));
   };
-  toggle(item.name === state.open);
-  article.append(row);
-  if (more) article.append(more);
+  toggle(item.key === state.open || kind === "helpers");
+  if (item.key === state.open) article.id = "opened";
   return article;
 }
 
-function shortValue(item) {
-  const value = Array.isArray(item.default) ? item.default.map(shortNumber).join(", ") : shortNumber(item.default);
-  return item.type + (value === "" ? "" : " = " + value);
+function describeValue(item) {
+  const value = [item.default].flat().map((part) => part === null || part === undefined ? "" : String(part)).join(" ");
+  return TYPES[item.type] + (value === "" ? "" : " = " + value);
 }
 
-function shortNumber(value) {
-  if (value === null || value === undefined) return "";
-  return typeof value === "number" ? String(Number(value.toPrecision(6))) : String(value);
-}
-
-function section(parent, title, text) {
-  parent.append(element("h3", "", title));
-  if (text) parent.append(element("p", "", text));
-}
-
-function details(item) {
-  const more = element("div", "more");
-  const copy = element("button", "copy", "Copy");
-  copy.onclick = async () => {
-    await navigator.clipboard.writeText(state.kind === "natives" ? item.name + "(" + (item.arguments || "") + ")" : item.name);
-    copy.textContent = "Copied";
-    setTimeout(() => { copy.textContent = "Copy"; }, 1200);
-  };
-  more.append(copy);
-
-  if (state.kind === "natives") {
-    if (item.arguments) {
-      section(more, "Arguments");
-      const list = element("ol");
-      item.arguments.split(",").forEach((argument, i) => {
-        const name = argument.trim();
-        const types = ((item.types || {})[i + 1] || []).join(" or ");
-        const saysMore = types && types !== name.replaceAll("|", " or ");
-        list.append(element("li", "", saysMore ? name + ": " + types : name));
-      });
-      more.append(list);
-      more.append(element("p", "source", item.own ? "The names are the game's own." : "Worked out from the game's code."));
-    }
-    if (item.wants) section(more, "Fields of the table it takes", item.wants.join(", "));
-    if (item.fields) section(more, "Fields of the table it returns", item.fields.join(", "));
-    if (item.examples) {
-      section(more, "How the game's own scripts call it");
-      for (const example of item.examples) {
-        more.append(element("pre", "", example.code));
-        more.append(element("p", "source", example.file));
-      }
-    }
-    more.append(element("p", "source", "Code at " + item.address));
-  } else if (state.kind === "enums") {
-    const list = element("ul", "values");
-    for (const [name, value] of item.values) {
-      const line = element("li", "", name);
-      line.append(element("span", "quiet", value === null ? "" : " = " + value));
-      list.append(line);
-    }
-    more.append(list);
-  } else {
-    if (item.range) section(more, "Range", shortNumber(item.range[0]) + " to " + shortNumber(item.range[1]));
-    if (item.choices) section(more, "Can be", item.choices.join(", "));
-    section(more, "In the console");
-    const value = item.type === "choice" && item.choices ? item.choices[0] : shortNumber([item.default].flat()[0]) || "...";
-    more.append(element("pre", "", state.kind === "commands" ? "run " + item.name : "set " + item.name + " " + value));
-  }
+function details(kind, item) {
+  const more = element("dl", "more");
+  const fact = (label, ...content) => more.append(element("dt", "", label), element("dd", "", ...content));
+  const part = isTuning(kind) ? data.parts[partOf(item)] : null;
+  const use = item.use || (part && part.use);
+  if (use) fact("Use", rich(use, part ? partOf(item) : ""));
+  if (kind === "natives") nativeFacts(item, fact);
+  else if (part) tuningFacts(kind, item, part, fact);
+  else if (kind === "enums") enumFacts(item, fact);
+  else fact("Example", codeBlock(item.code));
   return more;
 }
 
-// Start ----------------------------------------------------------------------------------------
-
-for (const kind of Object.keys(KINDS)) {
-  for (const item of data[kind])
-    item.text = [item.note, (item.fields || []).join(" "), (item.choices || []).join(" "),
-      (item.values || []).map((value) => value[0]).join(" ")].join(" ").toLowerCase();
-  const button = element("button", "", KINDS[kind] + " ");
-  button.append(element("span", "quiet", data[kind].length));
-  button.value = kind;
-  button.onclick = () => { state.kind = kind; state.group = ""; state.open = ""; update(); scrollTo(0, 0); };
-  page.kinds.append(button);
+function nativeFacts(item, fact) {
+  if (item.arguments) {
+    const list = element("ol");
+    item.arguments.split(",").forEach((argument, i) => list.append(element("li", "", describeArgument(argument, (item.types || {})[i + 1] || []))));
+    fact("Arguments", list, element("p", "source", item.own ? "The names are the game's own. Where only a kind stands, it was worked out from the code." : "Worked out from the game's code."));
+  }
+  if (item.wants) fact("The table it takes", element("code", "", item.wants.join(", ")));
+  fact("Returns", item.returns ? item.returns.join(", ") : "nothing");
+  if (item.fields) fact("The table it returns", element("code", "", item.fields.join(", ")));
+  if (!hasTag(item, "empty")) fact("In a script", codeBlock(callOf(item)));
+  if (item.examples)
+    fact("How the game calls it", ...item.examples.map((example) => element("div", "", codeBlock(example.code), element("p", "source", example.file))));
+  fact("Code", element("span", "source", "at " + item.address + " in Blur.exe 1.2"));
 }
-page.search.oninput = update;
-page["hide-dead"].onchange = update;
-page["hide-online"].onchange = update;
-page.described.onchange = update;
+
+const TYPE_WORDS = { number: "number", num: "number", string: "string", str: "string", bool: "boolean", boolean: "boolean", table: "table",
+  enum: "number", id: "number", nil: "nil", none: "nothing", function: "function" };
+
+const isTypeName = (text) => text.split("|").every((word) => TYPE_WORDS[word.trim().toLowerCase()] && !/^(id|enum)$/i.test(word.trim()));
+
+function describeArgument(text, types) {
+  const optional = /[[\]]/.test(text);
+  const name = text.replace(/[[\]]/g, "").trim();
+  const known = types.join(" or ");
+  return (isTypeName(name) ? known || name.replaceAll("|", " or ") : name + (known ? ": " + known : "")) + (optional ? " (may be left out)" : "");
+}
+
+const SAMPLES = { number: "0", boolean: "true", string: '"text"', table: "{}", function: "function() end" };
+
+/// Whether a call of the game's scripts only has values that mean something everywhere, not names such as GUI.menu_id.
+function isPlain(code) {
+  const inside = code.slice(code.indexOf("(") + 1, -1).replace(/"[^"]*"/g, "").replace(/\w+ = /g, "");
+  return !/\.\.\.|\(/.test(inside) && (inside.match(/[A-Za-z_][\w.]*/g) || []).every((name) => /^(true|false|nil|UIEnums\.\w+\.\w+|UIText\.\w+)$/.test(name));
+}
+
+/// A line that calls the function with values of the right kind and does something with the result.
+function callOf(item) {
+  const fromGame = (item.examples || []).map((example) => example.code).find((code) => isPlain(code) && (!item.arguments || !code.endsWith("()")));
+  let call = fromGame, names = "";
+  if (!call) {
+    const wanted = (item.arguments || "").split(",").map((text, i) => [text.trim(), (item.types || {})[i + 1] || []])
+      .filter(([text]) => text && !text.includes("[") && !/^(none|nil)$/i.test(text));
+    const group = /UIEnums\.(\w+)/.exec(item.what);
+    const value = group && index.has("UIEnums." + group[1]) && "UIEnums." + group[1] + "." + index.get("UIEnums." + group[1])[1].values[0][0];
+    const alone = wanted.filter(([, types]) => types[0] === "number").length === 1;
+    const samples = wanted.map(([text, types]) => {
+      if (types.includes("table") && item.wants) return "{ " + item.wants.slice(0, 3).map((name) => name + " = 0").join(", ") + " }";
+      return value && alone && types[0] === "number" ? value : SAMPLES[types[0]] || SAMPLES[TYPE_WORDS[text.toLowerCase()]] || "0";
+    });
+    call = item.name + "(" + samples.join(", ") + ")";
+    if (wanted.some(([text]) => !isTypeName(text))) names = "  -- " + wanted.map(([text]) => text).join(", ");
+  }
+  const returns = item.returns || [];
+  if (returns.length === 0) return call + names;
+  if (returns.length === 1 && returns[0].startsWith("table")) return "show(" + call + ")" + names;
+  if (returns.length === 1 && returns[0].startsWith("boolean") && !returns[0].includes("number")) return "if " + call + " then" + names + '\n    notify("Yes")\nend';
+  if (returns.length === 1 && /\.(Add|Clone|Create|Find)/.test(item.name)) return "local id = " + call + names;
+  return "print(" + call + ")" + names;
+}
+
+function tuningFacts(kind, item, part, fact) {
+  if (part.what) fact("Belongs to", link(kind + "/" + partOf(item), "", element("code", "", partOf(item))), ". ", rich(part.what));
+  if (item.range) fact("Range", item.range[0] + " to " + item.range[1]);
+  if (item.choices) fact("Can be", element("code", "", item.choices.join(", ")));
+  if (hasTag(item, "unused")) return;
+  if (kind === "commands") {
+    fact("In the console", codeBlock("run " + item.name));
+    fact("In a script", codeBlock('tune.run("' + item.name + '")'));
+    return;
+  }
+  const value = exampleValue(item);
+  if (value === undefined) {
+    fact("In the console", codeBlock("get " + item.name));
+    return;
+  }
+  const inLua = typeof value === "string" ? '"' + value + '"' : Array.isArray(value) ? "{ " + value.join(", ") + " }" : String(value);
+  fact("In the console", codeBlock("set " + item.name + " " + [value].flat().join(" ")));
+  fact("In a script", codeBlock('tune["' + item.name + '"] = ' + inLua));
+}
+
+/// A value that differs from the game's own, so that there is something to see.
+function exampleValue(item) {
+  const normal = item.default;
+  if (item.try !== undefined) return item.try;
+  if (item.type === "bool") return !normal;
+  if (item.type === "choice") return item.choices.find((choice) => choice !== normal);
+  if (item.type === "text") return "text";
+  if (item.type === "colour") return [1, 0.5, 0, 1];
+  if (Array.isArray(normal)) return normal.some(Boolean) ? normal.map((part) => part * 2) : [0, 1, 0];
+  const [low, high] = item.range || [-Infinity, Infinity];
+  const tidy = (value) => item.type === "int" ? Math.round(value) : Number(value.toPrecision(3));
+  const leftToTheGame = normal === -1 && low >= 0 && Number.isFinite(high); // -1 often means: as the game likes
+  const ideas = [leftToTheGame ? high / 2 : normal === 0 || normal === -1 ? 1 : normal < 0 ? normal / 2 : normal * 2, normal / 2, high, low];
+  return ideas.map(tidy).find((value) => value !== normal && value >= low && value <= high) ?? normal;
+}
+
+function enumFacts(item, fact) {
+  const number = (value) => value === undefined || value === null ? "" : "= " + value;
+  const box = [];
+  const explained = item.values.filter((value) => value[2]);
+  const others = item.values.filter((value) => !value[2]);
+  if (explained.length > 0) {
+    const grid = element("div", "meanings");
+    for (const [name, value, meaning] of explained) grid.append(element("code", "", name), element("code", "quiet", number(value)), element("span", "", rich(meaning)));
+    box.push(grid);
+  }
+  if (others.length > 0)
+    box.push(element("ul", "values", ...others.map(([name, value]) => element("li", "", element("code", "", name, element("span", "quiet", " " + number(value)))))));
+  fact("Values", ...box);
+  fact("In a script", codeBlock("UIEnums." + item.name + "." + item.values[0][0]));
+}
+
+// Start ------------------------------------------------------------------------------------------
+
+function showRecipes() {
+  let group = "", grid = null;
+  for (const recipe of data.recipes) {
+    if (recipe.group !== group) {
+      group = recipe.group;
+      grid = element("div", "recipes");
+      page.recipes.append(element("h3", "group-title", group), grid);
+    }
+    const title = element("header", "", element("h3", "", recipe.name));
+    if (hasTag(recipe, "tried")) title.append(element("span", "tag good", TAGS.tried[0]));
+    const card = element("div", "recipe", title, element("p", "", rich(recipe.what)), codeBlock(recipe.code));
+    if (recipe.console) card.append(element("p", "quiet", "Or in the console:"), codeBlock(recipe.console));
+    card.id = recipe.key;
+    grid.append(card);
+  }
+}
+
+function prepare() {
+  for (const kind of Object.keys(KINDS))
+    for (const item of data[kind]) {
+      const part = isTuning(kind) ? data.parts[partOf(item)] : {};
+      item.key = kind === "enums" ? "UIEnums." + item.name : kind === "helpers" ? item.name.match(/^[\w.]+/)[0] : item.name;
+      item.searchName = item.key.toLowerCase();
+      item.searchText = [item.what, item.use, (item.fields || []).join(" "), (item.choices || []).join(" "),
+        (item.values || []).map((value) => value[0] + " " + value[2]).join(" ")].join(" ").toLowerCase();
+      item.searchPart = [part.what, part.use].join(" ").toLowerCase();
+      if (!index.has(item.key)) index.set(item.key, [kind, item]);
+    }
+  for (const recipe of data.recipes) {
+    recipe.key = "recipe-" + recipe.name.toLowerCase().replace(/\W+/g, "-");
+    recipe.searchText = [recipe.name, recipe.what, recipe.code, recipe.console].join(" ").toLowerCase();
+  }
+
+  for (const [kind, [label, about]] of Object.entries(KINDS))
+    page.lists.append(link(kind, "", element("span", "", element("strong", "", label), " ", element("span", "quiet", number(data[kind].length))), element("span", "", about)));
+  for (const box of document.querySelectorAll("[data-code]")) fillCode(box, box.dataset.code);
+  showRecipes();
+}
+
+/// Goes where the address says: #variables/Perks?bolt is a list, #Vehicle.Gravity an entry, #recipe-... a place on the start page.
+function follow() {
+  let address = location.hash.slice(1);
+  try { address = decodeURIComponent(address); } catch { /* take it as it is */ }
+  const entry = index.get(address);
+  if (entry) {
+    const [kind, item] = entry;
+    const names = item.name.split(".");
+    const group = isTuning(kind) && names.length > 2 ? names[0] + "." + names[1] : groupOf(kind, item);
+    Object.assign(state, { kind, group, open: address });
+    page.search.value = "";
+    page["hide-online"].checked = page["only-tried"].checked = false;
+    if (isDead(item)) page["hide-dead"].checked = false;
+    update();
+    drawMore(shown.indexOf(item) + 40);
+    const opened = document.getElementById("opened");
+    opened.scrollIntoView({ block: opened.offsetHeight > innerHeight / 2 ? "start" : "center" });
+    return;
+  }
+  const [, kind, group, wanted] = /^(\w*)(?:\/([^?]*))?(?:\?(.*))?$/s.exec(address) || [];
+  Object.assign(state, { kind: Object.hasOwn(KINDS, kind) ? kind : "start", group: group || "", open: "" });
+  page.search.value = wanted || "";
+  update();
+  const recipe = address.startsWith("recipe-") && document.getElementById(address);
+  if (recipe) recipe.scrollIntoView();
+  else scrollTo(0, 0);
+}
+
+prepare();
+page.search.oninput = () => {
+  state.open = "";
+  update();
+  history.replaceState(null, "", "#" + addressOfList());
+};
+for (const id of ["hide-dead", "hide-online", "only-tried"]) page[id].onchange = update;
 addEventListener("keydown", (event) => {
   if (event.key === "/" && document.activeElement !== page.search) {
     event.preventDefault();
@@ -358,21 +859,10 @@ addEventListener("keydown", (event) => {
   }
 });
 addEventListener("scroll", () => {
-  if (drawn < shown.length && innerHeight + scrollY > document.body.offsetHeight - 1500) drawMore();
+  if (state.kind !== "start" && drawn < shown.length && innerHeight + scrollY > document.body.offsetHeight - 1500) drawMore();
 }, { passive: true });
-
-function openFromAddress() { // index.html#Amax.LoadCar
-  const wanted = decodeURIComponent(location.hash.slice(1));
-  const kind = wanted && Object.keys(KINDS).find((name) => data[name].some((item) => item.name === wanted));
-  if (kind) {
-    Object.assign(state, { kind, group: "", open: wanted });
-    page["hide-dead"].checked = page.described.checked = false;
-    page.search.value = wanted;
-  }
-  update();
-}
-addEventListener("hashchange", openFromAddress);
-openFromAddress();
+addEventListener("hashchange", follow);
+follow();
 </script>
 </body>
 </html>

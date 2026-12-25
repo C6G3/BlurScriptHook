@@ -1,0 +1,146 @@
+[Multiplayer] Multiplayer as the player sees it: garage, mods, ranks, fans, challenges, playlists, custom races, lobby and results. | Showing your multiplayer progress, or what is going on in a lobby.
+
+AbilityViewed | Marks a mod (ability) as seen, so that it no longer counts as new. The number is the mod's type. | A mod shop menu of your own that clears the "new" mark when the player looks at a mod.
+CacheInviteSettings | Prepares the race settings that come with an accepted invitation. Hand it true when the invitation is for a party. | Joining through an invitation; menus call it before they open the lobby.
+CacheNetRaceSettings | Copies the settings of the running online race into the game's own store. | The lobby calls it when it opens, before it shows the race.
+CachePlaylists | Loads the playlists that belong to a game mode, for example UIEnums.GameMode.Online or UIEnums.GameMode.SystemLink. | Call it before Multiplayer.GetPlaylists in a menu of your own.
+CalculateLocalVoteResults | Counts the votes for the next race and settles which one wins. | The voting screen calls it when the time for voting is over.
+CanChooseMods | Whether the players may choose mods in the current lobby. | Hiding the mod button when mods are switched off for the race.
+CanChooseVehicles | Whether the players may choose their car in the current lobby. | Hiding the garage button when the car is fixed by the event.
+CarChallengeViewed | Marks the challenge of a car as seen. The number is the car's id. | Clearing the "new" mark in a challenge list of your own.
+CarViewed | Marks a multiplayer car as seen. The number is the car's id. | Clearing the "new" mark in a garage of your own.
+CastLocalVote | Casts the player's vote in the lobby. The game's own screen hands it 0 or 1 for the two choices. | A voting screen or a hotkey for voting.
+ChallengePackViewed | Marks a pack of challenges as seen. Packs are counted from 0. | Clearing the "new" mark in a challenge menu of your own.
+ChallengeTypeIsRace | Whether a challenge type stands for "finish a number of races with this car". | Choosing the right text for a car challenge.
+ChallengeTypeIsWinner | Whether a challenge type stands for "win races with this car". | Choosing the right text for a car challenge.
+ClearPOBGameInfo | Clears what the game kept for the "Previously on Blur" recap of your multiplayer races. | The recap calls it when it ends, so the same news is not shown twice.
+ClearScoreboardGamerPictures | Throws away the gamer pictures of the scoreboard from the given place on. | Tidying up when the list of players gets shorter.
+CyclePlaylist | Moves on to the next race of the current playlist. | Skipping a race as the host of a lobby.
+E3EnablePlayerControls | Gives the controls to the first player. It is left over from the version shown at the E3 fair. | Trying things out; the game's scripts never call it.
+EventViewed | Marks a playlist as seen. The number is its playlist_index from Multiplayer.GetPlaylists. | Clearing the "new" mark in a playlist menu of your own.
+FeatureViewed | Marks a multiplayer feature as seen, for example UIEnums.MPFeatures.ModShop. | Clearing the "new" mark on a menu item.
+FindPlayersTimer | How many seconds the lobby still waits for more players. | Showing the waiting time in a lobby of your own.
+FindPlaylistFromID | Looks for a playlist by its id and makes it the current one when it exists. Returns whether it was found. | Joining a race whose playlist is known only by its id.
+GetAbilities | Returns the mods of one pack, each with name, desc, icon_name, type and pack. Hand it the type of a pack from Multiplayer.GetAbilityPacks. | Building a list of mods.
+GetAbility | Returns one mod with its name, desc, icon_name, type and pack. With true as the second value it looks up a career (single-player) mod instead of a multiplayer one. | Showing the name and icon of a mod whose id you know.
+GetAbilityLoadouts | Returns the player's sets of mods, each with index, name, description, icons, empty and can_use. Hand it true when the player is in a lobby. | A menu in which the player picks a set of mods.
+GetAbilityPacks | Returns the kinds of mods, each with a name and a type. | The first step to list all mods: get the packs, then call Multiplayer.GetAbilities for each.
+GetAbilityUnlockMap | Returns, for every mod, the rank that unlocks it (level) and whether the player has it already (unlocked). | Drawing locks and "unlocked at rank ..." in a mod menu.
+GetCarChallengeClasses | Returns four numbers, one for each car class A to D: how much of the car challenges in that class is done. | Progress bars for a challenge menu.
+GetCarChallengeRewards | Returns the fans you get for the car challenges: repeat_offender for finishing races and winner for winning them, one number for each step. | Showing rewards next to a car challenge.
+GetCarChallenges | Returns the cars of a class with their challenges: id, name, pictures, unlocked, rank_needed, progress and complete. Classes are counted from 1; the second value says whether to include add-on (DLC) cars. | A list of cars with what is still to be done in each.
+GetCarChallengeUnlocks | Left unfinished in the PC version: it never returns anything. | Use Multiplayer.GetCarChallenges instead.
+GetChallengePacks | Returns the packs of multiplayer challenges with name, description, icon, category, locked, level and progress. | A challenge menu, or finding out what the player has still to do.
+GetChallenges | Returns the challenges of a pack, counted from 0 as in the game's own menus. | Listing single challenges with their progress.
+GetChampionshipStandings | Returns the places in a championship of several races, with rank and legend of every player. Gives nothing outside such a championship. | A table between two races of a championship.
+GetCurrentCarClass | Returns the car class the current lobby asks for, or nothing when no lobby is open. | Showing only cars that are allowed.
+GetCurrentEventIndex | Returns the number of the playlist that is being played. | Finding the running playlist in the list from Multiplayer.GetPlaylists.
+GetCurrentLoadout | Returns the mods of the set in use, each with type, icon_name, pack and empty. | Showing the player's mods in a lobby or a HUD of your own.
+GetCurrentLoadOutType | Returns the number of the set of mods in use. Hand it true when the player is in a lobby. | Marking the chosen set in a menu.
+GetCurrentRace | Returns the race that is next in the lobby: city, route, type, class, laps, time and the pictures for them. | A preview of the next race.
+GetCurrentRaceIndex | Returns the number of the race within its playlist. | Showing "race 3 of ...".
+GetCurrentSystemTimeAsU32 | Returns the PC's clock as a whole number that grows by ten each second. | Measuring how much time has passed between two moments.
+GetCustomRaceCities | Returns the cities that can be chosen for a custom race of the given game mode: id, name, icon and debug_tag. | The first list in a race menu of your own.
+GetCustomRaceDefaults | Returns the normal settings of a custom race: game mode, city, route, laps, time, class, damage, respawn, mods, upgrades, AI and more. | A "reset" button, or a starting point for your own settings table.
+GetCustomRaceLimits | Returns the largest values a custom race allows: max_laps, max_time and time_step. | Setting the ends of a slider.
+GetCustomRaceRoutes | Returns the tracks of a city for a custom race: id, name, thumbnail, debug_tag and point_to_point. Hand it the city's id and the game mode. | The second list in a race menu, after Multiplayer.GetCustomRaceCities.
+GetCustomRaceSettings | Returns the custom race settings the current lobby is using, as a table. | Showing what the host has chosen.
+GetEliminationData | In an elimination race: a clock and whether the player would be thrown out now. Gives nothing in other races. | A warning on a HUD of your own.
+GetFeatureUnlocked | Whether the player's rank has unlocked a feature, for example UIEnums.MPFeatures.ModShop or ResprayCar. | Locking a menu item until the player has reached the rank.
+GetFeatureUnlockedMap | Returns the rank at which each multiplayer feature unlocks. The keys are the numbers of UIEnums.MPFeatures. | Texts like "unlocked at rank 10".
+GetGarage | Returns the player's multiplayer cars with everything the garage shows about them. Hand it true in a lobby. | Listing the cars of a player, or finding a car's id.
+GetGarageCarByID | With a class it returns the id of the car last used in that class; without a value the id of the car last used at all. | Preselecting the right car when a garage opens.
+GetLobbyPlayerCar | Returns the car the player has chosen for the lobby, with name and picture. Gives nothing while no lobby is open. | Showing the chosen car.
+GetLobbyRaceResults | Returns the result of the last race as the lobby shows it: position, gamertag and a statistic for each player. | A results table after the race.
+GetLobbyRaceResultsGameModeIsDestruction | Whether the last race was a Motor Mash (destruction) event. | Choosing between "time" and "points" as the heading of the results.
+GetLobbyRaceResultsIsMe | Whether the player at this position in the last race is the local player. Positions are counted from 1. | Highlighting your own line in the results.
+GetLobbyRaceResultsLegendLevel | Returns the legend level of the player at this position in the last race. | Drawing the right rank icon.
+GetLobbyRaceResultsNemesisJoinId | Returns the join id of the player who hit you most in the last race, or -1 when that player has left. | Showing your nemesis.
+GetLobbyRaceResultsPreyJoinId | Returns the join id of the player you hit most in the last race, or -1 when that player has left. | Showing your favourite victim.
+GetLobbyRaceResultsRank | Returns the rank of the player at this position in the last race. | Drawing the right rank icon.
+GetLobbyRaceResultsTeam | Returns the team of the player at this position in the last race. | Colouring the results of a team race.
+GetLobbySlots | Returns the players in a lobby, slot by slot. Hand it the id of the lobby object made by the game's lobby screen. | A player list in a lobby.
+GetMaxRank | Returns the highest multiplayer rank. | Checking whether a player can still rise.
+GetNewAbilitiesMap | Returns true or false for every mod: whether it is new and not yet looked at. Counted from 0. | "New" marks in a mod menu.
+GetNewCarChallengesMap | Returns true or false for every car: whether its challenge is new. | "New" marks in a challenge menu.
+GetNewCarsForClass | Whether there are cars in this class the player has not looked at yet. | A "new" mark on a class button.
+GetNewCarsMap | Returns a table that says for every car whether it is new. | "New" marks in a garage.
+GetNewChallengePacksMap | Returns true or false for each of the six challenge packs: whether it is new. Counted from 1. | "New" marks in a challenge menu.
+GetNewUnlocks | Tells in one table whether anything new waits: mods, cars, challenges and events. | A "new" mark on the main multiplayer menu.
+GetNonRankUnlockedDLCCars | Returns the add-on (DLC) cars that are not unlocked by rank, each with name_id and id. | Finding out which extra cars the player has.
+GetPlayerLoadouts | Returns the mods the first player has in the race: slot_index and category of each. | Showing the active mods on a HUD.
+GetPlayerTeam | Returns "team_a" or "team_b": the team of the local player. | Team colours on a HUD.
+GetPlaylist | Returns the pictures of the current playlist: icon_name and image_name. | Showing the playlist in a lobby.
+GetPlaylistRace | Returns a race of the current playlist with city, route, type, class, laps, time and pictures. | Showing the races one can vote for.
+GetPlaylists | Returns the online playlists with name, pictures, the rank they need, and whether they are locked, hidden or new. Hand it true for the ranked ones. | A list of game types to choose from.
+GetProgressionForRace | Returns everything the last race brought: rank and fans before and after, level ups and what was unlocked. | A summary screen after a race.
+GetProgressionForRank | Returns what a rank unlocks, each with name, icon and sheet. | Showing the reward of the next rank.
+GetRaceAwards | Returns the awards given in the last race, with name, description, icon and the player who got each. | An award screen of your own.
+GetRaceAwardsInLobby | The same awards as Multiplayer.GetRaceAwards, for use after the players are back in the lobby. | Showing the awards again in the lobby.
+GetRaceChallengesComplete | Returns how many challenges the player finished in the last race. | A line in a race summary.
+GetRaceChallengesCompleteFans | Returns the fans for each challenge finished in the last race, and the sum of them. | A detailed race summary.
+GetRaceHistory | Returns the last ten multiplayer races: number of cars, your position, type, city and awards. | A list of recent races.
+GetRaceHistoryAwardIconNames | Returns the icon names of the awards given in an old race. Hand it the index from Multiplayer.GetRaceHistory. | Drawing awards in a race history.
+GetRaceHistoryVehicle | Returns one driver of an old race: name, rank, legend and position. Hand it the race's index and the driver's number. | The table of an old race.
+GetRaceMode | Returns the mode of the current online race as a number. | Telling the kinds of races apart in a script.
+GetRacePreviewData | Returns the data for the preview shown before an online race starts. Hand it the id of the preview object made by the game's screen. | Only useful together with the game's own preview screen.
+GetRaceResults | Returns the standings of the running or finished multiplayer race: for each driver whether they race or have finished, their rank, car and join_ref. | A live or final results table.
+GetRaceResultsValid | Whether there are results that can be shown. | Check it before Multiplayer.GetRaceResults.
+GetRaceSummary | Returns the fans of the last race by source: on the track, challenges, finish bonus, car reward, team bonus and the total, plus position and rank. | A race summary of your own.
+GetRivalIndex | Returns the number of the car that is the player's rival in a Motor Mash race. Players on this PC are counted from 1. | Marking the rival on a HUD.
+GetRivalsCountdownDelayActive | Returns two values: whether the pause before new rivals are chosen is on, and whether its clock is still running. | The rival display of a HUD.
+GetSplitscreenPosition | Returns the race position of a split-screen player. Players are counted from 1. | A HUD for split screen.
+GetSplitscreenResprays | Returns the paint colours of the split-screen garage, each with id and colour. | A colour picker.
+GetSplitscreenRouteThumbnail | Returns the picture name of the track the split-screen race uses. | A lobby of your own for split screen.
+GetSplitscreenScores | Returns four entries, one for each split-screen player, with score and pos. Hand it true for the other of the two score lists the game keeps (the results screen does). | A scoreboard for split screen.
+GetSplitscreenVehicles | Returns a table with the ids of all cars that may be used in the split-screen lobby: the id is the key, true the value. | Showing only cars that are allowed. Gives nothing outside split screen.
+GetTeamResults | Returns the results of a team race, sorted into "team_a" and "team_b", with the drivers and which team won. | A results table for team races.
+GetUnlocksForLevel | Returns what a rank unlocks: abilities and cars, each with name and icon. Ranks are counted from 1. | "Unlocked at this rank" lists.
+GetVehicleIndexByPosition | Returns the number of the car at a position in the race. | Following "the leader" or "the last car" instead of a fixed one.
+GetVehiclePosition | Returns the race position of a car. Hand it the car's number. | Showing the place of any driver, not only your own.
+GetVoteRaceIndicies | Returns the numbers of the two races one can vote for. | Hand them to Multiplayer.GetPlaylistRace to show both races.
+GetVotingResults | Returns the number of the race that won the vote, and whether the vote was a draw. | Showing the winner of the vote.
+GetVotingValues | Returns whether the vote is settled, and the number of votes for each of the two races. | Showing the votes while they come in.
+IsChampionshipMode | Whether the current multiplayer mode is a championship of several races. | Showing a points table only when there is one.
+IsEliminated | Whether the local player has been thrown out of the race. | Switching a HUD to "watching".
+IsElimination | Whether the current race is an elimination race. | Showing an elimination clock only when it is needed.
+IsLastPlaylistRace | Whether this is the last race of the playlist. | Announcing the final race.
+IsNemesisValid | Whether the last race has a nemesis: a player who hit you more than the others. | Check it before you show the nemesis.
+IsPointsTarget | Whether the current Motor Mash race ends at a number of points. | Showing the target on a HUD.
+IsPreyValid | Whether the last race has a favourite victim: a player you hit more than the others. | Check it before you show that player.
+IsVotingEnabled | Whether the players may vote for the next race in this lobby. | Showing the voting button only when it works.
+LegendModeReset | Starts the next legend level: the rank goes back to the beginning. This changes your save for good. | The game calls it when a player at the top rank says yes to becoming a legend. Leave it alone in scripts.
+LevelProgressionData | Returns the fans a rank starts with (fans_previous) and the fans the next one needs (fans_needed). | Working out how full a progress bar has to be.
+LookingAtRaceHistory | Tells the game which old race is being looked at. Hand it the index from Multiplayer.GetRaceHistory. | Call it before you open the details of an old race.
+MultiplayerVotePassed | Left empty in the PC version. | Nothing happens when you call it.
+NumberOfFans | Returns how many multiplayer fans the player has. | Showing fans on a HUD or in a menu.
+POBGameInfo | Returns the news of your multiplayer races for the "Previously on Blur" recap: races, wins, points, fans, ranks and the last challenge. | A short "since last time" message of your own.
+POBGetCurrentRank | Returns the player's multiplayer rank, counted from 1. | The simplest way to read the rank.
+POBGetPlaylistUnlocks | Returns the playlists a rank unlocks, with name, description and pictures. | "New at your next rank" texts.
+POBProgressionForRank | Returns everything a rank unlocks, such as cars, mods and features, each with name, description and icon. | Showing what the next rank brings.
+POBUpcomingUnlocksInfo | Returns a table with rankUp: true when the player has more than three quarters of the fans for the next rank. | Telling the player that a new rank is close.
+PostFlaggedDataEvents | Sends the notes about the player's progress to the online service. | Needs the online servers; the official ones are gone.
+PostRankedUp | Sends word to the other players that you have reached a new rank. | The progress screen calls it after a race.
+PrimaryVehicleFinished | Whether the player's own car has finished the multiplayer race. | Hiding a HUD at the finish line.
+ProfileProgression | Returns the player's multiplayer progress: level, legend, fans, and the values before the last race. | A status line with rank and fans.
+RaceFinished | Whether the multiplayer race is over. | Showing results at the right moment.
+RaceTimeout | Whether the clock that ends the race after the first finishers is running. | Showing a "hurry up" countdown.
+RefreshLobby | Whether the player list of a lobby has changed and must be drawn again. Hand it the id of the lobby object made by the game's lobby screen. | Ask it every frame; when it is true, read Multiplayer.GetLobbySlots again.
+RefreshRacePreview | Whether the preview before an online race has changed and must be drawn again. | Ask it every frame; when it is true, read Multiplayer.GetRacePreviewData again.
+ResetChampionship | Sets the points of a multiplayer championship back to zero. | Starting a championship again.
+SetAbilityLoadout | Stores a set of mods. Hand it the number of the set (counted from 0), a list of mods, each with type or empty = true, and whether the player is in a lobby. | A mod shop of your own, or changing all mods with one key.
+SetCurrentEventIndex | Chooses the playlist by its number, the playlist_index from Multiplayer.GetPlaylists. | Call it before you create a lobby for a playlist.
+SetCurrentLoadOutType | Chooses which set of mods is used. Sets are counted from 0; the second value says whether the player is in a lobby. | Switching between sets of mods with a key.
+SetDefaultPresence | Sets the line other players see beside your name back to the normal text. | Only for the online service.
+SetEventPresence | Sets the line other players see beside your name to the text of a playlist. | Only for the online service.
+SetGarageCarByID | Chooses the player's multiplayer car by its id. | Picking a car from a script. Ids come from Multiplayer.GetGarage.
+SetNameOfLoadOut | Gives a set of mods the name the player has just typed on the game's keyboard. | The game calls it when the keyboard closes.
+SetupLevelState | Prepares the game for the multiplayer race that is about to load. Hand it true for split screen. | Part of loading a race; the loading screen calls it.
+ShowAllGarage | Always false in the PC version. | It was a test switch that showed every car.
+SplitscreenResetScores | Sets the scores of all split-screen players back to zero. | Starting a new evening of split-screen races.
+StartRaceVoting | Starts the vote for the next race in the lobby. | Host tools of your own.
+SwitchSpectateCam | Chooses the camera and the car while you watch a race. Hand it the camera's number (0 to 6) and the car's number. | A spectator mode with keys of your own.
+TeamDataValid | Whether the teams in the lobby are settled. Hand it the id of the lobby object. | Check it before you colour a player list by team.
+UnlockedLegend | Whether the player may become a legend, or already is one. | Showing the legend button.
+VehicleIDToJoinID | Returns the join id of the player who drives a car. Cars are counted from 1. | Getting the name or picture of the driver you see.
+VehiclesFinished | Returns which cars have finished: num_players, the player's own car, and a list with index, state and join_ref. | Building the finishing order while others still race.

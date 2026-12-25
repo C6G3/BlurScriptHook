@@ -1,0 +1,96 @@
+[ActorDebug] Things in the world: figures, broken things, triggers. | Mostly tests of the makers.
+EnableDynamicObjectDropping | Was meant to drop things into the world.
+LogActorlistSize | Was meant to write down what happens to the things of the track.
+LogActorStudioMessages | Was meant to write down what happens to the things of the track.
+UseGravityTriggers | true: triggers are handled by the physics.
+
+[ActorDebug.Actors.Driver] The drivers in the cars.
+DisableDriverEnvMap | true: nothing is mirrored in helmets and glasses.
+
+[ActorDebug.Actors.DynamicObjectActor] Things beside the road that move.
+DrawDistanceFactor | How far away they are drawn, compared with their size. | A higher number keeps cones and signs visible from further away.
+
+[ActorDebug.Actors.Node] Things without a model.
+DebugRender | Was meant to show them.
+
+[ActorDebug.Actors.PhysicalObject] Things that break.
+ShowHitPrimitiveInfo | Was meant to show which part was hit.
+
+[ActorDebug.Actors.PhysicalObject.DebugRender] Drawings of things that break. The shipped game does not use these values.
+ActorMatrix | Was meant to show this about them.
+CollisionMatrix | Was meant to show this about them.
+Enable | Was meant to switch the drawings on.
+Range | Was meant to be how far away they are shown.
+ShowCollideDamageRays | Was meant to show this about them.
+ShowVelocity | Was meant to show this about them.
+
+[ActorDebug.Actors.PhysicalObjects] All things that break.
+AllStatic | true: nothing moves or breaks. | Lamp posts like walls.
+CollisionDamageMagScale | How easily things break. | A higher number breaks them at a touch.
+DamageMinSpeed | Was meant to be how fast you must be to break something.
+DefaultDrawDistance | How far away they are drawn when nothing else is set, in metres.
+Render | Was meant to switch their drawing.
+ShowDamageImpulses | true: shows how hard they are hit.
+
+[ActorDebug.Actors.SplineVec3] Paths in the world: racing lines and camera flights.
+SplineLookAheadFactorArcLength | How far ahead the game looks along a path.
+SplineLookAheadFactorUseCalcUHack | How far ahead the game looks along a path.
+
+[ActorDebug.Actors.SplineVec3.DebugRender] Drawings of the paths.
+DebugResolution | How finely a path is drawn.
+DisplayReparam | true: shows how a path is divided.
+Enable | true: shows the paths. | Seeing where the lines of a track run.
+
+[ActorDebug.Components.*.DebugRender] A drawing the shipped game does not have.
+Enable | Was meant to show it.
+
+[ActorDebug.Components.AnimationController.DebugRender] Moving figures and things.
+DisplayTime | true: shows how far a movement is.
+DisplayTimeToOutput | Was meant to write this down.
+Enable | Was meant to write this down.
+
+[ActorDebug.Components.Movement.KinematicSpline] Things that follow a path.
+DebugRenderEnable | Was meant to show them.
+
+[ActorDebug.Components.Movement.KinematicSplineTracker] Things that follow a path.
+DebugRenderEnable | Was meant to show them.
+ReactionScale | How quickly they come back to their path.
+
+[ActorDebug.Components.PhysicsBody] Things that obey the physics.
+AllowContinuousShapes | true: fast things cannot fly through walls.
+AngularDampingCoeff | How long things go on turning; 1 is for ever.
+LogShapeMapping | Was meant to write down which shape a thing has.
+MaxAngularSpeed | How fast a thing can turn at most.
+
+[ActorDebug.Components.PhysicsBody.Buoyancy] Things in water.
+AngularDragScale | How much water slows their turning.
+LinearDragScale | How much water slows their moving.
+MaxScale | How hard water can lift them at most.
+Scale | How hard water lifts them.
+
+[ActorDebug.Components.PhysicsBody.DebugRender] A drawing the shipped game does not have.
+ShowRenderMatrix | Was meant to show it.
+
+[ActorDebug.Components.StaggerUpdate] Distant things are worked out less often.
+16FrameRangeScale | From this part of their reach on, every 16th picture.
+2FrameRangeScale | From this part of their reach on, every 2nd picture.
+32FrameRangeScale | From this part of their reach on, every 32nd picture.
+4FrameRangeScale | From this part of their reach on, every 4th picture.
+8FrameRangeScale | From this part of their reach on, every 8th picture.
+
+[ActorDebug.Components.UpdateControl] Things that start to move.
+WarmupFrames | How many pictures they wait before they do.
+
+[ActorDebug.PhysicalObjectActor] The pieces of broken things.
+ChildMaxRandomSpinScale | Was meant to be how fast pieces spin.
+ChildRandomVelocityScale | Was meant to be how far chance throws them.
+ParticleVelocityScale | How much of the car's speed the dust takes along.
+SnagSnagUpForce | Was meant to free cars that are caught on a piece.
+SnagSpeedMinBeforeDeath | Was meant to free cars that are caught on a piece.
+SnagTimeBeforeDeath | Was meant to free cars that are caught on a piece.
+SnagUpForceYDiff | Was meant to free cars that are caught on a piece.
+StartEnabled | true: things obey the physics from the start.
+UpdateShadow | Was meant to renew their shadows.
+
+[ActorDebug.Physics] A switch the shipped game does not use.
+LogForces | Was meant to write down all forces.

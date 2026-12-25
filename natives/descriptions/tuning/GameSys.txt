@@ -1,0 +1,212 @@
+[GameSys] The frame around the game: memory, files and the makers' screens. | Showing how the game is doing.
+DebugLayerEnable | false: no drawings of the makers at all.
+DisableDebugHud | true: the makers' HUD is off.
+DisableOnScreenDebugMenu | true: the makers' menu on the screen is off.
+DumpMemoryBudgets | true: writes down how much memory each part uses, once.
+DumpResourceStats | true: writes down what is loaded, once.
+
+[GameSys.CrowdSystem] The spectators.
+DisableCreationOfCrowdSystem | true: no spectators in the next race. | A little more speed on a slow PC.
+
+[GameSys.CrowdSystem.Animation] How spectators move.
+HipsXZScale | How far they sway.
+HipsYScale | How far they jump.
+RandomStartTime | How far apart in time they start, in seconds.
+
+[GameSys.CrowdSystem.Effects.CameraFlashes] The flashes of the spectators' cameras.
+BlockFalloffLerp | How much less distant groups flash.
+BlockFalloffPower | How quickly it gets less with the distance.
+BlockLowerCount | How many groups flash at least.
+BlockUpperCount | How many groups flash at most.
+MaxBlockPriority | How near a group has to be to flash.
+MinBlockPriority | How near a group has to be to flash.
+XZOffset | Where the flash is, seen from the spectator.
+YOffset | Where the flash is, seen from the spectator.
+
+[GameSys.CrowdSystem.Effects.Flags] The flags of the spectators.
+Draw | false: no flags.
+Height | How high a flag is, in metres.
+LodFadeW | How flags fade out in the distance.
+LodFadeX | How flags fade out in the distance.
+LodFadeY | How flags fade out in the distance.
+LodFadeZ | How flags fade out in the distance.
+Offset | How high a flag is held, in metres.
+ParticleMass | How heavy the cloth is.
+StretchFactor | How far the cloth can stretch.
+Width | How wide a flag is, in metres.
+WindCoeff | How strongly the wind moves it.
+
+[GameSys.CrowdSystem.Events] When spectators react.
+MaxReactionTime | The slowest answer, in seconds.
+MinReactionTime | The fastest answer, in seconds.
+
+[GameSys.CrowdSystem.Spectators] The mood of the spectators. | A wild crowd: GlobalMood = Ecstatic, then run UpdateGlobalMood.
+GlobalMood | The mood UpdateGlobalMood gives to all of them.
+UpdateGlobalMood | Gives all spectators the mood GlobalMood.
+
+[GameSys.CrowdSystem.World] Drawing the spectators.
+BlockFrameThreshold | How many pictures a group that is out of sight is kept.
+CullBlocksAgainstFrustum | Was meant to leave out groups behind the camera.
+
+[GameSys.Debug] The developers' shortcuts.
+KeyCombos | true switches the developers' shortcuts on the controller on, for example the one for the fly camera.
+
+[GameSys.DebugHUD] The makers' HUD.
+Debug3DBackPanel | The colour behind it.
+DebugFullScreenBackPanel | The colour behind it.
+ShowBuildInfo | Was meant to show the version of the game.
+
+[GameSys.DebugHUD.DebugMenu] The makers' menu on the screen.
+ColourSample | Was meant to be a sample for the menu.
+RetainSelectedMenu | true: it opens where you left it.
+Speed | How fast values change while a key is held.
+VectorSample | Was meant to be a sample for the menu.
+XPosition | Where it is on the screen.
+YPosition | Where it is on the screen.
+
+[GameSys.DebugHUD.GridCameraHelper] A grid on the ground, for measuring.
+AxisColour | The colour of its two main lines.
+Colour | The colour of the other lines.
+CoordinateInfoStep | Every how many lines a number is written.
+FontSize | How large the numbers are.
+Show | true: shows the grid. | Finding places for the camera or for new things.
+ShowAxis | true: shows the directions x, y and z.
+ShowCoordinateInfo | true: writes the numbers.
+StepCount | How many lines it has.
+StepSize | How far apart the lines are, in metres.
+
+[GameSys.DebugHUD.Render] The messages of the game.
+Streams | true: shows them.
+
+[GameSys.DebugHUD.Subscriber] The messages of the game on the screen.
+ErrorLevel | Up to which importance they are shown: a higher number shows more.
+FirstMessageTimeout | Seconds the first message stays.
+HideInSpeedBuild | true: hides them.
+MessageTimeout | Seconds each further message stays.
+Render | true: shows them.
+ScrollReturnAccel | How quickly the list goes back to its end.
+ScrollReturnMaxAccel | How quickly the list goes back to its end.
+ScrollTimeout | Seconds before the list goes back to its end.
+WindowHeight | Was meant to be how high the window is.
+WindowWidth | How wide the window is.
+
+[GameSys.DebugResourceRender] A browser through all loaded models and pictures. | Enable = true shows what the game has in memory.
+Enable | true: opens it.
+TextSize | How large its letters are.
+
+[GameSys.DebugResourceRender.Pane] The part that shows one thing.
+PosX | Where it is on the screen.
+PosY | Where it is on the screen.
+
+[GameSys.DebugResourceRender.Pane.Model] A model from the list.
+Place | true: puts the chosen model into the world.
+
+[GameSys.DebugResourceRender.Pane.Texture] A picture from the list.
+Scale | How large it is shown.
+
+[GameSys.DebugResourceRender.Tree] The list.
+Hide | true: hides the list.
+PosX | Where it is on the screen.
+PosY | Where it is on the screen.
+Scale | How large it is.
+
+[GameSys.DebugTextureOverlay] A picture laid over the game, for comparing.
+Alpha | How solid it is.
+ConstrainHeight | true: keeps its shape.
+Enable | true: shows it.
+FromFile | true: takes it from a file.
+Height | How large it is.
+Width | How large it is.
+X | Where its middle is.
+Y | Where its middle is.
+
+[GameSys.FileMonitor] A list of the files the game reads. | Finding out which file belongs to what.
+Alpha | How solid the list is.
+CacheStats | Was meant to show how often a file was in memory already.
+Enable | true: shows the list.
+PosX | Where it is on the screen.
+PosY | Where it is on the screen.
+Size | How large its letters are.
+
+[GameSys.FileMonitor.Benchmark] A test of the disk's speed.
+File | The file that is read.
+HWThread | Was meant to choose the core that reads.
+Iterations | How often it is read; 0 is for ever.
+OpenParamsBufferCount | How many buffers are used.
+OpenParamsBufferSize | How large each buffer is, in bytes.
+ReadSize | How much is read at once, in bytes.
+Stop | Ends the test.
+Toggle | Starts or ends the test.
+
+[Gamesys.GameResource] Messages about loaded files. The shipped game does not use these values.
+LoadAllMetaDebug | Was meant to load more details.
+MaxLevelWarningMessages | Was meant to be how many warnings are shown.
+MaxModelWarningMessages | Was meant to be how many warnings are shown.
+
+[Gamesys.Level] The track.
+RenderModelInfo | true: shows details about the models of the track.
+RouteOverride | Was meant to choose another route.
+
+[GameSys.Lod] How much detail the game shows, for speed. | More speed on a slow PC: OverrideDetail = true, then GpuDetail and CpuDetail below 1.
+CpuDetail | The detail that costs the processor work, from 0 to 1. It counts with OverrideDetail.
+DisableAAThreshold | Was meant to say when smooth edges are switched off.
+DynamicEnabled | true: the game lowers the detail by itself when it gets slow.
+GpuDetail | The detail that costs the graphics card work, from 0 to 1. It counts with OverrideDetail.
+OverrideDetail | true: CpuDetail and GpuDetail count instead of the settings.
+OverrideTargetFPS | true: TargetFPS counts.
+RenderSize | The place and size of the display for this.
+RenderX | The place and size of the display for this.
+RenderY | The place and size of the display for this.
+TargetFPS | How many pictures a second the game tries to keep.
+
+[GameSys.MiniMonitor] A small display of speed.
+Column1 | Where its second column begins.
+Enable | true: it is shown when the makers' HUD is on.
+FPSScale | How large the number of pictures per second is.
+FPSX | Where this number is.
+FPSY | Where this number is.
+GraphBarHeight | The size of the curve.
+GraphWidth | The size of the curve.
+GraphYOffset | The size of the curve.
+PerfViewCaptureThresholdFPS | Below this number of pictures per second it takes notes.
+PosX | Where the display is.
+PosY | Where the display is.
+Size | How large its letters are.
+
+[GameSys.SpecialFX] Effects.
+AnimMeshDrawDistanceFactor | How far away moving effects are drawn.
+PostProcessWorldSpaceRenderDebug | Was meant to show details.
+SplashCameraRenderDebug | Was meant to show details.
+
+[GameSys.SplashCamera] Drops of water on the camera. | Enable = false for a dry view.
+CullCameraAngle | How far to the side a splash may be to wet the camera.
+CullCameraDistanceEnd | Splashes further away than this (metres) do not wet it.
+CullCameraDistanceStart | Splashes nearer than this (metres) wet it fully.
+Enable | false: no drops.
+FovFactor | How the drops grow when the view gets narrower.
+FovOffset | How the drops grow when the view gets narrower.
+ReloadTextures | true: loads the pictures of the drops again.
+ScreenDiagonalFactor | How far over the screen the drops are spread.
+SlideFactor | How quickly they run down.
+SpreadAngleFactor | How far they are spread by the angle of the splash.
+
+[GameSys.TestModelRender] Placing a test model in the world.
+ElementBounds | true: shows the box around this part.
+ElementId | The part that is shown; -1 for all.
+ElementNames | true: writes the names.
+ModelBounds | true: shows the box around this part.
+ModelDataBounds | true: shows the box around this part.
+ModelId | The model that is shown; -1 for all.
+ModelNames | true: writes the names.
+PlaceAtOrigin | true: puts it in the middle of the world.
+PlaceInfrontOfCamera | true: puts it in front of the camera.
+PlaceOnGround | true: puts it on the ground.
+PosX | How far it is moved from there.
+PosY | How far it is moved from there.
+PosZ | How far it is moved from there.
+RenderTestModel | true: shows it.
+RenderTestPlatforms | true: shows test platforms.
+RotX | How far it is turned, in degrees.
+RotY | How far it is turned, in degrees.
+RotZ | How far it is turned, in degrees.
+UseIdentity | true: ignores how its parts are placed.

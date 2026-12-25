@@ -48,6 +48,18 @@ void wrapped(std::string_view value)
     ImGui::PopTextWrapPos();
 }
 
+/// Beside the mouse: what a tuning variable is.
+void explain(const TuningNote& note)
+{
+    ImGui::BeginTooltip();
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 34);
+    text(note.what);
+    if (!note.use.empty())
+        text(std::format("Use: {}", note.use));
+    ImGui::PopTextWrapPos();
+    ImGui::EndTooltip();
+}
+
 } // namespace
 
 void ConsoleWindow::applyStyle(float scale)
@@ -261,10 +273,11 @@ void ConsoleWindow::drawNatives()
     ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x * 0.45f);
     ImGui::InputTextWithHint("##nativefilter", "search, for example: vehicle", nativeFilter_, sizeof(nativeFilter_));
 
-    std::vector<const NativeInfo*> shown;
-    for (const NativeInfo& native : natives_.all())
-        if (hasWords(native.name, nativeFilter_))
-            shown.push_back(&native);
+    if (foundNativesFor_ != nativeFilter_) {
+        foundNativesFor_ = nativeFilter_;
+        foundNatives_ = natives_.search(nativeFilter_);
+    }
+    const std::vector<const NativeInfo*>& shown = foundNatives_;
     ImGui::SameLine();
     coloured(kQuiet, std::format("{} functions of the game", shown.size()));
 
@@ -300,8 +313,9 @@ void ConsoleWindow::drawNative(const NativeInfo& native)
     wrapped(std::format("{}({})", native.name, native.arguments));
     coloured(kQuiet, native.returns.empty() ? "returns nothing" : std::format("returns {}", native.returns));
     ImGui::Spacing();
-    if (!native.note.empty())
-        wrapped(native.note);
+    wrapped(native.what);
+    if (!native.use.empty())
+        wrapped(std::format("Use: {}", native.use));
     if (native.has("empty"))
         coloured(kWarning, "Empty in the PC version: it does nothing.");
     if (native.has("race"))
@@ -391,7 +405,12 @@ void ConsoleWindow::drawTuning()
     ImGui::SameLine();
     ImGui::Checkbox("hide unused", &hideUnused_);
 
-    std::vector<blur::TuningVariable*> shown = tuning.search(tuningFilter_);
+    if (const int revision = tuning.revision(); foundVariablesFor_ != tuningFilter_ || foundVariablesIn_ != revision) {
+        foundVariablesFor_ = tuningFilter_;
+        foundVariablesIn_ = revision;
+        foundVariables_ = host_.findVariables(tuningFilter_);
+    }
+    std::vector<blur::TuningVariable*> shown = foundVariables_;
     std::erase_if(shown, [&](const blur::TuningVariable* variable) {
         const TuningNote* note = hideUnused_ ? natives_.tuningNote(variable->name) : nullptr;
         return (onlyChanged_ && !tuning.changed(*variable)) || (note != nullptr && note->has("unused"));
@@ -418,8 +437,8 @@ void ConsoleWindow::drawTuning()
                 ImGui::TableNextColumn();
                 ImGui::AlignTextToFramePadding();
                 coloured(changed ? kAccent : colourOf(Level::Info), variable.name);
-                if (const TuningNote* note = natives_.tuningNote(variable.name); note != nullptr && !note->note.empty() && ImGui::IsItemHovered())
-                    ImGui::SetTooltip("%.*s", static_cast<int>(note->note.size()), note->note.data());
+                if (const TuningNote* note = natives_.tuningNote(variable.name); note != nullptr && ImGui::IsItemHovered())
+                    explain(*note);
                 ImGui::TableNextColumn();
                 try {
                     if (drawTuningValue(variable))

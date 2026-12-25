@@ -1,0 +1,96 @@
+[System] What lies under the game: memory, files and time. | Charts and notes that helped the makers.
+
+[System.Advertising] Advertising in the game. The connection for it is gone.
+ShowExtents | Was meant to show the places for advertising.
+ShowMoneyMakers | Was meant to show the places for advertising.
+ShowOcclusionQueries | true: shows how the game checks that such a place can be seen.
+ShowStats | Was meant to show the places for advertising.
+
+[System.DataLogging] Values over time.
+ShowLoggedData | true: shows them as curves.
+
+[System.InputView] A picture of the controller. | Showing which buttons you press, in a video.
+Enable | true: shows it.
+ScreenX | Where it is on the screen.
+ScreenY | Where it is on the screen.
+
+[System.Io] Reading files.
+DisableAsyncFile | true: the game waits for every file. It gets slower.
+SimulateReadErrors | Was meant to act as if a file could not be read.
+SimulateReadErrorsAfter | Was meant to act as if a file could not be read.
+
+[System.Io.FsPerfLogger] Notes about the files the game reads.
+BreakOnFile | The name of a file at which the makers' tools stop.
+DumpAccessOrder | Writes down in which order files were read.
+DumpAccessPrefix | The beginning of the name of this list.
+LogAccessOrder | true: takes these notes.
+LogEvents | Was meant to note more.
+
+[System.Memory] The memory. | ShowBudgets = true shows how full it is.
+BackingAlpha | How solid the texts and their background are.
+FontAlpha | How solid the texts and their background are.
+ForceOutOfGraphicsMemory | true: acts as if the memory of the graphics card were full. The game stops.
+ForceOutOfSystemMemory | true: acts as if the memory were full. The game stops.
+ShowBudgets | true: shows how much each part of the game uses.
+ShowBudgetsFontPosX | The place and size of this list.
+ShowBudgetsFontPosY | The place and size of this list.
+ShowBudgetsFontSize | The place and size of this list.
+ShowNotFoundBudgets | true: also shows parts without a limit.
+ShowOverBudgets | true: shows parts that use more than they should.
+ShowUnderBudgets | true: shows parts that use less than they may.
+
+[System.Memory.OutOfMemory] The message when the memory is full.
+FontH | Its size and place.
+FontW | Its size and place.
+FontX | Its size and place.
+FontY | Its size and place.
+
+[System.MemoryHUD] The memory as a chart.
+AlwaysShowAsKB | true: always counts in kilobytes.
+FontScale | How large its letters are.
+Level | How deep into the parts it goes.
+OffsetX | Where it is.
+OffsetY | Where it is.
+Scale | How large it is.
+ShowBlocks | true: shows single pieces.
+ShowMemoryUsage | true: shows the chart.
+Stack | true: puts the bars on top of each other.
+Threshold | Was meant to leave out small parts.
+
+[System.Performance] How long the parts of the game take. | Finding out what makes the game slow.
+ShowStats | true: shows a list.
+
+[System.Performance.Options] How System.Performance.ShowStats looks.
+CapturePerfInfo | Was meant to write the list down.
+DumpPerfInfo | Was meant to write the list down.
+FontScale | How large its letters are.
+Level | How deep into the parts it goes.
+PerfStatsNameSpace | How much room the names get.
+PerfStatsScale | How long the bars are.
+PerfStatsXOffset | Where the list is.
+PerfStatsYOffset | Where the list is.
+ThreadID | Which thread of the program it is about.
+
+[System.Profile.Memory] Notes about the memory.
+DumpNodesToFile | true: writes all pieces to a file, once.
+DumpStats | true: writes a summary, once.
+DumpTagAndNode | true: writes the pieces with their groups, once.
+DumpTagStatsOnIncrement | true: writes a summary at every new stage of loading.
+ShowTagIncrements | Was meant to show more.
+SmallBlockAllocatorDebug | Was meant to show more.
+
+[System.ProfilerView] A picture of the work of the game over time.
+Depth | How deep into the parts it goes.
+Enable | true: shows it.
+MinimumTime | Work shorter than this is left out.
+Scale | How many milliseconds fit on the screen.
+Scroll | Moves it up or down.
+ShowKey | true: explains the colours.
+
+[System.Resource] Loaded files as a chart.
+FontScale | How large its letters are.
+OffsetX | Where it is.
+OffsetY | Where it is.
+Scale | How large it is.
+ShowResourceUsage | true: shows the chart.
+Stack | true: puts the bars on top of each other.

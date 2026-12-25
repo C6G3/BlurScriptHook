@@ -1,0 +1,33 @@
+[NetParty] The party: a group of friends that goes from race to race together. It needs an online session.
+
+AllPeersIdle | Whether all members of the party have nothing to do just now. | Waiting before the party moves on.
+AllPlayersJoinedRace | Whether the whole party has reached the race. | Starting only when nobody is missing.
+AnyPlayersFailedToJoinRace | Whether a member of the party could not join the race. | Telling the leader that someone is missing.
+CanEnterMatchmaking | Whether the leader may take the party into a race. | Needs the online servers; the official ones are gone.
+CanSendGameInvite | Whether an invitation to the party can be sent now. | Hiding an invite button that would not work.
+ChangeLocalPlayersState | Tells the party what you are doing, with a value of UIEnums.Network.PlayerStates. | The game's party screens call it.
+ClearJoinRaceSessionData | Forgets which race the party was called to. | Tidying up after the party has joined or said no.
+ClearRaceInvite | Forgets the call to a race. | Tidying up after the party has joined or said no.
+ContinueCreateOnlineServer | Goes on with creating a party. Returns whether it is done and whether it worked. | Needs the online servers; the official ones are gone.
+CreateOnlineServer | Starts to create a party. | Needs the online servers; the official ones are gone.
+Delete | Ends the party and closes its connection. | Leaving a party from a script.
+EnableMatchingQoS | Whether the party answers others who test the speed of its connection. | Needs the online servers; the official ones are gone.
+EnterDisconnecting | Says goodbye to the party before you leave. | Call it before NetParty.Delete.
+EnterLobby | Prepares the party for its lobby. | The game's party screens call it.
+EnterMatchmaking | Tells the party that the leader is looking for a race. | Needs the online servers; the official ones are gone.
+GetMaxPartySize | Returns how many players a party can have. | Showing "3 of ... players".
+GetRaceInviteData | Returns what kind of race the leader is calling the party to: three values. | Needs the online servers; the official ones are gone.
+IsActive | Whether you are in a party with at least one other player. | Showing party signs only when there is a party.
+IsHost | Whether you lead the party. | Letting only the leader choose the race.
+IsRunning | Whether a party exists, even if you are alone in it. | The first check in a script for parties.
+JoinOnlineServer | Joins a party by its number in the list (from 0). | Needs the online servers; the official ones are gone.
+MatchmakingSessionIdle | Whether the party is not looking for a race just now. | Waiting before you start something new.
+MonitorJoinOnlineServer | Goes on with joining a party. Returns whether it is still busy and a number for the result. | Needs the online servers; the official ones are gone.
+OnlineJoinFailedNameAvailable | Whether the game knows the name of the player because of whom joining failed. | The game's error message asks it.
+ReceivedRaceInvite | Whether the leader has called the party to a race. | Following the leader.
+ReceivedReturnToLobby | Whether the leader has called the party back. True as a value also forgets the call. | Following the leader.
+SendJoinRaceSession | Calls the party to the race the leader is in. | Needs the online servers; the official ones are gone.
+SendReturnToPartyLobby | Calls the party back to its lobby. | For the leader, after a race.
+UnrecoverableError | Whether the party has broken down. | Going back to the menu with a message.
+UserCreatedContentAvailable | Whether everybody in the party may use content made by players. | On consoles this could be forbidden.
+ValidateGroupToEnter | Always true in the PC version. | Nothing you can use it for.

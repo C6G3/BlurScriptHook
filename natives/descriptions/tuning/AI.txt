@@ -1,0 +1,41 @@
+[AI] When computer drivers use some of their power-ups, and the net on which spectators walk.
+ReloadSorceryData | Was meant to read the settings of the drivers again.
+
+[AI.NavMesh] The net of areas on which spectators and other figures walk. | Only for looking at how the makers built it.
+DoNotLoad | true: the net is not loaded.
+OffsetAmount | How far its lines are drawn inwards.
+RaisedAmount | How high above the ground it is drawn.
+Render | true: shows the net.
+RenderCells | true: shows its areas.
+RenderDistFromCamera | Up to which distance it is shown, in metres.
+RenderEdges | true: shows its edges.
+RenderID | true: shows the number of each area.
+RenderLinkage | true: shows which areas belong together.
+RenderNormals | true: shows which way each area faces.
+RenderSection | true: shows one part of it only.
+SectionDebugOffsetX | Chooses this part.
+SectionDebugOffsetY | Chooses this part.
+
+[AI.NavMesh.Capsule] The figures on the net.
+Debug | true: shows the space each figure takes.
+
+[AI.Perks.Shield] When computer drivers use the Shield.
+BargeRangeExtension | How much further than a Barge really reaches they think it reaches.
+MaxRangeDynamic | From how far away (metres) they defend themselves against moving dangers.
+MaxRangeStatic | From how far away (metres) they defend themselves against Mines and Shocks.
+MissDot | How near to them a danger must pass.
+WeightingAngle | How much the angle counts.
+WeightingDistance | How much the distance counts.
+
+[AI.Perks.Shock] When computer drivers use the Shock.
+DistanceFromFirer | How far away the leader should be, in metres.
+
+[AI.Perks.Shunt] When computer drivers use the Shunt.
+MaxReverseRange | How far behind them (metres) a car may be for a Shunt backwards.
+MinRange | How far ahead (metres) a car should be at least.
+MissDotProjectile | How exactly they aim at a power-up.
+MissDotVehicle | How exactly they aim at a car.
+SplineFacingDot | How straight along the road they must be going.
+VehicleFacingDot | How straight their car must point at the target.
+WeightingAngle | How much the angle counts.
+WeightingDistance | How much the distance counts.

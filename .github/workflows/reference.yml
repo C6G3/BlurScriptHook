@@ -1,0 +1,30 @@
+name: reference
+
+# Puts natives/index.html online: https://c6g3.github.io/BlurScriptHook/ shows what is in the branch gh-pages.
+on:
+  push:
+    branches: [main]
+    paths: [natives/index.html, docs/natives.png, .github/workflows/reference.yml]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push to gh-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach page FETCH_HEAD
+          cp natives/index.html docs/natives.png page/
+          cd page
+          git add index.html natives.png
+          if git diff --cached --quiet; then
+            echo "The page online is this one already."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "The reference of ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages

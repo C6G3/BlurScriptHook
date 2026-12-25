@@ -27,13 +27,28 @@ wheel.
 | --- | --- |
 | `src` | the plugin; `src/lua/prelude.lua` is what scripts see |
 | `scripts` | what goes into the game's `scripts` folder besides the plugin |
-| `natives` | the reference, as a page and as `.json` |
+| `natives` | the reference: `index.html` is the page, the `.json` files what the game's program says |
+| `natives/descriptions` | what every function, variable, command and enum does, in plain text |
+| `natives/recipes.lua`, `natives/script_helpers.lua` | the scripts to copy, and the plugin's own functions |
 | `tests` | the test program |
 | `tools` | what made the reference; `blur.ps1` sends commands to the running game from outside |
 | `third_party` | two small libraries, and the licence of the ASI loader |
 
-The descriptions in the reference come from three places: the game's own error messages (366 functions), how the game's
-scripts call a function (834), and the game's code. A few functions have hand-written notes.
+## The reference
+
+After a change in `natives/descriptions`, `natives/recipes.lua` or `natives/script_helpers.lua`:
+
+```
+python tools/native_descriptions.py    everything has a description, and none is left over
+python tools/make_page.py              makes natives/index.html and the texts inside the plugin
+```
+
+Every name the recipes and descriptions mention has to exist, and the test program runs all recipes and examples. When the
+new `natives/index.html` is pushed, `.github/workflows/reference.yml` puts it online at
+https://c6g3.github.io/BlurScriptHook/ (the branch `gh-pages`).
+
+`tools/make_natives.py` made the `.json` files from `Blur.exe`: from the game's own error messages (366 functions), from how
+its scripts call a function (834) and from its code. `tools/native_facts.py` has what a person had to find out.
 
 ## For other plugins
 
@@ -43,7 +58,7 @@ screen, in UTF-8. Find it with `GetProcAddress` and do without it when it isn't 
 ## A release
 
 1. The version stands in `CMakeLists.txt`; `docs/releases/v<version>.md` is what the page of the release says.
-2. Pushing a tag such as `v0.8.1` builds the zip and publishes it (`.github/workflows/release.yml`).
+2. Pushing a tag such as `v0.9.0` builds the zip and publishes it (`.github/workflows/release.yml`).
 
 The ASI loader isn't a part of this repository: `tools/get_loader.ps1` takes the 32-bit `dinput8.dll` out of an official
 release of [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) and compares its checksum.

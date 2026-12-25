@@ -1,0 +1,25 @@
+[Rumble] The shaking of the controller. | Enable = false switches it off; the other values make single shakes stronger or weaker.
+BuildUpPower | How strongly it shakes while something builds up.
+CollisionPower | How strongly it shakes in a crash.
+DebugRumble | true: shows the values on the screen.
+Enable | false: the controller never shakes.
+FirePowerRumblePower | How strongly it shakes when you fire a power-up.
+FirePowerTime | Seconds this lasts.
+HandBrakeStrength | How strongly it shakes with the handbrake on.
+HandBrakeThreshold | From this speed (mph) on the handbrake can be felt.
+HandBrakeTimerMax | The longest this lasts, in seconds.
+HandBrakeTimerSpeed | How quickly it builds up.
+HighFrequency | Runs the fast motor all the time, from 0 to 1. | Testing a controller.
+HitByPowerRumblePower | How strongly it shakes when a power-up hits you.
+HitByPowerTime | Seconds this lasts.
+InWaterRumble | How strongly it shakes in water.
+LandingModifier | How strongly it shakes when you land.
+LowFrequency | Runs the slow motor all the time, from 0 to 1. | Testing a controller.
+PS3HighFrequencyThreshold | Was meant for the PlayStation 3.
+RevsPower | How strongly you feel the engine; 0 is not at all. | Try 0.2 for an engine you can feel.
+SlipModifierHeavy | From how much sliding on the slow motor shakes.
+SlipModifierLight | From how much sliding on the fast motor shakes.
+SlipModifierMin | Sliding less than this is not felt.
+UseNewSlipModifier | true: sliding is felt the newer way.
+WaterEntryExit | How strongly it shakes when you drive into or out of water.
+WaterThreshold | From this speed (mph) on water can be felt.

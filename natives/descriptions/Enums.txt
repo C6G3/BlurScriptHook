@@ -1,0 +1,528 @@
+[AnimatedCameraSequenceType] The ready-made camera movements. | Hand one to Amax.StartAnimatedCamera.
+MpWinner | Around the winner of a multiplayer race.
+RaceStart4 | The view of the grid before the countdown.
+RaceStartGO | The flight behind your car as the race starts.
+RouteVista | The flight over the track before a race.
+
+[BlendMode] How an element is mixed with what lies behind it. | The field blend_mode of a table for UIButtons.AddButton.
+Solid | It covers what lies behind it.
+
+[ButtonTypes] The kinds of elements a screen is made of. | The field type of a table for UIButtons.AddButton.
+GRAPHIC | A picture.
+NODE | An empty holder for other elements.
+TEXT | A text.
+
+[ConnectionType] How the player wants to find an online race. | The network menus of the game; of little use for scripts.
+
+[ContentServerType] The kinds of things the photo and file server knew. | The search marks of LSP.AddTag. The server is gone.
+
+[Context] The layers of screens. Each layer can have one screen open. | Hand one to UIScreen.Context, UIScreen.SetNextScreen or UIScreen.IsContextActive.
+Main | The normal screens: menus and the HUD.
+Popup | The message window.
+LoadSave | The screens for loading and saving.
+Friends | The friends list.
+Blurb | The friend challenges.
+CarouselApp | A part of the race book.
+SpWrecked | The "wrecked" screen of the career.
+Subscreen0 | A screen on top of the main one.
+Subscreen1 | A second screen on top.
+Subscreen2 | A third screen on top.
+
+[ControlMessageType] The buttons of a controller. The names begin with CtrlButton_. | The third value of UIButtons.ChangeMouseClickable: which button a click stands for.
+
+[CustomPopups] The message windows of the game. | "SetupCustomPopup(UIEnums.CustomPopups.ExitRace)", a function of the game's own scripts, opens one.
+ExitApplication | "Do you want to leave the game?"
+ExitRace | "Do you want to leave the race?"
+RetryRace | "Do you want to start the race again?"
+Keyboard | A window for typing a text.
+SpChangeDifficulty | Choosing the difficulty of the career.
+KillApplication | Closes the game.
+Default | An empty window with a text of your own.
+
+[CutScene] Messages about cut scenes and scripted cameras. | Send one with UIScreen.AddMessage.
+Start | A cut scene begins.
+StartScriptedCamera | A scripted camera begins.
+RestartScriptedCamera | A scripted camera begins again.
+Passed | You have won the event.
+PassedScriptedCamera | The camera for a win begins.
+FailedScriptedCamera | The camera for a loss begins.
+Finished | The cut scene is over.
+StartGarageCamera | The camera flies into the garage.
+StartGarageCameraReverse | The camera flies out of the garage.
+
+[Device] Where an input comes from.
+Keyboard | The keyboard.
+
+[EffectIndex] Special ways of drawing an element. | Hand one to UIButtons.ChangeEffectIndex.
+GreyScale | In shades of grey, for things that are locked.
+Movie | A film.
+OneColour | In one colour only, for icons.
+
+[EventOwnerResult] How a career event stands between you and its record holder. | The event list of the career uses it.
+Losing | The other one is better.
+Winning | You are better.
+NoScoreDraw | Neither of you has a result.
+ScoreDraw | Both results are the same.
+
+[ExtendedCameraType] More ready-made camera movements.
+IntoGarage | The flight into the garage.
+
+[FriendDemandMessageType] Where a friend challenge comes from. | Hand it to the FriendDemand functions of the game's screens.
+Local | You have stored it.
+Server | It lies in your inbox.
+
+[FriendDemandModifer] How the extra rule of a friend challenge compares. | Showing the rule in words.
+NotUsed | There is no such rule.
+LessThan | At most this number.
+GreaterThan | At least this number.
+Equals | Exactly this number.
+
+[FriendDemandOptions] What the player can do with a friend challenge.
+Attempt | Drive it.
+Store | Keep it for later.
+Delete | Throw it away.
+
+[FriendDemandParamUse] Which comparisons a rule allows. | The answer of FriendDemand.GetParamUsage.
+
+[FriendDemandSort] The orders for the list of friends. | Hand one to FriendDemand.SortFriends.
+New | Friends with new challenges first.
+Active | Friends with open challenges first.
+Alpha | By name.
+
+[FriendDemandType] What a friend challenge counts. | The answer of FriendDemand.GetParamType.
+BlindfiresHit | Hits with Bolts.
+MinesHit | Hits with Mines.
+NitrousUsed | Used Nitros.
+FanRunScore | Points of a fan run.
+BoltAccuracy | How many Bolts hit, in per cent.
+StopwatchesUSed | Stopwatches taken in a checkpoint race.
+PickupAccuracy | How many power-ups hit, in per cent.
+
+[GameFlowMessage] Messages that steer the course of the game. | Send one with Amax.SendMessage.
+BeginRollingStart | The rolling start begins.
+CutsceneVideoFinished | A film is over.
+CutsceneVideoStarted | A film begins.
+DumpLevel | Throws the track out of memory.
+DumpUI | Throws the menu scene out of memory.
+LoadSPProfileCar | Loads the career car into the menu scene.
+LoadUIScene | Loads the menu scene.
+Pause | Holds the race.
+UnPause | Lets the race go on.
+QuitRace | Leaves the race for the menus.
+RaceLoaded | The race has finished loading.
+RaceStarted | The race has begun.
+RestartLevel | Loads the track again.
+RestartRace | Starts the race again.
+StartGameRendering | The world is drawn.
+StopGameRendering | The world is no longer drawn.
+StartIngameAudio | The sounds of the race begin.
+StopIngameAudio | The sounds of the race end.
+StopFrontendAudio | The sounds of the menus end.
+StopGameUpdate | The world stands still.
+StartRaceLoad | The race that was set up is loaded.
+StartUILoad | The menus are loaded.
+StartSpectatorMode | You watch instead of driving.
+
+[GameMessage] Messages from a screen to the game. | Send one with UIScreen.AddMessageNow.
+SetLocalPlayerIndex | Says which player the next elements belong to, for split screen.
+
+[GameMode] The large parts of the game. | Hand one to Amax.SetGameMode, or compare it with Amax.GetGameMode to know where you are.
+Debug | A race of the makers' test menu.
+MultiPlayer | A network race.
+Nothing | No race.
+Online | An online race.
+SinglePlayer | The career.
+SplitScreen | Split screen.
+SystemLink | A race on the LAN.
+
+[GcMode] The screens for groups of power-ups, which were never finished.
+
+[InputTypes] What the player steers with.
+Pad | A controller.
+Keyboard | The keyboard.
+
+[Justify] The nine points of a frame. | Hand one to UIButtons.SetParent or UIButtons.ChangeJustification to place things from a corner, an edge or the middle.
+None | From the point that is set already.
+
+[LaunchMode] The kinds of builds of the game. | UIGlobals.LaunchMode of the game's scripts; the shipped game is Master.
+Master | The shipped game.
+Final | The last version for testers.
+Debug | The makers' version with its test menu.
+DebugRb | The test menu with the race book.
+Demo | A version for fairs.
+Automation | A version that tests itself.
+
+[Layer] Names for the order of drawing. | The field layer of a table for UIButtons.AddButton, and UIButtons.ChangeLayer.
+BACKGROUND | Behind everything.
+LAYER_1 | Above the background.
+TOP | In front of everything.
+
+[LobbyOptions] The items of the options in a lobby. | The lobby screen uses them.
+
+[LspState] What the photo and file server is doing. The server is gone.
+
+[MatchingRegion] The regions for the online search. | The network options of the game.
+
+[MatchingRule] How strictly the online search keeps to a region.
+Any | Every region.
+Preferred | Your region first.
+Enforced | Your region only.
+
+[Message] Messages to a screen, as if the player had pressed something. | Compare them in MessageUpdate, or send one with UIScreen.AddMessage.
+ButtonStart | The start button.
+EnumerateFriends | The list of friends has changed.
+PopupBack | "Back" in a message window.
+PopupNext | "OK" in a message window.
+SaveLocationFound | A place for saving has been found.
+
+[MiscMessage] Messages about things that have happened. | Compare them in MessageUpdate to react to an event.
+ServiceConnectionLost | The connection to the online service is gone.
+ServiceConnectionEstablished | The connection to the online service is there.
+IdlePlayerKicked | A player who did nothing has been thrown out.
+DailyChallengesReset | There are new daily challenges.
+FriendsUpdated | The list of friends has changed.
+LapIncremented | A car has begun a new lap.
+VehicleEliminated | A car is out of the race.
+Overtake | A car has overtaken another one.
+FinishedAnimatedCamera | A ready-made camera movement is over.
+
+[ModShopFlags] What to do with a changed set of mods.
+Confirm | Store it.
+Keep | Leave it as it was.
+
+[ModShopOptions] What the player can do with a set of mods.
+Use | Take it into the race.
+Edit | Change its mods.
+Rename | Give it another name.
+
+[MpAbilitySlot] The three slots for mods, counted from 0.
+
+[MpAI] The computer drivers of a custom race. | The setting ai of a custom race.
+
+[MpChallengePack] The packs of multiplayer challenges. | Hand one to Multiplayer.GetChallenges.
+Ace | For good drivers.
+Car | Challenges of single cars.
+Daily | Challenges that change every day.
+Demolition | For fighters.
+DriversEd | For beginners.
+Specialist | For mods and special moves.
+
+[MpChallengeRewards] What a car challenge gives.
+HealthSlot | More health.
+BonusFans | More fans.
+SpeedBoost | More speed.
+Metallic | Metallic paint.
+Pearlescent | Pearly paint.
+Candy | Candy paint.
+
+[MpDamageMode] The damage in a custom race. | The setting damage of a custom race.
+OneHit | One hit wrecks a car.
+
+[MpEventFilter] The lists of races made by players. The server for them is gone.
+
+[MPFeatures] Parts of multiplayer that a rank unlocks. | Hand one to Multiplayer.GetFeatureUnlocked.
+ModShop | Choosing mods.
+ResprayCar | Painting cars.
+
+[MpGameInviteState] How far an accepted invitation is.
+
+[MpGameInviteType] What an invitation is for.
+
+[MpGroupMode] What a party is doing.
+
+[MpHandicap] The help for slower players in a custom race. | The setting handicap of a custom race.
+
+[MpLaunchScreen] The multiplayer screen that opens first after a race. | UIGlobals of the game's scripts.
+
+[MPLobbyLocalSharingOptions] What could be posted to Facebook or Twitter from a lobby. Both no longer answer.
+
+[MpLobbyState] What a lobby is waiting for. | The first answer of NetRace.GetLobbyState.
+FindingPlayers | It looks for more players.
+Waiting | It waits for the next step.
+WaitingToVote | The vote is about to begin.
+Voting | Players are voting.
+Countdown | The race is about to load.
+TeamCountdown | The teams can still be changed.
+TeamBalanceWait | The teams are not even.
+WaitingForHost | The host has to start the race.
+Ready | Everything is ready.
+
+[MpMods] Whether mods are allowed in a custom race. | The setting mods of a custom race.
+
+[MpOnlineGameCreation] The steps of creating an online race.
+
+[MpOnlineGameEnumeration] The steps of looking for online races.
+
+[MpOnlineGameJoining] The steps of joining an online race.
+
+[MpOnlineMatching] The steps of finding an online race.
+
+[MpOnlineQuickMatching] The steps of the quick search.
+
+[MPOnlineSharingOptions] What could be posted to Facebook or Twitter from the online menu. Both no longer answer.
+
+[MpPickup] The power-ups in the settings of a custom race.
+
+[MpPowerupRespawnMode] When power-ups come back in a custom race. | The setting powerup_respawn of a custom race.
+AlwaysOn | They never go away.
+None | They are gone once they are taken.
+
+[MpRaceInviteState] How far the call of a party to a race is.
+
+[MpRaceMode] How a multiplayer race is won.
+Racing | The first at the finish.
+Elimination | The last ones are thrown out.
+Points | Points for the places of several races.
+Destruction | Points for hits, as in Motor Mash.
+
+[MpRaceType] The kinds of custom races. | The setting game_mode of a custom race.
+Racing | A normal race.
+Elimination | The last ones are thrown out again and again.
+Points | A championship of several races.
+Destruction | Motor Mash.
+Hardcore | A race without power-ups.
+
+[MpRespawn] Whether wrecked cars come back in a custom race. | The setting respawn of a custom race.
+
+[MpReturnPartyLobbyState] How far the way of a party back to its lobby is.
+
+[MpScoreboard] The lists of best multiplayer players. The server for them is gone; Lobby still works.
+Lobby | The players of this evening.
+
+[MpUpgradeChallenges] The two kinds of car challenges.
+Races | Finish a number of races with the car.
+Winner | Win races with the car.
+
+[MpUpgrades] Whether better cars are allowed in a custom race. | The setting upgrades of a custom race.
+
+[MpVehicleClass] The classes of cars. | The setting class of a custom race.
+ClassA | The fastest cars.
+ClassD | The slowest cars.
+ClassE | A fifth class, which the garage does not show.
+Any | All classes.
+
+[NatType] What kind of network address the player has. | The answer of NetServices.GetNatType.
+Open | Everybody can connect to you.
+Moderate | Some players cannot connect to you.
+Strict | Few players can connect to you.
+
+[NetTaskState] How far a question to the online service is.
+
+[NetTaskType] What a question to the online service is about.
+
+[Network] What a player in a network race is doing: UIEnums.Network.PlayerStates holds the values. | Hand one to NetRace.ChangeLocalPlayerState.
+PlayerStates | A table of its own, for example eNetPlayerStateIdle (does nothing) or eNetPlayerStateFinished (has finished the race).
+
+[Palette] The kinds of paint in the garage.
+Solid | Plain paint.
+Metallic | Metallic paint.
+Pearlecent | Pearly paint. The name is misspelled in the game.
+Candy | Candy paint.
+
+[Panel] The drawing panels an element can lie in. | Hand one to UIButtons.ChangePanel.
+_2D | Flat on the screen.
+_2DAA | Flat on the screen, with smooth edges.
+_3D | In the 3D scene of the menus.
+_3DAA_0 | In the 3D scene, with smooth edges. The HUD uses it.
+_3DAA_1 | A second one of these.
+_3DAA_LIGHT | In the 3D scene, lit by lamps.
+_3DAA_WORLD | In the world, with smooth edges.
+_3D_WORLD | In the world.
+_RT0 | In a picture of its own, such as the small map.
+_VP0 | In the view of the first player.
+
+[PhotoMode] The pages of the photo mode.
+Camera | Moving the camera.
+Effects | Choosing an effect.
+EffectsColour | Choosing its colour.
+Viewing | Looking at the photo.
+CamControls | Help for the camera.
+
+[PlayerOptions] What the player can do with another player in a list.
+GamerCard | Look at their card; an Xbox feature.
+Review | Rate them; an Xbox feature.
+Voice | Mute them.
+
+[PlayMode] What a lobby plays.
+CustomRace | A race with settings of its own.
+Playlist | A ready-made list of races.
+Nothing | Nothing yet.
+
+[POBMPAvailableScreens] Pages of the "Previously on Blur" recap about what you have in multiplayer.
+
+[POBMPCommunityScreens] Pages of the recap about your nemesis and your favourite victim.
+
+[POBMPLeaderboardScreens] Pages of the recap about the scoreboards.
+
+[POBMPMilestoneScreens] Pages of the recap about your challenges.
+
+[POBMPStatsScreens] Pages of the recap about your last multiplayer evening.
+
+[POBMPUnlockScreens] Pages of the recap about what multiplayer has unlocked.
+
+[POBMPUpcomingUnlockScreens] Pages of the recap about what multiplayer unlocks next.
+
+[POBSharedSocialScreens] Pages of the recap about Twitter and Facebook.
+
+[POBSharedUnlockScreens] Pages of the recap about new achievements.
+
+[POBSharedUpcomingUnlockScreens] Pages of the recap about achievements that are close.
+
+[POBSPAvailableScreens] Pages of the "Previously on Blur" recap about what is left in the career.
+
+[POBSPDLCScreens] Pages of the recap about new add-ons.
+
+[POBSPFriendDemandScreens] Pages of the recap about friend challenges.
+
+[POBSPMilestoneScreens] Pages of the recap about the career as a whole.
+
+[POBSPUnlockScreens] Pages of the recap about what the career has unlocked.
+
+[POBSPUpcomingUnlockScreens] Pages of the recap about what the career unlocks next.
+
+[PopupOptions] The answers of the game's message windows.
+Yes | "Yes".
+No | "No".
+QuitWithParty | Leave together with the party.
+ExitToLobby | Go back to the lobby.
+
+[PopupState] How far the work behind a message window is.
+
+[Profile] What is known about the player of a controller.
+None | There is nobody.
+PreLoad | The save is about to be loaded.
+GamerProfile | There is a player with a save.
+Blagged | There is a guest without a save.
+
+[ProfileError] Why loading or saving did not work.
+UserCancelled | The player has broken it off.
+
+[RaceBookHelpPopups] The help messages of the race book.
+
+[RacebookMessage] Messages inside the race book, which the finished game no longer uses.
+
+[ReturnMode] Where the way leads after a race.
+QuitSpGame | Back to the career.
+QuitMpGame | Back to multiplayer.
+
+[RichPresence] What friends could see that you were doing. | NetServices.SetRichPresence. The service for it is gone.
+
+[RwBranch] The parts of the race book in the career. | UIGlobals and the screen SpMain use them.
+
+[RwGameBranch] The items of the pause menu.
+
+[RwMpBranch] The items of the multiplayer menu.
+
+[ScoringType] What the messages about points during a race are for.
+NitroOvertake | Overtaking with Nitro.
+
+[ScreenStorage] Places in which the game remembers screens to go back to. | StoreScreen and GetStoredScreen of the game's own scripts.
+
+[ShareOptions] Where something could be shared: Facebook, Twitter or as a friend challenge.
+
+[SocialNetworkingItemType] What a post on Facebook or Twitter was about. Both no longer answer.
+
+[SoundEffect] The sounds of the menus and the HUD. | Hand one to UISystem.PlaySound.
+ApplyBossMod | Fitting the mod of a boss.
+Backward | Going back.
+BossDemandComplete | A demand of a boss is met.
+BossDemandIncrement | A step towards a demand of a boss.
+BossRaceLose | Lost against a boss.
+BossRaceWin | Won against a boss.
+CarouselLeft | The race book turns to the left.
+CarouselRight | The race book turns to the right.
+ChallengeComplete | A challenge is done.
+Choose | Confirming a choice.
+CountDown | A clock is ticking.
+CountDown03 | The last three seconds.
+DestructionFail | A Destruction event is lost.
+DestructionPass | A Destruction event is won.
+Down | One item down.
+EndOfRacePause | Pausing at the end of a race.
+Error | Something is not possible.
+FansCountUp | Fans are being counted.
+Filter | Changing the order or the filter of a list.
+Forward | Going on.
+GarageEnter | Entering the garage.
+GarageExit | Leaving the garage.
+GarageReSpray | Painting a car.
+GarageSelect | Going through the cars.
+GarageSelectVehicle | Taking a car.
+Left | One item to the left.
+LobbyCountDown03 | The last three seconds of a lobby.
+LobbyCountDown10 | The last ten seconds of a lobby.
+LobbyJoin | A player has come into the lobby.
+LobbyLeave | A player has left the lobby.
+MedalDecrease | A light is lost.
+MedalIncrease | A light is won.
+ModShopAttach | Fitting a mod.
+PhotoTaken | A photo is taken.
+RaceStart | "GO".
+RaceStartCountdown | The countdown at the start.
+RankUp | A new rank.
+Right | One item to the right.
+SkipVista | The flight over the track is skipped.
+Start | The start button.
+TabsClose | A page closes.
+TabsOpen | A page opens.
+Toggle | Switching something on or off.
+Up | One item up.
+PressStartButtonScreen | The sound of the title screen.
+
+[SPScoreboardTypes] The lists of best career drivers. The server for them is gone.
+
+[SpTierSelectSharingOptions] What could be posted to Facebook or Twitter from the career. Both no longer answer.
+
+[SPVideoConfig] The films of the career. | Hand one to Amax.CanPlayGameModeVideo or Amax.GetGameModeVideoFile.
+VIDEO_GAME_MODE_RACE | Explains races.
+VIDEO_GAME_MODE_DESTRUCTION | Explains Destruction events.
+VIDEO_GAME_MODE_CHECKPOINT | Explains checkpoint races.
+VIDEO_GAME_MODE_FAN | Explains fans.
+VIDEO_GAME_MODE_ONEONONE | Explains races against a boss.
+VIDEO_TUTORIAL_1 | The first lesson.
+VIDEO_TUTORIAL_2 | The second lesson.
+VIDEO_FAN_PAR | Explains the fan target.
+VIDEO_FAN_RUN | Explains fan runs.
+VIDEO_FAN_DEMAND | Explains fan demands.
+VIDEO_TIER_UNLOCKS | Shown when a tier is unlocked.
+VIDEO_BOSS_UNLOCKS | Shown when a boss is unlocked.
+VIDEO_BOSS_BEATEN | Shown when a boss is beaten.
+VIDEO_END_OF_GAME | The end of the career.
+VIDEO_END_PHONECALL | The phone call at the end.
+VIDEO_GLOSSY_INTRO | The film at the start.
+VIDEO_POWER_UPS | Explains power-ups.
+
+[SSLobbySharingOptions] What could be posted to Facebook or Twitter from split screen. Both no longer answer.
+
+[StickerType] Some of the stickers, by their number. | Hand one to Amax.CheckStickerProgress.
+BeatRhymer | The boss Rhymer is beaten.
+ResprayFirstCar | You have painted a car.
+
+[StorageFailType] Why data from the server is missing.
+
+[StorageReaderState] How reading a save went.
+FileDoesNotExist | There is no save yet.
+Corrupted | The save is damaged.
+VersionError | The save belongs to another version of the game.
+
+[StorageWriterState] How writing a save went.
+
+[TaleOfTheTapeSharingOptions] What could be posted about you and a friend. Facebook and Twitter no longer answer.
+
+[TitleStorageState] How far loading the settings from the server is.
+
+[UIGameMessage] Messages from the game to the HUD. | Send one with UIScreen.AddMessage.
+RaceStartsIn | The race starts in some seconds.
+
+[UserKickBackMode] Why the player is taken back to the main menu.
+
+[VLMessage] Messages about a single car. | Compare them in MessageUpdate.
+HitByPerk | A car was hit by a power-up.
+
+[XboxDeviceSelector] How the Xbox asked where to save. An Xbox feature.
+
+[XboxKeyboardType] The kinds of text windows. | The last value of UIHardware.StartKeyboard.
+GamertagHighlight | For the name of a player, with the old text marked.
+Password | For a password.
+Standard | For any text.
+StandardHighlight | For any text, with the old text marked.

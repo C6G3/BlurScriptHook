@@ -1,0 +1,57 @@
+[FriendDemand] Friend challenges: making, sending, storing and driving them. Most of it needs the online service, whose official servers are gone.
+
+Accepted | Counts a challenge from this friend as accepted. | The game calls it when the player says yes to a friend challenge.
+AddFriend | Puts a friend into one of the places a challenge is sent to. The values are the place (from 0) and the friend's number, or -1 to empty it. | A friend challenge can go to up to three friends.
+ChangeSwitch | Chooses the condition of one extra rule of a friend challenge. The values are the rule (from 0) and the choice. 0 switches it off. | Building a challenge such as "finish without using mods".
+CheckingDesc | Always false in the PC version. | On consoles it told whether the typed text was still being checked.
+CheckingName | Always false in the PC version. | On consoles it told whether the typed name was still being checked.
+CleanOutOldChallenges | Throws away stored challenges from people who are no longer your friends. | Making room for new challenges.
+Create | Makes a friend challenge from the race just finished: your result becomes the aim. | The game's challenge screen starts with it.
+DeleteMessage | Deletes a challenge from your inbox. Returns whether it worked. | Needs the online servers; the official ones are gone.
+GetFreeSlot | Returns the number of a free place for a stored challenge (from 0), or -1 when all are taken. | Checking for room before you store a challenge.
+GetFriendActiveCount | Returns how many open challenges you have from this friend. | A number beside a friend's name.
+GetFriendNewCount | Returns how many unread challenges you have from this friend. | A "new" mark beside a friend's name.
+GetInfo | Returns everything about a challenge: event, car, difficulty, the aim and the extra rules. Without a value it is the one being played. | Showing what the player has to beat.
+GetKeyedIndex | Always -1 and false in the PC version. | On consoles it told which challenge the game was started with.
+GetNewFriendDemandsReChallengeRecieved | Returns a list of challenges that came back because a friend has beaten your result. | News for the player when the game starts.
+GetNewFriendDemandsRecieved | Returns a list of new challenges from friends. | News for the player when the game starts.
+GetNumActiveSwitches | Returns how many extra rules the challenge being made has. | Limiting how hard a challenge may be.
+GetNumFriends | Returns how many friends the challenge is sent to. | Checking that there is at least one.
+GetParamCount | Returns how many extra rules can be chosen for this kind of race. | Listing the rules: count from 0 to this number less 1.
+GetParamType | Returns which rule stands at a place (from 0), as a number. | Choosing the right icon and text for a rule.
+GetParamUsage | Returns how a rule compares: at least, at most or exactly (a value of UIEnums.FriendDemandParamUse). | Writing "more than" or "less than" in front of a number.
+GetReChallengeFriend | Returns the number of the friend a challenge goes back to. | The screen for sending a challenge back.
+GetResult | Returns whether you have beaten the challenge: the place, the aim and the extra rule, each true or false. | Showing what was missing.
+GetSlotData | Returns the places for stored challenges, each with empty and index. | Listing the challenges the player keeps.
+GetSwitch | Returns the choice of an extra rule (from 0). | Showing the rules of the challenge being made.
+GetTaleOfTheTape | Asks the server for the numbers of you against this friend. | Needs the online servers; the official ones are gone.
+GetTaleOfTheTapeData | Returns the numbers of you against a friend: challenges sent, won, aces and attempts. | Comparing two players, after FriendDemand.GetTaleOfTheTape.
+HasOldChallenges | Returns how many stored challenges come from people who are no longer your friends. | Asking the player whether to throw them away.
+HasPrivilege | Whether the player's account may send challenges. | Hiding the challenge button when it would not work.
+IsComplete | Returns 1 when the challenge being played is over, otherwise 0. | Going on to the result.
+IsFriend | Whether there is a friend with this number. | Checking a list before you use it.
+IsThereNewMail | Whether new challenges are waiting. | A mark on the main menu.
+IsThereNoMail | Whether no new challenge is waiting; the opposite of FriendDemand.IsThereNewMail. | A mark on the main menu.
+MessagesStillOnServer | Whether the server has more challenges than fit into the inbox. | Needs the online servers; the official ones are gone.
+NewFriendDemandsReChallengeRecieved | Whether a challenge has come back because a friend has beaten your result. | News for the player when the game starts.
+NewFriendDemandsRecieved | Whether there are new challenges from friends. | News for the player when the game starts.
+NumFriendDemandsForEvent | Returns the stored challenges that belong to a race of the career, and how many there are. Hand it the event's id. | A mark in the list of races.
+PopulateChallengeText | Writes a ready-made text for the challenge, to fit the kind of race. | Saves the player from typing one.
+PopulateRechallengeText | Writes a ready-made text for sending a challenge back. | Saves the player from typing one.
+PumpSend | Goes on with sending a challenge. Returns whether it is still busy and a number for the result. | Needs the online servers; the official ones are gone.
+QuitAttempt | Gives up the challenge being played. | A "give up" button.
+ReadFinished | Whether the inbox has been read. | Waiting before you count new challenges.
+ReAttempt | Starts the challenge being played once more. | A "try again" button.
+ReChallenge | Makes a new challenge out of your better result, for the friend who sent the old one. | Needs the online servers; the official ones are gone.
+Remove | Throws away a stored challenge by its place (from 0). | Making room for new ones.
+RemoveMessageFromSlot | Empties a place for stored challenges (from 0). It does the same as FriendDemand.Remove. | Making room for new ones.
+RequestRemotePicture | Asks for the picture of a friend. The values are the friend's number and a number under which it is kept. | Needs the online servers; the official ones are gone.
+RetrieveFromServer | Fetches the challenges from the server. | Needs the online servers; the official ones are gone.
+SaveMessageToSlot | Keeps a challenge from the inbox: its number and the place it goes to. | Storing a challenge for later.
+Send | Sends the challenge to the friends that were chosen. | Needs the online servers; the official ones are gone.
+SendSystemMessage | Prepares the note about the challenge that the console would send. | A console feature.
+SetupRaceMode | Sets the game up for a stored challenge: its number and the friend's number. | Call it before the race of the challenge is loaded.
+ShowFriendGamerCard | Left empty in the PC version. | Nothing happens when you call it.
+SortFriends | Sorts the friends in the way you ask for (a number) and returns their numbers in the new order. | A list of friends with the most active first.
+StoreDescription | Stores the text of the challenge: from a text field, given by its id, or from the game's keyboard. | A challenge screen of your own.
+StoreName | Stores the name of the challenge: from a text field, given by its id, or from the game's keyboard. | A challenge screen of your own.

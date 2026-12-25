@@ -1,0 +1,43 @@
+[LSP] The photo and file server, where players shared pictures and custom races. | Nothing today: the server is gone.
+
+AddTag | Adds a search mark (kind and value, both numbers) to the next question to the server. | Needs the online servers; the official ones are gone.
+CanVoteOnUserEvent | Left empty in the PC version. | Nothing happens when you call it.
+ClearTags | Forgets the search marks. | Needs the online servers; the official ones are gone.
+DecodeDownloadedPhoto | Turns a photo that was loaded from the server into a picture the screens can show. | Needs the online servers; the official ones are gone.
+DownloadPhoto | Loads a photo from the server by its number in the list. | Needs the online servers; the official ones are gone.
+DownloadUserEvents | Left empty in the PC version. | Nothing happens when you call it.
+Enable | Switches the connection to the photo and file server on or off. Returns whether it worked. | Needs the online servers; the official ones are gone.
+FinishUserEventUpload | Left empty in the PC version. | Nothing happens when you call it.
+GetEventMetaData | Asks for the details of custom races that players have shared. | Needs the online servers; the official ones are gone.
+GetFileMetaData | Asks for the details of a file on the server. | Needs the online servers; the official ones are gone.
+GetLinkCode | Asks the server for the code that linked a Blur player with the website. | Needs the online servers; the official ones are gone.
+GetMetaDataFromLeaderboardIndex | Asks for the details of a photo in one of the top 20 lists. | Needs the online servers; the official ones are gone.
+GetMetaDataFromSearch | Asks for the details of the photos that were found. | Needs the online servers; the official ones are gone.
+GetNumDownloadedFiles | Returns how many files were loaded from the server. | Needs the online servers; the official ones are gone.
+GetNumSearchEventsResult | Returns how many shared custom races were found. | Needs the online servers; the official ones are gone.
+GetNumSearchResults | Returns how many photos or files were found. | Needs the online servers; the official ones are gone.
+GetReturnedLeaderboardData | Returns the entries of a top 20 list. | Needs the online servers; the official ones are gone.
+GetReturnedSearchData | Returns the entries that were found. | Needs the online servers; the official ones are gone.
+GetReturnedSlotData | Returns the player's places for photos on the server, each with empty and index. | Needs the online servers; the official ones are gone.
+GetTop20Leaderboard | Asks for one of the top 20 lists: true for the most loaded photos, false for the best rated. | Needs the online servers; the official ones are gone.
+IsBasicConnected | Whether there is a connection to the server for simple questions. | Checking for the online service.
+IsConnected | Whether there is a connection to the photo and file server. | Hiding menu items that would not work.
+IsFacebookConnected | Whether there is a connection to the server that spoke to Facebook. | Of no use today.
+IsStatsConnected | Whether there is a connection to the server with the top 20 lists. | Needs the online servers; the official ones are gone.
+IsTwitterConnected | Whether there is a connection to the server that spoke to Twitter. | Of no use today.
+IsVotingConnected | Always false in the PC version. | Nothing you can use it for.
+KillCurrentTask | Breaks off the question to the server that is running. | Not waiting for ever for an answer.
+ListFilesByOwner | Asks for the files the player has on the server. | Needs the online servers; the official ones are gone.
+PumpCurrentTask | Goes on with the question to the server. Returns whether it is still busy and a number for the result. | Ask it every frame while something is running.
+RemoveFile | Deletes a file of the player on the server. Returns whether it could start. | Needs the online servers; the official ones are gone.
+SearchEvents | Looks for custom races that players have shared. | Needs the online servers; the official ones are gone.
+SearchPhotos | Looks for photos with the search marks that were set. | Needs the online servers; the official ones are gone.
+SetFileName | Says under which name the next file is stored on the server. | Needs the online servers; the official ones are gone.
+SetFileSlot | Says in which of the player's places the next file is stored. | Needs the online servers; the official ones are gone.
+SetInPhotoUI | Tells the game whether the photo screens are open. | The photo screens call it.
+SetTimeOut | Sets how long the game waits for the server, in seconds. | Needs the online servers; the official ones are gone.
+SetUserIndex | Says for which player (from 0) the server is asked. | Needs the online servers; the official ones are gone.
+UploadCurrentPhoto | Sends the photo that was just taken to the server. Returns whether it could start. | Needs the online servers; the official ones are gone.
+UploadUserEvent | Left empty in the PC version. | Nothing happens when you call it.
+Vote | Rates the photo you are looking at. The game's screen hands it twice the number of stars. | Needs the online servers; the official ones are gone.
+VoteUserEvent | Left empty in the PC version. | Nothing happens when you call it.

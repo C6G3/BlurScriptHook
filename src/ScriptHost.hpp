@@ -64,6 +64,9 @@ public:
     bool isScriptThread() const;
     Tuning& tuning() { return tuning_; }
 
+    /// Variables and commands with every word in their name, then those whose description has them.
+    std::vector<blur::TuningVariable*> findVariables(std::string_view words);
+
     /// Throws std::runtime_error when the variable or command would change the save game and
     /// ProtectSave is on.
     void checkAllowed(std::string_view tuningName) const;

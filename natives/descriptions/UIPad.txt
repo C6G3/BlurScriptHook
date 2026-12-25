@@ -1,0 +1,11 @@
+[UIPad] Controllers in the menus, as the consoles needed them. All of it is empty in the PC version.
+
+ActivatePort | Left empty in the PC version. | Nothing happens when you call it.
+Clear | Left empty in the PC version. | Nothing happens when you call it.
+ClearAllButPrimary | Left empty in the PC version. | Nothing happens when you call it.
+DeActivatePort | Left empty in the PC version. | Nothing happens when you call it.
+GetPrimary | Always returns 0 in the PC version. | Use Profile.GetPrimaryPad instead.
+LockUI | Left empty in the PC version. | Nothing happens when you call it.
+NumActive | Always returns the same number in the PC version. | Nothing you can use it for.
+SetPrimary | Left empty in the PC version. | Nothing happens when you call it.
+UnLockUI | Left empty in the PC version. | Nothing happens when you call it.

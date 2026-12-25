@@ -1,0 +1,92 @@
+[UI] Menus and the HUD. | UI.Render = false hides everything, for clean pictures.
+DebugFontCache | Was meant to show the stored letters.
+EnableLoadingScreen | false: no loading screen; you see the race being put together.
+LoadOldRaceBook | Was meant to load an older version of the race book.
+MultiThreaded | true: the menus are worked out beside the rest.
+Render | false: no menus and no HUD at all. | Clean pictures and videos.
+RenderMirror | false: the rear mirror is not shown.
+RenderMouseBoundingBoxes | true: shows where the mouse can click.
+RenderMouseBoundingBoxOver | true: marks what lies under the mouse, when RenderMouseBoundingBoxes is on.
+UpdateCar | Was meant to change the car in the garage.
+
+[UI.Debug] A value the shipped game does not use.
+ShaderOutlineMult | Was meant to change the outline of texts.
+
+[UI.HUD] The signs above the cars in a race.
+BillboardToCarInsteadOfCamera | true: the signs stay flat above the car; false: they turn to the camera.
+PerksOnlyOneForAI | Was meant to show one power-up only above computer cars.
+
+[UI.HUD.RivalArrow] The arrow above your rival. | Marking any car: ForceRivalIndex = true and RivalIndex = its number.
+ForceRivalIndex | true: the car RivalIndex gets the arrow.
+RivalIndex | The car with the arrow; -1 for none.
+
+[Ui.LightPaint] The moving lights of the loading screens.
+Damp | How long the light glows on.
+Pause | true: the lights stand still.
+RandHigh | The most that chance moves the light.
+RandLow | The least that chance moves the light.
+Rate | How quickly the light is painted.
+
+[UI.MiniMap] The small map. | A pulsing dot for yourself.
+SinglePlayerFlagAsRival | true: your dot looks like that of a rival, as a test.
+SinglePlayerFlagAsWinner | true: your dot looks like that of the leader, as a test.
+SinglePlayerPulsingEnabled | true: the dots pulse in the career as well.
+
+[UI.MiniMap.Rival] The dot of a rival on the small map.
+MiniMapRivalBackingAlphaMult | How solid the glow behind it is.
+MiniMapRivalBackingIntensityMult | How bright this glow is.
+MiniMapRivalBackingSizeMult | How large this glow is, compared with the dot.
+MiniMapRivalPulseRateMultiplier | How quickly it pulses.
+RivalPulsingEnabled | false: it does not pulse.
+
+[UI.MiniMap.Winner] The dot of the leader on the small map.
+WinnerPulsingEnabled | false: it does not pulse.
+
+[UI.PolygonFont] How letters are made out of triangles.
+3DExtrusionMiddleOffset | Was meant for letters with depth.
+3DExtrusionSize | Was meant for letters with depth.
+CurveThreshold1 | From this size on round letters are drawn one step finer.
+CurveThreshold2 | From this size on round letters are drawn one step finer.
+CurveThreshold3 | From this size on round letters are drawn one step finer.
+CurveThreshold4 | From this size on round letters are drawn one step finer.
+DebugRenderHeight | Was meant for a test text.
+DebugRenderX | Was meant for a test text.
+DebugRenderY | Was meant for a test text.
+MaxCurveStep | How fine round letters can get: 1 is coarse, 5 is finest.
+OutlineFix | true: repairs outlines of sharp corners.
+OutlineMaxMult | How long the point of an outline may get at a sharp corner.
+OutlineSize | Was meant to be how thick outlines are.
+Render | Was meant to switch texts and their outlines on.
+RenderOutline | Was meant to switch texts and their outlines on.
+
+[UI.PolyTest] A test the shipped game does not have.
+PolyScale | Was meant to be its size.
+RenderCount | Was meant to be how much is drawn.
+
+[UI.PostProcess.DepthOfField] The blurred background of the menus.
+FocalPoint | How far away it is sharp, in metres.
+FocalScale | How large the sharp area is, in metres.
+ShowFocusZone | Was meant to show this area.
+
+[UI.RacePreview] The preview of a race in the menus.
+DrawDebug | true: shows details.
+RefreshRate | Seconds between two updates.
+UseDebug | true: shows made-up data.
+
+[UI.Render] The bars that move with the music.
+AudioEqDamp | How softly the bars follow the music.
+
+[UI.ShowRoom] The garage. The shipped game does not use these values.
+CurrentFocusCar | Which of its two places for a car the game is showing, 0 or 1. It changes with every car that is shown.
+TestLoadNewCar | Was meant to load another car.
+
+[UI.UIItemSpinner] The slots of the power-ups on the HUD.
+DisplayMode | How the slots are arranged.
+RenderSlotBounds | true: shows the frames of the slots.
+
+[UI.Viewport] The HUD that leans with the car. | scale = 0 keeps the HUD still.
+pos_x_scale | How far it moves sideways.
+pos_y_scale | How far it moves up and down.
+rotation_scale | How far it turns.
+scale | How much it grows and shrinks.
+scale_clamp | The most that this can be.

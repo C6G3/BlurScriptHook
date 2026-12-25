@@ -1,0 +1,234 @@
+[Amax] General switches of the game itself; Amax was its working title. | Light on cars and the rules of the race types.
+CarFakeSunLightCubemapFactor | How much of the sun's light the cars take from the picture of the surroundings.
+CarPointLightFactor | How bright lamps beside the road light the cars.
+CarPointLightRadiusFactor | How far the light of these lamps reaches the cars.
+CarSpotLightFactor | How bright spotlights light the cars.
+CarSpotLightRadiusFactor | How wide spotlights shine on the cars.
+CarSunFakeOccusionFactor | How dark cars get where the sun is hidden.
+DeferredImpactProcess | true: the dents of hits are worked out a moment later, beside the rest.
+DynamicLightsRimFactor | How bright moving lights shine on the edges of the cars.
+DynamicLightsShadowFactor | Was meant to be how strong the shadows of moving lights are.
+ExportEnumList | true: writes the lists of the game's data to a file once.
+FixedReflectionNormal | Was meant to keep reflections still.
+HeadLightFadeFactor | How bright headlights still are at the end of their reach, from 0 to 1.
+MinIntensityStaticLight | Lamps weaker than this do not light the cars.
+PointRimLightRadiusFactor | How far moving lamps shine on the edges of the cars.
+PushForceMag | How hard the makers' push of a car is.
+RimDebug | true: shows the lights that shine on the edges of the cars.
+ShowViewReferencePosition | true: shows the point the game takes as the middle of the view.
+SpotRimLightRadiusFactor | How far moving spotlights shine on the edges of the cars.
+StaticPointLightsAttenuateFactor | How bright the lamps of the track light the cars.
+StaticRimLightRadiusFactor | How far the lamps of the track shine on the edges of the cars.
+StreamerBlockLoad | true: no new parts of the track are loaded.
+
+[Amax.BootLayer] How the game loads its first files. These values are read while the game starts.
+BootPakBufferCount | How many buffers are used; 0 leaves it to the game.
+BootPakBufferSize | How large a buffer is, in bytes.
+BootPakEnable | true: the first files come from one pack.
+BootRamPakEnable | true: this pack is kept in memory.
+MovieStallBodgeValue | A test that makes the first film wait.
+PauseResourceManager | true: loading stops.
+
+[Amax.Collisions] Hits of the cars.
+MaxEventsToCache | How many hits can wait to be turned into dents.
+
+[Amax.DashView] The windscreen in the cockpit view.
+GlassMaxInt | How bright reflections on the glass get at most.
+GlassMinAlpha | How visible the glass always is, from 0 to 1.
+GlassPow | How strongly the reflections grow towards the edge.
+GlassScale | How bright the reflections are.
+GlassVOffset | Moves the reflections up or down.
+GlassVPinch | Squeezes the reflections together.
+
+[Amax.Debug] A switch the shipped game does not use.
+LoadDebugCubeMaps | Was meant to load test pictures of the surroundings.
+
+[Amax.DropShadow] The shadow below the cars.
+Enable | false: no such shadow.
+
+[Amax.FakeEnvironmentLight] The light the cars get from their surroundings.
+Enable | false: cars get none of it.
+RenderDebug | true: shows it on the screen.
+SunOccusionFactor | How dark cars get where the sun is hidden.
+
+[Amax.GameMode.Checkpoint] Checkpoint races, against the clock.
+UnlimitedTime | true: the clock stands still. | Practising a checkpoint race.
+
+[Amax.GameMode.Destruction] The Destruction events of the career, where you wreck other cars against the clock. | An endless Destruction event: UnlimitedTime = true.
+BonusHitDuration | Seconds the bonus message stays.
+DebugDraw | Was meant to show details.
+DistanceEffectBuffer | How far you may fall behind before the picture changes, in metres.
+DistanceEffectDamping | How smoothly the picture changes when you fall behind.
+DistanceEffectFullIntensity | How strong this effect gets, from 0 to 1.
+KillAllActive | true: wrecks all cars you have to hunt.
+MinDriftDistance | How far you must have drifted, in metres, for the drift bonus.
+SpawningEnabled | false: no new cars come.
+SpawningGhostTime | Seconds a new car can be driven through.
+SpawnNextWave | true: sends the next group of cars at once.
+UnlimitedTime | true: the clock stands still.
+WreckedImpulseScale | How high wrecked cars are thrown. | Try 5.
+WreckedTimer | Seconds a wrecked car stays before it disappears.
+
+[Amax.GameMode.FanDemand] The fan demands you meet on the road.
+BehindDist | How far behind you (metres) one may be before it disappears.
+CutoffDist | How far ahead (metres) they are shown.
+MaxActive | How many there can be at once.
+SeperationDist | How far apart they are, in metres.
+
+[Amax.GameMode.StreetRace] Normal races of the career.
+FanRunGateTriggerDelay | Seconds before the next gate of a fan run can be taken.
+UnlimitedFanRunTime | true: the clock of a fan run stands still. | Practising fan runs.
+
+[Amax.Garage] The garage.
+DeghostDuration | Seconds the car takes to appear.
+SFXRotateSpeed | How fast the effect around the car turns.
+
+[Amax.Lights] The light of the headlights on the road.
+Enable | false: headlights light nothing.
+MaskDistance | Was meant to be how far away lights are cut out exactly.
+Scale | How coarse this light is worked out: a higher number is faster and less exact.
+SpotlightScreenSizeStencilThreshold | Was meant to choose how large lights are drawn.
+
+[Amax.Lights.Headlight] The pattern of a headlight on the road.
+Enable | Was meant to switch the pattern on.
+MaxOffset | From where to where the bright spot of the pattern lies.
+MaxSigma | From where to where the pattern is soft.
+MinOffset | From where to where the bright spot of the pattern lies.
+MinSigma | From where to where the pattern is soft.
+Offset | Moves the pattern.
+Pow | How sharp the edge at the sides is.
+ReloadTexture | Was meant to make the pattern again.
+Tiled | Was meant to choose how the pattern is stored.
+VPow | How sharp the edge at the top is.
+
+[Amax.Loading] A switch the shipped game does not use.
+SanityCheckObjects | Was meant to check what has been loaded.
+
+[Amax.Multiplayer] A switch the shipped game does not use.
+RollingStartHandOfGod | Was meant to put cars back during a rolling start.
+
+[Amax.Multiplayer.Balance] What happens when a multiplayer leader is far ahead.
+DominationDistance | How far ahead (metres) the leader has to be.
+DominationEnabled | true: a leader who is that far ahead is held back.
+
+[Amax.Perks] A tool of the makers for pushing cars about.
+GravGunSlot | The slot a recorded push is stored in.
+PlayBack_VehicleIndex | The car a stored push is given to.
+RecordGravGun | true: stores the next push.
+UpdateFromSorcery | Was meant to read the power-ups from the game's data again.
+
+[Amax.Perks.*] A stored push. | Fill in the force, choose Amax.Perks.PlayBack_VehicleIndex and set PlayBack to true: the car gets a shove.
+ForceX | The strength of the push: sideways (X), up (Y) and along the car (Z).
+ForceY | The strength of the push: sideways (X), up (Y) and along the car (Z).
+ForceZ | The strength of the push: sideways (X), up (Y) and along the car (Z).
+PlayBack | true: gives the push to the car once.
+PosX | The point of the car the push hits.
+PosY | The point of the car the push hits.
+PosZ | The point of the car the push hits.
+
+[Amax.PhysicsMaterials] How things slide and bounce. | Slippery walls, bouncing cars.
+AnisotropicFriction | How much things rub in their second direction.
+AnisotropicRestitution | How much things bounce in their second direction.
+DefaultFriction | How much things rub when nothing else is set.
+DefaultRestitution | How much things bounce when nothing else is set: 0 is not at all, 1 is like a rubber ball.
+
+[Amax.QuickRestart] Starting a race again.
+Enable | true: a restart keeps what is loaded, so it takes no time.
+
+[Amax.Test] How the game looks for what a hit has touched.
+CollideRaytrace | true: the second way of looking is used.
+CollideRaytraceResults | true: its results are compared with the first way.
+CollideRaytraceVsAll | true: it looks at everything.
+CollideRaytraceVsShootable | true: it looks at things that power-ups can hit.
+
+[Amax.Tool] Tests for the limits of Destruction and fan runs.
+DistanceHack | true: the limit in metres is ignored.
+TimeHack | true: the limit in seconds is ignored.
+
+[Amax.Views] The pictures the game draws: the main one, the mirror and the reflections. | Better mirrors and reflections, or more speed.
+AlphaInReflection | false: smoke, leaves and fences are left out of reflections.
+AlphaPassAlphaRef | How solid a point of leaves and fences must be to be drawn.
+AlphaPassRenderState | How leaves and fences are drawn.
+CreateMirrorViewTheReturn | true: the picture for the rear mirror is made when a race loads.
+CubeMapDrawDistanceFactorLOD | How much nearer things end in the reflections on cars, with the lowest graphics.
+CubeMapEnable | false: cars reflect nothing that moves.
+CubeMapInstanceDrawDistanceScale | How far away small things are seen in the reflections on cars, with the best graphics.
+CubeMapInstanceDrawDistanceScaleLOD | The same with the lowest graphics.
+CubemapRenderEverything | true: the reflections on cars show everything. | Fine reflections on a fast PC.
+FreezeTwoDimensional | true: the 2D part of the picture stands still.
+MainAlphaToCoverage | Was meant to smooth the edges of leaves and fences.
+MainEnable | false: the main picture is not drawn.
+MainFreeze | true: the game keeps drawing what was in view, even when the camera moves on.
+MirrorDrawDistance | How far you can see in the mirror, in metres, with the best graphics.
+MirrorDrawDistanceLOD | The same with the lowest graphics.
+MirrorEnableTheReturn | false: the rear mirror is off.
+MirrorInstanceDrawDistanceScaleMax | How far away small things are seen in the mirror, with the best graphics.
+MirrorInstanceDrawDistanceScaleMin | The same with the lowest graphics.
+MirrorShadowDrawInstance | Up to which distance (metres) small things throw shadows in the mirror.
+PunchPassRenderState | How things with holes, such as fences, are drawn.
+ReflectionAuxFlaresFarFade | From this distance on the glare of lamps is not seen in wet roads.
+ReflectionAuxFlaresNearFade | From this distance on the glare of lamps in wet roads fades.
+ReflectionClipPlane | true: what lies below the road is cut out of the reflection.
+ReflectionDrawDistance | How far you can see in the reflection on a wet road, in metres, with the best graphics.
+ReflectionDrawDistanceLOD | The same with the lowest graphics.
+ReflectionEnable | false: wet roads and water reflect nothing.
+ReflectionFakeSunLight | true: the sun shines in the reflection as well.
+ReflectionFovExpand | How much wider the reflection looks than the main picture.
+ReflectionFrameBlackSize | How wide the dark frame around the reflection is.
+ReflectionInstanceDrawDistanceScale | How far away small things are seen in the reflection, with the best graphics.
+ReflectionInstanceDrawDistanceScaleLOD | The same with the lowest graphics.
+ReflectionInstanceDrawDistanceScaleShowRoom | The same in the garage.
+ShowReflectionPlane | Was meant to show the surface that reflects.
+
+[Amax.Views.Main] The main picture. | Seeing things from further away.
+DistanceLodDistance | From this distance on (metres) things are drawn in a simpler way, when DistanceLodSubtechique is on.
+DistanceLodSubtechique | true: distant things are drawn in a simpler way.
+InstanceDrawDistanceScaleMax | How far away small things are seen, with the best graphics.
+InstanceDrawDistanceScaleMin | The same with the lowest graphics.
+MainUseChaseCameraSplashEffects | true: drops of water land on the camera.
+ModelInstanceDrawDistanceScaleMax | How far away larger things are seen, with the best graphics.
+ModelInstanceDrawDistanceScaleMin | The same with the lowest graphics.
+PrepassDrawDistance | Up to which distance (metres) the game first draws only the depth.
+PrepassEnable | true: the game first draws only the depth, which saves work.
+PrepassShow | true: shows this first picture.
+ReduceRender2D | How coarse smoke and dust are drawn. None is the finest.
+ReduceRenderCompositeToneMap | Was meant to change how smoke is mixed into the picture.
+RestoreZCull | Was meant to speed up drawing on consoles.
+RestoreZCullScreenSize | Was meant to say from which size this pays off.
+
+[Amax.Views.Punch] The order in which things with holes, such as fences and leaves, are drawn.
+InstancesFirst | true: repeated things come first.
+InstancesFrontBack | true: repeated things are drawn from near to far.
+ModelInstancesFrontBack | true: larger things are drawn from near to far.
+PrimitivesFrontBack | true: single pieces are drawn from near to far.
+
+[Amax.VLC.MultiplayerChallenges] The challenges of multiplayer.
+ForceNotifyAllChallengeProgress | true: every step of a challenge is announced.
+TimeMinesConsideredRecentlyDroppedInSeconds | Seconds a Mine counts as just dropped.
+
+[Amax.Wind] The wind in the trees. | Storm or stillness.
+BranchExponent | How suddenly branches react when the wind gets stronger.
+BranchHorizontalHighWindAngle | How far branches swing in a strong wind, in degrees.
+BranchHorizontalHighWindSpeed | How quickly branches swing in a strong wind.
+BranchHorizontalLowWindAngle | How far branches swing in a light wind, in degrees.
+BranchHorizontalLowWindSpeed | How quickly branches swing in a light wind.
+BranchVerticalHighWindAngle | How far branches swing in a strong wind, in degrees.
+BranchVerticalHighWindSpeed | How quickly branches swing in a strong wind.
+BranchVerticalLowWindAngle | How far branches swing in a light wind, in degrees.
+BranchVerticalLowWindSpeed | How quickly branches swing in a light wind.
+DebugRender | true: shows the wind.
+GustDurationMax | The longest a gust lasts, in seconds.
+GustDurationMin | The shortest a gust lasts, in seconds.
+GustFrequency | How often there is a gust.
+LeafExponent | How suddenly leaves react when the wind gets stronger.
+LeafRockingHighWindAngle | How far leaves move in a strong wind, in degrees.
+LeafRockingHighWindSpeed | How quickly leaves move in a strong wind.
+LeafRockingLowWindAngle | How far leaves move in a light wind, in degrees.
+LeafRockingLowWindSpeed | How quickly leaves move in a light wind.
+LeafRustlingHighWindAngle | How far leaves move in a strong wind, in degrees.
+LeafRustlingHighWindSpeed | How quickly leaves move in a strong wind.
+LeafRustlingLowWindAngle | How far leaves move in a light wind, in degrees.
+LeafRustlingLowWindSpeed | How quickly leaves move in a light wind.
+MaxBendAngle | How far a whole tree bends, in degrees.
+Response | How quickly trees follow the wind.
+ResponseLimit | The most they change at once.

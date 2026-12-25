@@ -1,0 +1,65 @@
+[NetServices] Online account, connection, invitations, voice, and the multiplayer progress on the server. | Finding out whether the game is online.
+
+AllowPlayerCountUpdate | Lets the game keep the numbers of online players up to date. | Needs the online servers; the official ones are gone.
+ApplyDownloadedProfile | Replaces the multiplayer progress in your save with the one that was loaded from the server. | Needs the online servers; the official ones are gone. The plugin refuses it while ProtectSave is on.
+BandwidthEvaluationRunning | Whether the test of the connection's speed is running. | Needs the online servers; the official ones are gone.
+CanSubmitPlayerReview | Always false in the PC version. | Nothing you can use it for: player reviews are an Xbox feature.
+CanUseChat | Always true in the PC version. | Nothing you can use it for: the limits belong to the consoles.
+CanViewGamerCard | Always false in the PC version. | Nothing you can use it for: gamer cards are an Xbox feature.
+CheckAccountDetails | Checks what the player typed into the form for a new online account. The values are the ids of the text fields. | Needs the online servers; the official ones are gone.
+CheckEntryRequirements | Returns a number that says whether the player may play online: 0 is yes, 2 means that name or password is missing. Hand it true to have the account checked. | The game asks it before it opens the online menu.
+ClearGameInvite | Forgets an invitation that is waiting. | Tidying up after the player has said no.
+Connect | Starts to connect: true to the online service, false for the LAN only. Returns whether it could start. | Call it with false before you search for LAN games from a script.
+ConnectionStatus | Returns three values: the state of the connection, the last error and whether the connection is the online one. | Finding out why multiplayer does not start.
+ConnectionStatusIsOnline | Whether the game is connected to the online service. false on the LAN. | Choosing between online and LAN texts.
+ContinueOnlineSessionEnumerationFromInvitation | Goes on with looking for the race of an invitation. | Needs the online servers; the official ones are gone.
+ContinueProfileDownload | Goes on with loading the multiplayer progress from the server; returns its state as a number. | Needs the online servers; the official ones are gone.
+ContinueProfileUpload | Goes on with sending the multiplayer progress to the server; returns its state as a number. | Needs the online servers; the official ones are gone.
+CreateAccount | Asks the server for a new online account with the details checked before. | Needs the online servers; the official ones are gone.
+CreateAccountResultCode | Returns whether the server has answered, and its answer as a number. | Needs the online servers; the official ones are gone.
+Disconnect | Closes the connection to the online service or the LAN. | Leaving multiplayer from a script.
+FindGameInvitePadIndex | Returns the controller of the player who accepted an invitation; on the PC that is the main player. | The game's start screen uses it.
+FlushEnumertedSessions | Forgets all online races that were found. The name is misspelled in the game. | Needs the online servers; the official ones are gone.
+GameInviteBeingSent | Whether an invitation is just being sent. | Stopping a button from sending twice.
+GameInvitePending | Whether an accepted invitation is waiting. | Going straight to multiplayer from any screen.
+GetNatType | Returns what kind of network address (NAT) the player has, as a number; 3 is unknown. | Showing why others cannot join.
+GetPartyMap | Returns for every place in the lobby whether the player is there and whether they lead the party. | A player list of your own.
+GetSystemRegion | Returns the region of the PC as a number. | Needs the online servers; the official ones are gone.
+GetVoiceMap | Returns for every player whether they are speaking, have a headset and are muted. Hand it true for the race and false for the party. | Speaker icons beside the names.
+InitTimeOutTimer | Starts the clock after which the game gives up waiting for the server. | Needs the online servers; the official ones are gone.
+IsInExternalPartySession | Whether the player is in a party of the console. | An Xbox feature; of no use on the PC.
+IsRemotePlayerQuickMuted | Whether you have muted a player. The values are the controller, the player's join_ref and whether it is about the race (true) or the party (false). | Showing a "muted" sign.
+MpBetaExpired | Whether the time of the multiplayer beta is over. false in the finished game. | Left over from the beta.
+NetworkConnectionActive | Whether the PC has a network connection. | Telling the player why multiplayer is not possible.
+OnlineConnectionPossible | Whether an online account is stored, so that the game can try to connect. | Needs the online servers; the official ones are gone.
+PeerRoutingEnabled | Whether players who cannot reach each other are connected through a third one. | Looking for the cause of bad connections.
+QuickMuteAvailable | Whether a player can be muted. The values are the same as for NetServices.IsRemotePlayerQuickMuted. | Hiding a mute button that would do nothing.
+ReadOnlineAccountDetails | Fills the stored name and password into two text fields, given by their ids. | The old sign-in screen uses it.
+ResetMultiplayerProfile | Sets your multiplayer progress back to the start: rank, fans, unlocks and challenges. This changes your save. | Starting multiplayer again from zero. The plugin refuses it while ProtectSave is on.
+SendGameInviteToExternalPartySession | Invites the whole party of the console. | An Xbox feature; of no use on the PC.
+SesionDeletionInProgress | Whether the game is still clearing away an old online race. The name is misspelled in the game. | Waiting before you create a new one.
+SetMatchingRegionInfo | Takes over the player's choice of region for the search. | Needs the online servers; the official ones are gone.
+SetRichPresence | Sets what friends see that you are doing, as a number. | Needs the online servers; the official ones are gone.
+SetRichPresenceSplitScreen | Tells friends that you are playing in split screen. | Needs the online servers; the official ones are gone.
+ShowPlaylistPlayerCount | Whether enough people play a playlist for the number to be shown. | Needs the online servers; the official ones are gone.
+ShowSystemCommunityUI | Left empty in the PC version. | Nothing happens when you call it.
+ShowTotalPlayerCount | Whether enough people are online for the number to be shown. | Needs the online servers; the official ones are gone.
+StartBandwidthEvaluation | Starts the test of the connection's speed. | Needs the online servers; the official ones are gone.
+StartDownloadTest | An old test of the makers: it tries to load patches from a web address that no longer exists, and the game hangs while it waits. | Do not call it.
+StartOnlineSessionEnumerationFromInvitation | Starts to look for the race of an invitation. | Needs the online servers; the official ones are gone.
+StartProfileDowload | Starts to load the multiplayer progress from the server. The name is misspelled in the game. | Needs the online servers; the official ones are gone.
+StartProfileUpload | Starts to send the multiplayer progress to the server. | Needs the online servers; the official ones are gone.
+StartServerTimeStampTask | Asks the server for its clock. | Needs the online servers; the official ones are gone.
+StopEnumertedSessions | Stops the search for online races. The name is misspelled in the game. | Needs the online servers; the official ones are gone.
+StopPlayerCountUpdate | Stops keeping the numbers of online players up to date. | Needs the online servers; the official ones are gone.
+StopScoreboardRequests | Breaks off all questions to the server about scoreboards. | Needs the online servers; the official ones are gone.
+StoreOnlineAccountDetails | Stores the name and password from two text fields, given by their ids. | The old sign-in screen uses it.
+SubmitPlayerReview | Left empty in the PC version. | Nothing happens when you call it.
+TitleStorageStatus | Returns how far the game is with loading its settings from the server, as a number. | Needs the online servers; the official ones are gone.
+ToggleRemotePlayerQuickMute | Mutes a player or lets you hear them again. The values are the controller, the player's join_ref and whether it is about the race (true) or the party (false). | A mute key.
+UserHasAgeRestriction | Whether online play is blocked for this player. On the PC it also answers true while there is no online service. | The game's menus ask it before they offer online play.
+UserProfileDownloaded | Whether the multiplayer progress has been loaded from the server. | Needs the online servers; the official ones are gone.
+ViewGamerCard | Left empty in the PC version. | Nothing happens when you call it.
+ViewRaceSummaryGamerCard | Left empty in the PC version. | Nothing happens when you call it.
+ViewScoreboardGamerCard | Left empty in the PC version. | Nothing happens when you call it.
+ViewSessionScoreboardGamerCard | Left empty in the PC version. | Nothing happens when you call it.

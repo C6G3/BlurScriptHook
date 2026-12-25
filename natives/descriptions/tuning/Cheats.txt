@@ -1,0 +1,13 @@
+[Cheats] The makers' shortcuts.
+Debug_PerkSlotOveride | How many slots for power-ups a car has in a race of the makers' test menu.
+DebugLoad | Loads debug_save.amax over the running career. This changes your save.
+DebugSave | Writes the running career to debug_save.amax. | A copy of your progress before you try things.
+Difficulty | Was meant to be the difficulty.
+GiveAchievement | true: gives you the achievement GiveAchievementNumber.
+GiveAchievementNumber | The number of this achievement.
+GiveAvatarAward | true: gives the award GiveAvatarAwardIndex; an Xbox feature.
+GiveAvatarAwardIndex | The number of this award.
+GiveGamerPic | true: gives a gamer picture; an Xbox feature.
+GiveGamerPicIndex | Was meant to be the number of this picture.
+GiveRandomAchievement | true: gives you any achievement.
+NumEventLaps | Laps of the next event; 0 leaves the event's own number. | Long races: set it in the menu to 10.

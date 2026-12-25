@@ -55,9 +55,14 @@ private:
     int historyPlace_ = -1; ///< -1: the line being typed
 
     char nativeFilter_[128] = "";
+    std::vector<const NativeInfo*> foundNatives_;
+    std::string foundNativesFor_ = "\n"; ///< the words they were found with; none yet
     const NativeInfo* selected_ = nullptr;
 
     char tuningFilter_[128] = "";
+    std::vector<blur::TuningVariable*> foundVariables_;
+    std::string foundVariablesFor_;
+    int foundVariablesIn_ = 0; ///< Tuning::revision()
     bool onlyChanged_ = false;
     bool hideUnused_ = true;
     std::string message_; ///< under the tuning table

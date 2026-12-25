@@ -1,0 +1,24 @@
+[SinglePlayer] The career: fans, ranks, lights, tiers, bosses, cars and what has been unlocked. | A progress display of your own. Whatever changes the save is marked.
+
+AddToTotalFans | Adds the fans of the race just driven to your career total. This changes your save. | The game does it itself after a race. The plugin refuses it while ProtectSave is on.
+BossInfo | Returns the nine bosses of the career: whether each is unlocked and defeated, the demands you still have to meet with progress and target, and their car and mod. | A list of what is left to do before the next boss.
+ClearLastSessionInfo | Forgets what the "Previously on Blur" recap would tell about your last session. | The recap calls it when it ends.
+ClearUnlocks | Empties the list of things that have just been unlocked and not yet been shown. | The game calls it after it has shown them. The plugin refuses it while ProtectSave is on.
+CompleteEvent | Enters the result of the race just driven for a career event: lights, fans and best values. This changes your save. | The award screen calls it after every career race. The plugin refuses it while ProtectSave is on.
+DebugClear | Throws away the career in memory and starts an empty one. This changes your save. | An old test function of the makers. The plugin refuses it while ProtectSave is on.
+DebugCompleteEvent | Marks a career event as won with all its lights. Hand it the event's id. This changes your save. | Testing later parts of the career. The plugin refuses it while ProtectSave is on.
+DebugRankUp | Raises your career fans to the next rank. This changes your save. | Testing cars that unlock later. The plugin refuses it while ProtectSave is on.
+EventInfo | Returns everything about a career event: kind of race, difficulty, class, whether it is unlocked, lights, best time or points, fan targets and allowed cars. | A list of races with your results. Ids come from SinglePlayer.TierInfo.
+EventSetLastVehicle | Remembers which car was last used for a career event. The values are the event's id and the car's id. | Choosing the car before you start an event from a script.
+FanStatusForTooltip | Returns how far the player is on the way to the next rank (1, 2 or 3 thirds) and the rank itself. | The tips on the loading screen use it.
+GameInfo | Returns the state of the career: fans, rank and progress to the next one, lights won and possible, the last car and the news since the last session. | A progress line in a menu or overlay.
+GameSetLastVehicle | Remembers which car was last used in the career. Hand it the car's id. | Choosing the player's career car from a script.
+MarkNotNew | Takes the "new" mark off a car, mod, event or tier. Hand it the id. | Menus of your own that clear the mark once the player has looked.
+ModInfo | Returns the mods of the career with the boss that gives each and whether it is unlocked. | A mod menu of your own.
+NewSaveGame | Starts a new career in the current profile; the old one is lost when the game saves. | The game's "new game" item. The plugin refuses it while ProtectSave is on.
+ProcessUnlocks | Works out what the last race has unlocked and returns it as a list: tiers, bosses, events, cars and mods. | Screens that congratulate the player.
+RankInfo | Returns all ranks of the career with the cars each one unlocks. | Showing which car comes next.
+TierInfo | Returns the tiers of the career: whether each is unlocked, the lights it needs, lights won, its events and its boss. | The way to the ids of all career events.
+UpcomingUnlocks | Returns what is within reach: the next boss, the next tier and the next rank, with what is still missing. | A "nearly there" message.
+VehicleInfo | Returns the cars of the career: how each is unlocked (rank or boss) and whether the player has it. | A garage list with locked cars.
+VehicleUnlocks | Works out which cars the last race has unlocked and returns them. | Showing new cars after a race.

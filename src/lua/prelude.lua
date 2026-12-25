@@ -457,14 +457,49 @@ local function list(names, limit, describe_one)
             host.print(format("... and %d more; add another word to narrow it down", #names - limit), INFO)
             break
         end
-        host.print("  " .. describe_one(name), INFO)
+        host.print(describe_one(name), INFO)
     end
+end
+
+local WIDTH = 112 -- letters that fit into a line of the window, more or less
+
+-- A line for a list, with as much of the description as there is room for.
+local function with_brief(line, what)
+    local room = WIDTH - #line - 5
+    if what == "" or room < 20 then
+        return "  " .. line
+    end
+    return "  " .. line .. "   " .. (#what > room and what:sub(1, room - 3) .. "..." or what)
+end
+
+-- A description in as many lines as it needs.
+local function print_text(value)
+    local line = " "
+    for word in value:gmatch("%S+") do
+        if #line + 1 + #word > WIDTH then
+            host.print(line, INFO)
+            line = " "
+        end
+        line = line .. " " .. word
+    end
+    host.print(line, INFO)
 end
 
 local function native_line(name)
     local arguments, returns, tags = host.native_info(name)
     return format("%s(%s)%s%s", name, arguments, returns ~= "" and (" -> " .. returns) or "",
         tags ~= "" and ("   [" .. tags .. "]") or "")
+end
+
+-- What a search has found: first the names with the words in them, then those that only mention the words.
+local function print_found(what, words, names, named, describe_one)
+    if words == "" then
+        host.print(#names .. " " .. what, INFO)
+    else
+        host.print(format('%d %s with "%s"%s', named, what, words,
+            #names > named and format(", and %d that mention it", #names - named) or ""), INFO)
+    end
+    list(names, 40, describe_one)
 end
 
 local function variable_line(name)
@@ -476,7 +511,7 @@ local function variable_line(name)
 end
 
 local function variable_details(name)
-    local value, kind, original, range, changed, unused, note, save = host.tune_info(name)
+    local value, kind, original, range, changed, unused, save, what, use = host.tune_info(name)
     host.print(name, INFO)
     if kind == "command" then
         host.print("  a developer command. Start it with:  run " .. name, INFO)
@@ -484,8 +519,11 @@ local function variable_details(name)
         host.print(format("  now %s%s   (%s%s)", value, changed and (", the game's own value is " .. original) or "", kind,
             range ~= "" and (", " .. range) or ""), INFO)
     end
-    if note ~= "" then
-        host.print("  " .. note, INFO)
+    if what ~= "" then
+        print_text(what)
+    end
+    if use ~= "" and not unused then
+        print_text("Use: " .. use)
     end
     if unused then
         host.print("  The shipped game doesn't use it any more, so it probably does nothing.", INFO)
@@ -504,11 +542,12 @@ builtin("help", "help [name]", "this list, or everything about one native, varia
         end
         return
     end
-    local arguments, _, tags, note, examples = host.native_info(name)
+    local arguments, _, tags, what, use, examples = host.native_info(name)
     if arguments then
         host.print(native_line(name), INFO)
-        if note ~= "" then
-            host.print("  " .. note, INFO)
+        print_text(what)
+        if use ~= "" then
+            print_text("Use: " .. use)
         end
         if tags:find("empty") then
             host.print("  It is empty in the PC version: calling it does nothing.", INFO)
@@ -530,16 +569,18 @@ builtin("help", "help [name]", "this list, or everything about one native, varia
     end
 end)
 
-builtin("natives", "natives [words]", "natives whose name has these words in it", function(words)
-    local names = host.find_natives(words)
-    host.print(#names .. " natives" .. (words ~= "" and (' with "' .. words .. '"') or ""), INFO)
-    list(names, 40, native_line)
+builtin("natives", "natives [words]", "natives with these words in their name or description", function(words)
+    local names, named = host.find_natives(words)
+    print_found("natives", words, names, named, function(name)
+        return with_brief(native_line(name), (select(4, host.native_info(name))))
+    end)
 end)
 
-builtin("find", "find <words>", "tuning variables whose name has these words in it", function(words)
-    local names = host.tune_find(words)
-    host.print(#names .. " tuning variables" .. (words ~= "" and (' with "' .. words .. '"') or ""), INFO)
-    list(names, 40, variable_line)
+builtin("find", "find <words>", "tuning variables with these words in their name or description", function(words)
+    local names, named = host.tune_find(words, true)
+    print_found("tuning variables", words, names, named, function(name)
+        return with_brief(variable_line(name), (select(8, host.tune_info(name))))
+    end)
 end)
 
 builtin("get", "get <variable>", "the value of a tuning variable", function(name)

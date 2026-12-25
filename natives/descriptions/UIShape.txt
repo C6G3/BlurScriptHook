@@ -1,0 +1,6 @@
+[UIShape] The drawn shapes in the menus, such as icons and frames. | Showing one of the game's own icons in a menu of your own.
+
+ChangeObjectName | Shows another drawing out of the same set: the element's id and the name of the drawing. Returns whether there is one with that name. | Swapping icons, for example the outline of a track.
+ChangeSceneName | Takes the drawings of an element from another set, such as "fe_icons" or "common_icons". Returns whether the set is loaded. | Call it before UIShape.ChangeObjectName when the icon lies in another set.
+NumberOfSceneShapes | Returns how many drawings a set has. | Finding out whether a set is loaded.
+SetVertexParams | Sets a value of a drawing that its effect works with: the id, the number of the value and the value. | The rev counter of the HUD is filled with it: 0 is empty, 1 is full.

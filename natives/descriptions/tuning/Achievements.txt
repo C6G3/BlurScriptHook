@@ -1,0 +1,13 @@
+[Achievements] Achievements and stickers. Most of these change your save. | Only for tests.
+Achievement | The achievement CompleteAchievement gives.
+AchievementCompletionDebugOutput | Was meant to write down achievements.
+AddStickerProgress | Adds StickerProgressToAdd to the sticker chosen in Sticker. This changes your save.
+CompleteAchievement | Gives you the achievement chosen in Achievement. This changes your save.
+CompleteSticker | Gives you the sticker chosen in Sticker. This changes your save.
+DumpAllStickerProgressToDebugOutput | Writes down the progress of all stickers.
+DumpStickerProgressToDebugOutput | Writes down the progress of the sticker chosen in Sticker.
+Sticker | The sticker the commands are about.
+StickerCompletionDebugOutput | Was meant to write down stickers.
+StickerProgressToAdd | How much AddStickerProgress adds.
+TestStickerProgressMessage | Shows the message about a sticker, as a test.
+UserIndexToGrantAchievementTo | The player who gets the achievement; 0 is you.

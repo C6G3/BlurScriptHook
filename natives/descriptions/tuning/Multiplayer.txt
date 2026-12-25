@@ -1,0 +1,161 @@
+[Multiplayer] Races with other players, on the LAN, online or in split screen. What the host changes counts for the race. | House rules for a LAN evening.
+AllowSingleRacer | true: a multiplayer race goes on even with one player only. | Trying a multiplayer race alone.
+BarrageLength | Seconds the rain of Shocks at the end of an elimination race lasts.
+BarrageZoneRadiusMetres | How far from the middle of the road these Shocks fall, in metres.
+DamageMultiplayerHigh | Was meant to raise the damage in multiplayer.
+DecreaseFanMultiplier | true: the bonus for the points of a championship shrinks from race to race.
+DisableNetworkKillPickupAudio | true: no sound when another player destroys a pick-up.
+DroppedPickupsTimer | Seconds a pick-up that was dropped stays on the road.
+DropPickupBackMultiplier | How far behind the car a dropped pick-up lands.
+EliminationMultiplier | How many players are thrown out at the first step of an elimination race.
+EliminationMultiplier2 | How many players are thrown out at each later step.
+EliminationMultiplierNumber | After how many steps EliminationMultiplier stops counting.
+EliminationMultiplierNumber2 | After how many further steps EliminationMultiplier2 stops counting.
+ForceLoadMultiplayerActorLists | true: the things of multiplayer races are loaded in the career as well.
+ForceLocalAIToHumanControl | Was meant to give a computer car to the player.
+LeftRaceGhostTime | Seconds the car of a player who has left takes to disappear.
+LocalPlayerWin | Was meant to let you win at once.
+MaxPickupsOnTrack | How many power-ups can lie on the track at once.
+MetresForwardsPerMph | How far ahead of a car a Shock appears for each mph.
+MinimumRandomiseDomeSpeedThreshhold | Above this speed (mph) chance moves the place of a Shock.
+PlayerVehiclesUnderAiControl | Was meant to hand the players' cars to computer drivers.
+RacePositionUpdateTime_ | Milliseconds between two updates of the positions of all players.
+RacePreviewSortTime | Seconds between two updates of the order before a race.
+RandomiseShockPosition | true: chance moves the place of a Shock a little.
+ReportNetworkPickupAutopsyReports | Was meant to write down what happens to pick-ups.
+ReportWhenNetworkDamageMessageIsActedUpon | Was meant to write down the damage other players report.
+ShowUpgradeAbilityActivationSpam | Was meant to write down when mods start.
+TestShockWidth | How wide a Shock is in a test.
+TimeBetweenBarrageShots | Seconds between two Shocks of the rain at the end of an elimination race.
+VehicleUpdateFrequencyInMilliseconds | Was meant to say how often cars are sent to the others.
+
+[Multiplayer.Challenges] The challenges of multiplayer.
+AddToChallenge | Adds progress to a challenge. This changes your save.
+ChallengeCarToAddTo | The car it is about, by its id.
+ChallengeType | The challenge it is about.
+ChallgengeValueToAdd | How much progress is added.
+DailyChallengeTimeLapseOverride | Was meant to shorten the day of the daily challenges.
+DailyChallengeTimeLapseOverrideInMinutes | Was meant to be the length of this day in minutes.
+OverrideHiddenProgress | true: shows the progress of secret challenges too.
+SimulateDailyChallengeNewDay | true: acts as if a new day had begun.
+
+[Multiplayer.FavouriteGroups] A switch the shipped game does not use.
+Update | Was meant to take over new groups of power-ups.
+
+[Multiplayer.IdleTimeout] What happens to players who stop playing.
+DisableInactivityGhosting | Was meant to keep their cars solid.
+DisableTimoutComponent | Was meant to switch the check off.
+ForceIdleGhost | true: acts as if the player had stopped playing.
+GhostInactiveTimeLimit | Seconds without a key press before a car becomes see-through.
+ReCacheParameters | Was meant to take over new values.
+UseDebugInactiveTimeLimit | true: GhostInactiveTimeLimit counts.
+
+[Multiplayer.Localisation] Texts for multiplayer from a file.
+LoadMultiplayerTSLocFromDisk | Reads the file with the texts.
+LoadMultiplayerTSLocFromDiskOnStartup | true: reads it when the game starts.
+
+[Multiplayer.MotorMash] Motor Mash: wrecking each other for points in an arena. | An endless Motor Mash: InfiniteTimeout and InfiniteScoreLimit = true.
+ForceTimeOutNow | true: the time is up at once.
+GivePhysicalHit | Was meant to give the points for this kind of hit, as a test.
+GivePickupHit | Was meant to give the points for this kind of hit, as a test.
+GiveRivalPhysicalHit | Was meant to give the points for this kind of hit, as a test.
+GiveRivalPickupHit | Was meant to give the points for this kind of hit, as a test.
+GiveRivalWreck | Was meant to give the points for this kind of hit, as a test.
+GiveWreck | Was meant to give the points for this kind of hit, as a test.
+InfiniteScoreLimit | true: no number of points ends the race.
+InfiniteTimeout | true: the clock never ends the race.
+MinimumSafeDistanceForSpawning | How far away from others (metres) a wrecked car comes back.
+
+[Multiplayer.PrimaryProfile] Your multiplayer progress.
+DumpUnlocks | Was meant to write down what you have unlocked.
+ForceRebuild | true: works out again what you have unlocked.
+MaxLegendLevel | The highest legend level.
+OverrideFans | Gives you the number of fans in OverrideFansNum. This changes your save.
+OverrideFansNum | The number of fans OverrideFans gives you.
+StorageWaitTime | Seconds the game waits for data from the server.
+
+[Multiplayer.Ranked] Ranked online races.
+FindPlayersTimer | Seconds the lobby waits for more players; -1 leaves it to the server's settings.
+MinRankedPlayers | Was meant to be the least number of players.
+
+[Multiplayer.Splitscreen] Computer drivers in split screen. | Two friends against a full grid: OverrideAIPadding = true and OverrideNumberOfAIToAdd = 18.
+OverrideAIPadding | true: OverrideNumberOfAIToAdd counts.
+OverrideNumberOfAIToAdd | How many computer drivers join in.
+
+[Multiplayer.SuperControlComponent] A test of hidden driving help.
+AccelerationOrDecelerationBoost | How hard the help pushes or brakes.
+AccelerationOrDecelerationBoostActive | Was meant to switch this help on.
+AccelerationOrDecelerationBoostTargetSpeed | The speed the help tries to reach.
+DebugMode | true: shows what the help does.
+DownForceBoost | How hard the help presses the car on the road.
+DownforceBoostActive | Was meant to switch this help on.
+HandbrakeBoost | How much stronger the help is with the handbrake on.
+SteeringBoost | How hard the help turns the car.
+SteeringBoostActive | Was meant to switch this help on.
+SteeringBoostMinimumSpeed | Below this speed it does not turn the car.
+SteeringForwardOffset | How far in front of the middle of the car it works.
+SuperControlDynamicOverride | Was meant to switch this help on.
+SuperControlEnable | Was meant to switch this help on.
+VehicleToAddTo | Was meant to choose the car.
+
+[Multiplayer.Upgrades] The mods of multiplayer cars. | Driving with any mod: choose AbilitySlot1 to 3, then run GrantAbility.
+AbilitySlot1 | The mod in the first slot.
+AbilitySlot2 | The mod in the second slot.
+AbilitySlot3 | The mod in the third slot.
+FakeAbilityInSlot1Activated | Acts as if the mod in the first slot had just worked.
+FiringVehicle | The car FakeAbilityInSlot1Activated is about.
+GiftPickupDelayTime | Seconds before a mod gives you a power-up at the start.
+GrantAbility | Gives your car the mods of the three slots.
+ShowCurrentLoadOut | Writes down the mods your car has.
+SpeedBoost | How much faster the mod for top speed makes a car; 1.03 is three per cent.
+SpeedBoostAirFriction | How much less the air brakes a car with this mod.
+TargetVehicle | The car FakeAbilityInSlot1Activated aims at; -1 for none.
+
+[Multiplayer.Upgrades.BatteringRam] The mod for harder ramming.
+ApplyFakePhysics | Was meant to test the jump of the rammed car.
+ApplyFakePhysicsToVehicle | Was meant to choose this car.
+HairTrigger | true: the lightest touch counts as ramming.
+HeavyHit | true: every car takes the kind of hit that is made for heavy cars.
+ReCacheConsequences | Was meant to take over new values.
+TargettingDirection | Was meant to choose the side of the test.
+
+[Multiplayer.Upgrades.Bribe] The mod that gives a power-up.
+BribeMeNow | true: gives you one at once. | An endless supply of power-ups.
+
+[Multiplayer.Upgrades.DecoyDrop] The mod that drops a false pick-up.
+BobDecoy | true: the decoy bobs up and down.
+BobMagnitude | How far it bobs.
+BobSpeed | How quickly it bobs.
+DroppedDecoysTimer | Seconds a decoy stays on the road.
+FlipGraphic0 | true: turns the picture of the decoy this way.
+FlipGraphic180 | true: turns the picture of the decoy this way.
+FlipGraphic90 | true: turns the picture of the decoy this way.
+ResetToOriginalSpawnMatrix | true: puts it back to where it was dropped.
+RotateInOppositeDirection | true: it turns the other way round than real pick-ups. | false makes decoys impossible to tell.
+RotationSpeedXAxis | How fast it tumbles.
+RotationSpeedYAxis | How fast it turns.
+
+[Multiplayer.Upgrades.LaserSight] The mod that shows where you aim.
+Smoothing | How softly the line follows.
+
+[Multiplayer.Upgrades.SafetyNet] The mod that catches power-ups you would lose.
+MaxPickupsAbsorbable | How many it can catch.
+
+[Multiplayer.Upgrades.ShieldedBoosters] The mod that shields you during a Nitro.
+UseExistingEffect | true: it looks like the normal Shield.
+
+[Multiplayer.Upgrades.SilentRunning] The mod that hides you after the start.
+ForceAbilityActive | true: it is always on.
+ForceRaceStarted | Was meant for tests.
+ForceUnCloak | Was meant for tests.
+ForceUnCloakWaitToCloakTimer | Was meant to be the seconds until you are hidden again.
+LoadNewGraph | Was meant for tests.
+ScaleTestX | The size of the effect, compared with the car.
+ScaleTestY | The size of the effect, compared with the car.
+ScaleTestZ | The size of the effect, compared with the car.
+
+[Multiplayer.Upgrades.SplashDamage] The mod for a wider Barge.
+BargeMultiplier | How much wider the Barge gets; 1.22 is 22 per cent.
+
+[Multiplayer.Upgrades.TitaniumArmour] The mod for a tougher car.
+Intensity | How strongly the armour can be seen.

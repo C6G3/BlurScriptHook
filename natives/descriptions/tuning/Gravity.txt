@@ -1,0 +1,120 @@
+[Gravity] The physics engine of the game, called Gravity. | Mostly drawings that show what the physics sees.
+DetailedRejection | Was meant to change how pairs of things are ruled out.
+DisableDeactivation | true: things that lie still are worked out all the time.
+DisableMerge | true: groups of touching things are not joined.
+DisableSplit | true: groups of touching things are not taken apart.
+DoActiveChildComparison | Was meant to change how parts of things are compared.
+DrawOverlappingBoxes | Was meant to show boxes that overlap.
+ForceBroadPhaseUpdate | Was meant to sort all things again.
+HighlightDefaultMaterial | true: marks things without a surface of their own.
+VehicleBaumgarte | How hard cars are pushed out of things they have sunk into.
+VehicleSlop | How deep cars may sink into things before they are pushed out.
+
+[Gravity.Collision] How hits are worked out.
+DynamicCollisionBatch | Was meant to be how many pairs of things are worked out together.
+MeshCollisionBatch | How many pieces of the track are worked out together.
+
+[Gravity.CollisionDamping] Softer hits.
+FramesUntilCanIgnoreCollision | How many pictures long a hit is softened.
+
+[Gravity.Debug] Drawings of the physics. | RenderScene = true shows the invisible walls and shapes.
+DrawBroadPhaseActiveNodes | true: shows the boxes around moving things.
+DrawBroadPhaseSleepingNodes | true: shows the boxes around things that lie still.
+DrawClosestPoints | Was meant to show how pairs of things are compared.
+DrawComparedBodies | Was meant to show how pairs of things are compared.
+DrawEnclosingBox | Was meant to show how pairs of things are compared.
+DrawInactivePartsOfActiveNodes | true: shows the resting parts of moving things.
+DrawPotentialClosestPoints | Was meant to show how pairs of things are compared.
+DrawWorldBounds | true: shows the borders of the world.
+RenderBoundingBoxes | true: shows the boxes around all things.
+RenderImmediate | true: draws at once and not at the end of the picture.
+RenderScene | true: shows the shapes the physics works with.
+ShowActiveObjectCount | true: shows how many things are moving.
+ShowActiveTriggerNodeCount | true: shows how many trigger areas are awake.
+ShowDynamicObjectCount | true: shows how many things can move.
+ShowStaticObjectCount | true: shows how many things cannot move.
+ShowTriggerActorCount | true: shows how many things can set off triggers.
+ShowTriggerCount | true: shows how many trigger areas there are.
+
+[Gravity.Debug.Culling] What Gravity.Debug.RenderScene shows.
+CollisionFlag | true: colours things by what they can touch.
+CullMesh | true: the track is only shown near the camera.
+CullObjects | true: things are only shown near the camera.
+DrawActiveList | true: shows a list of the moving things.
+DrawCloth | true: shows cloth.
+DrawConstraints | true: shows hinges and joints.
+DrawDeformable | true: shows things that can bend.
+DrawFluid | true: shows water.
+DrawInstancedMesh | true: shows repeated pieces of the track.
+DrawRope | true: shows ropes.
+DrawSpring | true: shows springs.
+DrawStaticFluidMesh | true: shows the surface of water.
+DrawTriggerActors | true: shows things that can set off triggers.
+DrawTriggers | true: shows trigger areas: finish lines, pick-ups and so on.
+RenderActiveObjects | true: shows moving things.
+RenderContinuousObjectsBox | true: shows boxes around very fast things.
+RenderGroundPlane | true: shows the test floor.
+RenderKinematicObjects | true: shows things that follow a fixed path.
+RenderRaytraceOnlyObjects | true: shows things that only rays can hit.
+RenderSleepingObjects | true: shows things that lie still.
+RenderStaticMesh | true: shows the track.
+RenderStaticObjects | true: shows things that cannot move.
+
+[Gravity.Debug.Geom] How Gravity.Debug.RenderScene draws the shapes.
+DrawActiveEdges | Was meant to show the edges that count.
+DrawCofM | true: shows the centre of mass of each thing.
+DrawEdgeNormals | true: shows which way edges point.
+DrawMeshEdges | true: shows the lines of the track.
+DrawShapes | true: shows the shapes of the things.
+DrawSolidTriangles | true: filled faces; false: lines only.
+DrawVertexIndices | true: numbers the corners.
+WireframeConvexHull | Was meant to show shapes as lines.
+
+[Gravity.Debug.Info] Texts beside the things Gravity.Debug.RenderScene shows.
+DetailedBodyInfo | true: shows all details.
+DrawKineticEnergy | true: shows how much force is in a thing.
+ShowExternalConstants | true: shows the settings.
+WriteBodyBuoyancyInfo | true: shows how things float.
+WriteBodyDeactivatorInfo | true: shows when things come to rest.
+WriteBodyFilterInfo | true: shows what a thing can touch.
+WriteBodyInertiaTensor | true: shows how hard a thing is to turn.
+WriteBodyInfo | true: shows name and weight.
+WriteElementInfo | true: shows the parts of a thing.
+
+[Gravity.Debug.Settings] How far away the drawings reach.
+DrawDistance | Up to which distance they are shown, in metres.
+
+[Gravity.NotGravity.Cloth] Cloth, such as flags.
+GravitationalFieldStrength | How hard cloth is pulled down; 9.8 is the real world.
+
+[Gravity.NotGravity.Cloth.DebugRender] Drawings of the cloth.
+Enable | Was meant to switch them on.
+NormalLength | How long the lines that point away from the cloth are.
+OrientationMatrixSize | How large the axes are.
+TangentLength | How long the lines along the cloth are.
+
+[Gravity.Solver] How exactly touching things are worked out.
+ConstraintFrequency | How often per step joints are worked out.
+ExitThreshold | How exact it has to be before the work ends.
+NumberIterations | How many rounds of work there are at most.
+OverrideSolverParams | true: the values here count.
+SmallIslandThreshold | Groups of fewer things than this are worked out together.
+
+[Gravity.TriggerSystem] Trigger areas.
+DisableMerge | true: groups of triggers are not joined.
+DisableSplit | true: groups of triggers are not taken apart.
+
+[Gravity.Vehicle] Cars in the physics.
+ObjectNormalDotY | How steep a thing has to be to count as a wall for cars.
+
+[Gravity.Vehicle.CollisionDamping] Softer hits of cars. The shipped game does not use these values.
+CoefficientMax | Was meant to be how much hits are softened.
+CoefficientMin | Was meant to be how much hits are softened.
+EnablePersist | Was meant to switch it on.
+ImpulseMax | Was meant to be the strength from and up to which hits are softened.
+ImpulseThreshold | Was meant to be the strength from and up to which hits are softened.
+
+[Gravity.Vehicle.Message] How many hits are passed on to the rest of the game.
+NumOfLimitObjectMessages | How many hits with things are passed on at once.
+NumOfLimitVehicleMessages | Was meant to be how many hits between cars are passed on at once.
+ThrowAwayMessages | true: small hits are left out when there are too many.

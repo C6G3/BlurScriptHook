@@ -1,0 +1,158 @@
+[Camera2] The cameras. | Another view, for driving or for videos.
+CameraChoice | The camera in use; GameFeed is the normal one. | FlyCamera for a free camera, OrbitCamera to circle the car.
+DebugFrameRate | A fixed number of frames per second for the cameras; 0 is off.
+DebugViewport | The part of the screen the makers' cameras work in.
+GameSpeedScale | The speed of the cameras' own clock. The race takes no notice; for slow motion use the plugin's game_speed().
+GameViewport | The part of the screen CameraChoice is about, for split screen.
+MakeSlowmoCaptureWork | true: moving pictures can be taken in slow motion without gaps.
+
+[Camera2.Anim] Recorded camera movements.
+Repeat | true: a movement starts again when it is over.
+Restart | true: starts the movement from the beginning.
+
+[Camera2.Animated] The camera movements that belong to the game: before a race, in the garage and so on. | Playing them for a video.
+AutoSelectCam | Lets the game choose one.
+BlendTime | Seconds the change to another camera takes.
+BlendToRaceCam | Goes back to the camera of the race.
+GenericIndex | The movement PlayGeneric plays.
+PlayGeneric | Plays the movement GenericIndex around the car.
+PlayPack | Plays the view over all cars at the start.
+PlayVista | Plays the view over the city before a race.
+UseMPPackShot | true: uses the version of multiplayer.
+
+[Camera2.Chase2] The camera behind the car. | Your own view: set Override to true, then change Distance, Height and Fov.
+AngularFade | From how many degrees before the limit on the camera turns more slowly.
+AngularLimit | How far the camera may turn away from the car, in degrees.
+BehindSpring | How hard the camera is pulled back behind the car.
+DeferredRaytrace | true: the search for walls behind the camera runs beside the rest.
+Distance | How far behind the car it is, in metres.
+Fov | How wide it sees, in degrees. A higher number shows more and feels faster.
+Height | How high above the car it is, in metres.
+LookAngle | Turns the view sideways, in degrees. 180 looks back at the driver.
+Override | true: the values here count instead of those of the car.
+PivotZ | Which point of the car it turns around: 0 is the middle, 1 the front.
+ShowRaytraces | true: shows how it looks for walls.
+Tilt | How far it looks down or up, in degrees.
+
+[Camera2.DebugTools] Reading and setting the place of the camera.
+DetailLevel | How many digits GetPosition writes.
+GetPosition | Writes the place of the camera into PositionString.
+MapSpan | How much of the track the map camera shows, in metres.
+MapWizard | Was meant to switch the map camera on.
+MapX | Where the map camera is.
+MapY | Where the map camera is.
+MapZ | Where the map camera is.
+PositionString | The place of the camera as a text.
+SetPosition | Was meant to put the camera at the place in PositionString.
+
+[Camera2.DebugTools.PositionLog] A list of camera places. Its commands do nothing in the shipped game.
+ExportAffectEffects | Was meant to write the list for a video program.
+ExportMaya | Was meant to write the list for a 3D program.
+Reset | Was meant to empty the list.
+
+[Camera2.FlyCamera] The free camera. Switch it on with Camera2.CameraChoice = FlyCamera. | Videos and pictures from anywhere.
+AddKeyFrame | Remembers the place of the camera as the next point of a flight.
+ClearKeyFrames | Forgets all points of the flight.
+GameSpeed | How fast the game runs while the free camera is on. | 0 stops the race around you.
+InvertYAxis | true: up and down are swapped.
+KeyFramePeriod | Seconds the camera takes from one point of the flight to the next.
+MoveSpeed | How fast it flies.
+MoveSpeedY | How much faster it rises and sinks.
+RotateSpeed | How fast it turns.
+SmoothValue | How softly it moves; 0 is not at all.
+SwapSticks | true: the two sticks of the controller change places.
+
+[Camera2.HogReset.*] The camera while a car is put back on the track.
+Damping | How quickly the movement calms down.
+Frequency | How quickly it shakes.
+XScale | How far it turns around each axis.
+YScale | How far it turns around each axis.
+ZScale | How far it turns around each axis.
+
+[Camera2.LookAt] A camera that watches one car. | Following an opponent: Enable = true and Target = the number of the car.
+Enable | true: the camera looks at the car Target.
+Fov | How wide it sees, in degrees.
+OffsetX | The point of the car it looks at.
+OffsetY | The point of the car it looks at.
+OffsetZ | The point of the car it looks at.
+Target | The car it looks at; 0 is your own.
+
+[Camera2.OrbitCamera] A camera that circles the car. Switch it on with Camera2.CameraChoice = OrbitCamera. | Showing a car from all sides.
+Fov | How wide it sees, in degrees.
+Radius | How far from the car it circles, in metres.
+Speed | How fast it circles.
+XAim | The point it looks at, seen from the middle of the circle.
+XOffset | Where the middle of the circle is, seen from the car.
+YAim | The point it looks at, seen from the middle of the circle.
+YOffset | Where the middle of the circle is, seen from the car.
+ZAim | The point it looks at, seen from the middle of the circle.
+ZOffset | Where the middle of the circle is, seen from the car.
+
+[Camera2.PhotoCamera2] The camera of the photo mode. | More freedom for pictures: raise RangeRadius and HeightLimit.
+Baumgarte | How hard it is pushed out of walls.
+CameraRadius | How much room it keeps to walls, in metres.
+FovMax | The widest view, in degrees.
+FovMin | The strongest zoom, in degrees.
+HeightLimit | How high above the car it may go, in metres.
+MoveSpeed | How fast it moves.
+RangeRadius | How far away from the car it may go, in metres.
+RenderContacts | true: shows where it touches walls.
+ShowRange | true: shows how far it may go.
+Slop | How deep it may be in a wall before it is pushed out.
+SolverCount | How exactly it is kept out of walls.
+TickCount | How many steps per frame it moves in.
+VerticalSpeed | How fast it rises and sinks.
+
+[Camera2.PhotoMode] How the picture of the photo mode is taken. | TakeLargePhoto makes a picture larger than the screen.
+ApertureScale | How strongly the background is blurred.
+GameBlur | How much of the movement blur stays in a photo, from 0 to 1.
+HideCapture | true: hides the work while a photo is taken.
+LargeTiles | How many parts by how many a large photo is put together from: 5 makes 25 parts.
+MatrixDeflectX | Moves the part of the picture that is seen.
+MatrixDeflectY | Moves the part of the picture that is seen.
+MatrixZoom | Enlarges the middle of the picture.
+MoveCamera | true: the camera moves a little while a photo is taken, for soft edges.
+MoveCars | true: the cars move a little while a photo is taken, for blur.
+Overlap | How much the parts of a large photo overlap.
+PhotoSamples | How many pictures are mixed into one photo. More is smoother and slower.
+TakeLargePhoto | true: takes a large photo.
+
+[Camera2.PostEffects] Depth of field and movement blur. | Set the Override values to true first.
+Aperture | How strongly things out of focus are blurred.
+DofOverride | true: Aperture and Idepth count.
+Idepth | Where it is sharp: 0 is far away, 1 is right in front of the camera.
+ShutterAngle | How strong the movement blur is, from 0 to 1. | 0 for sharp pictures at speed.
+ShutterOverride | true: ShutterAngle counts.
+
+[Camera2.PostEffects.HQDof] The better depth of field, by distances. | Blurred backgrounds: Override = true, FarStart = 10, FarEnd = 40.
+FarEnd | From this distance on (metres) everything is fully blurred.
+FarScale | How strongly far things are blurred.
+FarStart | From this distance on (metres) things start to blur.
+NearEnd | Up to this distance (metres) near things are a little blurred.
+NearStart | Up to this distance (metres) near things are fully blurred.
+Override | true: the values here count.
+
+[Camera2.Shake] The shaking of the camera. | Override = true and all amounts 0 gives a camera that never shakes.
+AmountX | How far it shakes sideways (X), up and down (Y), forwards and back (Z).
+AmountY | How far it shakes sideways (X), up and down (Y), forwards and back (Z).
+AmountZ | How far it shakes sideways (X), up and down (Y), forwards and back (Z).
+Frequency | How quickly it shakes.
+Override | true: the values here count all the time.
+ShakeEventsAffectsDebug | true: hits also shake the makers' cameras.
+
+[Camera2.Shake.PassingShake] The shaking when another car passes close by.
+Amount | How strong it is; 0 switches it off.
+Duration | Seconds it lasts.
+Frequency | How quickly it shakes.
+Range | How near the other car has to pass, in metres.
+
+[Camera2.TvCamera] The camera beside the track, as on television. Switch it on with Camera2.CameraChoice = TvCamera.
+OffsetY | How much higher or lower it looks.
+Override | true: the values here count.
+ViewRange | How large the piece of the track is that it shows, in metres; a lower number zooms in.
+
+[Camera2.VehicleFeed] The cameras on the car.
+BumperHeightOffset | How much higher the bumper camera is, in metres.
+EnableLookAroundInBumper | true: you can look around with the bumper camera.
+FutureFeedPredictionTime | How many seconds ahead the camera guesses where the car will be.
+LookAround | Was meant to allow looking around with all cameras.

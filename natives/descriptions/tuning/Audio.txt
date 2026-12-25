@@ -1,0 +1,281 @@
+[Audio] Sound. | Finding out where a sound comes from, or switching off a group of sounds.
+CacheCommonResources | true: sounds that are needed in every race stay in memory.
+CacheDynamicObjects | true: the sounds of things beside the road stay in memory.
+DeferredLoading | true: sounds are loaded while the game goes on.
+Disable_NonPersist | true: no sound at all. It is read while the game starts.
+Disable_Persist | true: no sound at all. It is read while the game starts.
+DoCircularBufferMemcpys | true: a safer way of copying sounds.
+IncrementDynamicObjectsRefCountsOnLevelLoad | true: the sounds of things beside the road are held while a race loads.
+ShowAudioPositions | Was meant to show where sounds come from.
+
+[Audio.ActorAudioComponent] The sounds of single things.
+LogSuspendingAndResuming | true: writes down when they stop and go on.
+
+[Audio.Actors.DynamicObject] Things beside the road that move.
+EnableDynObjects | false: they make no sound.
+
+[Audio.Actors.Listener] The ears of the player.
+OverheadTriggerSphereOffsetAngle | How far in front of you (degrees) you hear bridges and tunnels passing overhead.
+OverheadTriggerSphereRadius | Was meant to be how far up you hear them.
+OverheadTriggerSphereTriggerDelay | Seconds before the sound of something passing overhead.
+PickupTriggerSphereRadius | From how far away (metres) you hear pick-ups.
+StationaryObjTriggerMass | How heavy a standing thing has to be to be heard when you pass it.
+TriggerSphereRadius | From how near (metres) you hear standing things pass.
+
+[Audio.Actors.PhysicalObject] Things that break.
+EnablePhyObjects | false: they make no sound.
+
+[Audio.Bink] The sound of films.
+VolumeScale | How loud films are; 1 is their full volume.
+
+[Audio.MessageHandler.Default] How places are heard.
+UsingMultipleListeners | true: each player in split screen has their own ears.
+
+[Audio.MessageHandler.DynamicObjects] The sounds of things you knock over.
+CullDistance | Up to which distance they are heard, in metres.
+DOLifetime | Seconds after which their sound is let go.
+DynamicObjCollisionImpulseThresholdLowNew | How hard a hit has to be to be heard.
+DynamicObjCollisionPeakDecayRatioNew | How quickly the memory of a loud hit fades.
+ReleaseIfOutOfRange | true: things further away are let go.
+
+[Audio.MessageHandler.Vehicles] The sounds of the cars. | Hearing opponents from further away.
+AICarCollisionsEnabled | Was meant to switch the sounds of computer cars.
+AICarEngineEnabled | Was meant to switch the sounds of computer cars.
+AICarsEnabled | false: computer cars make no sound. | Listening to your own engine.
+Angle | Was meant for tests of directions.
+CarCollisionImpulseThresholdHighNew | Was meant to be how hard the loudest crash is.
+CarCollisionImpulseThresholdLowNew | How hard a crash has to be to be heard.
+CarCollisionPeakDecayRatioNew | How quickly the memory of a loud crash fades.
+CarScrapeFrictionThresholdLow | Was meant to say from when scraping is heard.
+DistanceScalingSuspendDelay | How many pictures a distant car's sound waits before it stops.
+DoAIReflections | Was meant to let the engines of computer cars echo from walls.
+DoReflections | true: your engine echoes from walls.
+DoSharedMatricUpdate | true: all sounds of a car move together.
+MaxCollisionDistance | Up to which distance crashes are heard, in metres.
+PartCollisionThreshold | How hard a loose part has to hit something to be heard.
+PlayerCarCollisionsEnabled | Was meant to switch the sounds of your own car.
+PlayerCarEngineEnabled | Was meant to switch the sounds of your own car.
+RayHeight | How high above the road the game listens for walls, in metres.
+RayLength | Up to which distance walls echo, in metres.
+ScrapeFrictionPeakDecayRatioNew | How quickly the sound of scraping fades.
+ShowDistanceScale | Was meant to show these values.
+ShowReflectionPositions | Was meant to show these values.
+SuspendingZeroEntity | true: cars nobody can hear cost no work.
+TriggerActorYOffset | Was meant to move the point a sound comes from.
+TriggerActorZOffset | Was meant to move the point a sound comes from.
+UsingDistanceScaling | true: distant cars get simpler sounds.
+UsingNewDistanceScale | Was meant to choose how distance counts.
+X | Was meant for tests of directions.
+Y | Was meant for tests of directions.
+Z | Was meant for tests of directions.
+
+[Audio.MessageHandler.Vehicles.Occlusion] Cars behind walls sound muffled.
+DoOcclusion | false: they sound as if there were no wall.
+OcclusionRayDistanceMax | Up to which distance this is worked out, in metres.
+OcclusionRayHeight | How high above the road the game looks for walls, in metres.
+RenderOcclusionRays | Was meant to show how it looks.
+
+[Audio.MessageHandler.Wheels] The sounds of the tyres.
+DoInstanceSuspend | Was meant to stop tyres nobody can hear.
+DoSurfaceInstanceSuspend | true: the sounds of the ground stop when nobody can hear them.
+DoSuspendBailout | true: cars that are far away get no sounds for their tyres.
+SuspendingDelay | Seconds before the sound of a tyre stops.
+UseCarScaleForWheels | true: tyres follow the distance of their car.
+
+[Audio.Optimisations] Sound beside the rest of the work.
+PickUpSubsystemDeferredUpdate | true: the sounds of power-ups are worked out beside the rest.
+VehicleAudioDeferredUpdate | true: the sounds of cars are worked out beside the rest.
+
+[Audio.PC.Engine] The way to the sound card. | Crackling sound? Set NumberOfBuffersOverride to true, NumberOfBuffers higher, then run ChangeFormat.
+AudioSleep | Milliseconds the sound rests between two pieces of work.
+BitsPerSample | How exact the sound is; it counts after ChangeFormat.
+CentreTest | Was meant to test this speaker.
+ChangeFormat | Opens the sound card again with the values here.
+DelayTest | Milliseconds of extra waiting, as a test.
+LeftTest | Was meant to test this speaker.
+LFETest | Was meant to test this speaker.
+NumberOfBuffers | How much sound is worked out ahead: more is safer, less is quicker.
+NumberOfBuffersOverride | true: NumberOfBuffers counts.
+RearLeftTest | Was meant to test this speaker.
+RearRightTest | Was meant to test this speaker.
+RightTest | Was meant to test this speaker.
+SampleRate | How finely the sound is divided in time; it counts after ChangeFormat.
+SoundChannels | For how many speakers it is mixed; it counts after ChangeFormat.
+UseFloats | true: another kind of numbers for the sound; it counts after ChangeFormat.
+
+[Audio.PC.Engine.InjectLatency.UseAtOwnRisk] A test of the makers.
+AddNoiseToSignal | true: adds noise to the sound.
+
+[Audio.Performance] Less work for sounds.
+SuspendEntities | true: sounds nobody can hear cost no work.
+
+[Audio.SlowMo] The engine in slow motion.
+OverrideControls | true: the engine sounds as if you had let go of the throttle.
+RPMDecay | How slowly the revs fall then.
+Throttle | How far the throttle counts as pressed then.
+
+[Audio.Subsystem] The groups of sounds. | Set one to false to hear a race without it.
+CameraMsgsEnabled | false: no sounds of the camera.
+CollisionMsgsEnabled | false: no crashes.
+DialogueMsgsEnabled | false: no voices.
+DynamicObjMsgsEnabled | false: no sounds of things beside the road.
+MusicMsgsEnabled | false: no new music starts.
+PickupMsgsEnabled | false: no sounds of power-ups.
+UIMsgsEnabled | false: no sounds of the menus and the HUD.
+VehicleMsgsEnabled | false: no engines.
+WheelMsgsEnabled | false: no tyres.
+
+[Audio.Subsystem.Collisions] The sounds of crashes.
+DeleteTimeLimit | How long a crash is kept, for its sound.
+DoCarCollisions | false: cars against cars are not heard.
+DoCollisionOcclusion | true: crashes behind walls sound muffled.
+DoScrapes | false: scraping is not heard.
+DoSingleCollision | true: all crashes sound alike, as a test.
+DoWorldCollisions | false: cars against walls are not heard.
+MaxNoCollisions | Was meant to be how many crashes are heard at once.
+OcclusionRayHeight | How high above the road the game looks for walls, in metres.
+
+[Audio.SubSystem.Default] Tests of the makers.
+LoadMines | true: loads the sounds of Mines for a test.
+
+[Audio.SubSystem.Default.Testobject] A test sound.
+EnableTestObject | true: switches the test on.
+EnableTestObjectCreate | true: creates the sound.
+EnableTestObjectDelete | true: removes the sound.
+
+[Audio.Subsystem.Dialogue] Testing single lines of speech.
+BankID | The group of the line.
+DelayFrames | How many pictures a line waits before it is spoken.
+SampleIndex | The number of the line in its group.
+TriggerLine | true: plays the line chosen above.
+
+[Audio.Subsystem.DynamicObj] Tests of things beside the road.
+OnscreenDebug | Was meant to show details.
+TriggerEntities | true: plays their sounds.
+
+[Audio.Subsystem.DynamicObjects] The sounds of things beside the road.
+PrintMaxDynObjCount | Was meant to count them.
+ResetMaxDynObjCount | Was meant to count them.
+UsePool | true: a fixed number of sounds is shared.
+
+[Audio.Subsystem.Eq] The bars that show the music.
+BarScale | How high the bars are.
+RenderEffect | Was meant to show them.
+XPos | Was meant to be their place.
+YPos | Was meant to be their place.
+
+[Audio.Subsystem.LoadSubsystem] Which groups of sounds are loaded. These values are read when the game or a race loads.
+LoadCamera | Was meant for the sounds of the camera.
+LoadCollisions | false: the sounds of crashes are not loaded.
+LoadDefault | false: the normal sounds are not loaded.
+LoadDialogue | false: the voices are not loaded.
+LoadDynamicObjects | false: the sounds of things beside the road are not loaded.
+LoadPickups | false: the sounds of power-ups are not loaded.
+LoadPositionalPickups | false: the sounds of power-ups are not loaded.
+LoadUI | false: the sounds of the menus are not loaded.
+LoadVehicles | false: the engines are not loaded.
+LoadWheels | false: the tyres are not loaded.
+
+[Audio.Subsystem.MusicSubsystem] The music.
+LogMessages | true: writes down what it is told.
+
+[Audio.Subsystem.Pickups] The sounds of power-ups.
+DisableFire | true: firing is not heard.
+DisableHit | true: hits are not heard.
+DisableProjectile | true: flying power-ups are not heard.
+DistanceScale | true: distant ones get simpler sounds.
+DoOcclusion | true: power-ups behind walls sound muffled.
+MaxAudiblePerks | How many are heard at once.
+MaxRayDistance | Up to which distance the game looks for walls, in metres.
+MaxUpdateDistance | Up to which distance they are heard, in metres.
+OcclusionRayHeight | How high above the road it looks for walls, in metres.
+PickupLifeTime | Seconds the sound of a pick-up is kept.
+ProjectileLifeTime | Seconds the sound of a flying power-up is kept.
+RayTimeLimit | Was meant to be how often it looks for walls.
+RenderOcclusionRays | true: shows how it looks for walls.
+
+[Audio.Subsystem.System] All cars together.
+CarsInRadiusSize | Up to which distance (metres) cars count as near for the sound.
+
+[Audio.Subsystem.UI] The sounds of menus. | Listening to all of them: choose UISoundIndex and set TriggerUISound to true.
+TriggerUISound | true: plays the sound UISoundIndex.
+UISoundIndex | The number of the sound, like the values of UIEnums.SoundEffect.
+VOThresholdMax | Was meant to be how loud a voice is at most.
+VOThresholdMin | How loud a voice must be for the music to step back.
+
+[Audio.System] The sound engine.
+AudioDetailLevel | How rich the sound is: 0 is simple, 2 is best; -1 leaves it to the settings.
+ClearDroppedFrames | true: when the sound cannot keep up, the piece that is skipped is emptied.
+DisableReverb | true: no echo in tunnels and streets.
+DoBizAllocations | Was meant to change how sound is worked out.
+HaltOnErrors | Was meant to stop the game at a mistake.
+LogActionIns | Was meant to write down what the engine does.
+LogComponentHashValues | Was meant to write down what the engine does.
+LogGamestate | Was meant to write down what the engine does.
+MasterEffectAttenuation | Was meant to be how loud all sounds are.
+NewResampler | Was meant to change how sound is worked out.
+ReloadAllAudio | Was meant to load all sounds again.
+RunSetProcessFlagsWithFrameSkip | true: every second picture is enough to sort the sounds.
+TestChannel | Was meant to play noise on one speaker.
+TestNoise | Was meant to play noise on one speaker.
+UpdateBatchSize | How many sounds are worked out together.
+UseBufferAllocatorForTasks | true: another way of using memory.
+
+[Audio.System.InstanceStats] A list of sounds on the screen. The shipped game does not use these values.
+AllInstancesMemoryThreshold | Was meant to leave out small sounds.
+IndividualInstanceMemoryThreshold | Was meant to leave out small sounds.
+ListObjectsWithNoInstances | Was meant to list silent things too.
+ShowOnScreen | Was meant to show the list.
+YOffset | Was meant to be its place.
+
+[Audio.System.Logging] What the engine writes down.
+LogEntitySetup | true: writes down which sounds are created.
+LogSoundTableWavesWhenPlayed | Was meant to write down which sounds are played.
+LogWavesWhenPlayed | Was meant to write down which sounds are played.
+
+[Audio.System.Performance] Bars that show the work of the engine. The shipped game does not use these values.
+HoldCpuBarPeakMarker | Was meant to show or measure this work.
+PerfBarKeyLeft | Was meant to be the place of the bars.
+PerfBarKeyStep | Was meant to be the place of the bars.
+PerfBarKeyTop | Was meant to be the place of the bars.
+PrintPeakCpuTime | Was meant to show or measure this work.
+RenderPerformanceBarsAndStats | Was meant to show or measure this work.
+ResetCpuBarPeakMarker | Was meant to show or measure this work.
+ResetPeakCpuTime | Was meant to show or measure this work.
+ShowNamedPerfBar | Was meant to show or measure this work.
+ShowPerfBarKey | Was meant to show or measure this work.
+UseAverageCpuTimeForPerfBar | Was meant to show or measure this work.
+
+[Audio.System.Reverb] The echo. The shipped game does not use these values.
+EnableDry | Was meant to be the sound without echo.
+EnableWet | Was meant to be the echo alone.
+
+[Audio.System.Streamer] Sounds that are read from the disk while they play. The shipped game does not use these values.
+DebugAdpcmFileReadChunkSizeInK | How much of a sound in the ADPCM format is read from the disk at once, in kilobytes.
+DumpFileStreamerInfo | Was meant to show what is read.
+FileStreamerServiceReadRequests | Was meant to switch the reading on.
+OnlyRenderPlayingStreams | Was meant to show what is read.
+RenderStreamInfo | Was meant to show what is read.
+StreamingXmaReadChunkSizeInK | Was meant to be how much is read at once.
+YOffset | Was meant to be the place of the list.
+
+[Audio.System.VolumeSettings] Volumes.
+MusicVolume | How loud the music is, from 0 to 1. | Turning the music down with a key.
+
+[Audio.System.WaveBanks] A drawing the shipped game does not have.
+DebugRender | Was meant to show the groups of sounds.
+
+[Audio.System.Wavebanks] A list of the groups of sounds. The shipped game does not use these values.
+DumpInfo | Was meant to write the list down.
+ShowBankPathOnScreen | Was meant to change the list.
+SortWaveBanksOnScreen | Was meant to change the list.
+YOffset | Was meant to be its place.
+
+[Audio.WaveServer] How sounds are handed to the engine.
+AllocateStreamProcessResources | false: sounds that are read from the disk while they play get no memory to work with. A test.
+AudioGraphsAllowDeactivation | true: a sound that was read from the disk gives its memory back when it is over.
+CreateStreamNodes | false: sounds that are read from the disk are not connected to the rest and stay silent. A test.
+CreateStreams | false: nothing is played from the disk any more, such as music. A test.
+DoAudioGraphMemMoves | true: keeps the memory of the sounds tidy.
+ProcessFileStreamRequests | false: nothing more is read from the disk.
+RegisterStreamSources | false: the files with such sounds are not opened. A test.

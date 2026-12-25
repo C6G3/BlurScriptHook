@@ -1,0 +1,95 @@
+[AmaxAI] The computer drivers. | Making opponents easier, harder or silly.
+DontUsePickups | true: they leave the power-ups alone. | Races against drivers without weapons.
+
+[AmaxAI.Car.Steering.Controller] How computer drivers turn the wheel.
+SteeringRate | How quickly they turn it.
+SteeringTimeStep | How often they correct it, in seconds.
+
+[AmaxAI.DebugCar] The hidden help that keeps computer cars on the racing line. | Without it they drive like you: try CorneringBoost = 0.
+AirForce | How hard they are steered in the air.
+CorneringBoost | How hard they are pushed around corners.
+DisableThrottle | true: computer cars never press the throttle. | Standing opponents, for tests or pictures.
+Friction | How much grip computer cars have.
+Torque | How hard they are turned towards the racing line.
+TorqueDamp | How calmly this turning ends.
+
+[AmaxAI.DebugCar.Laps] A value the shipped game does not use.
+Lap | Was meant to set the lap of a computer car.
+
+[AmaxAI.DebugCar.Player] The same help for your own car: automatic braking and a pull towards the line. | Driving aids for beginners: set PlayerUsesSomeAIBrake and PlayerUsesSomeSteeringForces to true.
+BrakeBoost | How hard the automatic braking is.
+BrakeTrackSpeedPercentage | From which part of the ideal speed on it brakes for you.
+BrakeTrackSpeedPercentageEasy | The same for easy races.
+BrakeTrackSpeedPercentageHard | The same for hard races.
+BrakeTrackSpeedPercentageMedium | The same for normal races.
+CorneringBoost | How hard your car is pushed around corners.
+PlayerUsesSomeAIBrake | true: the game brakes for you before corners.
+PlayerUsesSomeSteeringForces | true: the game helps you steer along the racing line.
+Torque | How hard your car is turned towards the racing line.
+
+[AmaxAI.DebugDraw] The makers' drawings of what computer drivers know.
+DepthEnable | true: the drawings are hidden behind walls.
+UseDeferredRenderer | true: the drawings are made at the end of the picture.
+
+[AmaxAI.DebugDraw.TrackData] The lines and areas computer drivers find their way by. | Seeing the racing line and the borders of a track.
+ExtremeWidth | true: shows the widest area they may use.
+Junctions | true: shows where ways part.
+Logic | true: shows all marks that count laps and positions.
+LogicFinish | true: shows the finish line.
+LogicInter1 | true: shows the first line in between.
+LogicInter2 | true: shows the second line in between.
+LogicStart | true: shows the start line.
+Racing | true: shows the way through the track.
+RacingSpline | true: shows the racing line.
+RacingWidth | true: shows how wide the racing area is.
+Segment | true: shows the pieces the track is made of.
+SplineFollower | true: shows the point each driver is heading for.
+StartPositions | true: shows the starting grid.
+Volume | true: shows the areas with special rules.
+
+[AmaxAI.Laps] A switch the shipped game does not use.
+ManuallySetLapNo | Was meant to set the lap by hand.
+
+[AmaxAI.Log.RubberBandSegment] A switch the shipped game does not use.
+Display | Was meant to show how much the drivers hold back or hurry.
+
+[AmaxAI.PerkLogic.CollectPickups] Which pick-ups computer drivers take. | Opponents who only want Shunts.
+Overide | true: they go for the kind Type only.
+Type | The kind they go for: 0 Nitro, 1 Shock, 2 Shunt, 3 Bolt, 4 Barge, 5 Mine, 6 Repair, 7 Shield.
+
+[AmaxAI.Perks.Bolt] How computer drivers use the Bolt.
+BoltMinDelay | The least seconds between two Bolts.
+BoltSkill | How well they aim, from 0 to 1.
+MaxRange | Was meant to be how far they shoot.
+MissDotProjectile | Was meant to be how exactly they aim at power-ups.
+MissDotVehicle | Was meant to be how exactly they aim at cars.
+WeightingAngle | Was meant to be how much the angle counts.
+WeightingDistance | Was meant to be how much the distance counts.
+
+[AmaxAI.Perks.General] How computer drivers use power-ups. | Testing defences: OverrideTestShunt = true and they fire Shunts whenever they can.
+BatchLimit | How many drivers think about it in one frame.
+NitroCoolDown | The least seconds between two Nitros of a driver.
+OverrideTestBarge | true: they use a Barge whenever they have one.
+OverrideTestBolt | true: they fire Bolts whenever they have some.
+OverrideTestMine | true: they drop a Mine whenever they have one.
+OverrideTestNitro | true: they use Nitro whenever they have some.
+OverrideTestShock | true: they fire a Shock whenever they have one.
+OverrideTestShunt | true: they fire a Shunt whenever they have one.
+Perkinfo | true: shows what they are thinking about their power-ups.
+Processing | Was meant to show whose turn it is.
+ProjectileCacheDistance | From how far away (metres) they notice a Shunt or Bolt.
+
+[AmaxAI.Perks.Mine] How computer drivers use the Mine.
+MaxRange | How far behind them (metres) a car may be for a Mine to be dropped.
+MaxReverseRange | How far ahead (metres) a car may be for a Mine to be thrown.
+MissDotProjectile | How exactly they throw a Mine at a car ahead.
+MissDotVehicle | How exactly a car has to be behind them.
+MissDotVehicleDrop | How far beside it a dropped Mine may miss.
+NarrowCurvedDenominator | How much narrow and bent roads count when they choose a place.
+OptimumCurve | How bent the road should be for a Mine.
+OptimumDist | How near to the racing line a Mine should lie, in metres.
+OptimumDropTime | How many seconds they wait for a better place.
+OptimumOpponentDistance | How far away the car behind should be, in metres.
+OptimumWidth | How narrow the road should be, in metres.
+WeightingAngle | How much the angle counts.
+WeightingDistance | How much the distance counts.

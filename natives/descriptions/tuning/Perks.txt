@@ -1,0 +1,391 @@
+[Perks] The power-ups, called perks in the game's files. There the Bolt is called Blindfire, the Mine is called Bomb and Nitro is called Nitrous. | Changing how power-ups behave in a race.
+AutoShuffle | true: a new power-up goes next to one of the same kind in your slots, instead of behind the last one.
+BackwardFirePitch | The stick counts from 0 (down) over 0.5 (middle) to 1 (up). Below this value a power-up is fired backwards.
+BargeHitDamageSize | How big the dent of a Barge hit is on the car body.
+BoltHitDamageSize | How big the dent of a Bolt is on the car body.
+BullBarsAngleBias | Was meant for a mod called Bull Bars: how much the angle counts when it picks a target.
+BullBarsDistBias | Was meant for a mod called Bull Bars: how much the distance counts when it picks a target.
+ChargeTime | Was meant for power-ups that have to charge before they fire.
+CheckCutOffLength | Cars further away than this (metres) are not looked at when the game asks who is near a power-up.
+DefaultActivateTime | Seconds before a pick-up on the road becomes active.
+DefaultTimeToSpawn | Seconds until a pick-up comes back after somebody has taken it.
+DisableTime | Seconds you have to wait after firing one power-up before you can fire the next. | Set it to 0 to fire as fast as you can press.
+DisableTimeBlindfireToBlindfire | Seconds between two Bolts of the same set.
+DisableTimeBlindfireToOther | Seconds between a Bolt and another power-up.
+ForwardFirePitch | The stick counts from 0 (down) over 0.5 (middle) to 1 (up). Above this value a power-up is fired forwards.
+InvunerableWhenPerkedTimer | Was meant to make a car safe for some seconds after it has been hit.
+MineHitDamageSize | How big the dent of a Mine is on the car body.
+MotorMashATimeToSpawn | Seconds until a pick-up comes back in Motor Mash. | Lower it for more chaos in Motor Mash.
+MultiFirePerk | Fires several power-ups of your car at once.
+PerkStartDelay_NoPersist | Seconds a computer driver waits before it answers an attack with a power-up.
+PerkStartDelayLow_NoPersist | Was meant to be the shortest of these waiting times.
+ShockedBrakeForce | How hard a car brakes by itself when a Shock hits it, from 0 to 1. | 0 lets cars roll on through a Shock.
+ShockHitDamageSize | How big the dent of a Shock is on the car body.
+ShuntHitDamageSize | How big the dent of a Shunt is on the car body.
+
+[Perks.AI] When the computer drivers use power-ups. | Making races calmer or wilder.
+BargeProbabilityModifier | Was meant to make them use Barge more often.
+DropWhenOutOfRangeOfHuman | true: they drop power-ups when no human player is near.
+EnableAIPerkUse | Was meant to stop them from using power-ups; AmaxAI.DontUsePickups does that.
+EnableAIShieldUse | false: they never use a Shield.
+InDangerHangoverTime | Seconds a computer driver still feels threatened after the danger is over.
+Level2InRangeHelper | Was meant to widen the range of stronger power-ups.
+MustBeInRangeOfHuman | true: they fire only when a human player is near enough to see it.
+ShuffleAheadDistance | How far ahead (metres) they look for a pick-up before they change slots.
+
+[Perks.Barge] The Barge: the shock wave around your car that pushes others away. | A wider Barge, or one that hits more cars.
+IdiotLeniency | How many metres beside the wave still count as a hit.
+MajorRadiusAddition | Adds metres to the outer size of the wave.
+MaxObjectsToDamage | How many things one Barge can hit at most.
+OuterRadius | How far inside its edge (metres) the wave is at full strength.
+RadiusAddition | Metres added to the size of your car to get the size of the wave.
+RadiusExtentsFudgeAverage | A correction for the size of the car that is hit.
+
+[Perks.Blindfire] The Bolt, called Blindfire in the game's files.
+LiveTime | Seconds a Bolt flies before it disappears.
+
+[Perks.BlindfireShotgun] The mod that fires all Bolts at once, like a shotgun. | A wider or denser shot.
+Angle | Degrees between two neighbouring Bolts.
+ForceShotgunBlindfire | true: Bolts are always fired this way, without the mod.
+NumShotsOffCentre | How many Bolts fly on each side of the middle one.
+
+[Perks.DebugDraw] The makers' drawings that show the reach of the power-ups. | Seeing why something hit or missed.
+Barge | Shows the reach of a Barge.
+BargeHold | true: the drawing of a Barge stays on the screen.
+Blindfire | Shows the path of a Bolt.
+DoubleShock | Shows the reach of a Double Shock.
+DrawProjectileRay | Shows the ray with which flying power-ups look ahead.
+Mine | Shows the reach of a Mine.
+MiniMine | Was meant to show the reach of small Mines.
+NitrousReverse | Shows the reach of a Nitro fired backwards.
+ReverseMine | Shows the reach of a Mine thrown forwards.
+Shock | Shows the reach of a Shock.
+
+[Perks.DisableWhenHitBy] Seconds in which a car cannot use power-ups after it has been hit.
+Bomb | Seconds after a Mine.
+Shunt | Seconds after a Shunt.
+
+[Perks.DoubleBomb] The mod that drops several small Mines instead of one. | A longer row of Mines.
+NumMines | How many Mines are dropped.
+SpreadDistance | How wide the row of Mines is, in metres.
+
+[Perks.DoubleNitrous] The mod that gives two Nitros in a row.
+ForceDoubleNitrous | true: every Nitro is a double one, without the mod.
+
+[Perks.DoubleShield] The mod that gives a stronger Shield.
+Cooldown | Seconds before the Shield can take the next hit.
+ForceDoubleShield | true: every Shield is a double one, without the mod.
+Mass | How heavy the car counts while it has this Shield. | A high value throws others aside when you ram them.
+
+[Perks.DoubleShock] The Shock that stays with a car and strikes several times. | Longer or more frequent strikes.
+CancelRadius | A car that gets further away than this (metres) is rid of it.
+Lifetime | Seconds it lasts.
+Radius | How wide each strike is, in metres.
+TimeToNext | Seconds between two strikes.
+WarningRadius | Was meant to warn cars that come nearer than this.
+
+[Perks.DoubleShuntReverse] The mod that fires several Shunts backwards. | A wider spread.
+Angle | Degrees between two neighbouring Shunts.
+NumShotsOffCentre | How many Shunts fly on each side of the middle one.
+
+[Perks.FakePhysics.*] A ready-made movement a car makes when it is hit or fires something. | Making hits look harder or softer.
+ConstantKickForce | A push that goes on as long as the movement lasts (x, y, z).
+ConstantKickPos | The point of the car at which the lasting push works (x, y, z).
+Force | How strongly the car is turned.
+ForceRand | How much the turning force differs from hit to hit.
+ImpulseDamp | How quickly the car stops turning around each axis.
+ImpulseScale | How much of the turning force goes around each axis (x, y, z).
+KickForce | The push at the start (x, y, z): sideways, up and along the car.
+KickPos | The point of the car at which the push works (x, y, z).
+Throttle | How long and how hard the car keeps pulling while it moves this way.
+
+[Perks.FakePhysics.Default] The lasting push that is used when a movement has none of its own.
+
+[Perks.FakePhysics.Flip] The movement that throws a car over its nose or its tail. | Set FlipForward to true in a race and your own car does it.
+FlipBackward | true: your own car flips backwards once. The value goes back to false by itself.
+FlipForward | true: your own car flips forwards once. The value goes back to false by itself.
+KickForce | The push at the start (x, y, z). The second number is what lifts the car. | A higher second number throws cars higher into the air.
+
+[Perks.FakePhysics.JinkBarge] The jump to the side after a Barge hit.
+JinkLeft | true: your own car jumps to the left once. The value goes back to false by itself.
+JinkRight | true: your own car jumps to the right once. The value goes back to false by itself.
+
+[Perks.FakePhysics.JinkBargeMinor] The small jump to the side after a light Barge hit.
+
+[Perks.FakePhysics.JinkBatteringRam.*] The jump to the side when a car with the Battering Ram mod rams you.
+ConstantKickForce | A push that goes on as long as the movement lasts (x, y, z).
+ConstantKickPos | The point of the car at which the lasting push works (x, y, z).
+Force | How strongly the car is turned.
+ForceRand | How much the turning force differs from hit to hit.
+ImpulseDamp | How quickly the car stops turning around each axis.
+ImpulseScale | How much of the turning force goes around each axis (x, y, z).
+KickForce | The push at the start (x, y, z): sideways, up and along the car.
+KickPos | The point of the car at which the push works (x, y, z).
+Throttle | How long and how hard the car keeps pulling while it moves this way.
+
+[Perks.FakePhysics.JinkNitrous] The jump to the side when a Nitro fired backwards hits you.
+JinkLeft | true: your own car jumps to the left once. The value goes back to false by itself.
+JinkRight | true: your own car jumps to the right once. The value goes back to false by itself.
+
+[Perks.FakePhysics.JinkShield] The jump to the side when you touch a car with a Shield.
+JinkLeft | true: your own car jumps to the left once. The value goes back to false by itself.
+JinkRight | true: your own car jumps to the right once. The value goes back to false by itself.
+
+[Perks.FakePhysics.Roll] The movement that rolls a car over its side.
+RollLeft | true: your own car rolls to the left once. The value goes back to false by itself.
+RollRight | true: your own car rolls to the right once. The value goes back to false by itself.
+
+[Perks.FakePhysics.Scaling] How the ready-made movements grow with the speed of the car.
+MinSpeedScrub | Was meant to leave slow cars alone.
+XMaxSpeed | The speed (mph) at which sideways movements reach their full size.
+XScaleMax | The largest factor for sideways movements.
+XScaleMin | The factor for sideways movements of a car that stands still.
+ZMaxSpeed | The speed (mph) at which movements along the car reach their full size.
+ZMinSpeed | Below this speed (mph) there are no movements along the car.
+
+[Perks.FakePhysics.Speed] Speeding a car up or slowing it down for a moment.
+AccelerateForce | How hard a car is pushed forwards.
+AccelerateStabilise | Sideways speed (mph) above which the push also straightens the car.
+AccelerateStabiliseRate | How strongly it is straightened.
+BrakeForce | How hard a car is braked.
+BrakeMaxTime | The longest time the braking can last, in seconds.
+SlowDown | true: your own car is slowed down once. The value goes back to false by itself.
+SpeedUp | true: your own car gets a push forwards once. The value goes back to false by itself. | A free boost with a hotkey.
+
+[Perks.FakePhysics.Spin360] The movement that spins a car once around, as after a Shunt.
+SpinLeft | true: your own car spins to the left once. The value goes back to false by itself.
+SpinRight | true: your own car spins to the right once. The value goes back to false by itself.
+
+[Perks.FakePhysics.Spin45] The movement that turns a car aside, as after a Bolt.
+KickForceWeak | The push at the start (x, y, z) when the hit was only a light one.
+SpinLeft | true: your own car is turned to the left once. The value goes back to false by itself.
+SpinRight | true: your own car is turned to the right once. The value goes back to false by itself.
+
+[Perks.FakePhysics.Spin45MiniMine] The movement of a car that has driven over a small Mine.
+
+[Perks.FakePhysics.StickToGround] The force that keeps fast cars on the road.
+Force | How strong the force is.
+ForceSpeed | The speed at which it reaches its full strength.
+MarkA | Where the car may start to lift off.
+MarkB | Where the full force holds it.
+MarkSpeed | The speed above which it works.
+
+[Perks.FakePhysics.Testing] A test bench of the makers for the ready-made movements. Its commands do nothing in the shipped game. | To try a movement use the switches of the movements themselves, such as Perks.FakePhysics.Flip.FlipForward.
+CarNo | The car the test is about.
+Effect | The movement to test.
+Enabled | Switches the test bench on.
+LoadAllCarStates | Was meant to put all cars back to a stored state.
+LoadAndStart | Was meant to put a car back and start the movement.
+LoadCarState | Was meant to put a car back to a stored state.
+SaveAllCarStates | Was meant to store where all cars are.
+SaveCarState | Was meant to store where a car is.
+Start | Was meant to start the movement.
+TargetSpeed | The speed the car should have in the test.
+
+[Perks.FakePhysics.Tip] The movement that lifts the nose or the tail of a car.
+TipBackward | true: your own car tips backwards once. The value goes back to false by itself.
+TipForward | true: your own car tips forwards once. The value goes back to false by itself.
+
+[Perks.FanDemand] The gates of a fan run.
+DontAlphaFanRunGates | true: the gates do not become see-through when you come near.
+
+[Perks.Gift.Any] Gives a power-up to any car. | The simplest way to hand out power-ups: choose Type and VehicleIndex, then run GrantPerk.
+AddToMulti | Was meant to add the power-up to a stack.
+FirePerk | Gives the car the power-up and fires it at once.
+GrantPerk | Gives the car the power-up.
+Level | How many of them are given at once.
+Replenish | true: the car keeps its power-ups when it fires them. | Endless power-ups for one car.
+Type | The power-up to give. Blindfire is the Bolt, Bomb is the Mine, Nitrous is Nitro.
+VehicleIndex | The car that gets it. 0 is your own car.
+
+[Perks.Gift.Vehicle#] Gives a power-up to the car in place #. | Perks.Gift.Any does the same for any car.
+AddToMulti | true: the power-up is added to the ones the car has already.
+FirePerk | Gives the car the power-up and fires it at once.
+GrantPerk | Gives the car the power-up.
+Level | How many of them are given at once.
+Type | The power-up to give. Blindfire is the Bolt, Bomb is the Mine, Nitrous is Nitro.
+
+[Perks.MasterMineBomb] The mod whose Mine waits until you set it off.
+ForceMasterMineOn | true: every Mine is one of these, without the mod.
+ForcePrime | true: these Mines go off by themselves at once.
+UnPrimeableTimer | Seconds after dropping in which it cannot be set off.
+
+[Perks.Mine] The Mine you leave on the road.
+BehindDistance | How far behind the car it is dropped, in metres.
+CreateOuterCollisionBody | true: the Mine has a second, wider shape that cars can touch.
+MasterMinePrimeTimer | Was meant to delay a Mine that is set off by hand.
+MissedDot | Was meant to notice that a car has just missed a Mine.
+MissedRadius | Was meant to notice that a car has just missed a Mine.
+
+[Perks.Nitrous] Nitro, the boost.
+CoolDownSpeed | Was meant to be the speed at which the boost fades out.
+MinSpeedMultiplier | How many times faster you get at least when you fire it. 1.1 is ten per cent faster. | A stronger boost at any speed.
+SlowDownForce | How hard a car is braked when its Nitro is fired backwards.
+
+[Perks.Nitrous.Debug] The makers' measuring of Nitro. | SavePosition and LoadPosition work in any race: practise a corner again and again.
+DistanceToTravel | How far the measured stretch is, in metres.
+LoadPosition | Puts your car back to the remembered place, with the speed Perks.Nitrous.Debug.VehicleSpeed.
+RecordSpeeds | Was meant to write down the speeds.
+SavePosition | Remembers where your car is.
+SecondsToFireNitrous | Seconds after LoadPosition at which Nitro is fired; -1 for never.
+VehicleSpeed | The speed your car gets after LoadPosition.
+
+[Perks.NitrousReverse] Nitro fired backwards: the blast behind your car that also brakes it.
+MinSpeedMultiplier | How the speed changes when it is over.
+RiftDot | How exactly a car has to be behind you to be hit. 1 is straight behind, 0 is anywhere behind.
+RiftDuration | Seconds the blast lasts.
+RotationSpeed | How fast your car turns while it brakes.
+RotationSteerLevel | How far you have to steer before it turns.
+
+[Perks.NumberCap] How many power-ups can be on the track at the same time. The oldest one disappears when there are more.
+Mine | How many Mines. | Raise it for a track full of Mines; very high numbers cost speed.
+MiniMine | How many small Mines.
+Shock | How many Shocks.
+
+[Perks.PickupActor] The pick-ups on the road. | Choosing which power-ups appear, and how often.
+ActiveLevelCheck | true: a pick-up looks at the race's level before it appears.
+ActiveLevelForDebugRace | The level of pick-ups in a race of the makers' test menu.
+ActiveLevelNonPersit | Forces a level of pick-ups; -1 leaves it to the race.
+AllowMultiplePerLap_NonPersist | true: a car can take the same pick-up more than once in a lap.
+DisableBarge_NonPersist | true: no Barge on the road.
+DisableBlindfire_NonPersist | true: no Bolts on the road.
+DisableBomb_NonPersist | true: no Mines on the road.
+DisableNitrous_NonPersist | true: no Nitro on the road.
+DisableRepair_NonPersist | true: no Repair on the road.
+DisableShield_NonPersist | true: no Shields on the road.
+DisableShock_NonPersist | true: no Shocks on the road.
+DisableShunt_NonPersist | true: no Shunts on the road.
+EnforceRandomPickups_NonPersist | true: every pick-up is chosen by chance. | A different race every time.
+FixRandomPerks_NonPersist | true: a pick-up chosen by chance stays the same for everybody; false lets it change.
+ForceEqualProbability_NonPersist | true: every power-up is as likely as the others when chance decides.
+InitialDisableTime_NonPersist | Was meant to keep the pick-ups away at the start of a race.
+MaxRespawnTime | The longest time until a pick-up comes back, in seconds; -1 leaves it to the track. | Set this and MinRespawnTime to 0 and pick-ups come back at once.
+MinRespawnTime | The shortest time until a pick-up comes back, in seconds; -1 leaves it to the track.
+RespawnPickups | true: brings all pick-ups back at once. The value goes back to false by itself. | A road full of power-ups whenever you like.
+RotationSpeed | How fast the pick-ups turn.
+ShowDebugInfo | Shows details beside the pick-ups.
+ShuffleRotateSpeedMax | The highest speed of the turn when a pick-up changes.
+ShuffleRotateSpeedMin | The lowest speed of the turn when a pick-up changes.
+ShuffleRotateSpeedModifier | How strongly the turn speeds up.
+ShuffleRotateTime | Seconds the turn takes when a pick-up changes.
+ShuffleTime | Seconds until a changing pick-up shows the next power-up.
+TimeToAllowNextPickup | Seconds before the same car can take the next pick-up.
+
+[Perks.Projectile] What all flying power-ups (Shunt and Bolt) have in common.
+CollideWithEnvYOffset | Was meant to lift the point that hits walls.
+CosAngle | Was meant to limit the angle of a hit.
+DistancePerTrace | Was meant to set how often they look for the road.
+ExplodeDot | Was meant to decide between bouncing off and exploding.
+FallRateDot | How much faster they fall over a steep road.
+FallRateMin | How fast they always sink towards the road.
+ReboundAngle | How flat they have to hit a wall to bounce off it.
+SearchIncrement | How big the steps are with which they look for a free path.
+SearchMax | How far they look for a free path.
+SpeedYScale | Was meant to change their speed up and down.
+TraceLengthDown | How far down they look for the road, in metres.
+TraceLengthUp | How far up they look for the road, in metres.
+UpAngle | How steep a target may lie above or below you.
+
+[Perks.ReverseBomb] The Mine you throw forwards.
+EnvironmentPushBack | How far it is moved away from a wall it would land in.
+
+[Perks.Scripts] The scripts that put pick-ups on the track.
+ActivatePickupScripts | Starts the scripts of the pick-ups again.
+ShowVehicleIndex | true: shows the number of every car above it. | Finding the number of a car for the other functions.
+
+[Perks.Shield] The Shield around a car.
+BumperTranslationX | Moves the Shield's shape sideways.
+BumperTranslationY | Moves the Shield's shape up or down.
+BumperTranslationZ | Moves the Shield's shape forwards or back.
+DamageTimeScale | Was meant to shorten the Shield when it is hit.
+ScaleTestX | How wide the Shield is, compared with the car.
+ScaleTestY | How high the Shield is, compared with the car.
+ScaleTestZ | How long the Shield is, compared with the car.
+
+[Perks.Shock] The Shock: the three fields that appear in front of the leaders. | Wider fields are harder to drive around.
+GrowthRateCutOff | The part of its size at which a field starts to grow at the other speed.
+InitialGrowthRate | How fast a field grows at first.
+LateGrowthRate | How fast a field grows at the end.
+MaxObjectsToDamage | How many things one field can hit at most.
+MaxWidth | The widest a field can be, compared with the road.
+MinWidth | The narrowest a field can be, compared with the road.
+MultiplierBaseHigh | The highest factor by which chance changes the size.
+MultiplierBaseLow | The lowest factor by which chance changes the size.
+RayTraceGroundBuffer | How far above the road a field lies.
+RayTraceHeight | From how high up the game looks for the road.
+RayTraceObstacleBuffer | How much room it keeps to things on the road.
+SizeDenominator | A higher number makes the fields smaller.
+TempLifetimeFXMult | Was meant to stretch the effect in time.
+WarningDistance | Was meant to warn drivers who come nearer than this.
+WidthDistanceModifier | Was meant to widen fields that are far away.
+
+[Perks.ShockManager] Where on the road the fields of a Shock appear. | A Shock that appears nearer, further away or with more fields.
+CentreNumReq | Was meant to say after how many fields one must be in the middle.
+CentreProbInc | How much more likely the middle of the road becomes with each field that was not there.
+CentreProbReset | Was meant to be the chance after a field in the middle.
+DistAheadBreatherMod | How much the distance grows for a leader who is far ahead.
+DistAheadMod | How much a big lead moves the fields further ahead.
+DistanceLifetimeModifier | How much longer a field lasts when it lies further away.
+DistanceLifetimeModifierMax | The most that this can add.
+DistancePerMph | Metres the fields move ahead for each mph of the leader.
+DistanceToMovePerShot | Metres between one field and the next.
+IndexToCheckPerMph | How far ahead the game looks along the track for each mph.
+InitialDelay | Seconds between firing and the first field. | 0 leaves the leader no time.
+InitialDistanceMin | The first field is never nearer than this, in metres.
+InitialDistancePerMph | Metres ahead for each mph, for the first field.
+LastDropTime | Seconds a leader is left alone after the last Shock.
+MaxDistAhead | A lead longer than this (metres) does not count any more.
+MinDistAhead | A lead shorter than this (metres) does not count.
+MultiShotBreatherDistanceMax | The most room several Shocks leave between them, in metres.
+MultiShotBreatherDistanceMin | The least room several Shocks leave between them, in metres.
+MultiShotBreatherPerShock | Metres of room added for each Shock that is on its way.
+NumShocks | How many fields one Shock makes. | More fields for one shot.
+OverlapProtectionDistance | How far apart two fields have to be, in metres.
+SplineDotDiffForPriority | How bent the road must be for its inner side to be chosen.
+SplineWidthDiffForPriority | How much wider one way must be for it to be chosen at a fork.
+TimeToNext | Seconds between two fields.
+TooFarBehindDistance | Was meant to spare drivers who are far behind.
+WidthModHigh | The widest a field is made by chance, compared with the road.
+WidthModLow | The narrowest a field is made by chance, compared with the road.
+
+[Perks.Shunt] The Shunt: the big ball that follows the car in front. | Making it faster, or easier to escape from.
+AngleBias | How much the angle counts when the game picks a target.
+ConeAngle | How far to the side (degrees) it can still see its target while it flies.
+DirectTurnRate | Was meant for turning straight towards the target.
+DistBias | How much the distance counts when the game picks a target.
+DrawPositionInfo | true: shows where the Shunt is and where it is heading.
+DrawTarget | true: shows its target.
+DrawTrail | true: shows the path it has taken.
+ForcePointOffset2 | Was meant to move the point at which the hit works.
+HeightFromGround | How high above the road it flies, in metres.
+HomingDecayDist | Was meant to weaken it when it gets near.
+HomingDist | From this distance on (metres) it steers straight at its target.
+HomingTurnRate | How sharply it can turn when it is near its target. | Lower it and the Shunt becomes easy to dodge.
+InitialConeAngle | Was meant to be the angle in which it looks for a target.
+InitialConeAngleLowRange | How far to the side (degrees) a near target may be when you fire.
+KillTime | Seconds it flies before it gives up.
+LOSBias | Was meant to prefer targets you can see.
+LoseHomingDist | Nearer than this (metres) it no longer corrects its path.
+MaxFallRate | Was meant to limit how fast it falls.
+MaxHomingSpeed | How fast it flies when it is near its target.
+MaxRange | How far away a target may be, in metres.
+MaxSpeed | How fast it flies.
+MaxTurnRate | How sharply it can turn while it follows the road.
+MinRange | Was meant to be the shortest distance to a target.
+OverrideShuntTargetting | true: every Shunt goes for the car Perks.Shunt.TargetVehicleIndex. | Try it with 0 and see how popular you are.
+PredictedSeconds | How many seconds ahead it guesses where its target will be.
+StartPosMult | How far in front of the car it starts.
+TargettingCutOffRange | Distance (metres) from which on it no longer prefers nearer cars.
+TargetVehicleIndex | The car that is hit when OverrideShuntTargetting is on. 0 is your own car.
+WarningDot | How exactly it has to fly towards you before you are warned.
+WarningRange | From how far away (metres) you are warned.
+
+[Perks.ShuntReverse] The Shunt fired backwards.
+LiveTime | Seconds it flies before it disappears.
+
+[Perks.SuperShield] The Shield that cannot be broken.
+BumperTranslation | Moves its shape (x, y, z).
+FinishNowPlease | true: ends all of these Shields at once.
+ForceAllShieldsToBeSuper | true: every Shield is one of these. | Cars that nothing can hurt while they have a Shield.
+InfiniShield | true: they never end.
+ScaleTest | Its size compared with the car (x, y, z).
