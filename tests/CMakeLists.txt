@@ -18,7 +18,8 @@ add_rig_program(blur_dump rig/DumpMain.cpp)
 
 # Runs the plugin against the game's code, see tests/run.ps1.
 add_rig_program(blur_rig rig/RigMain.cpp)
-target_link_libraries(blur_rig PRIVATE d3d9)
+target_link_libraries(blur_rig PRIVATE d3d9 delayimp minhook)
+target_link_options(blur_rig PRIVATE /DELAYLOAD:d3d9.dll) # only when the game's code is in its place
 
 if(EXISTS "${BLUR_EXE}")
     cmake_path(GET BLUR_EXE PARENT_PATH blur_folder)

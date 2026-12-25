@@ -53,43 +53,12 @@ private:
 /// The place of a function in the table every COM object starts with.
 void* virtualFunction(void* object, int index) { return (*static_cast<void***>(object))[index]; }
 
-struct Direct3DFunctions {
-    void* present = nullptr;
-    void* presentChain = nullptr;
-    void* reset = nullptr;
-};
-
-/// All Direct3D 9 devices share their code. A device that draws nothing tells us where it is.
-Direct3DFunctions findDirect3D()
+/// The device the game draws with, null until it has one. The plugin never makes a device of its own to find out where
+/// the functions of Direct3D are: the d3d9.dll of the AMAX online mod ends the game when there is a second one.
+IDirect3DDevice9* gameDevice()
 {
-    Direct3DFunctions found;
-    const HMODULE library = GetModuleHandleW(L"d3d9.dll") != nullptr ? GetModuleHandleW(L"d3d9.dll") : LoadLibraryW(L"d3d9.dll");
-    const auto create = library != nullptr ? reinterpret_cast<decltype(&Direct3DCreate9)>(GetProcAddress(library, "Direct3DCreate9")) : nullptr;
-    if (create == nullptr)
-        return found;
-    const HWND window = CreateWindowExW(0, L"STATIC", L"BlurScriptHook", WS_POPUP, 0, 0, 8, 8, nullptr, nullptr, nullptr, nullptr);
-    {
-        Com<IDirect3D9> direct3D;
-        *direct3D.put() = create(D3D_SDK_VERSION);
-        D3DPRESENT_PARAMETERS parameters{};
-        parameters.Windowed = TRUE;
-        parameters.SwapEffect = D3DSWAPEFFECT_DISCARD;
-        parameters.hDeviceWindow = window;
-        Com<IDirect3DDevice9> device;
-        for (const D3DDEVTYPE type : {D3DDEVTYPE_NULLREF, D3DDEVTYPE_HAL})
-            if (direct3D && !device)
-                direct3D->CreateDevice(D3DADAPTER_DEFAULT, type, window,
-                                       D3DCREATE_SOFTWARE_VERTEXPROCESSING | D3DCREATE_DISABLE_DRIVER_MANAGEMENT, &parameters, device.put());
-        if (device) {
-            found.reset = virtualFunction(device.get(), 16);
-            found.present = virtualFunction(device.get(), 17);
-            Com<IDirect3DSwapChain9> chain;
-            if (SUCCEEDED(device->GetSwapChain(0, chain.put())))
-                found.presentChain = virtualFunction(chain.get(), 3);
-        }
-    }
-    DestroyWindow(window);
-    return found;
+    const char* display = blur::memoryAt<const char*>(blur::address::kDisplay);
+    return display != nullptr ? *reinterpret_cast<IDirect3DDevice9* const*>(display + blur::address::kDisplayDeviceOffset) : nullptr;
 }
 
 template <class Function>
@@ -159,17 +128,32 @@ Overlay::Overlay(ScriptHost& host, const NativeList& natives, Display& display)
 
 Overlay::~Overlay() { g_overlay = nullptr; }
 
-bool Overlay::install()
+void Overlay::hookKeyboard()
 {
-    const Direct3DFunctions functions = findDirect3D();
-    const bool drawing = hook(functions.present, &presentHook, g_present) && hook(functions.reset, &resetHook, g_reset);
-    if (functions.presentChain != nullptr)
-        hook(functions.presentChain, &presentChainHook, g_presentChain);
-    if (!drawing)
-        failure("Direct3D 9 could not be hooked: no console on the screen.");
     if (!hook(reinterpret_cast<void*>(blur::address::kPollKeyboard), &keyboardHook, g_pollKeyboard))
         warning("The keyboard could not be hooked: what you type into the console also reaches the game.");
-    return drawing;
+}
+
+void Overlay::hookDrawing()
+{
+    constexpr int kPatience = 1200; // frames of the menus, some 20 seconds
+    if (drawingHooked_)
+        return;
+    IDirect3DDevice9* const device = gameDevice();
+    if (device == nullptr) {
+        if (++framesWithoutDevice_ == kPatience)
+            failure("The game's Direct3D 9 device was not found: no console on the screen.");
+        return;
+    }
+    if (drawingHooked_.exchange(true)) // the loading screen runs frames on a thread of its own
+        return;
+
+    const bool drawing = hook(virtualFunction(device, 17), &presentHook, g_present) && hook(virtualFunction(device, 16), &resetHook, g_reset);
+    Com<IDirect3DSwapChain9> chain;
+    if (SUCCEEDED(device->GetSwapChain(0, chain.put())))
+        hook(virtualFunction(chain.get(), 3), &presentChainHook, g_presentChain);
+    if (!drawing)
+        failure("Direct3D 9 could not be hooked: no console on the screen.");
 }
 
 HRESULT WINAPI Overlay::presentHook(IDirect3DDevice9* device, const RECT* source, const RECT* target, HWND window, const RGNDATA* dirty)

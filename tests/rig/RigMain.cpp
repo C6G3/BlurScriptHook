@@ -11,7 +11,9 @@
 
 #include <windows.h>
 
+#include <MinHook.h>
 #include <d3d9.h>
+#include <intrin.h>
 
 #include <atomic>
 #include <cstdio>
@@ -42,6 +44,66 @@ void check(bool good, const std::string& what, const std::string& details = "")
         if (!details.empty())
             std::printf("      got: %s\n", details.c_str());
     }
+}
+
+// Other mods in the folder ask Windows where the program begins, and count from there. In the game that is Blur.exe.
+decltype(&GetModuleHandleA) s_getModuleHandleA = nullptr;
+decltype(&GetModuleHandleW) s_getModuleHandleW = nullptr;
+
+bool isOtherMod(const void* address)
+{
+    HMODULE module = nullptr;
+    char file[MAX_PATH] = "";
+    GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, static_cast<LPCSTR>(address), &module);
+    if (module == nullptr || GetModuleFileNameA(module, file, MAX_PATH) == 0)
+        return false;
+    char folder[MAX_PATH] = "";
+    GetCurrentDirectoryA(MAX_PATH, folder);
+    return std::strstr(file, "\\amax\\") != nullptr || _stricmp(file, (std::string(folder) + "\\d3d9.dll").c_str()) == 0;
+}
+
+HMODULE WINAPI moduleHandleA(LPCSTR name)
+{
+    return name == nullptr && isOtherMod(_ReturnAddress()) ? reinterpret_cast<HMODULE>(0x00400000) : s_getModuleHandleA(name);
+}
+
+HMODULE WINAPI moduleHandleW(LPCWSTR name)
+{
+    return name == nullptr && isOtherMod(_ReturnAddress()) ? reinterpret_cast<HMODULE>(0x00400000) : s_getModuleHandleW(name);
+}
+
+/// To be called before resolveImports(): that loads the d3d9.dll of a mod, when there is one in this folder, and with it
+/// the mod's other parts.
+void welcomeOtherMods()
+{
+    MH_Initialize();
+    MH_CreateHookApi(L"kernel32", "GetModuleHandleA", reinterpret_cast<void*>(&moduleHandleA), reinterpret_cast<void**>(&s_getModuleHandleA));
+    MH_CreateHookApi(L"kernel32", "GetModuleHandleW", reinterpret_cast<void*>(&moduleHandleW), reinterpret_cast<void**>(&s_getModuleHandleW));
+    MH_EnableHook(MH_ALL_HOOKS);
+}
+
+// Counts the Direct3D 9 devices that anybody makes. The d3d9.dll of the AMAX online mod ends the game at the second one,
+// so the plugin must not make any.
+int s_devices = 0;
+HRESULT(STDMETHODCALLTYPE* s_createDevice)(IDirect3D9*, UINT, D3DDEVTYPE, HWND, DWORD, D3DPRESENT_PARAMETERS*, IDirect3DDevice9**) = nullptr;
+
+HRESULT STDMETHODCALLTYPE countedCreateDevice(IDirect3D9* direct3D, UINT adapter, D3DDEVTYPE type, HWND window, DWORD behaviour,
+                                              D3DPRESENT_PARAMETERS* parameters, IDirect3DDevice9** device)
+{
+    ++s_devices;
+    return s_createDevice(direct3D, adapter, type, window, behaviour, parameters, device);
+}
+
+void countDevices()
+{
+    IDirect3D9* direct3D = Direct3DCreate9(D3D_SDK_VERSION);
+    void** const function = *reinterpret_cast<void***>(direct3D) + 16; // CreateDevice
+    DWORD protection = 0;
+    VirtualProtect(function, sizeof(void*), PAGE_READWRITE, &protection);
+    s_createDevice = reinterpret_cast<decltype(s_createDevice)>(*function);
+    *function = reinterpret_cast<void*>(&countedCreateDevice);
+    VirtualProtect(function, sizeof(void*), protection, &protection);
+    direct3D->Release();
 }
 
 /// The part of the game that shows pictures and takes input.
@@ -109,6 +171,15 @@ public:
         frames(2);
         PostMessageA(window_, WM_LBUTTONUP, 0, place);
         frames(4);
+    }
+
+    /// Puts the device where the game keeps it, or takes it away again: the rest of that object is empty here, and some
+    /// natives would look at it.
+    void offerDevice(bool offered)
+    {
+        static char display[0xD00] = {};
+        *reinterpret_cast<IDirect3DDevice9**>(display + 0xC60) = device_;
+        *reinterpret_cast<char**>(0x01143798) = offered ? display : nullptr;
     }
 
     void resize() { check(SUCCEEDED(device_->Reset(&parameters_)), "the screen can be reset (resolution change)"); }
@@ -244,6 +315,7 @@ void setOnline(bool online)
 
 void run(const std::string& pictures, void* ui)
 {
+    countDevices();
     // The loader loads the plugins when the program next calls one of a few Windows functions.
     check(LoadLibraryA("dinput8.dll") != nullptr, "the ASI loader (dinput8.dll) loads");
     GetModuleHandleA("kernel32.dll");
@@ -252,7 +324,11 @@ void run(const std::string& pictures, void* ui)
     check(GetModuleHandleA("BlurScriptHook.asi") != nullptr, "the loader loads BlurScriptHook.asi");
 
     FakeGame game(ui);
+    game.frames(5); // the first frames of the menus come without a device
+    game.offerDevice(true);
     game.frames(30);
+    game.offerDevice(false);
+    check(s_devices == 1, "only the game itself makes a Direct3D 9 device", std::to_string(s_devices));
     game.savePicture(pictures + "/1-greeting.bmp");
 
     std::puts("\nLua and natives");
@@ -476,6 +552,7 @@ int main(int argc, char** argv)
             return exitCode;
         std::setvbuf(stdout, nullptr, _IONBF, 0);
         rig::mapBlur(argv[1]);
+        welcomeOtherMods();
         rig::resolveImports();
         rig::runInitialisers(argv[2]);
         run(argv[3], rig::createGameUi());

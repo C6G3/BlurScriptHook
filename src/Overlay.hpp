@@ -9,6 +9,7 @@
 
 #include <d3d9.h>
 
+#include <atomic>
 #include <mutex>
 
 struct ImFont;
@@ -20,8 +21,12 @@ public:
     Overlay(ScriptHost& host, const NativeList& natives, Display& display);
     ~Overlay();
 
-    /// Hooks Direct3D 9. The game's window is found when it shows its first picture.
-    bool install();
+    /// Keeps what is typed into the console from the game.
+    void hookKeyboard();
+
+    /// Called once per frame: steps into the drawing as soon as the game has a Direct3D 9 device. The game's window is
+    /// found when it shows the next picture.
+    void hookDrawing();
 
     bool isOpen() const { return console_.isOpen(); }
 
@@ -50,6 +55,8 @@ private:
     float scale_ = 1.0f;
     ImFont* bigFont_ = nullptr; ///< for large texts of scripts
     bool presenting_ = false;
+    std::atomic<bool> drawingHooked_ = false;
+    std::atomic<int> framesWithoutDevice_ = 0;
 };
 
 } // namespace bsh

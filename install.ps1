@@ -29,7 +29,8 @@ function Get-Bits([string]$File) {
 if (-not (Test-Path (Join-Path $Game "Blur.exe"))) {
     Stop-With "There is no Blur.exe in $Game. Give the right folder with -Game."
 }
-if (Get-Process -Name Blur -ErrorAction SilentlyContinue) {
+$folder = (Resolve-Path $Game).Path.TrimEnd("\") + "\"
+if (Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith($folder, "OrdinalIgnoreCase") }) {
     Stop-With "Blur is running. Close it first."
 }
 $scripts = Join-Path $Game "scripts"

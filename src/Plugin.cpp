@@ -51,6 +51,7 @@ void(__fastcall* g_closeLua)(void* ui, void*) = nullptr;
 /// Once per frame, where the developers' own script console was.
 void __fastcall onRunConsole(void* ui, void* unused)
 {
+    g_plugin->overlay.hookDrawing();
     g_plugin->host.onFrame(ui);
     g_runConsole(ui, unused);
 }
@@ -112,7 +113,7 @@ void start()
     if (!hook(blur::address::kScriptWarning, &onScriptWarning, g_scriptWarning))
         bsh::warning("The game's messages about wrong arguments will be missing.");
     hook(blur::address::kCloseLua, &onCloseLua, g_closeLua);
-    g_plugin->overlay.install();
+    g_plugin->overlay.hookKeyboard();
     if (settings.remoteConsole)
         bsh::startRemoteConsole(g_plugin->host);
 }

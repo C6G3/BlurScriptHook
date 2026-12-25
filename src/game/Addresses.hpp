@@ -27,6 +27,11 @@ inline constexpr std::uintptr_t kPollKeyboard = 0x00845360;
 /// Where the keyboard object keeps its IDirectInputDevice8.
 inline constexpr std::uintptr_t kKeyboardDeviceOffset = 0x444;
 
+/// Here stands the address of the object that shows the pictures, null until the game has started. It keeps the game's
+/// IDirect3DDevice9.
+inline constexpr std::uintptr_t kDisplay = 0x01143798;
+inline constexpr std::uintptr_t kDisplayDeviceOffset = 0xC60;
+
 /// Where the UI object keeps the Lua state.
 inline constexpr std::uintptr_t kUiLuaStateOffset = 0x2790;
 

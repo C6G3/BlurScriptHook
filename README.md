@@ -42,6 +42,9 @@ whenever the game starts. If there is none, or an old one, the plugin wasn't loa
 more, security software sometimes removes it. "This is not the Blur.exe the plugin was made for" means that the game isn't
 version 1.2; the plugin stays switched off then.
 
+It works beside the AMAX online mod. Take version 0.8.2 or newer for that: with older ones the game ended soon after the
+start.
+
 **New cars** are the job of another plugin, [BlurAddOns](https://github.com/C6G3/BlurAddOns). Both work side by side.
 (Until 0.7 that was a part of this one.)
 
