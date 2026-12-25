@@ -1,13 +1,12 @@
 # Tests the plugin against the real code of your Blur.exe, without starting the game.
 #
-#   .\tests\run.ps1 -Game "F:\Games\BLUR"
+#   .\tests\run.ps1 -Game "[game folder]"
 #
-# Makes a folder that looks like the game's, build\rig, and runs blur_rig.exe in it. Blur.exe is
-# read; dinput8.dll (the ASI loader) and its settings are copied. Nothing in your game folder
-# changes. The pictures it takes are in build\rig\pictures.
+# Makes a folder that looks like the game's, build\rig, with the plugin and the ASI loader of the zip that everybody gets,
+# and runs blur_rig.exe in it. Blur.exe is only read. The pictures it takes are in build\rig\pictures.
 
 param(
-    [string]$Game = "F:\Games\BLUR",
+    [Parameter(Mandatory)][string]$Game,
     [string]$Configuration = "Release"
 )
 $ErrorActionPreference = "Stop"
@@ -23,9 +22,7 @@ New-Item $scripts, (Join-Path $rig "pictures") -ItemType Directory | Out-Null
 
 Copy-Item (Join-Path $build "tests\$Configuration\blur_rig.exe") $rig
 Copy-Item (Join-Path $build "src\$Configuration\BlurScriptHook.asi") $plugins
-Copy-Item (Join-Path $Game "dinput8.dll") $rig
-$loaderSettings = Join-Path $Game "scripts\global.ini"
-if (Test-Path $loaderSettings) { Copy-Item $loaderSettings $plugins }
+Copy-Item (Join-Path $project "dist\dinput8.dll") $rig
 "[Remote]`r`nEnabled=1`r`nPipe=BlurScriptHookTest`r`n[Safety]`r`nSecondsPerFrame=1" | Set-Content (Join-Path $plugins "BlurScriptHook.ini") -Encoding Ascii
 
 Copy-Item (Join-Path $PSScriptRoot "scripts\*.lua") $scripts

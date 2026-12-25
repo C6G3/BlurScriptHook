@@ -4,6 +4,7 @@
 
 #include <windows.h>
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <iterator>
@@ -11,10 +12,16 @@
 namespace bsh {
 namespace {
 
+/// The first bytes of a function.
+using Code = std::array<unsigned char, 8>;
+
 struct Expected {
     std::uintptr_t address;
-    unsigned char bytes[8];
     const char* what;
+    Code code;
+    /// In another Blur.exe of the same version the function is somewhere else, and this is the jump to it. All zero:
+    /// it is in its place there, too.
+    Code jump{};
 };
 
 constexpr Expected kExpected[] = {
@@ -30,13 +37,18 @@ bool readable(std::uintptr_t address)
 
 /// Another plugin, such as BlurAddOns, may have stepped into the same function before. Then it begins with a jump of
 /// 5 bytes, and what comes after that is still the game's own.
-bool matches(const Expected& expected)
+bool matches(std::uintptr_t address, const Code& code)
 {
     constexpr unsigned char kJump = 0xE9;
     constexpr std::size_t kJumpSize = 5;
-    const auto* found = reinterpret_cast<const unsigned char*>(expected.address);
-    const std::size_t from = found[0] == kJump && expected.bytes[0] != kJump ? kJumpSize : 0;
-    return std::memcmp(found + from, expected.bytes + from, sizeof(expected.bytes) - from) == 0;
+    const auto* found = reinterpret_cast<const unsigned char*>(address);
+    const std::size_t from = found[0] == kJump && code[0] != kJump ? kJumpSize : 0;
+    return std::memcmp(found + from, code.data() + from, code.size() - from) == 0;
+}
+
+bool matches(const Expected& expected)
+{
+    return matches(expected.address, expected.code) || (expected.jump != Code{} && matches(expected.address, expected.jump));
 }
 
 } // namespace

@@ -36,8 +36,9 @@ jobs:
           $zip = "BlurScriptHook-$env:GITHUB_REF_NAME.zip".Replace('/', '-')
           Copy-Item README.md dist\scripts\BlurScriptHook\README.md
           Copy-Item LICENSE dist\scripts\BlurScriptHook\LICENSE.txt
+          Copy-Item third_party\ultimate-asi-loader\LICENSE.txt "dist\scripts\BlurScriptHook\LICENSE of dinput8.dll.txt"
           Copy-Item natives\index.html dist\scripts\BlurScriptHook\natives.html
-          Compress-Archive -Path dist\scripts -DestinationPath $zip
+          Compress-Archive -Path dist\* -DestinationPath $zip
           "ZIP=$zip" | Add-Content $env:GITHUB_ENV
 
       - uses: actions/upload-artifact@v4

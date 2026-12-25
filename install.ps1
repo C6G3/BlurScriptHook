@@ -1,15 +1,14 @@
 # Copies the plugin into your Blur folder, or takes it out again.
 #
-#   .\install.ps1                          into F:\Games\BLUR
-#   .\install.ps1 -Game "D:\Games\Blur"    into another folder
-#   .\install.ps1 -NewScripts              also replaces the scripts that come with the plugin
-#   .\install.ps1 -Remove                  takes it out; the folder with scripts stays
+#   .\install.ps1 -Game "[game folder]"                 the folder where Blur.exe is
+#   .\install.ps1 -Game "[game folder]" -NewScripts     also replaces the scripts that come with the plugin
+#   .\install.ps1 -Game "[game folder]" -Remove         takes it out; the folder with scripts stays
 #
-# Only the folder "scripts" next to Blur.exe is touched. Your settings, and scripts that are there
-# already, stay as they are.
+# Next to Blur.exe, only the folder "scripts" is touched, and dinput8.dll when there is none that works. Your settings, and
+# scripts that are there already, stay as they are.
 
 param(
-    [string]$Game = "F:\Games\BLUR",
+    [Parameter(Mandatory)][string]$Game,
     [switch]$NewScripts,
     [switch]$Remove
 )
@@ -52,17 +51,19 @@ $source = Join-Path $PSScriptRoot "dist\scripts"
 if (-not (Test-Path (Join-Path $source "BlurScriptHook.asi"))) {
     Stop-With "There is nothing to install yet. Run .\build.ps1 first."
 }
-$loader = Join-Path $Game "dinput8.dll"
-if (-not (Test-Path $loader)) {
-    Stop-With "Blur needs an ASI loader to load plugins. Take dinput8.dll out of Ultimate-ASI-Loader.zip (not the _x64 one) from https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases and put it next to Blur.exe."
-}
-if ((Get-Bits $loader) -ne 32) {
-    Stop-With "$loader is 64-bit, but Blur is a 32-bit game. Get the Win32 one."
-}
 
 New-Item $own -ItemType Directory -Force | Out-Null
 Copy-Item (Join-Path $source "BlurScriptHook.asi") $scripts -Force
 Write-Host "copied   $(Join-Path $scripts 'BlurScriptHook.asi')"
+
+$loader = Join-Path $Game "dinput8.dll" # what loads plugins into the game. A 64-bit one can't
+if ((Test-Path $loader) -and (Get-Bits $loader) -eq 32) {
+    Write-Host "kept     $loader"
+}
+else {
+    Copy-Item (Join-Path $PSScriptRoot "dist\dinput8.dll") $loader -Force
+    Write-Host "copied   $loader"
+}
 
 $settings = Join-Path $scripts "BlurScriptHook.ini"
 if (Test-Path $settings) {

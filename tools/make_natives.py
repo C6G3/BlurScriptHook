@@ -1,6 +1,6 @@
 """Builds the reference of Blur's native functions and tuning variables.
 
-    python tools/make_natives.py "F:/Games/BLUR/Blur.exe" research
+    python tools/make_natives.py "[game folder]/Blur.exe" research
 
 Reads your own Blur.exe and what the two research programs wrote into the research folder:
 natives_decompiled.c (Ghidra, tools/ghidra) and tuning_raw.json, scripts_raw.json (blur_dump).

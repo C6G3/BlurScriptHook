@@ -127,8 +127,9 @@ void mapBlur(const std::filesystem::path& exe)
 
     const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(bytes.data());
     const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS32*>(bytes.data() + dos->e_lfanew);
+    const std::size_t size = nt->OptionalHeader.SizeOfImage;
     if (nt->FileHeader.Machine != IMAGE_FILE_MACHINE_I386 || nt->OptionalHeader.ImageBase != kImageBase ||
-        nt->OptionalHeader.SizeOfImage != kImageSize)
+        (size != kPatchImageSize && size != kImageSize))
         throw std::runtime_error("this is not the 32-bit Blur.exe the rig expects");
 
     void* memory = VirtualAlloc(reinterpret_cast<void*>(kImageBase), kImageSize, MEM_COMMIT, PAGE_EXECUTE_READWRITE);

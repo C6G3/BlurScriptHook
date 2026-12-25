@@ -13,6 +13,9 @@
 namespace rig {
 
 inline constexpr std::uintptr_t kImageBase = 0x00400000;
+/// Of the Blur.exe of the patch to 1.2, and of the other one of that version, where some functions were moved to the
+/// end of the file (tools/make_game_bytes.py). Everything else is the same in both.
+inline constexpr std::size_t kPatchImageSize = 0x00E5B000;
 inline constexpr std::size_t kImageSize = 0x01CCE000;
 
 /// Windows puts data of its own at 0x00400000 while a program starts. So each rig program

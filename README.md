@@ -8,28 +8,39 @@ Blur's menus and HUD are written in Lua, and the engine offers them 1,103 functi
 also left 3,297 tuning variables and 103 commands of their own in the game, and it still reads most of
 them. The plugin runs inside that same Lua, so the console and your scripts can use all of it.
 
-**Look things up: open [`natives/index.html`](natives/index.html)** in your browser (in the zip it is
-`scripts\BlurScriptHook\natives.html`). It has every function, variable and command, with search.
+**Look things up: open `[game folder]\scripts\BlurScriptHook\natives.html`** in your browser (here it is
+[`natives/index.html`](natives/index.html)). It has every function, variable and command, with search.
 
 ![The reference](docs/natives.png)
 
 ## Install
 
 1. Get the newest `BlurScriptHook-….zip` from the [Releases](https://github.com/C6G3/BlurScriptHook/releases) page.
-2. Close Blur and unpack the zip into the game's folder, where `Blur.exe` is. There is a folder `scripts` then with
-   `BlurScriptHook.asi` in it.
-3. Is there a `dinput8.dll` next to `Blur.exe`? If not, Blur needs an ASI loader first: take the one out of
-   `Ultimate-ASI-Loader.zip` from [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases)
-   (not the `_x64` one, because Blur is a 32-bit game) and put it there.
-4. Start Blur. A message in the top left corner says that the plugin runs.
+2. Close Blur and unpack the zip into `[game folder]`, the folder where `Blur.exe` is. If Windows asks whether to replace
+   `dinput8.dll`, say yes.
+3. Start Blur. A message in the top left corner says that the plugin runs.
+
+These are there now:
+
+| | |
+| --- | --- |
+| `[game folder]\dinput8.dll` | the ASI loader, which loads plugins into the game |
+| `[game folder]\scripts\BlurScriptHook.asi` | the plugin |
+| `[game folder]\scripts\BlurScriptHook` | the reference and the scripts |
+
+The ASI loader comes with the zip because it is easy to get the wrong one: Blur is a 32-bit game, and with a 64-bit
+`dinput8.dll` nothing happens at all.
 
 For an update, unpack the new zip over the old one. To keep your settings and changes, skip `BlurScriptHook.ini` and the
 scripts you have changed when Windows asks.
 
 To take the plugin out again, delete `BlurScriptHook.asi`, `BlurScriptHook.ini` and the folder `BlurScriptHook` in
-`scripts`.
+`[game folder]\scripts`.
 
-It needs version 1.2 of Blur. Any other `Blur.exe` leaves it switched off, and `scripts\BlurScriptHook.log` says so.
+**No message in the top left corner?** Look into `[game folder]\scripts\BlurScriptHook.log`, which the plugin writes anew
+whenever the game starts. If there is none, or an old one, the plugin wasn't loaded: take `dinput8.dll` from the zip once
+more, security software sometimes removes it. "This is not the Blur.exe the plugin was made for" means that the game isn't
+version 1.2; the plugin stays switched off then.
 
 **New cars** are the job of another plugin, [BlurAddOns](https://github.com/C6G3/BlurAddOns). Both work side by side.
 (Until 0.7 that was a part of this one.)
@@ -75,7 +86,7 @@ All of these were tried in the game. The reference marks them with "tried in the
 
 ![The trainer](docs/trainer.png)
 
-Scripts are `.lua` files in `scripts\BlurScriptHook` in the game's folder. After a change, type
+Scripts are `.lua` files in `[game folder]\scripts\BlurScriptHook`. After a change, type
 `reload` in the console; the game keeps running. Mistakes show up on the Scripts page and never
 stop the game or other scripts.
 
@@ -120,62 +131,30 @@ Keys are called `F1` to `F24`, `A`, `7`, `SPACE`, `ENTER`, `LEFT`, `PAGEUP`, `NU
 
 - **Online:** in an online session the plugin pauses and gives every variable the game's own value.
 - **Your save:** functions that can erase or change it are refused, unless you set `ProtectSave=0` in
-  `scripts\BlurScriptHook.ini`. A copy of your save is still a good idea.
+  `[game folder]\scripts\BlurScriptHook.ini`. A copy of your save is still a good idea.
 - **Crashes:** many functions only work in a race. Outside one the plugin catches the crash and shows a
   message instead. That can't save you from everything.
 - **Files:** nothing of the game is changed. Only the running game in memory is.
-- An unknown version of `Blur.exe` leaves the plugin switched off. Everything it did is in
-  `scripts\BlurScriptHook.log`.
+- An unknown version of `Blur.exe` leaves the plugin switched off.
 
 ## What is tested
 
 In the running game, on 24 December 2026, in a single-player race: the plugin starts, the natives answer
 correctly, and these did what they should: giving and firing power-ups, endless power-ups, repair, going back
 to a remembered place, slow motion, gravity, watching another car, the photo camera, three of the developers'
-cameras and the number of laps. That was version 0.7; 0.8 is the same without the add-on cars.
-`.\tools\blur.ps1 -File tests\race_test.lua` does most of it again with you at the wheel.
+cameras and the number of laps. That was version 0.7; since then, the add-on cars have moved into a plugin of their own.
 
 Two things had no effect and are marked so in the reference: extra cars in a career race
 (`Game.Debug.NumAdditionalCars`) and `Vehicle.Components.Damage.ApplyDamage`. Everything else in the reference
 follows from reading the game's code and may turn out differently.
 
-`.\build.ps1 -Test` checks the plugin without the game: it loads your `Blur.exe` and the ASI loader into a
-test program, starts the game's real Lua with its real functions and variables, and plays through the
-console, the scripts and the menu. Close the game first.
-
-The descriptions in the reference come from three places: the game's own error messages (366 functions),
-how the game's scripts call a function (834), and the game's code. A few functions have hand-written notes.
-
-## Build it yourself
-
-In PowerShell, in this folder: `.\build.ps1`, then with Blur closed `.\install.ps1`. With the game in another folder than
-`F:\Games\BLUR`: `.\install.ps1 -Game "D:\Games\Blur"`. `.\install.ps1 -Remove` takes it out again.
-
-You need Visual Studio 2022 with "Desktop development with C++". Everything has to be 32-bit; the build refuses anything
-else.
-
-| | |
-| --- | --- |
-| `src` | the plugin; `src/lua/prelude.lua` is what scripts see |
-| `scripts` | what goes into the game's `scripts` folder besides the plugin |
-| `natives` | the reference, as a page and as `.json` |
-| `tests` | the test program |
-| `tools` | what made the reference; `blur.ps1` sends commands to the running game from outside |
-| `third_party` | two small libraries |
-
-Pushing a tag such as `v0.8.0` publishes the zip (`.github/workflows/release.yml`).
-
-### For other plugins
-
-`BlurScriptHook.asi` exports `void __cdecl BlurScriptHookNotify(const char* text, float seconds)`: a short message on the
-screen, in UTF-8. Find it with `GetProcAddress` and do without it when it isn't there.
-
 ## Thanks
 
-- [ThirteenAG](https://github.com/ThirteenAG/Ultimate-ASI-Loader) for the ASI loader,
+- [ThirteenAG](https://github.com/ThirteenAG/Ultimate-ASI-Loader) for Ultimate ASI Loader, the `dinput8.dll` in the zip,
   [ocornut](https://github.com/ocornut/imgui) for Dear ImGui and
   [TsudaKageyu](https://github.com/TsudaKageyu/minhook) for MinHook.
 - The people who took Blur apart before: Aib0t (Bluriest, AMAX-EMU), tobii-dev (blur-lua-loader,
   blur-d3d9-hooks) and 7tg (blur-tr), who showed that `.asi` plugins work in Blur.
 
-Blur belongs to Activision. This project contains no files of the game.
+Blur belongs to Activision. This project contains no files of the game. To build the plugin yourself, see
+[docs/BUILDING.md](docs/BUILDING.md).

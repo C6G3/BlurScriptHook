@@ -1,6 +1,6 @@
 # Programs that test the plugin against the real code of Blur.exe without starting the game.
 # They need your own Blur.exe; nothing of the game is part of this project.
-set(BLUR_EXE "F:/Games/BLUR/Blur.exe" CACHE FILEPATH "Your Blur.exe, only read")
+set(BLUR_EXE "" CACHE FILEPATH "Your Blur.exe, only read")
 
 add_library(rig STATIC rig/BlurImage.cpp rig/GameUi.cpp)
 target_include_directories(rig PUBLIC rig)
