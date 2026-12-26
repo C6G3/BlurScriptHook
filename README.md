@@ -152,9 +152,10 @@ Keys are called `F1` to `F24`, `A`, `7`, `SPACE`, `ENTER`, `LEFT`, `PAGEUP`, `NU
 - **Crashes:** many functions only work in a race. Outside one the plugin catches the crash and shows a
   message instead. That can't save you from everything.
 - **Files:** nothing of the game is changed. Only the running game in memory is.
-- **Scripts of new cars:** a car for BlurAddOns can bring a script for what one clicks in it, and for the displays on its dashboard.
-  Such a script gets the functions in the table above, but not the game's own ones. It can neither change nor call yours; `use()`
-  gives it the others of its own car.
+- **Scripts of new cars:** a car for BlurAddOns can bring scripts, in its folder `lua`. They run by themselves while you drive that car.
+  In every other one they wait, and what they have changed in the game goes back; `scripts` in the console says which ones wait. They
+  come from somebody else, so they get less than yours: they can look at the race and change how it is driven. Menus, your profile,
+  the network, files and your own scripts are out of their reach. A `_` in front of a file's name switches it off here, too.
 - An unknown version of `Blur.exe` leaves the plugin switched off.
 
 ## What is tested

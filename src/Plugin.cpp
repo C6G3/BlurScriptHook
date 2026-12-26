@@ -5,6 +5,7 @@
 #include "Display.hpp"
 #include "GameCheck.hpp"
 #include "Guard.hpp"
+#include "Hook.hpp"
 #include "Log.hpp"
 #include "NativeList.hpp"
 #include "Overlay.hpp"
@@ -16,8 +17,6 @@
 #include "version.h"
 
 #include <windows.h>
-
-#include <MinHook.h>
 
 #include <algorithm>
 #include <mutex>
@@ -69,14 +68,6 @@ void __fastcall onCloseLua(void* ui, void* unused)
     g_closeLua(ui, unused);
 }
 
-template <class Function>
-bool hook(std::uintptr_t address, Function* detour, Function*& original)
-{
-    void* target = reinterpret_cast<void*>(address);
-    return MH_CreateHook(target, reinterpret_cast<void*>(detour), reinterpret_cast<void**>(&original)) == MH_OK &&
-           MH_EnableHook(target) == MH_OK;
-}
-
 /// A text file that is built into the plugin (plugin.rc).
 std::string_view builtInText(int id)
 {
@@ -106,13 +97,13 @@ void start()
     }
     // Never deleted: the game calls into it until the very end.
     g_plugin = new Plugin(settings, builtInText(ID_PRELUDE), builtInText(ID_NATIVES));
-    if (!hook(blur::address::kRunConsole, &onRunConsole, g_runConsole)) {
+    if (!bsh::hook(blur::address::kRunConsole, &onRunConsole, g_runConsole)) {
         bsh::failure("The game's script system could not be hooked. The plugin stays off.");
         return;
     }
-    if (!hook(blur::address::kScriptWarning, &onScriptWarning, g_scriptWarning))
+    if (!bsh::hook(blur::address::kScriptWarning, &onScriptWarning, g_scriptWarning))
         bsh::warning("The game's messages about wrong arguments will be missing.");
-    hook(blur::address::kCloseLua, &onCloseLua, g_closeLua);
+    bsh::hook(blur::address::kCloseLua, &onCloseLua, g_closeLua);
     g_plugin->overlay.hookKeyboard();
     if (settings.remoteConsole)
         bsh::startRemoteConsole(g_plugin->host);

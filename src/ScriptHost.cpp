@@ -4,6 +4,7 @@
 #include "Keys.hpp"
 #include "Text.hpp"
 #include "game/Addresses.hpp"
+#include "game/Race.hpp"
 
 #include <windows.h>
 
@@ -695,6 +696,37 @@ struct HostFunctions {
         return 2;
     }
 
+    /// car: the names of the files in the folder "lua" of the add-on that brings it.
+    static int addOnScripts(lua::State* L, ScriptHost&)
+    {
+        using List = int(__cdecl*)(int car, const char* folder, char* buffer, int room); // returns how long it is, or -1
+        const int car = lua::tointeger(L, 1);
+        const HMODULE plugin = GetModuleHandleW(L"BlurAddOns.asi");
+        const auto list = plugin != nullptr ? reinterpret_cast<List>(GetProcAddress(plugin, "BlurAddOnsList")) : nullptr; // since 0.12
+        const int length = list != nullptr ? list(car, "lua", nullptr, 0) : 0;
+        std::string names(static_cast<std::size_t>(std::max(length, 0)), ' ');
+        if (length > 0)
+            list(car, "lua", names.data(), length);
+        lua::createtable(L, 0, 0);
+        int count = 0;
+        for (std::size_t from = 0, to = 0; (to = names.find('\n', from)) != std::string::npos; from = to + 1) {
+            pushText(L, std::string_view(names).substr(from, to - from));
+            lua::rawseti(L, -2, ++count);
+        }
+        return 1;
+    }
+
+    /// Which car the player sits in, by its number; nothing without one. In the menus it can be the car in the background.
+    static int drivenCar(lua::State* L, ScriptHost&)
+    {
+        std::optional<int> car;
+        auto look = [&car] { car = blur::carOfPlayer(0); };
+        if (Crash crash; !runGuarded(look, crash) || !car)
+            return 0;
+        lua::pushinteger(L, *car);
+        return 1;
+    }
+
     static int triggerFailed(lua::State* L, ScriptHost& host)
     {
         const std::string message(text(L, 1));
@@ -766,7 +798,8 @@ struct HostFunctions {
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},
             {"set_page_wishes", wrapped<setPageWishes>}, {"page_on_screen", wrapped<pageOnScreen>}, {"tell_page", wrapped<tellPage>},
             {"listen_to_pages", wrapped<listenToPages>},
-            {"load_addon_file", wrapped<loadAddOnFile>}, {"trigger_failed", wrapped<triggerFailed>},
+            {"load_addon_file", wrapped<loadAddOnFile>}, {"addon_scripts", wrapped<addOnScripts>}, {"driven_car", wrapped<drivenCar>},
+            {"trigger_failed", wrapped<triggerFailed>},
             {"script_folder", wrapped<scriptFolder>}, {"script_files", wrapped<scriptFiles>},
             {"load_file", wrapped<loadFile>}, {"scripts_changed", wrapped<scriptsChanged>}, {"answer_to", wrapped<answerTo>},
             {"answered", wrapped<answered>},

@@ -9,6 +9,7 @@ CHANGES_SAVE = {
     "SinglePlayer.CompleteEvent", "SinglePlayer.NewSaveGame", "SinglePlayer.ClearUnlocks",
     "GameProfile.DeleteSaveGame", "GameProfile.ClearGameProfile", "GameProfile.RaceBookUnlockApp",
     "NetServices.ResetMultiplayerProfile", "NetServices.ApplyDownloadedProfile",
+    "Profile.StartAsyncDelete", "Multiplayer.LegendModeReset",
     # commands
     "SinglePlayer.RankUp", "SinglePlayer.UnlockAllCars", "SinglePlayer.CompleteAllTiers", "Cheats.DebugLoad",
     "Achievements.CompleteAchievement", "Achievements.CompleteSticker", "Achievements.AddStickerProgress",

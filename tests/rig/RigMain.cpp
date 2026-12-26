@@ -367,7 +367,7 @@ void tryCar(FakeGame& game)
     check(click(7, "doors.lua", "door", "wheel", 1).empty(), "  and use those of the player", s_complaint);
     check(click(7, "program.lua", "door", "left", 1).find("isn't a text file") != std::string::npos, "  but no ready-made code", s_complaint);
     check(click(1, "knob.lua", "knob", "left", 1).find("there is no script knob.lua") != std::string::npos, "  and other cars don't have it", s_complaint);
-    expect(game, "scripts", "knob.lua of an add-on   ok");
+    expect(game, "scripts", "knob.lua of an add-on   waits until you drive the car");
     expect(game, "reload", "scripts loaded, 1 with errors");
 }
 
@@ -460,7 +460,7 @@ void tryPages(FakeGame& game)
     expect(game, "cef.screen('Dashboard'):on('ready', function(value) trip = value end)", "done");
     page(11, 7, "Dashboard", "dash.lua", "", "null");
     hears("open 7 menu.html at 0 0, 0 x 0"); // the script that comes with the car opens a window of its own
-    expect(game, "scripts", "dash.lua of an add-on   ok");
+    expect(game, "scripts", "dash.lua of an add-on   waits until you drive the car");
     page(11, 7, "Dashboard", "dash.lua", "ready", "21");
     hears(R"(tell 11 trip {"km":42})");
     expect(game, "trip", "21");
@@ -484,6 +484,108 @@ void tryPages(FakeGame& game)
     expect(game, "w:send('speed', 1)", "false");
     page(3, 0, "", "", "pressed", "1");
     expect(game, "heard", "nil");
+}
+
+void setOnline(bool online)
+{
+    static unsigned char race[0x500] = {};
+    *reinterpret_cast<unsigned char**>(0x011B4550) = race;
+    *reinterpret_cast<unsigned char*>(0x011B4528) = online ? 1 : 0;
+    race[0x411] = race[0x412] = online ? 1 : 0;
+}
+
+/// The scripts in the folder "lua" of a car: they run while the player drives it, and only then.
+void tryCarScripts(FakeGame& game)
+{
+    // A race with three cars, in which the player sits in the last one, as the game has it in its memory.
+    static char object[0xD00] = {}, race[0x40] = {}, owner[0xA20] = {}, cars[0x300] = {}, vehicle[0x2E0] = {};
+    const auto put = [](char* place, auto value) { std::memcpy(place, &value, sizeof(value)); };
+    put(object + 0xC90, race);
+    put(race + 0x30, owner);
+    put(owner + 0xA10, cars);
+    put(cars + 0x1A0, 3);
+    put(cars + 0x2EC, char{2});
+    put(cars + 0x2F4, 1);
+    put(cars + 0x68 + 2 * 16, vehicle);
+    float& speed = *reinterpret_cast<float*>(object + 0xCB0);
+    speed = 1;
+    const float& gravity = *reinterpret_cast<const float*>(0x01126CC0 + 0x24);
+    const auto lastWish = [](const char* plugin) { return std::string(reinterpret_cast<const char*(__cdecl*)()>(GetProcAddress(GetModuleHandleA(plugin), "LastWish"))()); };
+    const auto pass = [&](DWORD milliseconds) {
+        for (const ULONGLONG end = GetTickCount64() + milliseconds; GetTickCount64() < end;)
+            game.frame();
+    };
+    const auto drive = [&](int car) {
+        put(vehicle + 0x2D0, car);
+        pass(300);
+    };
+    *reinterpret_cast<char**>(0x011AA04C) = object;
+    put(vehicle + 0x2D0, 7);
+    expect(game, "names = 0 for _ in pairs(UIEnums) do names = names + 1 end", "");
+    pass(300);
+    expect(game, "scripts", "trainer.lua   ok");
+    check(gravity < -9.7f, "in the menus he drives no car");
+    expect(game, "rawset(UIScreen, 'GetCurrentScreen', function() return 'Ingame/Hud.lua' end)", "");
+
+    drive(7);
+    expect(game, "scripts", "moon.LUA of an add-on   ok");
+    check(gravity == -3, "a script in the folder lua runs without anybody naming it", std::to_string(gravity));
+    check(lastWish("BlurCef.asi") == "open 7 moon.html at 0 0, 0 x 0, shown", "  and opens its window", lastWish("BlurCef.asi"));
+    const std::string log = contentOf("scripts/BlurScriptHook.log");
+    check(log.find("moon: got through with 0 of 21: ") != std::string::npos, "  it gets nothing that it mustn't have", log.substr(std::min(log.rfind("moon: got"), log.size())));
+    check(log.find("moon: may count true") != std::string::npos, "  but may look at the race");
+    check(log.find("notes.txt") == std::string::npos, "  and what is no script isn't one");
+    expect(game, "Amax.GetNumVehicles() == 99", "false");
+    expect(game, "car.open('Door Left')", "true");
+    expect(game, "table.concat({ string.format('%d', 5), type(cef.open) })", "5function");
+    expect(game, "now = 0 for _ in pairs(UIEnums) do now = now + 1 end return now == names", "true");
+    game.press(VK_F3);
+    check(lastWish("BlurTriggers.asi") == "Door Left: runs.wav, 1", "it runs with every picture, and hears keys", lastWish("BlurTriggers.asi"));
+    game.press(VK_F4);
+    check(speed == 0.5f, "it can slow the game down");
+
+    drive(8);
+    expect(game, "scripts", "moon.LUA of an add-on   waits until you drive the car");
+    check(gravity < -9.7f && speed == 1, "in another car everything is as it was", std::format("{} {}", gravity, speed));
+    check(lastWish("BlurCef.asi") == "show 4 0", "  its window is gone", lastWish("BlurCef.asi"));
+    expect(game, "car.close('Door Left')", "true");
+    game.press(VK_F3);
+    game.press(VK_F4);
+    check(lastWish("BlurTriggers.asi") == "Door Left: , 0, 0, usual" && speed == 1, "  and it hears no keys", lastWish("BlurTriggers.asi"));
+
+    drive(7);
+    check(gravity == -3 && lastWish("BlurCef.asi") == "show 4 1", "back in the car it goes on", std::format("{} {}", gravity, lastWish("BlurCef.asi")));
+    game.press(VK_F3);
+    check(lastWish("BlurTriggers.asi") == "Door Left: runs.wav, 1", "  with all it does", lastWish("BlurTriggers.asi"));
+    reinterpret_cast<PageSays>(GetProcAddress(GetModuleHandleA("BlurCef.asi"), "PageSays"))(4, 7, "", "", " shown", "false");
+    game.frames(3);
+    expect(game, "cef.screen():send('mark', 1)", "true");
+    drive(8);
+    drive(7);
+    check(lastWish("BlurCef.asi") == "tell 11 mark 1", "a window that the player has closed stays closed", lastWish("BlurCef.asi"));
+    expect(game, "tune['Vehicle.Gravity'] = -5", "");
+    drive(8);
+    check(gravity == -5, "what the player himself has changed meanwhile stays", std::to_string(gravity));
+    expect(game, "tune.reset('Vehicle.Gravity')", "1");
+
+    // An online session begins while the car's script has slowed the game down, and the player's own had done so before.
+    expect(game, "game_speed(0.25)", "0.25");
+    drive(7);
+    game.press(VK_F4);
+    check(gravity == -3 && speed == 0.5f, "the script changes the game again", std::format("{} {}", gravity, speed));
+    setOnline(true);
+    pass(300);
+    check(gravity < -9.7f && speed == 1, "in an online session nothing of it is left", std::format("{} {}", gravity, speed));
+    setOnline(false);
+    pass(300);
+    check(gravity == -3 && speed == 1, "afterwards the car has its script again", std::format("{} {}", gravity, speed));
+
+    *reinterpret_cast<char**>(0x011AA04C) = nullptr;
+    expect(game, "rawset(UIScreen, 'GetCurrentScreen', nil)", "");
+    pass(300);
+    check(gravity < -9.7f, "after the race everything is as it was", std::to_string(gravity));
+    expect(game, "reload", "scripts loaded, 1 with errors");
+    expect(game, "reset", "reset");
 }
 
 // A keyboard object as the game has it, with a DirectInput device on which W is held down.
@@ -517,14 +619,6 @@ int keysPressed()
     for (const float value : values)
         count += value > 0 ? 1 : 0;
     return count;
-}
-
-void setOnline(bool online)
-{
-    static unsigned char race[0x500] = {};
-    *reinterpret_cast<unsigned char**>(0x011B4550) = race;
-    *reinterpret_cast<unsigned char*>(0x011B4528) = online ? 1 : 0;
-    race[0x411] = race[0x412] = online ? 1 : 0;
 }
 
 void run(const std::string& pictures, void* ui)
@@ -624,6 +718,7 @@ void run(const std::string& pictures, void* ui)
         expect(game, "scripts", name + ".lua   ok");
     tryCar(game);
     tryPages(game);
+    tryCarScripts(game);
     expect(game, "hello Anna", "Hello Anna!");
     game.press(VK_RIGHT);
     s_arrowHeld = true;

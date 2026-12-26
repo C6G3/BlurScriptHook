@@ -42,7 +42,7 @@ SetGameInviteMode | Left empty in the PC version. | Nothing happens when you cal
 SetPrimaryPad | Makes this controller (from 0) the main one; -1 means nobody. | Split screen, or giving the game to another controller.
 Setup | Prepares the player of a controller, and makes them the main player when there is none yet. | The screens that load a save call it.
 ShowStates | Always false in the PC version. | It was a test switch.
-StartAsyncDelete | Starts to delete the save of a controller's player. Returns whether it could start. | It deletes your save. Leave it alone unless you want exactly that.
+StartAsyncDelete | Starts to delete the save of a controller's player. Returns whether it could start. | It deletes your save. The plugin refuses it while ProtectSave is on.
 StartAsyncLoad | Starts to load the save of a controller's player. Returns whether it could start. | Then ask Profile.ContinueAsyncLoad every frame.
 StartAsyncSave | Starts to save. Returns whether it could start. | Saving from a script, after you have changed something on purpose. Then ask Profile.ContinueAsyncSave.
 StoreDeviceId | Left empty in the PC version. | Nothing happens when you call it.

@@ -109,7 +109,7 @@ IsNemesisValid | Whether the last race has a nemesis: a player who hit you more 
 IsPointsTarget | Whether the current Motor Mash race ends at a number of points. | Showing the target on a HUD.
 IsPreyValid | Whether the last race has a favourite victim: a player you hit more than the others. | Check it before you show that player.
 IsVotingEnabled | Whether the players may vote for the next race in this lobby. | Showing the voting button only when it works.
-LegendModeReset | Starts the next legend level: the rank goes back to the beginning. This changes your save for good. | The game calls it when a player at the top rank says yes to becoming a legend. Leave it alone in scripts.
+LegendModeReset | Starts the next legend level: the rank goes back to the beginning. This changes your save for good. | The game calls it when a player at the top rank says yes to becoming a legend. The plugin refuses it to scripts while ProtectSave is on.
 LevelProgressionData | Returns the fans a rank starts with (fans_previous) and the fans the next one needs (fans_needed). | Working out how full a progress bar has to be.
 LookingAtRaceHistory | Tells the game which old race is being looked at. Hand it the index from Multiplayer.GetRaceHistory. | Call it before you open the details of an old race.
 MultiplayerVotePassed | Left empty in the PC version. | Nothing happens when you call it.

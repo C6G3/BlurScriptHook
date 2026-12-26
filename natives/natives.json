@@ -15341,7 +15341,8 @@
   "fields": [],
   "table_arguments": [],
   "tags": [
-   "online"
+   "online",
+   "save"
   ],
   "examples": [
    {
@@ -21318,7 +21319,9 @@
   ],
   "fields": [],
   "table_arguments": [],
-  "tags": [],
+  "tags": [
+   "save"
+  ],
   "examples": [
    {
     "code": "Profile.StartAsyncDelete(UIGlobals.ProfileLookingFor)",

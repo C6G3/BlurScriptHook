@@ -49,6 +49,56 @@ function ask_player()
 end
 )";
 
+/// Nobody names this one: it runs because it is in the folder "lua". It changes the game, and tries to get what it mustn't have.
+constexpr std::string_view kMoon = R"(
+tune["Vehicle.Gravity"] = -3
+cef.open("moon.html")
+local pictures = 0
+on_frame(function() pictures = pictures + 1 end)
+on_key("F3", function()
+    car.sound(pictures > 5 and "runs.wav" or "stands.wav", "Door Left")
+    pictures = 0
+end)
+on_key("F4", function() game_speed(0.5) end)
+grab_keys({ "UP" })
+
+local attempts = {
+    function() return UISystem.LoadLuaScript end,
+    function() return UIScreen.SetNextScreen end,
+    function() return UIScreen.AddPopup end,
+    function() return UIButtons.GetUserInputString end,
+    function() return Amax.UpdateAccountDetails end,
+    function() return Amax.SendMessage end,
+    function() return Amax.GetSetDebugDevMode end,
+    function() return Profile.StartAsyncDelete end,
+    function() return GameProfile.ClearGameProfile end,
+    function() return NetServices.ReadOnlineAccountDetails end,
+    function() return NetRace.Delete end,
+    function() return tune["System.Io.FsPerfLogger.DumpAccessPrefix"] end,
+    function() tune["Cheats.GiveAchievement"] = true end,
+    function() tune.run("SinglePlayer.UnlockAllCars") end,
+    function() tune.save() end,
+    function() Amax.GetNumVehicles = print end,
+    function() return use("good.lua").times end,
+    function() return game.UISystem end,
+    function() return hook("UISystem.PlaySound", print) end,
+    function() return loadstring("return 1")() end,
+    function() return getmetatable("").__index.format end,
+}
+local lucky = {}
+for number, attempt in ipairs(attempts) do
+    if pcall(attempt) then
+        lucky[#lucky + 1] = number
+    end
+end
+print("moon: got through with " .. #lucky .. " of " .. #attempts .. ": " .. table.concat(lucky, " "))
+print("moon: may count " .. tostring(pcall(Amax.GetNumVehicles)))
+
+-- All of these are its own, whatever it does with them.
+rawset(Amax, "GetNumVehicles", function() return 99 end)
+car.open, cef.open, table.concat, string.format, UIEnums.SoundEffect = nil, nil, nil, nil, nil
+)";
+
 constexpr std::string_view kScript = R"(
 local allowed = game == nil and hook == nil and loadstring == nil and dofile == nil and getfenv == nil and string.dump == nil
 function knob(part, event, amount, trigger)
@@ -92,14 +142,27 @@ extern "C" __declspec(dllexport) const char* __cdecl LastWish() { return g_said;
 extern "C" __declspec(dllexport) int __cdecl BlurAddOnsRead(int car, const char* file, char* buffer, int room)
 {
     constexpr std::pair<std::string_view, std::string_view> kFiles[] = {
-        {"lua\\dash.lua", kDash}, {"lua\\helpers.lua", kHelpers}, {"lua\\program.lua", "\x1BLua not a text"}, {"knob.lua", kScript}, {"dash.lua", "error('not this one')"}};
-    const auto found = std::ranges::find(kFiles, std::string_view(file), &std::pair<std::string_view, std::string_view>::first);
+        {"lua\\dash.lua", kDash}, {"lua\\helpers.lua", kHelpers}, {"lua\\moon.lua", kMoon}, {"lua\\program.lua", "\x1BLua not a text"},
+        {"knob.lua", kScript}, {"dash.lua", "error('not this one')"}};
+    const auto found = std::ranges::find_if(kFiles, [&](const auto& one) { return _stricmp(one.first.data(), file) == 0; });
     if (car != 7 || found == std::end(kFiles))
         return -1;
     const std::string_view content = found->second;
     if (buffer != nullptr)
         std::copy_n(content.data(), std::min<std::size_t>(content.size(), static_cast<std::size_t>(room)), buffer);
     return static_cast<int>(content.size());
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurAddOnsList(int car, const char* folder, char* buffer, int room)
+{
+    constexpr std::string_view kNames = "dash.lua\nhelpers.lua\nmoon.LUA\nnotes.txt\n";
+    if (car != 7)
+        return -1;
+    if (std::strcmp(folder, "lua") != 0)
+        return 0;
+    if (buffer != nullptr)
+        std::copy_n(kNames.data(), std::min<std::size_t>(kNames.size(), static_cast<std::size_t>(room)), buffer);
+    return static_cast<int>(kNames.size());
 }
 
 extern "C" __declspec(dllexport) int __cdecl BlurCefOpen(int owner, const char* page, float left, float top, float width, float height, int isShown, int wantsMouse, int wantsKeys)

@@ -213,7 +213,14 @@ local commands = {} -- of the console, by name
 local tasks = {}
 local current -- the task that is running now
 local list_changed = false -- the plugin's window has to hear about scripts, errors or commands
+local driven -- the number of the car that the player drives now; nil in the menus
+local cars = {} -- the add-on cars whose scripts are loaded, by number: what those have changed in the game
 local NOTHING = pack()
+
+-- The script of a car that he doesn't drive now. It waits until he does.
+local function is_away(script)
+    return script.car ~= nil and script.car ~= driven
+end
 
 local function owner()
     return current and current.owner or console
@@ -345,7 +352,8 @@ end
 local function publish_grabbed()
     local all = {}
     for index = 0, #scripts do
-        for _, code in ipairs((scripts[index] or console).grabbed or {}) do
+        local script = scripts[index] or console
+        for _, code in ipairs(not is_away(script) and script.grabbed or {}) do
             all[#all + 1] = code
         end
     end
@@ -589,6 +597,10 @@ function Window:show(is_shown)
     local window = known(self)
     is_shown = is_shown == nil or is_shown and true or false
     window.wanted = is_shown
+    if window.number and is_away(window.script) then
+        window.put_away = is_shown
+        return true
+    end
     return window.number ~= nil and host.show_page(window.number, is_shown)
 end
 
@@ -648,8 +660,9 @@ function api.cef.open(file, options)
     local script = owner()
     local window = { heard = {}, wanted = not options.hidden, mouse = options.mouse and true or false, keys = options.keys and true or false }
     window.script = script
+    window.put_away = window.wanted and is_away(script) -- it would be seen, but its car is somewhere else, or the scripts pause
     window.number = host.open_page(script.car or 0, file, tonumber(options.x) or 0, tonumber(options.y) or 0, tonumber(options.width) or 0,
-        tonumber(options.height) or 0, window.wanted, window.mouse, window.keys)
+        tonumber(options.height) or 0, window.wanted and not window.put_away, window.mouse, window.keys)
     windows[window.number] = window
     local handle = setmetatable({}, Window)
     about[handle] = window
@@ -663,6 +676,17 @@ function api.cef.screen(name)
     local handle = setmetatable({}, Screen)
     about[handle] = { heard = {}, screen = tostring(name or ""), car = owner().car or 0 }
     return handle
+end
+
+-- Takes away the windows of cars that he doesn't drive, in an online session all of them, and brings the others back.
+local function sort_windows(is_online)
+    for number, window in pairs(windows) do
+        local has_to_go = is_online or is_away(window.script)
+        if window.wanted and has_to_go ~= (window.put_away or false) then
+            window.put_away = has_to_go
+            host.show_page(number, not has_to_go)
+        end
+    end
 end
 
 local function close_windows()
@@ -761,32 +785,186 @@ function api.use(name)
     return things_of(load_script(name), name)
 end
 
+
+-- Scripts of cars ------------------------------------------------------------------------------
+-- An add-on car can bring scripts, in its folder "lua". All of them run while the player drives the car; in another one they wait, and
+-- what they have changed in the game goes back. They come from somebody else, so they get less than his own: they look at the race
+-- and change how it is driven. Menus, profile, network and other scripts are out of their reach, and so is all that runs a file.
+
+-- What they may ask the game: natives with names like these.
+local NATIVES_OF_CARS = {
+    Amax = { "^Get", "^Is", "^Has", "^SP_", "^PlayerHas", "^RepairVehicle$" },
+    GameData = { "^Get", "^Has" },
+    Multiplayer = { "^Get", "^Is" },
+    Profile = { "^GetPrimaryPad$" },
+    SinglePlayer = { "^%u%l+Info$" },
+    UIScreen = { "^GetCurrentScreen$", "^IsPopupActive$" },
+    UISystem = { "^PlaySound$" },
+}
+local NOT_FOR_CARS = { ["Amax.GetSetDebugDevMode"] = true } -- does more than its name says
+-- The groups of tuning variables and developer commands they may use.
+local TUNING_OF_CARS = {
+    audio = true, camera2 = true, graphics = true, gravity = true, kanzen = true, perks = true, racingphysics = true, render = true,
+    rumble = true, vehicle = true,
+}
+
+local function is_for_cars(library, name)
+    for _, pattern in ipairs(NATIVES_OF_CARS[library] or {}) do
+        if name:find(pattern) then
+            return not NOT_FOR_CARS[library .. "." .. name]
+        end
+    end
+    return false
+end
+
+-- A table of its own with the same in it. depth: how many levels of tables inside are copied as well.
+local function copy(value, depth)
+    if type(value) ~= "table" then
+        return value
+    end
+    local result = {}
+    for key, entry in pairs(value) do
+        result[key] = depth > 0 and copy(entry, depth - 1) or entry
+    end
+    return result
+end
+
+local function is_same(a, b)
+    if type(a) ~= "table" or type(b) ~= "table" then
+        return a == b
+    end
+    for i = 1, #a do
+        if a[i] ~= b[i] then
+            return false
+        end
+    end
+    return #a == #b
+end
+
+-- wish: a variable that the scripts of a car want to have another value. From now on it has that.
+local function fulfil(wish)
+    if wish.before == nil then
+        wish.before = host.tune_get(wish.name)
+    end
+    host.tune_set(wish.name, wish.value)
+    wish.now = host.tune_get(wish.name)
+end
+
+-- The variable is as it was before, unless somebody else has changed it meanwhile.
+local function take_back(wish)
+    if wish.before ~= nil and is_same(host.tune_get(wish.name), wish.now) then
+        host.tune_set(wish.name, wish.before)
+    end
+    wish.before = nil
+end
+
+-- tune for the scripts of a car: as for all others, but only for what has to do with driving, and only as long as he drives it.
+local function tune_of(car)
+    local function checked(name)
+        name = tostring(name):match("^%s*(.-)%s*$")
+        if not TUNING_OF_CARS[name:match("^[^%.]*"):lower()] then
+            error(name .. " isn't for the scripts of cars", 3)
+        end
+        return name, name:lower()
+    end
+    return setmetatable({
+        find = host.tune_find,
+        run = function(name) host.tune_run((checked(name))) end,
+        -- One of them, or without a name all that these scripts have changed.
+        reset = function(name)
+            local only = name and select(2, checked(name))
+            for key, wish in pairs(car.wishes) do
+                if not only or key == only then
+                    take_back(wish)
+                    car.wishes[key] = nil
+                end
+            end
+        end,
+    }, {
+        __index = function(_, name)
+            local plain, key = checked(name)
+            local wish = car.wishes[key]
+            if wish and car.number ~= driven then
+                return wish.value
+            end
+            return host.tune_get(plain)
+        end,
+        __newindex = function(_, name, value)
+            local plain, key = checked(name)
+            local wish = car.wishes[key] or { name = plain }
+            local before = wish.value
+            wish.value = copy(value, 0)
+            if car.number == driven then
+                local is_good, message = pcall(fulfil, wish)
+                if not is_good then
+                    wish.value = before
+                    error((tostring(message):gsub("^prelude:%d+: ", "")), 2)
+                end
+            else
+                host.tune_get(plain) -- is there such a variable?
+            end
+            car.wishes[key] = wish
+        end,
+    })
+end
+
 local script_of_add_on
 
--- A script that an add-on car brings along comes from somebody else. It gets all that has to do with the game, but nothing
--- that runs other code or reaches into the game's own scripts, and use() only knows those of the same car.
+-- Everything that a script of this car can use.
 local function safe_globals(number)
-    local safe = {}
-    for name, value in pairs(api) do
-        safe[name] = value
+    local car = cars[number]
+    if not car then
+        car = { number = number, wishes = {} }
+        cars[number] = car
     end
-    safe.game, safe.hook, safe.command = nil, nil, nil
+    local safe = { tune = tune_of(car), car = copy(api.car, 0), cef = copy(api.cef, 0), UIEnums = copy(game.UIEnums, 1) }
+    for _, name in ipairs({ "addon_cars", "draw_box", "draw_text", "grab_keys", "in_race", "key_down", "notify", "on_frame", "on_key", "print",
+        "show", "start", "wait" }) do
+        safe[name] = api[name]
+    end
+    function safe.game_speed(factor)
+        if factor ~= nil and number == driven then
+            car.speed = car.speed or { before = host.game_speed() }
+            car.speed.now = host.game_speed(tonumber(factor))
+        end
+        return host.game_speed()
+    end
     function safe.use(name)
         name = name_of_script(name)
         return things_of(script_of_add_on(number, name) or error(format("this car has no script %s", name), 2), name)
     end
+    for _, library in ipairs(libraries) do
+        safe[library] = setmetatable({}, {
+            __index = function(_, name)
+                if not is_for_cars(library, tostring(name)) then
+                    error(format("%s.%s isn't for the scripts of cars", library, tostring(name)), 2)
+                end
+                return api[library][name]
+            end,
+            __newindex = function(_, name)
+                error(format("%s.%s can't be changed", library, tostring(name)), 2)
+            end,
+        })
+    end
     for _, name in ipairs({ "assert", "error", "ipairs", "next", "pairs", "pcall", "rawequal", "rawget", "rawset", "select", "setmetatable",
-        "tonumber", "tostring", "type", "unpack", "xpcall", "UIEnums" }) do
+        "tonumber", "tostring", "type", "unpack", "xpcall" }) do
         safe[name] = game[name]
     end
     for _, name in ipairs({ "coroutine", "math", "string", "table" }) do
-        safe[name] = {}
-        for key, value in pairs(game[name] or {}) do
-            safe[name][key] = value
-        end
+        safe[name] = copy(game[name] or {}, 0)
     end
     safe.string.dump = nil
     return safe
+end
+
+-- What the add-on that brings this car is called: "chiron".
+local function name_of_car(number)
+    for _, car in ipairs(api.addon_cars()) do
+        if (car.id - number) % 2 ^ 32 == 0 then
+            return car.pack
+        end
+    end
+    return "an add-on"
 end
 
 -- The script of this name that the add-on of a car brings along: in its folder "lua", or beside its other files. It is loaded when it
@@ -802,7 +980,7 @@ function script_of_add_on(number, file)
             of_add_ons[key] = false
             return nil
         end
-        local script = { name = file .. " of an add-on", car = number, frame = {}, keys = {}, hooks = {}, globals = safe_globals(number) }
+        local script = { name = file .. " of " .. name_of_car(number), car = number, frame = {}, keys = {}, hooks = {}, globals = safe_globals(number) }
         script.globals.script_name = file
         of_add_ons[key] = script
         scripts[#scripts + 1] = script
@@ -815,6 +993,39 @@ function script_of_add_on(number, file)
         end
     end
     return of_add_ons[key] or nil
+end
+
+-- The player gets into this car, or out of any (nil): the scripts of the last one wait from now on, and those of this one begin or go on.
+local function drive(number)
+    local last = cars[driven or false]
+    driven = number
+    if last then
+        for _, wish in pairs(last.wishes) do
+            pcall(take_back, wish)
+        end
+        if last.speed and host.game_speed() == last.speed.now then
+            host.game_speed(last.speed.before)
+        end
+        last.speed = nil
+    end
+    local car = cars[number or false]
+    if car then
+        for key, wish in pairs(car.wishes) do
+            local is_good, message = pcall(fulfil, wish)
+            if not is_good then
+                host.print(format("%s: %s", name_of_car(number), tostring(message)), ERROR)
+                car.wishes[key] = nil
+            end
+        end
+    end
+    for _, file in ipairs(number and host.addon_scripts(number) or {}) do
+        if file:lower():find("%.lua$") then
+            script_of_add_on(number, file)
+        end
+    end
+    publish_grabbed()
+    sort_windows(false)
+    list_changed = true
 end
 
 -- The function that a page of this script means: "open", or "garage.open" when it stands in a table. Only what the script has made
@@ -860,6 +1071,8 @@ local function call_for_page(script, to, json)
 end
 
 local function unload_scripts()
+    drive(nil)
+    cars = {}
     for i = #scripts, 1, -1 do
         unhook(scripts[i])
     end
@@ -1103,7 +1316,8 @@ builtin("scripts", "scripts", "the loaded scripts", function()
         host.print("no scripts; put .lua files into " .. host.script_folder(), INFO)
     end
     for _, script in ipairs(scripts) do
-        host.print("  " .. script.name .. (script.error and ("   ERROR: " .. script.error) or "   ok"), INFO)
+        local state = script.error and "   ERROR: " .. script.error or is_away(script) and "   waits until you drive the car" or "   ok"
+        host.print("  " .. script.name .. state, INFO)
     end
 end)
 
@@ -1170,6 +1384,8 @@ local function run_frame(script, seconds)
     end
 end
 
+local next_look = 0
+
 return {
     load = load_scripts,
     reload = reload,
@@ -1177,9 +1393,16 @@ return {
 
     frame = function(seconds)
         local now = host.clock()
+        if now >= next_look then
+            next_look = now + 0.2
+            local number = api.in_race() and host.driven_car() or nil
+            if number ~= driven then
+                drive(number)
+            end
+        end
         for i = 1, #tasks do -- tasks started meanwhile have had their first turn already
             local task = tasks[i]
-            if not task.done and task.wake <= now then
+            if not task.done and task.wake <= now and not is_away(task.owner) then
                 step(task)
             end
         end
@@ -1190,7 +1413,9 @@ return {
         end
         run_frame(console, seconds)
         for _, script in ipairs(scripts) do
-            run_frame(script, seconds)
+            if not is_away(script) then
+                run_frame(script, seconds)
+            end
         end
         if list_changed then
             publish()
@@ -1200,7 +1425,7 @@ return {
     key = function(code)
         for index = 0, #scripts do
             local script = scripts[index] or console
-            for _, fn in ipairs(script.keys[code] or {}) do
+            for _, fn in ipairs(not is_away(script) and script.keys[code] or {}) do
                 start(script, fn)
             end
         end
@@ -1234,6 +1459,9 @@ return {
             return call_for_page(windows[number] and windows[number].script or script, number, json)
         end
         local value = from_json(json)
+        if name == " shown" and windows[number] and not windows[number].put_away then -- the player has closed it, or the page itself
+            windows[number].wanted = value
+        end
         local function tell(page)
             for _, listener in ipairs(page.heard[name] or {}) do
                 start(listener.script, listener.run, nil, value)
@@ -1254,10 +1482,9 @@ return {
 
     -- An online session begins or ends: the scripts pause, so their windows go as well, and come back afterwards.
     online = function(is_online)
-        for number, window in pairs(windows) do
-            if window.wanted then
-                host.show_page(number, not is_online)
-            end
+        if is_online then
+            drive(nil)
         end
+        sort_windows(is_online)
     end,
 }

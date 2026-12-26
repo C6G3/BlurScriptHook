@@ -1,11 +1,11 @@
 #include "Overlay.hpp"
 
+#include "Hook.hpp"
 #include "Keys.hpp"
 #include "Log.hpp"
 #include "game/Addresses.hpp"
 #include "version.h"
 
-#include <MinHook.h>
 #include <imgui.h>
 #include <imgui_impl_dx9.h>
 #include <imgui_impl_win32.h>
@@ -15,6 +15,7 @@
 #include <cstring>
 #include <format>
 #include <iterator>
+#include <mutex>
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 
@@ -52,6 +53,7 @@ private:
 
 /// The place of a function in the table every COM object starts with.
 void* virtualFunction(void* object, int index) { return (*static_cast<void***>(object))[index]; }
+std::uintptr_t placeOf(void* object, int index) { return reinterpret_cast<std::uintptr_t>(virtualFunction(object, index)); }
 
 /// The device the game draws with, null until it has one. The plugin never makes a device of its own to find out where
 /// the functions of Direct3D are: the d3d9.dll of the AMAX online mod ends the game when there is a second one.
@@ -59,13 +61,6 @@ IDirect3DDevice9* gameDevice()
 {
     const char* display = blur::memoryAt<const char*>(blur::address::kDisplay);
     return display != nullptr ? *reinterpret_cast<IDirect3DDevice9* const*>(display + blur::address::kDisplayDeviceOffset) : nullptr;
-}
-
-template <class Function>
-bool hook(void* target, Function* detour, Function*& original)
-{
-    return target != nullptr && MH_CreateHook(target, reinterpret_cast<void*>(detour), reinterpret_cast<void**>(&original)) == MH_OK &&
-           MH_EnableHook(target) == MH_OK;
 }
 
 // A keyboard on which no key is pressed. The game polls it instead of the real one while the
@@ -130,7 +125,7 @@ Overlay::~Overlay() { g_overlay = nullptr; }
 
 void Overlay::hookKeyboard()
 {
-    if (!hook(reinterpret_cast<void*>(blur::address::kPollKeyboard), &keyboardHook, g_pollKeyboard))
+    if (!hook(blur::address::kPollKeyboard, &keyboardHook, g_pollKeyboard))
         warning("The keyboard could not be hooked: what you type into the console also reaches the game.");
 }
 
@@ -148,10 +143,10 @@ void Overlay::hookDrawing()
     if (drawingHooked_.exchange(true)) // the loading screen runs frames on a thread of its own
         return;
 
-    const bool drawing = hook(virtualFunction(device, 17), &presentHook, g_present) && hook(virtualFunction(device, 16), &resetHook, g_reset);
+    const bool drawing = hook(placeOf(device, 17), &presentHook, g_present) && hook(placeOf(device, 16), &resetHook, g_reset);
     Com<IDirect3DSwapChain9> chain;
     if (SUCCEEDED(device->GetSwapChain(0, chain.put())))
-        hook(virtualFunction(chain.get(), 3), &presentChainHook, g_presentChain);
+        hook(placeOf(chain.get(), 3), &presentChainHook, g_presentChain);
     if (!drawing)
         failure("Direct3D 9 could not be hooked: no console on the screen.");
 }
@@ -184,6 +179,8 @@ HRESULT WINAPI Overlay::resetHook(IDirect3DDevice9* device, D3DPRESENT_PARAMETER
 
 void __fastcall Overlay::keyboardHook(char* keyboard, void* unused)
 {
+    static std::recursive_mutex reading; // the loading screen has a thread of its own, and mustn't find the other one's keyboard here
+    const std::lock_guard lock(reading);
     void*& device = *reinterpret_cast<void**>(keyboard + blur::address::kKeyboardDeviceOffset);
     const bool filtered = g_overlay != nullptr && g_overlay->host_.grabbedKeys().any() && !isOnlineSession();
     if (g_overlay == nullptr || device == nullptr || (!g_overlay->isOpen() && !filtered)) {
