@@ -59,6 +59,15 @@ public:
     };
     void clicked(Click click);
 
+    /// A web page in the game says something (the plugin BlurCef): one in a window, or on a screen in a car. For a screen, `car` says
+    /// which car that is, and `script` which file of its add-on goes with it. Without a `name` the screen has just come to life.
+    struct PageNews {
+        int page = 0, car = 0;
+        std::string screen, script, name;
+        std::string value; ///< JSON
+    };
+    void pageSaid(PageNews news);
+
     /// Scripts only run on the thread of the game's window. While a level loads, the game runs
     /// its menu scripts on another thread, and the world is only half there.
     void setMainThread(unsigned long id) { mainThread_ = id; }
@@ -130,6 +139,7 @@ private:
     std::vector<Line> lines_;
     std::vector<int> keys_;
     std::vector<Click> clicks_;
+    std::vector<PageNews> pageNews_;
     std::map<int, Answer> answers_;
     int lastRemote_ = 0;
     std::vector<ScriptInfo> scripts_;

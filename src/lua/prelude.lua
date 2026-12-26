@@ -11,7 +11,8 @@ local ipairs, pairs, select, tostring, tonumber, type, unpack = ipairs, pairs, s
 local error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall = error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall
 local loadstring, traceback = loadstring, debug.traceback
 local concat, sort, remove = table.concat, table.sort, table.remove
-local format, rep = string.format, string.rep
+local char, format, rep = string.char, string.format, string.rep
+local huge = math.huge
 local create, resume, running, status, yield = coroutine.create, coroutine.resume, coroutine.running, coroutine.status, coroutine.yield
 
 local INFO, INPUT, RESULT, WARNING, ERROR = 0, 1, 2, 3, 4
@@ -246,6 +247,9 @@ local function step(task)
     if not results[1] then
         task.done = true
         report(task.owner, results[2], traceback(task.thread))
+        if task.failed then
+            task.failed(tostring(results[2]))
+        end
     elseif status(task.thread) == "dead" then
         task.done = true
         if task.finished then
@@ -264,7 +268,8 @@ end
 local function start(script, fn, options, ...)
     -- Coroutines only take Lua functions; natives given directly to on_key() are C functions.
     local task = { owner = script, thread = create(function(...) return fn(...) end), arguments = pack(...), wake = 0 }
-    task.finished = options and options.finished
+    task.finished = options and options.finished -- hears what it returns
+    task.failed = options and options.failed     -- hears what went wrong
     task.remote = options and options.remote
     tasks[#tasks + 1] = task
     step(task)
@@ -422,6 +427,253 @@ function api.hook(name, fn)
 end
 
 
+-- Web pages, with the plugin BlurCef ----------------------------------------------------------
+-- A page is a file in HTML with all that belongs to it. It is shown in a window over the game's picture, or on a screen in a
+-- car. It has an object of the same name: BlurCef.on("name", value => ...) hears what a script sends, BlurCef.send("name", value)
+-- answers.
+
+local JSON_LETTERS = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
+local LUA_LETTERS = { ['"'] = '"', ["\\"] = "\\", ["/"] = "/", b = "\b", f = "\f", n = "\n", r = "\r", t = "\t" }
+
+local function json_text(value)
+    return '"' .. value:gsub('[%c"\\]', function(letter) return JSON_LETTERS[letter] or format("\\u%04x", letter:byte()) end) .. '"'
+end
+
+-- A value as pages understand it. above: the tables it is in.
+local function to_json(value, above)
+    local kind = type(value)
+    if kind == "string" then
+        return json_text(value)
+    elseif kind == "number" then
+        return value > -huge and value < huge and format("%.14g", value) or "null" -- a page doesn't know the others
+    elseif kind == "boolean" or kind == "nil" then
+        return kind == "nil" and "null" or tostring(value)
+    elseif kind ~= "table" then
+        error("a page can't get a " .. kind, 0)
+    elseif above[value] then
+        error("a page can't get a table that is inside itself", 0)
+    end
+    above[value] = true
+    local parts, count, length = {}, 0, #value
+    for _ in pairs(value) do
+        count = count + 1
+    end
+    local is_list = count == length -- an empty one, too
+    if is_list then
+        for i = 1, length do
+            parts[i] = to_json(value[i], above)
+        end
+    else
+        for key, entry in pairs(value) do
+            if type(key) ~= "string" and type(key) ~= "number" then
+                error("a page can't get a table with a " .. type(key) .. " as a key", 0)
+            end
+            parts[#parts + 1] = json_text(tostring(key)) .. ":" .. to_json(entry, above)
+        end
+    end
+    above[value] = nil
+    return (is_list and "[" or "{") .. concat(parts, ",") .. (is_list and "]" or "}")
+end
+
+-- What a page has said. The browser has written it, so it is well-formed, and without blanks between the parts.
+local function from_json(json)
+    local at, read = 1
+
+    local function read_text()
+        local parts, from = {}, at + 1
+        while true do
+            local stop = json:find('["\\]', from)
+            parts[#parts + 1] = json:sub(from, stop - 1)
+            if json:sub(stop, stop) == '"' then
+                at = stop + 1
+                return concat(parts)
+            end
+            local letter = json:sub(stop + 1, stop + 1)
+            local code = letter == "u" and tonumber(json:sub(stop + 2, stop + 5), 16)
+            parts[#parts + 1] = code and (code < 128 and char(code) or "?") or LUA_LETTERS[letter] -- all others stand there as they are
+            from = stop + (code and 6 or 2)
+        end
+    end
+
+    local function read_table(is_list)
+        local result, key = {}, 0
+        at = at + 1
+        if json:find("^[%]}]", at) then
+            at = at + 1
+            return result
+        end
+        repeat
+            if is_list then
+                key = key + 1
+            else
+                key = read_text()
+                at = at + 1 -- the colon
+            end
+            result[key] = read()
+            at = at + 1
+        until json:sub(at - 1, at - 1) ~= ","
+        return result
+    end
+
+    function read()
+        local first = json:sub(at, at)
+        if first == '"' then
+            return read_text()
+        elseif first == "{" or first == "[" then
+            return read_table(first == "[")
+        end
+        local word = json:match("^[%w%.%+%-]+", at)
+        at = at + #word
+        if word == "true" or word == "false" then
+            return word == "true"
+        end
+        return tonumber(word) -- nil for null
+    end
+
+    return read()
+end
+
+local windows = {}                                   -- all that are open, by their number
+local screens = {}                                   -- those of cars that scripts listen to
+local about = setmetatable({}, { __mode = "k" })     -- what this file knows about the windows and screens that scripts have
+
+local function known(page)
+    return about[page] or error("write it with a colon, like this: window:show()", 3)
+end
+
+-- The number of a page now, or nil when there is none: the player may be in another car.
+local function number_of(page)
+    return page.number or (page.screen and host.page_on_screen(page.screen, page.car)) or nil
+end
+
+local Screen = {}
+Screen.__index = Screen
+
+-- screen:send("trip", 12.5): the page hears it in BlurCef.on("trip", ...). It can be a number, a text, true or false, nil, or a table of
+-- such. The page keeps the newest under each name, so it doesn't matter when it begins to listen. Returns false when there is no
+-- such page now.
+function Screen:send(name, value)
+    local number = number_of(known(self))
+    if not number then
+        return false
+    end
+    local ok, json = pcall(to_json, value, {})
+    if not ok then
+        error(json, 2)
+    end
+    host.tell_page(number, tostring(name), json)
+    return true
+end
+
+-- screen:on("mode", function(value) ... end): runs whenever the page says BlurCef.send("mode", value). It may use wait().
+function Screen:on(name, fn)
+    local page = known(self)
+    if type(fn) ~= "function" then
+        error("on() needs a name and a function", 2)
+    end
+    name = tostring(name)
+    page.heard[name] = page.heard[name] or {}
+    page.heard[name][#page.heard[name] + 1] = { script = owner(), run = fn }
+    if page.screen and not page.listens then
+        page.listens = true
+        screens[#screens + 1] = page
+    end
+end
+
+local Window = setmetatable({}, { __index = Screen }) -- a window can send() and on(), too
+Window.__index = Window
+
+-- window:show() shows it, on top of the others. window:show(false) does the same as window:hide(): then it goes on listening, but
+-- draws nothing.
+function Window:show(is_shown)
+    local window = known(self)
+    is_shown = is_shown == nil or is_shown and true or false
+    window.wanted = is_shown
+    return window.number ~= nil and host.show_page(window.number, is_shown)
+end
+
+function Window:hide()
+    return self:show(false)
+end
+
+function Window:is_shown()
+    local window = known(self)
+    return window.number ~= nil and host.is_page_shown(window.number)
+end
+
+-- Returns whether it is shown now.
+function Window:toggle()
+    local is_shown = not self:is_shown()
+    self:show(is_shown)
+    return is_shown
+end
+
+-- window:on_show(function(is_shown) ... end): runs whenever it appears or goes, whoever did that: this script, the page itself
+-- (BlurCef.hide()), or the player with Escape.
+function Window:on_show(fn)
+    self:on(" shown", fn)
+end
+
+-- window:wants{ mouse = true, keys = false }: changes what cef.open() has said about that.
+function Window:wants(options)
+    local window = known(self)
+    window.mouse, window.keys = options.mouse and true or false, options.keys and true or false
+    return window.number ~= nil and host.set_page_wishes(window.number, window.mouse, window.keys)
+end
+
+-- Closes it for good.
+function Window:close()
+    local window = known(self)
+    if window.number then
+        windows[window.number] = nil
+        host.close_page(window.number)
+        window.number = nil
+    end
+end
+
+api.cef = {}
+
+-- cef.open("menu/menu.html", { mouse = true }) -> window: opens a page out of the folder of your scripts, over the whole picture. Where
+-- the page is clear one sees the game. A picture always has 1080 "px" of the page from top to bottom. An add-on car opens pages out
+-- of its folder BlurCef. In the options:
+--   mouse    the player gets a pointer for it as long as it is shown
+--   keys     all keys are for the page as long as it is shown. Without this it gets them only while he writes into a text field
+--   hidden   it waits for window:show()
+--   x, y, width, height   only this part of the picture, in px
+function api.cef.open(file, options)
+    if type(file) ~= "string" or file == "" then
+        error('cef.open() needs a page, for example "menu/menu.html"', 2)
+    end
+    options = options or {}
+    local script = owner()
+    local window = { heard = {}, wanted = not options.hidden, mouse = options.mouse and true or false, keys = options.keys and true or false }
+    window.script = script
+    window.number = host.open_page(script.car or 0, file, tonumber(options.x) or 0, tonumber(options.y) or 0, tonumber(options.width) or 0,
+        tonumber(options.height) or 0, window.wanted, window.mouse, window.keys)
+    windows[window.number] = window
+    local handle = setmetatable({}, Window)
+    about[handle] = window
+    return handle
+end
+
+-- cef.screen("Dashboard") -> screen: the one of this name in the player's car, as the car's BlurCef.ini calls it. Without a name it is
+-- the only one, or any of them. It is there whatever car he drives later: then send() and on() are about that one. In the script of
+-- an add-on car it is always a screen of that car.
+function api.cef.screen(name)
+    local handle = setmetatable({}, Screen)
+    about[handle] = { heard = {}, screen = tostring(name or ""), car = owner().car or 0 }
+    return handle
+end
+
+local function close_windows()
+    for number, window in pairs(windows) do
+        window.number = nil
+        host.close_page(number)
+    end
+    windows, screens = {}, {}
+end
+
+
 -- Scripts ------------------------------------------------------------------------------------
 
 local function unhook(script)
@@ -444,30 +696,85 @@ local function publish()
     host.scripts_changed(list, ordered_keys(commands))
 end
 
-local function load_scripts()
-    for _, name in ipairs(host.script_files()) do
-        local script = { name = name, frame = {}, keys = {}, hooks = {} }
-        scripts[#scripts + 1] = script
-        local chunk, message = host.load_file(name)
-        if chunk then
-            script.globals = setmetatable({ script_name = name }, { __index = api })
-            setfenv(chunk, script.globals)
-            start(script, chunk)
-        else
-            report(script, message)
+local function script_named(file)
+    for _, script in ipairs(scripts) do
+        if not script.car and script.name:lower() == file:lower() then
+            return script
         end
     end
+end
+
+-- Loads a file out of the folder of the scripts, unless it is there already.
+local function load_script(name)
+    local script = script_named(name)
+    if script then
+        return script
+    end
+    local chunk, message = host.load_file(name)
+    script = { name = name, frame = {}, keys = {}, hooks = {}, globals = setmetatable({ script_name = name }, { __index = api }) }
+    scripts[#scripts + 1] = script
+    list_changed = true
+    if chunk then
+        setfenv(chunk, script.globals)
+        start(script, chunk)
+    else
+        report(script, message)
+    end
+    return script
+end
+
+local function load_scripts()
+    for _, name in ipairs(host.script_files()) do
+        load_script(name)
+    end
+    host.listen_to_pages()
     publish()
 end
 
+local function name_of_script(name)
+    if type(name) ~= "string" or name:find("[/\\:]") then
+        error('use() needs the name of a script, for example "doors.lua"', 3)
+    end
+    return name:lower():find("%.lua$") and name or name .. ".lua"
+end
+
+-- What use() gives: the functions and variables of a script, to look at and to call.
+local function things_of(script, name)
+    return setmetatable({}, {
+        __index = function(_, key)
+            local value = rawget(script.globals, key)
+            if value == nil then
+                error(format("there is no %s in %s%s", tostring(key), name, script.error and ", which has a mistake: " .. script.error or ""), 2)
+            end
+            return value
+        end,
+        __newindex = function(_, key)
+            error(format("%s can only be changed in %s", tostring(key), name), 2)
+        end,
+    })
+end
+
+-- local doors = use("doors.lua"): what another script has made, so that  doors.open_all()  runs its function. The other one is loaded
+-- first when it has to be, also when it is switched off by a _ in front of its name.
+function api.use(name)
+    name = name_of_script(name)
+    return things_of(load_script(name), name)
+end
+
+local script_of_add_on
+
 -- A script that an add-on car brings along comes from somebody else. It gets all that has to do with the game, but nothing
--- that runs other code or reaches into the game's own scripts.
-local function safe_globals()
+-- that runs other code or reaches into the game's own scripts, and use() only knows those of the same car.
+local function safe_globals(number)
     local safe = {}
     for name, value in pairs(api) do
         safe[name] = value
     end
     safe.game, safe.hook, safe.command = nil, nil, nil
+    function safe.use(name)
+        name = name_of_script(name)
+        return things_of(script_of_add_on(number, name) or error(format("this car has no script %s", name), 2), name)
+    end
     for _, name in ipairs({ "assert", "error", "ipairs", "next", "pairs", "pcall", "rawequal", "rawget", "rawset", "select", "setmetatable",
         "tonumber", "tostring", "type", "unpack", "xpcall", "UIEnums" }) do
         safe[name] = game[name]
@@ -482,33 +789,74 @@ local function safe_globals()
     return safe
 end
 
--- The script of this name that the add-on of a car brings along; it is loaded when it is needed for the first time.
-local function script_of_add_on(number, file)
+-- The script of this name that the add-on of a car brings along: in its folder "lua", or beside its other files. It is loaded when it
+-- is needed for the first time.
+function script_of_add_on(number, file)
     local key = number .. " " .. file:lower()
     if of_add_ons[key] == nil then
-        local chunk, message = host.load_addon_file(number, file)
-        local script = (chunk or message) and { name = file .. " of an add-on", frame = {}, keys = {}, hooks = {}, globals = safe_globals() }
-        of_add_ons[key] = script or false
+        local chunk, message = host.load_addon_file(number, "lua\\" .. file)
+        if not chunk and not message then
+            chunk, message = host.load_addon_file(number, file)
+        end
+        if not chunk and not message then
+            of_add_ons[key] = false
+            return nil
+        end
+        local script = { name = file .. " of an add-on", car = number, frame = {}, keys = {}, hooks = {}, globals = safe_globals(number) }
+        script.globals.script_name = file
+        of_add_ons[key] = script
+        scripts[#scripts + 1] = script
+        list_changed = true
         if chunk then
-            scripts[#scripts + 1] = script
-            script.globals.script_name = file
             setfenv(chunk, script.globals)
             start(script, chunk)
-        elseif message then
-            scripts[#scripts + 1] = script
+        else
             report(script, message)
         end
-        list_changed = true
     end
     return of_add_ons[key] or nil
 end
 
-local function script_named(file)
-    for _, script in ipairs(scripts) do
-        if script.name:lower() == file:lower() then
-            return script
+-- The function that a page of this script means: "open", or "garage.open" when it stands in a table. Only what the script has made
+-- itself counts. "doors.open" can also be the function open in doors.lua, another script of the player, or of the same car.
+local function function_of(script, name)
+    local function look(place, path)
+        for part in path:gmatch("[^%.]+") do
+            place = type(place) == "table" and rawget(place, part) or nil
         end
+        return type(place) == "function" and place or nil
     end
+    local fn = look(script.globals, name)
+    local file, rest = name:match("^([^%.]+)%.(.+)$")
+    if fn or not file then
+        return fn, script
+    end
+    file = file .. ".lua"
+    local other = script.car and script_of_add_on(script.car, file) or not script.car and script_named(file) or nil
+    return other and look(other.globals, rest), other
+end
+
+-- BlurCef.call("name", ...) in a page. to: the number of the page. The answer comes when the function is through, it may wait().
+local function call_for_page(script, to, json)
+    local number, name, count, values = unpack(from_json(json))
+    local function answer(is_good, value)
+        local ok, text = pcall(to_json, { number, is_good, value }, {})
+        if not ok then
+            text = to_json({ number, false, name .. " returns something else: " .. text }, {})
+        end
+        host.tell_page(to, " answer", text)
+    end
+    local fn, of
+    if script then
+        fn, of = function_of(script, name)
+    end
+    if not fn then
+        local problem = format("there is no function %s in %s", name, script and script.name or "a script that goes with the page")
+        host.print("BlurCef: " .. problem, WARNING)
+        return answer(false, problem)
+    end
+    local options = { finished = function(value) answer(true, value) end, failed = function(message) answer(false, message) end }
+    start(of, fn, options, unpack(values, 1, count))
 end
 
 local function unload_scripts()
@@ -516,6 +864,7 @@ local function unload_scripts()
         unhook(scripts[i])
     end
     unhook(console)
+    close_windows()
     console.frame, console.keys, console.grabbed = {}, {}, nil
     scripts, of_add_ons = {}, {}
     publish_grabbed()
@@ -869,6 +1218,46 @@ return {
             host.trigger_failed(format('"%s": there is no function %s in %s%s', trigger, name, file, script.error and ", which has a mistake: " .. script.error or ""))
         else
             host.trigger_failed(format('"%s": there is no script %s in %s', trigger, file, host.script_folder()))
+        end
+    end,
+
+    -- A page says something. Its name begins with a blank when it is the plugin BlurCef that says it. For a screen in a car: which
+    -- car, what the screen is called, and which script of the add-on goes with it. Without a name the screen has just come to life.
+    page = function(number, car, screen, file, name, json)
+        local script = file ~= "" and script_of_add_on(car, file) or nil
+        if name == "" then
+            if file ~= "" and not script then
+                host.print(format("BlurCef.ini of car %.0f: there is no script %s in the folder lua of its add-on", car, file), WARNING)
+            end
+            return
+        elseif name == " call" then
+            return call_for_page(windows[number] and windows[number].script or script, number, json)
+        end
+        local value = from_json(json)
+        local function tell(page)
+            for _, listener in ipairs(page.heard[name] or {}) do
+                start(listener.script, listener.run, nil, value)
+            end
+        end
+        if screen == "" then
+            if windows[number] then
+                tell(windows[number])
+            end
+            return
+        end
+        for _, page in ipairs(screens) do
+            if (page.car == 0 or page.car == car) and (page.screen == "" or page.screen:lower() == screen:lower()) then
+                tell(page)
+            end
+        end
+    end,
+
+    -- An online session begins or ends: the scripts pause, so their windows go as well, and come back afterwards.
+    online = function(is_online)
+        for number, window in pairs(windows) do
+            if window.wanted then
+                host.show_page(number, not is_online)
+            end
         end
     end,
 }

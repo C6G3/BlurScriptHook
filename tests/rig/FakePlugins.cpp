@@ -1,12 +1,15 @@
-// Plays the part of two other plugins for blur_rig. BlurTriggers.asi has a car with a left door, and that's all it has;
-// BlurAddOns.asi knows car 7, which brings a script along.
+// Plays the part of three other plugins for blur_rig. BlurTriggers.asi has a car with a left door, and that's all it has;
+// BlurAddOns.asi knows car 7, which brings some scripts along; BlurCef.asi opens windows that nobody sees, and the player's car has a
+// screen called Dashboard.
 
 #include <windows.h>
 
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <iterator>
 #include <string_view>
+#include <utility>
 
 namespace {
 
@@ -15,6 +18,36 @@ float g_position = 0;
 
 /// 1: the car has it, 0: it hasn't, -1: there is no such part.
 int answerFor(const char* part) { return std::strcmp(part, "Door Left") == 0 ? 1 : std::strcmp(part, "Sunroof") == 0 ? -1 : 0; }
+
+using PageListener = void(__cdecl*)(int page, int car, const char* screen, const char* script, const char* name, const char* value);
+PageListener g_listener = nullptr;
+bool g_isShown = false;
+constexpr int kWindow = 3, kWindowOfCar = 4, kScreen = 11;
+
+/// The scripts of the car, by the places they have in its add-on.
+constexpr std::string_view kHelpers = R"(
+function half(value)
+    return value / 2
+end
+)";
+
+constexpr std::string_view kDash = R"(
+local helpers = use("helpers.lua")
+local dash = cef.screen("Dashboard")
+dash:on("ready", function(value)
+    dash:send("trip", { km = value * 2 })
+end)
+local menu = cef.open("menu.html", { hidden = true })
+function double(value)
+    return value * 2
+end
+function quarter(value)
+    return helpers.half(value) / 2
+end
+function ask_player()
+    return use("good.lua").times(6, 7) -- that one isn't this car's
+end
+)";
 
 constexpr std::string_view kScript = R"(
 local allowed = game == nil and hook == nil and loadstring == nil and dofile == nil and getfenv == nil and string.dump == nil
@@ -58,11 +91,61 @@ extern "C" __declspec(dllexport) const char* __cdecl LastWish() { return g_said;
 
 extern "C" __declspec(dllexport) int __cdecl BlurAddOnsRead(int car, const char* file, char* buffer, int room)
 {
-    constexpr std::string_view kProgram = "\x1BLua not a text";
-    const std::string_view content = std::strcmp(file, "knob.lua") == 0 ? kScript : std::strcmp(file, "program.lua") == 0 ? kProgram : std::string_view();
-    if (car != 7 || content.empty())
+    constexpr std::pair<std::string_view, std::string_view> kFiles[] = {
+        {"lua\\dash.lua", kDash}, {"lua\\helpers.lua", kHelpers}, {"lua\\program.lua", "\x1BLua not a text"}, {"knob.lua", kScript}, {"dash.lua", "error('not this one')"}};
+    const auto found = std::ranges::find(kFiles, std::string_view(file), &std::pair<std::string_view, std::string_view>::first);
+    if (car != 7 || found == std::end(kFiles))
         return -1;
+    const std::string_view content = found->second;
     if (buffer != nullptr)
         std::copy_n(content.data(), std::min<std::size_t>(content.size(), static_cast<std::size_t>(room)), buffer);
     return static_cast<int>(content.size());
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurCefOpen(int owner, const char* page, float left, float top, float width, float height, int isShown, int wantsMouse, int wantsKeys)
+{
+    std::snprintf(g_said, sizeof(g_said), "open %d %s at %g %g, %g x %g%s%s%s", owner, page, left, top, width, height, isShown ? ", shown" : "", wantsMouse ? ", mouse" : "", wantsKeys ? ", keys" : "");
+    g_isShown = isShown != 0;
+    return std::strcmp(page, "no browser") == 0 ? -1 : std::strcmp(page, "too many") == 0 ? 0 : owner != 0 ? kWindowOfCar : kWindow;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurCefClose(int window)
+{
+    std::snprintf(g_said, sizeof(g_said), "close %d", window);
+    return window == kWindow;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurCefShow(int window, int isShown)
+{
+    std::snprintf(g_said, sizeof(g_said), "show %d %d", window, isShown);
+    g_isShown = isShown != 0;
+    return window == kWindow;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurCefWants(int window, int mouse, int keys)
+{
+    std::snprintf(g_said, sizeof(g_said), "wants %d %d %d", window, mouse, keys);
+    return window == kWindow;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurCefIsShown(int window) { return window == kWindow && g_isShown; }
+
+/// Somebody writes into the page for as long as the last wish says "writing".
+extern "C" __declspec(dllexport) int __cdecl BlurCefHasKeys() { return std::strstr(g_said, "writing") != nullptr; }
+
+/// He drives car 7.
+extern "C" __declspec(dllexport) int __cdecl BlurCefScreen(const char* name, int car)
+{
+    return (car == 0 || car == 7) && (*name == 0 || _stricmp(name, "Dashboard") == 0) ? kScreen : 0;
+}
+
+extern "C" __declspec(dllexport) void __cdecl BlurCefTell(int page, const char* name, const char* value) { std::snprintf(g_said, sizeof(g_said), "tell %d %s %s", page, name, value); }
+
+extern "C" __declspec(dllexport) void __cdecl BlurCefListen(PageListener listener) { g_listener = listener; }
+
+/// What a page says.
+extern "C" __declspec(dllexport) void __cdecl PageSays(int page, int car, const char* screen, const char* script, const char* name, const char* value)
+{
+    if (g_listener != nullptr)
+        g_listener(page, car, screen, script, name, value);
 }

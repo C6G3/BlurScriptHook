@@ -22,7 +22,7 @@ target_link_libraries(blur_rig PRIVATE d3d9 delayimp minhook)
 target_link_options(blur_rig PRIVATE /DELAYLOAD:d3d9.dll) # only when the game's code is in its place
 
 # Other plugins that this one talks to.
-foreach(plugin BlurTriggers BlurAddOns)
+foreach(plugin BlurTriggers BlurAddOns BlurCef)
     add_library(fake_${plugin} MODULE rig/FakePlugins.cpp)
     target_link_libraries(fake_${plugin} PRIVATE project_options)
     set_target_properties(fake_${plugin} PROPERTIES OUTPUT_NAME ${plugin} SUFFIX .asi)

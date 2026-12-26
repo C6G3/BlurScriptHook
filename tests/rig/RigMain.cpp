@@ -362,13 +362,128 @@ void tryCar(FakeGame& game)
     check(click(1, "broken.lua", "door", "left", 1).find("which has a mistake") != std::string::npos, "  and one that doesn't work", s_complaint);
     check(contentOf("scripts/BlurScriptHook.log").find("BlurTriggers: \"Left door\": there is no script windows.lua") != std::string::npos, "  and the log has it");
 
-    check(click(7, "knob.lua", "knob", "wheel", 3).empty(), "an add-on car can bring a script", s_complaint);
+    check(click(7, "knob.lua", "knob", "wheel", 3).empty(), "an add-on car can bring a script, also outside its folder lua", s_complaint);
     hears("Door Left: Left doorwheel3.wav, 1");
     check(click(7, "doors.lua", "door", "wheel", 1).empty(), "  and use those of the player", s_complaint);
     check(click(7, "program.lua", "door", "left", 1).find("isn't a text file") != std::string::npos, "  but no ready-made code", s_complaint);
     check(click(1, "knob.lua", "knob", "left", 1).find("there is no script knob.lua") != std::string::npos, "  and other cars don't have it", s_complaint);
     expect(game, "scripts", "knob.lua of an add-on   ok");
     expect(game, "reload", "scripts loaded, 1 with errors");
+}
+
+using PageSays = void(__cdecl*)(int page, int car, const char* screen, const char* script, const char* name, const char* value);
+
+/// Windows with web pages, and screens in cars. The plugin that shows them is only an imitation here, too.
+void tryPages(FakeGame& game)
+{
+    const HMODULE plugin = GetModuleHandleA("BlurCef.asi");
+    const auto lastWish = reinterpret_cast<const char*(__cdecl*)()>(GetProcAddress(plugin, "LastWish"));
+    const auto says = reinterpret_cast<PageSays>(GetProcAddress(plugin, "PageSays"));
+    const auto hears = [&](const std::string& heard) { check(lastWish() == heard, "  BlurCef hears \"" + heard + "\"", lastWish()); };
+    const auto wish = [&](const std::string& text, const std::string& answer, const std::string& heard) {
+        expect(game, text, answer);
+        hears(heard);
+    };
+    const auto page = [&](int number, int car, const char* screen, const char* script, const char* name, const char* value) {
+        says(number, car, screen, script, name, value);
+        game.frames(3);
+    };
+    wish("w = cef.open('menu/menu.html', { mouse = true, x = 10, width = 300 })", "", "open 0 menu/menu.html at 10 0, 300 x 0, shown, mouse");
+    expect(game, "w:is_shown()", "true");
+    wish("w:toggle()", "false", "show 3 0");
+    wish("w:show()", "true", "show 3 1");
+    wish("w:hide()", "true", "show 3 0");
+    wish("w:wants{ keys = true }", "true", "wants 3 0 1");
+    wish("w:send('speed', 88.5)", "true", "tell 3 speed 88.5");
+    wish("w:send('car', { name = 'A \"B\"\\\\C' })", "true", R"(tell 3 car {"name":"A \"B\"\\C"})");
+    wish("w:send('list', { 1, true, 'x', { 2 }, {} })", "true", R"(tell 3 list [1,true,"x",[2],[]])");
+    wish("w:send('odd', { 1 / 0, 0 / 0, '\\n\\1' })", "true", R"(tell 3 odd [null,null,"\n\u0001"])");
+    wish("w:send('nothing')", "true", "tell 3 nothing null");
+    expect(game, "w:send('it', print)", "a page can't get a function");
+    expect(game, "local t = {} t.t = t w:send('it', t)", "a table that is inside itself");
+    expect(game, "w.show()", "write it with a colon");
+    expect(game, "w:on('speed')", "on() needs a name and a function");
+    expect(game, "cef.open()", "cef.open() needs a page");
+    expect(game, "cef.open('no browser')", "BlurCef has no browser");
+    expect(game, "cef.open('too many')", "can't open one more window");
+
+    expect(game, "w:on('pressed', function(value) heard = value wait(20) waited = true end)", "done");
+    page(3, 0, "", "", "pressed", R"({"name":"A \"B\"\\C\n","list":[1,-2.5e3,[],{}],"on":true,"off":false,"none":null})");
+    game.frames(20);
+    expect(game, "heard.name == 'A \"B\"\\\\C\\n' and #heard.list == 4 and heard.list[2] == -2500 and heard.on == true and heard.off == false and heard.none == nil and waited", "true");
+    page(3, 0, "", "", "pressed", "\"text\"");
+    expect(game, "heard", "\"text\"");
+    page(3, 0, "", "", "pressed", "null");
+    expect(game, "heard", "nil");
+    expect(game, "w:on_show(function(is_shown) seen = is_shown end)", "done");
+    page(3, 0, "", "", " shown", "false");
+    expect(game, "seen", "false");
+
+    // Functions of the script, called by the page.
+    const auto call = [&](const std::string& what, const std::string& answer) {
+        page(3, 0, "", "", " call", what.c_str());
+        game.frames(20);
+        hears("tell 3  answer " + answer);
+    };
+    expect(game, "function add(a, b) return a + b end", "");
+    expect(game, "garage = { paint = function(colour, coat) wait(20) return { colour .. tostring(coat) } end }", "");
+    expect(game, "function fail() error('no paint left') end", "");
+    expect(game, "function secret() return print end", "");
+    call(R"([1,"add",2,[2,3]])", "[1,true,5]");
+    call(R"([2,"garage.paint",2,["red",null]])", R"([2,true,["rednil"]])");
+    call(R"([3,"fail",0,[]])", R"([3,false,"console:1: no paint left"])");
+    call(R"([4,"secret",0,[]])", R"([4,false,"secret returns something else: a page can't get a function"])");
+    call(R"([5,"nobody",0,[]])", R"([5,false,"there is no function nobody in console"])");
+    call(R"([6,"print",1,["x"]])", R"([6,false,"there is no function print in console"])");
+    call(R"([7,"good.times",2,[6,7]])", "[7,true,42]"); // of another script
+    expect(game, "use('good.lua').times(6, 8)", "48");
+    expect(game, "use('Good').times(6, 9)", "54");
+    expect(game, "use('good.lua').nothing", "there is no nothing in good.lua");
+    expect(game, "use('good.lua').x = 1", "can only be changed in good.lua");
+    expect(game, "use('nobody.lua')", "cannot open nobody.lua");
+    expect(game, "use('../good.lua')", "needs the name of a script");
+
+    // What somebody writes into a page isn't meant for the scripts.
+    expect(game, "keys = '' for _, key in ipairs({ 'B', 'F6' }) do on_key(key, function() keys = keys .. key end) end", "");
+    wish("w:send('writing')", "true", "tell 3 writing null");
+    game.press('B');
+    game.press(VK_F6);
+    expect(game, "keys", "\"F6\"");
+    wish("w:send('done')", "true", "tell 3 done null");
+    game.press('B');
+    expect(game, "keys", "\"F6B\"");
+
+    // A screen in the car.
+    wish("cef.screen('dashboard'):send('mode', 'sport')", "true", R"(tell 11 mode "sport")");
+    wish("cef.screen():send('mode', 2)", "true", "tell 11 mode 2");
+    expect(game, "cef.screen('Radio'):send('mode', 2)", "false");
+    expect(game, "cef.screen('Dashboard'):on('ready', function(value) trip = value end)", "done");
+    page(11, 7, "Dashboard", "dash.lua", "", "null");
+    hears("open 7 menu.html at 0 0, 0 x 0"); // the script that comes with the car opens a window of its own
+    expect(game, "scripts", "dash.lua of an add-on   ok");
+    page(11, 7, "Dashboard", "dash.lua", "ready", "21");
+    hears(R"(tell 11 trip {"km":42})");
+    expect(game, "trip", "21");
+    page(11, 7, "Dashboard", "dash.lua", " call", R"([1,"double",1,[21]])");
+    hears("tell 11  answer [1,true,42]");
+    page(11, 7, "Dashboard", "dash.lua", " call", R"([1,"quarter",1,[84]])"); // with the help of another script of this car
+    hears("tell 11  answer [1,true,21]");
+    page(11, 7, "Dashboard", "dash.lua", " call", R"([1,"helpers.half",1,[84]])");
+    hears("tell 11  answer [1,true,42]");
+    page(11, 7, "Dashboard", "dash.lua", " call", R"([1,"ask_player",0,[]])");
+    check(std::strstr(lastWish(), "[1,false,") != nullptr && std::strstr(lastWish(), "this car has no script good.lua") != nullptr, "a car's script can't use those of the player", lastWish());
+    page(11, 7, "Dashboard", "dash.lua", " call", R"([2,"good.times",2,[6,7]])"); // not those of the player
+    hears(R"(tell 11  answer [2,false,"there is no function good.times in dash.lua of an add-on"])");
+    page(11, 7, "Dashboard", "", " call", R"([3,"good.times",2,[6,7]])");
+    hears(R"(tell 11  answer [3,false,"there is no function good.times in a script that goes with the page"])");
+    page(11, 7, "Dashboard", "missing.lua", "", "null");
+    check(contentOf("scripts/BlurScriptHook.log").find("BlurCef.ini of car 7: there is no script missing.lua") != std::string::npos, "a script that is missing is in the log");
+
+    expect(game, "reload", "scripts loaded, 1 with errors");
+    check(std::string(lastWish()).starts_with("close "), "reload closes the windows of the scripts", lastWish());
+    expect(game, "w:send('speed', 1)", "false");
+    page(3, 0, "", "", "pressed", "1");
+    expect(game, "heard", "nil");
 }
 
 // A keyboard object as the game has it, with a DirectInput device on which W is held down.
@@ -508,6 +623,7 @@ void run(const std::string& pictures, void* ui)
     for (const std::string name : {"trainer", "hello", "hud", "slow_motion", "watch_screens", "doors"})
         expect(game, "scripts", name + ".lua   ok");
     tryCar(game);
+    tryPages(game);
     expect(game, "hello Anna", "Hello Anna!");
     game.press(VK_RIGHT);
     s_arrowHeld = true;

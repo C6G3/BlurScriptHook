@@ -390,11 +390,19 @@ struct HostFunctions {
 
     static int keyDown(lua::State* L, ScriptHost&)
     {
-        const bool down = (GetAsyncKeyState(lua::tointeger(L, 1)) & 0x8000) != 0;
+        const int key = lua::tointeger(L, 1);
+        const bool down = (GetAsyncKeyState(key) & 0x8000) != 0;
         DWORD process = 0; // keys pressed in another program don't count
         GetWindowThreadProcessId(GetForegroundWindow(), &process);
-        lua::pushboolean(L, down && process == GetCurrentProcessId());
+        lua::pushboolean(L, down && process == GetCurrentProcessId() && !isForPage(key));
         return 1;
+    }
+
+    /// Whether somebody is writing into a web page (the plugin BlurCef) with this key. F1 to F24 always are for scripts.
+    static bool isForPage(int key)
+    {
+        const auto hasKeys = functionOf<int(__cdecl*)()>(L"BlurCef.asi", "BlurCefHasKeys");
+        return (key < VK_F1 || key > VK_F24) && hasKeys != nullptr && hasKeys() != 0;
     }
 
     static int grabKeys(lua::State* L, ScriptHost& host)
@@ -452,13 +460,22 @@ struct HostFunctions {
         return 0;
     }
 
+    // Other plugins
+
+    /// A function that another plugin offers, or null when it isn't there.
+    template <class Function>
+    static Function functionOf(const wchar_t* plugin, const char* name)
+    {
+        const HMODULE module = GetModuleHandleW(plugin);
+        return module != nullptr ? reinterpret_cast<Function>(GetProcAddress(module, name)) : nullptr;
+    }
+
     // The parts of the player's car: the plugin BlurTriggers moves them
 
     template <class Function>
     static Function ofTriggers(const char* name)
     {
-        const HMODULE plugin = GetModuleHandleW(L"BlurTriggers.asi");
-        const auto function = plugin != nullptr ? reinterpret_cast<Function>(GetProcAddress(plugin, name)) : nullptr;
+        const auto function = functionOf<Function>(L"BlurTriggers.asi", name);
         if (function == nullptr)
             throw std::runtime_error("for this you need the plugin BlurTriggers: https://github.com/C6G3/BlurTriggers");
         return function;
@@ -516,6 +533,93 @@ struct HostFunctions {
         const char* part = lua::checklstring(L, 2, nullptr);
         const float volume = number(L, 3);
         return pushDone(L, ofTriggers<int(__cdecl*)(const char*, const char*, float)>("BlurTriggersSound")(file, part, volume), part);
+    }
+
+    // Web pages: the plugin BlurCef shows them in windows over the picture, and on the screens of a car
+
+    template <class Function>
+    static Function ofPages(const char* name)
+    {
+        const auto function = functionOf<Function>(L"BlurCef.asi", name);
+        if (function == nullptr)
+            throw std::runtime_error("for this you need the plugin BlurCef: https://github.com/C6G3/BlurCEF");
+        return function;
+    }
+
+    /// car (0: the page is in the folder of the scripts), file, left, top, width, height, shown?, wants the mouse?, wants the keys?
+    static int openPage(lua::State* L, ScriptHost&)
+    {
+        const int car = lua::tointeger(L, 1);
+        const char* file = lua::checklstring(L, 2, nullptr);
+        const float left = number(L, 3), top = number(L, 4), width = number(L, 5), height = number(L, 6);
+        const int isShown = lua::toboolean(L, 7), wantsMouse = lua::toboolean(L, 8), wantsKeys = lua::toboolean(L, 9);
+        const auto open = ofPages<int(__cdecl*)(int, const char*, float, float, float, float, int, int, int)>("BlurCefOpen");
+        const int window = open(car, file, left, top, width, height, isShown, wantsMouse, wantsKeys);
+        if (window < 0)
+            throw std::runtime_error("BlurCef has no browser: the folder BlurCef is missing beside BlurCef.asi. Unpack its whole zip once more");
+        if (window == 0)
+            throw std::runtime_error("BlurCef can't open one more window. BlurCef.log says why");
+        lua::pushinteger(L, window);
+        return 1;
+    }
+
+    static int closePage(lua::State* L, ScriptHost&)
+    {
+        lua::pushboolean(L, ofPages<int(__cdecl*)(int)>("BlurCefClose")(lua::tointeger(L, 1)));
+        return 1;
+    }
+
+    static int showPage(lua::State* L, ScriptHost&)
+    {
+        lua::pushboolean(L, ofPages<int(__cdecl*)(int, int)>("BlurCefShow")(lua::tointeger(L, 1), lua::toboolean(L, 2)));
+        return 1;
+    }
+
+    static int isPageShown(lua::State* L, ScriptHost&)
+    {
+        lua::pushboolean(L, ofPages<int(__cdecl*)(int)>("BlurCefIsShown")(lua::tointeger(L, 1)));
+        return 1;
+    }
+
+    /// window, wants the mouse?, wants the keys?
+    static int setPageWishes(lua::State* L, ScriptHost&)
+    {
+        lua::pushboolean(L, ofPages<int(__cdecl*)(int, int, int)>("BlurCefWants")(lua::tointeger(L, 1), lua::toboolean(L, 2), lua::toboolean(L, 3)));
+        return 1;
+    }
+
+    /// The page on a screen in the player's car: its name, and the car it has to be, or 0. Returns nothing when there is none.
+    static int pageOnScreen(lua::State* L, ScriptHost&)
+    {
+        const char* name = lua::checklstring(L, 1, nullptr);
+        const int page = ofPages<int(__cdecl*)(const char*, int)>("BlurCefScreen")(name, lua::tointeger(L, 2));
+        if (page == 0)
+            return 0;
+        lua::pushinteger(L, page);
+        return 1;
+    }
+
+    /// page, name, JSON
+    static int tellPage(lua::State* L, ScriptHost&)
+    {
+        const char* name = lua::checklstring(L, 2, nullptr);
+        const char* value = lua::checklstring(L, 3, nullptr);
+        ofPages<void(__cdecl*)(int, const char*, const char*)>("BlurCefTell")(lua::tointeger(L, 1), name, value);
+        return 0;
+    }
+
+    static void __cdecl hearPage(int page, int car, const char* screen, const char* script, const char* name, const char* value)
+    {
+        if (g_host != nullptr)
+            g_host->pageSaid({page, car, screen, script, name, value});
+    }
+
+    /// From now on "page" at the end of prelude.lua hears what pages say, and at once which screens there are.
+    static int listenToPages(lua::State*, ScriptHost&)
+    {
+        if (const auto listen = functionOf<void(__cdecl*)(decltype(&hearPage))>(L"BlurCef.asi", "BlurCefListen"))
+            listen(&hearPage);
+        return 0;
     }
 
     // Script files
@@ -659,6 +763,9 @@ struct HostFunctions {
             {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
+            {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},
+            {"set_page_wishes", wrapped<setPageWishes>}, {"page_on_screen", wrapped<pageOnScreen>}, {"tell_page", wrapped<tellPage>},
+            {"listen_to_pages", wrapped<listenToPages>},
             {"load_addon_file", wrapped<loadAddOnFile>}, {"trigger_failed", wrapped<triggerFailed>},
             {"script_folder", wrapped<scriptFolder>}, {"script_files", wrapped<scriptFiles>},
             {"load_file", wrapped<loadFile>}, {"scripts_changed", wrapped<scriptsChanged>}, {"answer_to", wrapped<answerTo>},
@@ -834,8 +941,8 @@ void ScriptHost::frame(void* ui)
     }
     scriptThread_ = thread;
 
-    const bool online = isOnlineSession();
-    if (online != wasOnline_) {
+    const bool online = isOnlineSession(), hasChanged = online != wasOnline_;
+    if (hasChanged) {
         wasOnline_ = online;
         if (online) {
             tuning_.resetAll();
@@ -854,15 +961,21 @@ void ScriptHost::frame(void* ui)
         start(L);
     if (failed_)
         return;
+    if (hasChanged) {
+        lua::pushboolean(L, online);
+        invoke(L, "online", 1);
+    }
 
     std::vector<Line> lines;
     std::vector<int> keys;
     std::vector<Click> clicks;
+    std::vector<PageNews> pageNews;
     {
         const std::scoped_lock lock(mutex_);
         lines.swap(lines_);
         keys.swap(keys_);
         clicks.swap(clicks_);
+        pageNews.swap(pageNews_);
     }
     const double now = secondsNow();
     const double passed = lastFrame_ > 0 ? std::min(now - lastFrame_, 0.25) : 0.0;
@@ -897,6 +1010,13 @@ void ScriptHost::frame(void* ui)
         currentClick_ = &click;
         invoke(L, "trigger", 7);
         currentClick_ = nullptr;
+    }
+    for (const PageNews& news : pageNews) {
+        lua::pushinteger(L, news.page);
+        lua::pushinteger(L, news.car);
+        for (const std::string& text : {news.screen, news.script, news.name, news.value})
+            pushText(L, text);
+        invoke(L, "page", 6);
     }
     drawings_.clear();
     lua::pushnumber(L, passed);
@@ -955,6 +1075,8 @@ std::string ScriptHost::ask(std::string line, std::chrono::milliseconds patience
 
 void ScriptHost::keyPressed(int code)
 {
+    if (HostFunctions::isForPage(code))
+        return;
     const std::scoped_lock lock(mutex_);
     if (ready_ && keys_.size() < 32)
         keys_.push_back(code);
@@ -965,6 +1087,14 @@ void ScriptHost::clicked(Click click)
     const std::scoped_lock lock(mutex_);
     if (ready_ && clicks_.size() < 32)
         clicks_.push_back(std::move(click));
+}
+
+void ScriptHost::pageSaid(PageNews news)
+{
+    constexpr std::size_t kMost = 1000; // scripts may be waiting for the game to load
+    const std::scoped_lock lock(mutex_);
+    if (pageNews_.size() < kMost)
+        pageNews_.push_back(std::move(news));
 }
 
 std::vector<ScriptHost::ScriptInfo> ScriptHost::scripts() const

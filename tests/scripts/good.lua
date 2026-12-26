@@ -18,6 +18,11 @@ command("good", function(words) print("good from " .. script_name .. " " .. #wor
 _G.good_counter = function() return frames .. " frames" end
 _G.good_keys = function() return keys end
 
+-- For others: use("good.lua").times(6, 7), and BlurCef.call("good.times", 6, 7) in a page.
+function times(a, b)
+    return a * b
+end
+
 while true do
     wait(100)
 end

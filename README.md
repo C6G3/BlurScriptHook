@@ -112,6 +112,9 @@ counter to a menu of your own.
 **Click it in the car:** with the plugin [BlurTriggers](https://github.com/C6G3/BlurTriggers) you point at a door, at the bonnet
 or at a knob and click, and that can run a function of your script. `_doors.lua` shows how.
 
+**Windows made with HTML:** with the plugin [BlurCef](https://github.com/C6G3/BlurCEF) your script opens a web page over the game.
+Its buttons call the functions of your script and get what they return.
+
 Besides Lua itself and all natives, a script has these (examples for each are in the reference, under
 [Script helpers](https://c6g3.github.io/BlurScriptHook/#helpers)):
 
@@ -123,6 +126,8 @@ Besides Lua itself and all natives, a script has these (examples for each are in
 | `in_race()` | true while a race is on the screen |
 | `addon_cars()` | the cars that the plugin [BlurAddOns](https://github.com/C6G3/BlurAddOns) has brought in: `id` and `pack` of each; an empty list without it |
 | `car.open("Door Left")`, `car.close("Door Left")` | opens and shuts doors, lids, windows and mirrors of your car, with [BlurTriggers](https://github.com/C6G3/BlurTriggers). `car.toggle`, `car.slide`, `car.loosen`, `car.position`, `car.is_open` and `car.sound` go with them |
+| `cef.open("menu.html", options)` | a web page over the game, with [BlurCef](https://github.com/C6G3/BlurCEF). `window:show()`, `window:send()` and `window:on()` go with it, and `BlurCef.call()` in the page. `cef.screen("Dashboard")` is a display in the car |
+| `use("doors.lua")` | what another of your scripts has made: `use("doors.lua").open_all()` |
 | `game_speed(0.3)` | how fast the game runs; 1 is normal |
 | `on_frame(fn)` | runs many times a second, gets the seconds since the last time |
 | `start(fn)` | runs a function beside the script, so it can `wait()` |
@@ -147,8 +152,9 @@ Keys are called `F1` to `F24`, `A`, `7`, `SPACE`, `ENTER`, `LEFT`, `PAGEUP`, `NU
 - **Crashes:** many functions only work in a race. Outside one the plugin catches the crash and shows a
   message instead. That can't save you from everything.
 - **Files:** nothing of the game is changed. Only the running game in memory is.
-- **Scripts of new cars:** a car for BlurAddOns can bring a script for what one clicks in it. Such a script gets the functions in
-  the table above, but not the game's own ones, and it can't change yours.
+- **Scripts of new cars:** a car for BlurAddOns can bring a script for what one clicks in it, and for the displays on its dashboard.
+  Such a script gets the functions in the table above, but not the game's own ones. It can neither change nor call yours; `use()`
+  gives it the others of its own car.
 - An unknown version of `Blur.exe` leaves the plugin switched off.
 
 ## What is tested
@@ -157,7 +163,9 @@ In the running game, on 24 December 2026, in a single-player race: the plugin st
 correctly, and these did what they should: giving and firing power-ups, endless power-ups, repair, going back
 to a remembered place, slow motion, gravity, watching another car, the photo camera, three of the developers'
 cameras and the number of laps. That was version 0.7; since then, the add-on cars have moved into a plugin of their own.
-On 26 December 2026, with version 0.10: a click on the door of a car that runs a function of a script, which opens it.
+On 26 December 2026: with version 0.10, a click on the door of a car that runs a function of a script, which opens it; with version
+0.11, a window of BlurCef whose buttons and sliders call the functions of a script, and the display of a car that shows what a script
+tells it.
 
 Two things had no effect and are marked so in the reference: extra cars in a career race
 (`Game.Debug.NumAdditionalCars`) and `Vehicle.Components.Damage.ApplyDamage`. Everything else in the reference

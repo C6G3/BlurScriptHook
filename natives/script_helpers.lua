@@ -226,6 +226,118 @@ on_key("F6", function()
     car.sound("click.wav", "Door Left", 0.6)
 end)
 
+--@ Web pages
+
+--- cef.open(page, options) -> window
+-- Opens a web page over the game's picture, with the plugin BlurCef. The page is a file in HTML in the folder of your scripts, and it can bring pictures, styles and JavaScript. Vue, React and the like work as well, as files beside the page: pages have no internet. Where it is clear one sees the game. A picture always has 1080 px of the page from top to bottom, whatever the screen has. The options: mouse = true gives the player a pointer for it, keys = true gives the page all keys (otherwise it gets them only while somebody writes into a text field), hidden = true waits for window:show(), and x, y, width and height choose a part of the picture.
+-- Use: Menus, windows and a HUD of your own that look as good as a web page.
+
+-- The file my menu\menu.html has this in it:
+--   <button onclick="BlurCef.call('slow', 0.3)">Slow motion</button>
+local menu = cef.open("my menu/menu.html", { mouse = true, hidden = true })
+on_key("F6", function()
+    menu:toggle()
+end)
+
+function slow(factor)
+    game_speed(factor)
+end
+
+--- window:show(), window:hide(), window:toggle()
+-- Shows the window on top of the others, or takes it away. A hidden page goes on listening, but costs nothing. toggle() returns whether it is shown now, and so does window:is_shown(). window:close() ends it for good.
+-- Use: A key for your menu, and a HUD that is only there in a race.
+local hud = cef.open("my hud/hud.html", { hidden = true })
+on_frame(function()
+    hud:show(in_race())
+end)
+
+--- window:send(name, value) -> boolean
+-- Tells the page something: a number, a text, true or false, or a table of them. In the page, BlurCef.on("name", value => ...) hears it. The page keeps the newest value under each name, so you can send before it is there. Returns false when the window is closed.
+-- Use: Showing what only a script knows, such as your place in the race.
+
+-- In the page:  BlurCef.on("cars", number => { document.title = `${number} cars`; });
+local hud = cef.open("my hud/hud.html")
+start(function()
+    while true do
+        hud:send("cars", Amax.GetNumVehicles())
+        wait(500)
+    end
+end)
+
+--- window:on(name, function)
+-- Runs your function whenever the page says BlurCef.send("name", value). It gets the value and may use wait().
+-- Use: Sliders and switches that tell you every change. For a button that runs a function, BlurCef.call() in the page is shorter.
+
+-- In the page:  slider.oninput = () => BlurCef.send("gravity", Number(slider.value));
+local menu = cef.open("my menu/menu.html", { mouse = true })
+menu:on("gravity", function(value)
+    tune["Vehicle.Gravity"] = value
+end)
+
+--- window:on_show(function)
+-- Runs your function whenever the window appears (true) or goes (false), whoever did that: your script, the page itself, or the player with Escape.
+-- Use: Slowing the game down for as long as your menu is open.
+local menu = cef.open("my menu/menu.html", { mouse = true, keys = true, hidden = true })
+menu:on_show(function(is_shown)
+    game_speed(is_shown and 0.1 or 1)
+end)
+
+--- cef.screen(name) -> screen
+-- A screen or dial in the player's car that shows a web page. Its add-on calls it by a name; without one it is any of them. send() and on() are as for a window. While he drives a car without such a screen, send() returns false.
+-- Use: Another view on the dashboard, with a key or with a click of BlurTriggers.
+local dash, view = cef.screen("Dashboard"), 0
+on_key("F6", function()
+    view = (view + 1) % 3
+    dash:send("view", view)
+end)
+
+--@ In a web page
+
+--- BlurCef.call(name, ...)
+-- In JavaScript: runs a function of the script that has opened the page, and waits for what it returns. "garage.paint" is the function paint in a table garage, or that in garage.lua, another one of your scripts. What goes wrong in Lua arrives as an error.
+-- Use: Buttons that do something, and pages that ask your script for something.
+
+-- In the page:  const names = await BlurCef.call("my_cars", 5);
+local menu = cef.open("my menu/menu.html", { mouse = true })
+function my_cars(most)
+    local names = {}
+    for i, car in ipairs(addon_cars()) do
+        if i <= most then
+            names[i] = car.pack
+        end
+    end
+    return names
+end
+
+--- BlurCef.on(name, listener), BlurCef.send(name, value)
+-- In JavaScript: hears what window:send() says, at once when there is something already, and tells window:on() something. BlurCef.off() ends the listening.
+-- Use: Everything that comes again and again.
+
+-- In the page:
+--   BlurCef.on("title", text => { document.querySelector("h1").textContent = text; });
+--   BlurCef.send("ready", true);
+local menu = cef.open("my menu/menu.html")
+menu:on("ready", function()
+    menu:send("title", "Hello from " .. script_name)
+end)
+
+--- BlurCef.on("car", car => ...)
+-- In JavaScript: the numbers of the player's car, as often as the game draws, without any script. car.speed is in metres per second (times 3.6 is km/h, times 2.237 mph). The others: revs, revLimit, gear (-1 is reverse), throttle, brake (0 to 1), steering (-1 to 1), g (a list: how hard it is pushed to the right, up and ahead), engine, lights, highBeam, handbrake, onGround (true or false) and car (its number). The listener also gets the seconds that have passed in the game, for sprint times: (car, seconds) => ...
+-- Use: Speedometers and other instruments.
+
+-- In the page:  BlurCef.on("car", car => { speed.textContent = Math.round(car.speed * 3.6); });
+local gauges = cef.open("my gauges/gauges.html")
+
+--- BlurCef.hide()
+-- In JavaScript: takes the window away and gives mouse and keys back to the game. The script can show it again. Escape does the same in a window with keys = true, unless the page wants that key for itself.
+-- Use: The button that closes your window.
+
+-- In the page:  <button onclick="BlurCef.hide()">Close</button>
+local menu = cef.open("my menu/menu.html", { mouse = true, keys = true })
+on_key("F6", function()
+    menu:show()
+end)
+
 --@ The console
 
 --- print(...)
@@ -245,6 +357,14 @@ command("laps", function(words)
     tune["Cheats.NumEventLaps"] = tonumber(words[1]) or 0
     print("Laps in the next race:", tune["Cheats.NumEventLaps"])
 end, "how many laps the next race has: laps 10")
+
+--- use(script) -> table
+-- What another of your scripts has made: use("garage.lua").paint("red") runs its function paint. That script is loaded first when it isn't there yet, also when a _ in front of its name switches it off. A script that comes with a new car can use the others of this car.
+-- Use: Functions that several scripts share stand in one file.
+
+-- In garage.lua:  function paint(colour) notify("Now it is " .. colour) end
+local garage = use("garage.lua")
+garage.paint("red")
 
 --- script_name
 -- The file name of the running script.
