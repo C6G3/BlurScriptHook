@@ -22,6 +22,7 @@ New-Item $scripts, (Join-Path $rig "pictures") -ItemType Directory | Out-Null
 
 Copy-Item (Join-Path $build "tests\$Configuration\blur_rig.exe") $rig
 Copy-Item (Join-Path $build "src\$Configuration\BlurScriptHook.asi") $plugins
+Copy-Item (Join-Path $build "tests\$Configuration\BlurTriggers.asi"), (Join-Path $build "tests\$Configuration\BlurAddOns.asi") $plugins  # imitations
 Copy-Item (Join-Path $project "dist\dinput8.dll") $rig
 "[Remote]`r`nEnabled=1`r`nPipe=BlurScriptHookTest`r`n[Safety]`r`nSecondsPerFrame=1" | Set-Content (Join-Path $plugins "BlurScriptHook.ini") -Encoding Ascii
 

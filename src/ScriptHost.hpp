@@ -49,6 +49,16 @@ public:
 
     void keyPressed(int code);
 
+    /// Something in the car was clicked that runs a function of a script (the plugin BlurTriggers).
+    struct Click {
+        int car = 0;
+        std::string script, function, part, event;
+        float amount = 1;
+        std::string trigger;
+        void(__cdecl* complain)(const char* text) = nullptr; ///< when the function can't be found
+    };
+    void clicked(Click click);
+
     /// Scripts only run on the thread of the game's window. While a level loads, the game runs
     /// its menu scripts on another thread, and the world is only half there.
     void setMainThread(unsigned long id) { mainThread_ = id; }
@@ -106,6 +116,7 @@ private:
     double deadline_ = 0;
     float gameSpeed_ = 1.0f; ///< what scripts want; 1 leaves it to the game
     const char* currentNative_ = nullptr;
+    const Click* currentClick_ = nullptr;
     int answerTo_ = 0;
     std::vector<Drawing> drawings_;
 
@@ -118,6 +129,7 @@ private:
     std::condition_variable answered_;
     std::vector<Line> lines_;
     std::vector<int> keys_;
+    std::vector<Click> clicks_;
     std::map<int, Answer> answers_;
     int lastRemote_ = 0;
     std::vector<ScriptInfo> scripts_;

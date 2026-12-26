@@ -145,10 +145,69 @@ function api.in_race()
 end
 
 
+-- Your car: doors, lids, windows and so on, with the plugin BlurTriggers --------------------------
+
+-- Parts are called as in BlurTriggers.ini: "Door Left", "Bonnet", "Window Right"... What you leave out is as usual for such a
+-- part. Where your car hasn't got it, or there is no car now, these return false.
+api.car = {
+    -- car.open("Door Left", 65, 0.8, "door open.wav"): so many degrees, in so many seconds, with this sound. "" is silence.
+    open = function(part, degrees, seconds, sound)
+        return host.move_part(part, degrees and "open " .. degrees or "", 1, seconds or 0, sound)
+    end,
+
+    -- car.slide("Window Left", 0, -0.3, 0, 1.5, "window.wav"): so many metres to the right, up and forward.
+    slide = function(part, right, up, forward, seconds, sound)
+        return host.move_part(part, format("slide %f %f %f", right or 0, up or 0, forward or 0), 1, seconds or 0, sound)
+    end,
+
+    -- car.loosen("Door Left", 65): lets go of it. It swings while you drive, up to so many degrees.
+    loosen = function(part, degrees, sound)
+        return host.move_part(part, "loosen " .. (degrees or 65), 1, 0, sound)
+    end,
+
+    -- car.close("Door Left", 0.8, "door close.wav"): shuts it again, however it was opened.
+    close = function(part, seconds, sound)
+        return host.move_part(part, "", 0, seconds or 0, sound)
+    end,
+
+    -- car.usual("Door Left", event, amount): what Function=open does in BlurTriggers.ini. A click opens the part or shuts it,
+    -- and the wheel moves it bit by bit.
+    usual = function(part, event, amount)
+        return host.use_part(part, event == "wheel", amount or 1)
+    end,
+
+    -- car.position("Door Left"): how far it is open now, from 0 to 1. nil when your car hasn't got it.
+    position = function(part)
+        return (host.part_position(part))
+    end,
+
+    -- car.is_open("Door Left"): whether it is open, or opening.
+    is_open = function(part)
+        local _, aim = host.part_position(part)
+        return aim ~= nil and aim > 0.5
+    end,
+
+    -- car.sound("click.wav", "Door Left", 0.8): plays a .wav file from where the part is, so loud.
+    sound = function(file, part, volume)
+        return host.part_sound(file, part, volume or 1)
+    end,
+}
+
+-- car.toggle("Door Left", 65, 0.8): opens it when it is shut, and the other way round. Returns whether it opens.
+function api.car.toggle(part, degrees, seconds)
+    if api.car.is_open(part) then
+        api.car.close(part, seconds)
+        return false
+    end
+    return api.car.open(part, degrees, seconds)
+end
+
+
 -- Tasks: functions that may wait -----------------------------------------------------------
 
 local console = { name = "console", frame = {}, keys = {}, hooks = {} }
 local scripts = {}
+local of_add_ons = {} -- those that add-on cars bring along, by car and file; false: there is none
 local commands = {} -- of the console, by name
 local tasks = {}
 local current -- the task that is running now
@@ -391,7 +450,8 @@ local function load_scripts()
         scripts[#scripts + 1] = script
         local chunk, message = host.load_file(name)
         if chunk then
-            setfenv(chunk, setmetatable({ script_name = name }, { __index = api }))
+            script.globals = setmetatable({ script_name = name }, { __index = api })
+            setfenv(chunk, script.globals)
             start(script, chunk)
         else
             report(script, message)
@@ -400,13 +460,64 @@ local function load_scripts()
     publish()
 end
 
+-- A script that an add-on car brings along comes from somebody else. It gets all that has to do with the game, but nothing
+-- that runs other code or reaches into the game's own scripts.
+local function safe_globals()
+    local safe = {}
+    for name, value in pairs(api) do
+        safe[name] = value
+    end
+    safe.game, safe.hook, safe.command = nil, nil, nil
+    for _, name in ipairs({ "assert", "error", "ipairs", "next", "pairs", "pcall", "rawequal", "rawget", "rawset", "select", "setmetatable",
+        "tonumber", "tostring", "type", "unpack", "xpcall", "UIEnums" }) do
+        safe[name] = game[name]
+    end
+    for _, name in ipairs({ "coroutine", "math", "string", "table" }) do
+        safe[name] = {}
+        for key, value in pairs(game[name] or {}) do
+            safe[name][key] = value
+        end
+    end
+    safe.string.dump = nil
+    return safe
+end
+
+-- The script of this name that the add-on of a car brings along; it is loaded when it is needed for the first time.
+local function script_of_add_on(number, file)
+    local key = number .. " " .. file:lower()
+    if of_add_ons[key] == nil then
+        local chunk, message = host.load_addon_file(number, file)
+        local script = (chunk or message) and { name = file .. " of an add-on", frame = {}, keys = {}, hooks = {}, globals = safe_globals() }
+        of_add_ons[key] = script or false
+        if chunk then
+            scripts[#scripts + 1] = script
+            script.globals.script_name = file
+            setfenv(chunk, script.globals)
+            start(script, chunk)
+        elseif message then
+            scripts[#scripts + 1] = script
+            report(script, message)
+        end
+        list_changed = true
+    end
+    return of_add_ons[key] or nil
+end
+
+local function script_named(file)
+    for _, script in ipairs(scripts) do
+        if script.name:lower() == file:lower() then
+            return script
+        end
+    end
+end
+
 local function unload_scripts()
     for i = #scripts, 1, -1 do
         unhook(scripts[i])
     end
     unhook(console)
     console.frame, console.keys, console.grabbed = {}, {}, nil
-    scripts = {}
+    scripts, of_add_ons = {}, {}
     publish_grabbed()
     for name, command in pairs(commands) do
         if not command.builtin then
@@ -650,7 +761,7 @@ end)
 builtin("reload", "reload", "loads all scripts again after you changed them", reload)
 builtin("clear", "clear", "empties this window", host.clear)
 
-local console_environment = setmetatable({}, { __index = api })
+console.globals = setmetatable({}, { __index = api })
 
 local function refuse(remote, message, level)
     host.answer_to(remote)
@@ -685,7 +796,7 @@ local function run_line(text, remote)
     if not chunk then
         return refuse(remote, message, ERROR)
     end
-    setfenv(chunk, console_environment)
+    setfenv(chunk, console.globals)
     start(console, chunk, { remote = remote, finished = function(...)
         for i = 1, select("#", ...) do
             host.print(describe((select(i, ...)), 3, "", {}), RESULT)
@@ -743,6 +854,21 @@ return {
             for _, fn in ipairs(script.keys[code] or {}) do
                 start(script, fn)
             end
+        end
+    end,
+
+    -- Something in the car was clicked. In BlurTriggers.ini, or in that of an add-on car, its trigger names a script and a
+    -- function in there, which gets: the part it sits on ("Door Left") or nil; what was done ("left", "right", "middle",
+    -- "wheel" or "key"); how far the wheel was turned, less than 0 towards the player, or 1; and the name of the trigger.
+    trigger = function(number, file, name, part, event, amount, trigger)
+        local script = script_of_add_on(number, file) or script_named(file)
+        local fn = script and rawget(script.globals, name) -- only what the script has made itself
+        if type(fn) == "function" then
+            start(script, fn, nil, part ~= "" and part or nil, event, amount, trigger)
+        elseif script then
+            host.trigger_failed(format('"%s": there is no function %s in %s%s', trigger, name, file, script.error and ", which has a mistake: " .. script.error or ""))
+        else
+            host.trigger_failed(format('"%s": there is no script %s in %s', trigger, file, host.script_folder()))
         end
     end,
 }

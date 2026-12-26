@@ -311,6 +311,66 @@ void tryExamples(FakeGame& game, const std::string& file)
     command(game, "reload");
 }
 
+using TriggerFunction = void(__cdecl*)(int car, const char* script, const char* function, const char* part, const char* event, float amount, const char* trigger,
+                                       void(__cdecl* complain)(const char* text));
+std::string s_complaint;
+void __cdecl hearComplaint(const char* text) { s_complaint = text; }
+
+/// What scripts do with the parts of the car, and what they hear when somebody clicks on them. The other plugins that this
+/// takes are only imitations here (FakePlugins.cpp).
+void tryCar(FakeGame& game)
+{
+    const auto lastWish = reinterpret_cast<const char*(__cdecl*)()>(GetProcAddress(GetModuleHandleA("BlurTriggers.asi"), "LastWish"));
+    const auto trigger = reinterpret_cast<TriggerFunction>(GetProcAddress(GetModuleHandleA("BlurScriptHook.asi"), "BlurScriptHookTrigger"));
+    check(lastWish != nullptr && trigger != nullptr, "BlurTriggers and this plugin can talk to each other");
+    const auto hears = [&](const std::string& heard) { check(lastWish() == heard, "  BlurTriggers hears \"" + heard + "\"", lastWish()); };
+    const auto wish = [&](const std::string& text, const std::string& answer, const std::string& heard) {
+        expect(game, text, answer);
+        hears(heard);
+    };
+    wish("car.open('Door Left', 65, 0.8, 'creak.wav')", "true", "Door Left: open 65, 1, 0.8, creak.wav");
+    expect(game, "car.position('Door Left')", "1");
+    wish("car.close('Door Left')", "true", "Door Left: , 0, 0, usual");
+    wish("car.slide('Door Left', 0, -0.3, 0, 1.5, '')", "true", "Door Left: slide 0.000000 -0.300000 0.000000, 1, 1.5, ");
+    wish("car.loosen('Door Left')", "true", "Door Left: loosen 65, 1, 0, usual");
+    wish("car.toggle('Door Left')", "false", "Door Left: , 0, 0, usual");
+    wish("car.toggle('Door Left')", "true", "Door Left: , 1, 0, usual");
+    wish("car.usual('Door Left', 'wheel', -2)", "true", "Door Left: wheel -2");
+    wish("car.usual('Door Left')", "true", "Door Left: click 1");
+    wish("car.sound('horn.wav', 'Door Left', 0.5)", "true", "Door Left: horn.wav, 0.5");
+    expect(game, "car.open('Boot')", "false");
+    expect(game, "car.position('Boot')", "nil");
+    expect(game, "car.is_open('Boot')", "false");
+    expect(game, "car.open('Sunroof')", "\"Sunroof\" is no part of a car");
+
+    const auto click = [&](int car, const char* script, const char* function, const char* event, float amount) {
+        s_complaint.clear();
+        trigger(car, script, function, "Door Left", event, amount, "Left door", &hearComplaint);
+        game.frames(3);
+        return s_complaint;
+    };
+    expect(game, "car.position('Door Left')", "1"); // it is open
+    check(click(1, "doors.lua", "door", "left", 1).empty(), "a click runs the function of a script", s_complaint);
+    hears("Door Left: , 0, 0.8, door close.wav");
+    click(1, "Doors.lua", "door", "left", 1);
+    hears("Door Left: open 65, 1, 0.8, door open.wav");
+    click(1, "doors.lua", "door", "wheel", -1);
+    hears("Door Left: wheel -1");
+    check(click(1, "doors.lua", "window", "left", 1).find("there is no function window in doors.lua") != std::string::npos, "a function that isn't there is missed", s_complaint);
+    check(click(1, "doors.lua", "print", "left", 1).find("there is no function print") != std::string::npos, "  and one that isn't the script's own", s_complaint);
+    check(click(1, "windows.lua", "window", "left", 1).find("there is no script windows.lua") != std::string::npos, "  and a script that isn't there", s_complaint);
+    check(click(1, "broken.lua", "door", "left", 1).find("which has a mistake") != std::string::npos, "  and one that doesn't work", s_complaint);
+    check(contentOf("scripts/BlurScriptHook.log").find("BlurTriggers: \"Left door\": there is no script windows.lua") != std::string::npos, "  and the log has it");
+
+    check(click(7, "knob.lua", "knob", "wheel", 3).empty(), "an add-on car can bring a script", s_complaint);
+    hears("Door Left: Left doorwheel3.wav, 1");
+    check(click(7, "doors.lua", "door", "wheel", 1).empty(), "  and use those of the player", s_complaint);
+    check(click(7, "program.lua", "door", "left", 1).find("isn't a text file") != std::string::npos, "  but no ready-made code", s_complaint);
+    check(click(1, "knob.lua", "knob", "left", 1).find("there is no script knob.lua") != std::string::npos, "  and other cars don't have it", s_complaint);
+    expect(game, "scripts", "knob.lua of an add-on   ok");
+    expect(game, "reload", "scripts loaded, 1 with errors");
+}
+
 // A keyboard object as the game has it, with a DirectInput device on which W is held down.
 bool s_arrowHeld = false; // and the arrow up as well
 struct HeldKeyboard {
@@ -445,8 +505,9 @@ void run(const std::string& pictures, void* ui)
     }
 
     std::puts("\nThe scripts that come with the plugin");
-    for (const std::string name : {"trainer", "hello", "hud", "slow_motion", "watch_screens"})
+    for (const std::string name : {"trainer", "hello", "hud", "slow_motion", "watch_screens", "doors"})
         expect(game, "scripts", name + ".lua   ok");
+    tryCar(game);
     expect(game, "hello Anna", "Hello Anna!");
     game.press(VK_RIGHT);
     s_arrowHeld = true;
@@ -579,6 +640,9 @@ void run(const std::string& pictures, void* ui)
     game.frames(3);
     check(*reinterpret_cast<float*>(0x01126CC0 + 0x24) < -9.7f, "going online gives the game its own gravity back");
     expect(game, "1 + 1", "off while an online session is running");
+    reinterpret_cast<TriggerFunction>(GetProcAddress(GetModuleHandleA("BlurScriptHook.asi"), "BlurScriptHookTrigger"))(1, "doors.lua", "door", "", "left", 1, "Left door", &hearComplaint);
+    game.frames(3);
+    check(s_complaint.find("scripts pause in an online session") != std::string::npos, "  and whoever clicks something in the car hears why nothing happens", s_complaint);
     setOnline(false);
     game.frames(3);
     expect(game, "1 + 1", "2");

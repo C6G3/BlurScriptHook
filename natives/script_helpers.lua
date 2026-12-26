@@ -165,6 +165,67 @@ for name, thing in pairs(game) do
     end
 end
 
+--@ Your car
+
+--- car.open(part, degrees, seconds, sound) -> boolean
+-- Opens a door, a lid or a window of your car, with the plugin BlurTriggers. Parts are called as in BlurTriggers.ini: "Door Left", "Bonnet", "Boot", "Window Right", "Mirror Left" and so on. What you leave out is as usual for such a part; "" in place of a sound is silence. Returns false when your car hasn't got the part, or when there is no car.
+-- Use: A key of your own for a door.
+on_key("F6", function()
+    car.open("Door Left", 65, 0.8, "door open.wav")
+end)
+
+--- car.close(part, seconds, sound) -> boolean
+-- Shuts it again, however it was opened. It also fastens what car.loosen() or a crash has loosened.
+-- Use: Everything shut before you drive on.
+for _, part in ipairs({ "Door Left", "Door Right", "Bonnet", "Boot" }) do
+    car.close(part)
+end
+
+--- car.toggle(part, degrees, seconds) -> boolean
+-- Opens it when it is shut, and shuts it when it is open. Returns true when it opens.
+-- Use: A trigger of BlurTriggers with the lines Script= (the name of your file) and Function=door runs this function with every click. It gets the part, what was done ("left", "right", "middle", "wheel" or "key"), how far the wheel was turned, and the name of the trigger.
+function door(part, event, amount, trigger)
+    if car.toggle(part) then
+        notify(trigger .. " opens")
+    end
+end
+
+--- car.usual(part, event, amount) -> boolean
+-- What a trigger with Function=open does: a click opens the part or shuts it, and the wheel moves it bit by bit, by so many notches.
+-- Use: In a function for a trigger, when something has to happen in addition.
+function door(part, event, amount)
+    car.usual(part, event, amount)
+    if event == "left" then
+        draw_text(0.5, 0.5, "Mind your fingers", { align = "centre" })
+    end
+end
+
+--- car.slide(part, right, up, forward, seconds, sound) -> boolean
+-- Moves a part in a straight line, by so many metres. One hears the sound for as long as it moves.
+-- Use: Windows, or a rear wing that comes up.
+car.slide("Window Left", 0, -0.2, 0, 1)
+
+--- car.loosen(part, degrees, sound) -> boolean
+-- Lets go of a part. The game's own physics swing it while you drive, up to so many degrees. car.close() fastens it.
+-- Use: Driving with a door that isn't quite shut.
+car.loosen("Door Right", 40)
+
+--- car.position(part) -> number
+-- How far a part is open at the moment, from 0 to 1, or nil when your car hasn't got it. car.is_open(part) says whether it is open or on its way there.
+-- Use: Waiting until something is open.
+car.open("Bonnet")
+while (car.position("Bonnet") or 1) < 1 do
+    wait(0)
+end
+notify("The bonnet is open")
+
+--- car.sound(file, part, volume) -> boolean
+-- Plays a .wav file from the place where the part is. BlurTriggers brings some; your own go into scripts\BlurTriggers, and an add-on car can bring more. 1 is as loud as usual.
+-- Use: A horn, a click, a door.
+on_key("F6", function()
+    car.sound("click.wav", "Door Left", 0.6)
+end)
+
 --@ The console
 
 --- print(...)

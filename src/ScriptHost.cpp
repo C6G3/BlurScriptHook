@@ -452,6 +452,72 @@ struct HostFunctions {
         return 0;
     }
 
+    // The parts of the player's car: the plugin BlurTriggers moves them
+
+    template <class Function>
+    static Function ofTriggers(const char* name)
+    {
+        const HMODULE plugin = GetModuleHandleW(L"BlurTriggers.asi");
+        const auto function = plugin != nullptr ? reinterpret_cast<Function>(GetProcAddress(plugin, name)) : nullptr;
+        if (function == nullptr)
+            throw std::runtime_error("for this you need the plugin BlurTriggers: https://github.com/C6G3/BlurTriggers");
+        return function;
+    }
+
+    /// `answer`: 1, or 0 when the car hasn't got the part or there is no car now, or -1 when the words make no sense.
+    static int pushDone(lua::State* L, int answer, const char* part)
+    {
+        if (answer < 0)
+            throw std::invalid_argument(std::format("\"{}\" is no part of a car, or it can't do that", part));
+        lua::pushboolean(L, answer);
+        return 1;
+    }
+
+    /// part, action, how far, seconds, sound or nil
+    static int movePart(lua::State* L, ScriptHost&)
+    {
+        const char* part = lua::checklstring(L, 1, nullptr);
+        const char* action = lua::checklstring(L, 2, nullptr);
+        const float amount = number(L, 3), seconds = number(L, 4);
+        const char* sound = lua::tostring(L, 5);
+        const auto move = ofTriggers<int(__cdecl*)(const char*, const char*, float, float, const char*)>("BlurTriggersMove");
+        return pushDone(L, move(part, action, amount, seconds, sound), part);
+    }
+
+    /// part, whether it was the wheel, how many notches
+    static int usePart(lua::State* L, ScriptHost&)
+    {
+        const char* part = lua::checklstring(L, 1, nullptr);
+        const int isWheel = lua::toboolean(L, 2);
+        const float notches = number(L, 3);
+        return pushDone(L, ofTriggers<int(__cdecl*)(const char*, int, float)>("BlurTriggersUse")(part, isWheel, notches), part);
+    }
+
+    /// Returns how far it is open, and where it is going.
+    static int partPosition(lua::State* L, ScriptHost&)
+    {
+        const char* part = lua::checklstring(L, 1, nullptr);
+        float amount = 0, aim = 0;
+        const int answer = ofTriggers<int(__cdecl*)(const char*, float*, float*)>("BlurTriggersPosition")(part, &amount, &aim);
+        pushDone(L, answer, part);
+        if (answer == 0) {
+            lua::pushnil(L);
+            return 1;
+        }
+        lua::pushnumber(L, amount);
+        lua::pushnumber(L, aim);
+        return 2;
+    }
+
+    /// file, part, volume
+    static int partSound(lua::State* L, ScriptHost&)
+    {
+        const char* file = lua::checklstring(L, 1, nullptr);
+        const char* part = lua::checklstring(L, 2, nullptr);
+        const float volume = number(L, 3);
+        return pushDone(L, ofTriggers<int(__cdecl*)(const char*, const char*, float)>("BlurTriggersSound")(file, part, volume), part);
+    }
+
     // Script files
 
     static int scriptFolder(lua::State* L, ScriptHost& host)
@@ -495,6 +561,43 @@ struct HostFunctions {
         lua::pushnil(L);
         lua::insert(L, -2); // nil, message
         return 2;
+    }
+
+    /// car, file: a script that an add-on car brings along, whether the add-on is a folder or a single file; another plugin,
+    /// BlurAddOns, reads it. Returns it as a function, or nil and what is wrong with it, or nothing when there is none.
+    static int loadAddOnFile(lua::State* L, ScriptHost&)
+    {
+        using Read = int(__cdecl*)(int car, const char* file, char* buffer, int room); // returns how long it is, or -1
+        constexpr int kMost = 1'000'000;
+        const int car = lua::tointeger(L, 1);
+        const std::string file(text(L, 2));
+        const HMODULE plugin = GetModuleHandleW(L"BlurAddOns.asi");
+        const auto read = plugin != nullptr ? reinterpret_cast<Read>(GetProcAddress(plugin, "BlurAddOnsRead")) : nullptr;
+        const int length = read != nullptr ? read(car, file.c_str(), nullptr, 0) : -1;
+        if (length < 0)
+            return 0;
+        std::string content(static_cast<std::size_t>(std::min(length, kMost)), ' ');
+        read(car, file.c_str(), content.data(), static_cast<int>(content.size()));
+        std::string_view code = content;
+        if (code.starts_with("\xEF\xBB\xBF"))
+            code.remove_prefix(3);
+        const bool isText = !code.starts_with('\x1B'); // ready-made code of the interpreter could do anything
+        if (isText && lua::loadbuffer(L, code.data(), code.size(), ("=" + file).c_str()) == 0)
+            return 1;
+        if (!isText)
+            pushText(L, file + " isn't a text file");
+        lua::pushnil(L);
+        lua::insert(L, -2); // nil, message
+        return 2;
+    }
+
+    static int triggerFailed(lua::State* L, ScriptHost& host)
+    {
+        const std::string message(text(L, 1));
+        host.say(Level::Error, "BlurTriggers: " + message);
+        if (host.currentClick_ != nullptr && host.currentClick_->complain != nullptr)
+            host.currentClick_->complain(message.c_str());
+        return 0;
     }
 
     /// The loaded scripts, and the words of the console for completing them with the Tab key.
@@ -554,7 +657,10 @@ struct HostFunctions {
             {"tune_run", wrapped<tuneRun>}, {"tune_save", wrapped<tuneSave>}, {"tune_info", wrapped<tuneInfo>},
             {"game_speed", wrapped<gameSpeed>},
             {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
-            {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>}, {"script_folder", wrapped<scriptFolder>}, {"script_files", wrapped<scriptFiles>},
+            {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
+            {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
+            {"load_addon_file", wrapped<loadAddOnFile>}, {"trigger_failed", wrapped<triggerFailed>},
+            {"script_folder", wrapped<scriptFolder>}, {"script_files", wrapped<scriptFiles>},
             {"load_file", wrapped<loadFile>}, {"scripts_changed", wrapped<scriptsChanged>}, {"answer_to", wrapped<answerTo>},
             {"answered", wrapped<answered>},
         };
@@ -751,10 +857,12 @@ void ScriptHost::frame(void* ui)
 
     std::vector<Line> lines;
     std::vector<int> keys;
+    std::vector<Click> clicks;
     {
         const std::scoped_lock lock(mutex_);
         lines.swap(lines_);
         keys.swap(keys_);
+        clicks.swap(clicks_);
     }
     const double now = secondsNow();
     const double passed = lastFrame_ > 0 ? std::min(now - lastFrame_, 0.25) : 0.0;
@@ -768,11 +876,27 @@ void ScriptHost::frame(void* ui)
             lua::pushnil(L);
         invoke(L, "line", 2);
     }
-    if (online)
+    if (online) {
+        for (const Click& click : clicks)
+            if (click.complain != nullptr)
+                click.complain(std::format("\"{}\": scripts pause in an online session", click.trigger).c_str());
         return;
+    }
     for (const int key : keys) {
         lua::pushinteger(L, key);
         invoke(L, "key", 1);
+    }
+    for (const Click& click : clicks) {
+        lua::pushinteger(L, click.car);
+        pushText(L, click.script);
+        pushText(L, click.function);
+        pushText(L, click.part);
+        pushText(L, click.event);
+        lua::pushnumber(L, click.amount);
+        pushText(L, click.trigger);
+        currentClick_ = &click;
+        invoke(L, "trigger", 7);
+        currentClick_ = nullptr;
     }
     drawings_.clear();
     lua::pushnumber(L, passed);
@@ -834,6 +958,13 @@ void ScriptHost::keyPressed(int code)
     const std::scoped_lock lock(mutex_);
     if (ready_ && keys_.size() < 32)
         keys_.push_back(code);
+}
+
+void ScriptHost::clicked(Click click)
+{
+    const std::scoped_lock lock(mutex_);
+    if (ready_ && clicks_.size() < 32)
+        clicks_.push_back(std::move(click));
 }
 
 std::vector<ScriptHost::ScriptInfo> ScriptHost::scripts() const

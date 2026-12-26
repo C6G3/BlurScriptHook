@@ -139,6 +139,15 @@ extern "C" __declspec(dllexport) void __cdecl BlurScriptHookNotify(const char* t
         g_plugin->display.notify(text, std::clamp(seconds, 0.5f, 60.0f));
 }
 
+/// For the plugin BlurTriggers: something in the car was clicked that runs a function of a script. See "trigger" at the end of
+/// prelude.lua. `complain` hears when that function can't be found. From any thread.
+extern "C" __declspec(dllexport) void __cdecl BlurScriptHookTrigger(int car, const char* script, const char* function, const char* part, const char* event, float amount,
+                                                                    const char* trigger, void(__cdecl* complain)(const char* text))
+{
+    if (g_plugin != nullptr)
+        g_plugin->host.clicked({car, script, function, part, event, amount, trigger, complain});
+}
+
 /// Ultimate ASI Loader calls this right after loading the file.
 extern "C" __declspec(dllexport) void InitializeASI() { startOnce(); }
 

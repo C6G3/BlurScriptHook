@@ -21,6 +21,13 @@ add_rig_program(blur_rig rig/RigMain.cpp)
 target_link_libraries(blur_rig PRIVATE d3d9 delayimp minhook)
 target_link_options(blur_rig PRIVATE /DELAYLOAD:d3d9.dll) # only when the game's code is in its place
 
+# Other plugins that this one talks to.
+foreach(plugin BlurTriggers BlurAddOns)
+    add_library(fake_${plugin} MODULE rig/FakePlugins.cpp)
+    target_link_libraries(fake_${plugin} PRIVATE project_options)
+    set_target_properties(fake_${plugin} PROPERTIES OUTPUT_NAME ${plugin} SUFFIX .asi)
+endforeach()
+
 if(EXISTS "${BLUR_EXE}")
     cmake_path(GET BLUR_EXE PARENT_PATH blur_folder)
     add_test(NAME rig COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File "${CMAKE_CURRENT_SOURCE_DIR}/run.ps1"

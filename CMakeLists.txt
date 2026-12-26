@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(BlurScriptHook VERSION 0.9.0 LANGUAGES C CXX)
+project(BlurScriptHook VERSION 0.10.0 LANGUAGES C CXX)
 
 # Blur.exe is a 32-bit program, and Windows never loads a 64-bit DLL or .asi into one.
 # A 64-bit build would compile fine and then simply do nothing in the game.
