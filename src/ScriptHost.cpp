@@ -478,7 +478,8 @@ struct HostFunctions {
     {
         const auto function = functionOf<Function>(L"BlurTriggers.asi", name);
         if (function == nullptr)
-            throw std::runtime_error("for this you need the plugin BlurTriggers: https://github.com/C6G3/BlurTriggers");
+            throw std::runtime_error(std::format("for this you need the plugin BlurTriggers{}: https://github.com/C6G3/BlurTriggers",
+                                                 GetModuleHandleW(L"BlurTriggers.asi") != nullptr ? ", a newer one than yours" : ""));
         return function;
     }
 
@@ -534,6 +535,30 @@ struct HostFunctions {
         const char* part = lua::checklstring(L, 2, nullptr);
         const float volume = number(L, 3);
         return pushDone(L, ofTriggers<int(__cdecl*)(const char*, const char*, float)>("BlurTriggersSound")(file, part, volume), part);
+    }
+
+    /// clip, how far, seconds, sound or nil. Says whether the car has it.
+    static int playClip(lua::State* L, ScriptHost&)
+    {
+        const char* clip = lua::checklstring(L, 1, nullptr);
+        const float amount = number(L, 2), seconds = number(L, 3);
+        const char* sound = lua::tostring(L, 4);
+        lua::pushboolean(L, ofTriggers<int(__cdecl*)(const char*, float, float, const char*)>("BlurTriggersAnimate")(clip, amount, seconds, sound));
+        return 1;
+    }
+
+    /// Returns how far a clip has been played, and where it is going; nil when the car hasn't got it.
+    static int clipPosition(lua::State* L, ScriptHost&)
+    {
+        const char* clip = lua::checklstring(L, 1, nullptr);
+        float amount = 0, aim = 0;
+        if (ofTriggers<int(__cdecl*)(const char*, float*, float*)>("BlurTriggersAnimation")(clip, &amount, &aim) == 0) {
+            lua::pushnil(L);
+            return 1;
+        }
+        lua::pushnumber(L, amount);
+        lua::pushnumber(L, aim);
+        return 2;
     }
 
     // Web pages: the plugin BlurCef shows them in windows over the picture, and on the screens of a car
@@ -795,6 +820,7 @@ struct HostFunctions {
             {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
+            {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>},
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},
             {"set_page_wishes", wrapped<setPageWishes>}, {"page_on_screen", wrapped<pageOnScreen>}, {"tell_page", wrapped<tellPage>},
             {"listen_to_pages", wrapped<listenToPages>},

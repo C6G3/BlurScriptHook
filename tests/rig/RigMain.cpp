@@ -338,6 +338,13 @@ void tryCar(FakeGame& game)
     wish("car.usual('Door Left', 'wheel', -2)", "true", "Door Left: wheel -2");
     wish("car.usual('Door Left')", "true", "Door Left: click 1");
     wish("car.sound('horn.wav', 'Door Left', 0.5)", "true", "Door Left: horn.wav, 0.5");
+    wish("car.animate('roof.cycle', nil, 2.5, 'motor.wav')", "1", "roof.cycle: 1, 2.5, motor.wav");
+    expect(game, "car.animation('Roof.cycle')", "1");
+    wish("car.animate('roof.cycle')", "0", "roof.cycle: 0, 0, silent");
+    wish("car.animate('roof.cycle', 0.25)", "0.25", "roof.cycle: 0.25, 0, silent");
+    wish("car.animate('roof.cycle', 7)", "1", "roof.cycle: 1, 0, silent");
+    expect(game, "car.animate('wings.cycle')", "false");
+    expect(game, "car.animation('wings.cycle')", "nil");
     expect(game, "car.open('Boot')", "false");
     expect(game, "car.position('Boot')", "nil");
     expect(game, "car.is_open('Boot')", "false");

@@ -126,6 +126,7 @@ Besides Lua itself and all natives, a script has these (examples for each are in
 | `in_race()` | true while a race is on the screen |
 | `addon_cars()` | the cars that the plugin [BlurAddOns](https://github.com/C6G3/BlurAddOns) has brought in: `id` and `pack` of each; an empty list without it |
 | `car.open("Door Left")`, `car.close("Door Left")` | opens and shuts doors, lids, windows and mirrors of your car, with [BlurTriggers](https://github.com/C6G3/BlurTriggers). `car.toggle`, `car.slide`, `car.loosen`, `car.position`, `car.is_open` and `car.sound` go with them |
+| `car.animate("roof.cycle")` | plays a movement that a car from [BlurAddOns](https://github.com/C6G3/BlurAddOns) brings along: a roof that folds itself away, for example. `car.animation` says how far it is. BlurTriggers 0.4 or newer does it |
 | `cef.open("menu.html", options)` | a web page over the game, with [BlurCef](https://github.com/C6G3/BlurCEF). `window:show()`, `window:send()` and `window:on()` go with it, and `BlurCef.call()` in the page. `cef.screen("Dashboard")` is a display in the car |
 | `use("doors.lua")` | what another of your scripts has made: `use("doors.lua").open_all()` |
 | `game_speed(0.3)` | how fast the game runs; 1 is normal |

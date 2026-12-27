@@ -12,7 +12,7 @@ local error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall = error,
 local loadstring, traceback = loadstring, debug.traceback
 local concat, sort, remove = table.concat, table.sort, table.remove
 local char, format, rep = string.char, string.format, string.rep
-local huge = math.huge
+local huge, max, min = math.huge, math.max, math.min
 local create, resume, running, status, yield = coroutine.create, coroutine.resume, coroutine.running, coroutine.status, coroutine.yield
 
 local INFO, INPUT, RESULT, WARNING, ERROR = 0, 1, 2, 3, 4
@@ -192,7 +192,24 @@ api.car = {
     sound = function(file, part, volume)
         return host.part_sound(file, part, volume or 1)
     end,
+
+    -- car.animation("roof.cycle"): how far a clip of your car has been played, from 0 to 1. nil when it has none of this name.
+    animation = function(clip)
+        return (host.clip_position(clip))
+    end,
 }
+
+-- car.animate("roof.cycle", 1, 2.5, "motor.wav"): plays a clip that your car brings along to its end, or back to its beginning with 0, or to
+-- anywhere in between. In so many seconds, otherwise as long as it is; and one hears the sound for as long as it moves. Without a number a clip
+-- that has been played goes back, and any other one to its end. Returns where it goes, or false when your car has no such clip.
+function api.car.animate(clip, to, seconds, sound)
+    local _, aim = host.clip_position(clip)
+    if not aim then
+        return false
+    end
+    to = max(0, min(1, to or (aim > 0.5 and 0 or 1)))
+    return host.play_clip(clip, to, seconds or 0, sound) and to
+end
 
 -- car.toggle("Door Left", 65, 0.8): opens it when it is shut, and the other way round. Returns whether it opens.
 function api.car.toggle(part, degrees, seconds)

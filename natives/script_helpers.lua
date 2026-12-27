@@ -219,8 +219,26 @@ while (car.position("Bonnet") or 1) < 1 do
 end
 notify("The bonnet is open")
 
+--- car.animate(clip, to, seconds, sound) -> number
+-- Plays a clip that your car brings along in its folder animations: a movement of its parts, such as a roof that folds itself away. to is 1 for its end, 0 for its beginning, or anything in between. Without it, a clip that has been played goes back, and any other one goes to its end. What else you leave out is as in the clip; one hears the sound for as long as something moves. Returns where it goes, or false when your car has no such clip. Clips are .cycle files, as the game has them itself for its trucks and diggers.
+-- Use: A roof that a trigger of BlurTriggers opens and shuts, and that the wheel moves bit by bit.
+function roof(part, event, amount)
+    if event == "wheel" then
+        car.animate("roof.cycle", car.animation("roof.cycle") + amount / 8)
+    else
+        car.animate("roof.cycle", nil, 2.5, "roof motor.wav")
+    end
+end
+
+--- car.animation(clip) -> number
+-- How far a clip has been played at the moment, from 0 to 1, or nil when your car hasn't got it.
+-- Use: A warning for those who forget to shut the roof.
+if (car.animation("roof.cycle") or 0) > 0 then
+    notify("Your roof is open")
+end
+
 --- car.sound(file, part, volume) -> boolean
--- Plays a .wav file from the place where the part is. BlurTriggers brings some; your own go into scripts\BlurTriggers, and an add-on car can bring more. 1 is as loud as usual.
+-- Plays a .wav file from the place where the part is. BlurTriggers brings some; your own go into scripts\BlurTriggers, and an add-on car brings its own in its folder audio. 1 is as loud as usual.
 -- Use: A horn, a click, a door.
 on_key("F6", function()
     car.sound("click.wav", "Door Left", 0.6)

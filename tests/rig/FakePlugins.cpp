@@ -1,4 +1,4 @@
-// Plays the part of three other plugins for blur_rig. BlurTriggers.asi has a car with a left door, and that's all it has;
+// Plays the part of three other plugins for blur_rig. BlurTriggers.asi has a car with a left door and a clip for its roof, and that's all it has;
 // BlurAddOns.asi knows car 7, which brings some scripts along; BlurCef.asi opens windows that nobody sees, and the player's car has a
 // screen called Dashboard.
 
@@ -15,6 +15,7 @@ namespace {
 
 char g_said[200] = "";
 float g_position = 0;
+float g_played = 0; ///< of its clip
 
 /// 1: the car has it, 0: it hasn't, -1: there is no such part.
 int answerFor(const char* part) { return std::strcmp(part, "Door Left") == 0 ? 1 : std::strcmp(part, "Sunroof") == 0 ? -1 : 0; }
@@ -134,6 +135,21 @@ extern "C" __declspec(dllexport) int __cdecl BlurTriggersSound(const char* sound
 {
     std::snprintf(g_said, sizeof(g_said), "%s: %s, %g", part, sound, volume);
     return answerFor(part);
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurTriggersAnimate(const char* clip, float amount, float seconds, const char* sound)
+{
+    if (_stricmp(clip, "roof.cycle") != 0)
+        return 0;
+    std::snprintf(g_said, sizeof(g_said), "%s: %g, %g, %s", clip, amount, seconds, sound != nullptr ? sound : "silent");
+    g_played = amount;
+    return 1;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurTriggersAnimation(const char* clip, float* amount, float* aim)
+{
+    *amount = *aim = g_played;
+    return _stricmp(clip, "roof.cycle") == 0 ? 1 : 0;
 }
 
 /// The last thing a script wanted.
