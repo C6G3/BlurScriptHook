@@ -1,6 +1,6 @@
 -- Small movements in every car whose 3D model has the parts for them:
 --
---   e_EngineBlock                the engine shakes on its mounts, and leans over when you step on the throttle
+--   e_EngineBlock                the engine shakes on its mounts, and rocks back when you step on the throttle
 --   e_PaddleShift_Right, _Left   the driver pulls one for every gear: up on the right, down on the left
 --
 -- The game's own cars have none of these, some add-on cars do. It needs the plugin BlurTriggers, 0.5 or newer; that one also turns the
@@ -9,7 +9,8 @@
 -- The engine ---------------------------------------------------------------------------------------
 
 local ENGINE = "Engine Block"
-local CRANKSHAFT, FORWARD = { 0, 0.30, -0.90 }, { 0, 0, 1 } -- the line it leans around: a point of the car, and a direction
+local MOUNT = { 0, 0.30, -0.90 }  -- the point it swings around, in metres of the car: right, up, forward
+local swing_axis = { 1, 0, 0 }     -- the line it swings around, worked out again every frame in shake()
 local LEANS = 1.8                   -- degrees, with full throttle
 local SWINGS, SETTLES = 4.5, 0.22   -- how often per second it swings after a kick, and how soon that is over (1: at once)
 local SHAKES, HOPS = 0.3, 0.0015    -- at idle: degrees from side to side, and metres up and down
@@ -41,7 +42,17 @@ local function shake(now, seconds)
     local side = math.sin(beat) + 0.5 * math.sin(1.73 * beat + 1)
     local up = math.sin(1.31 * beat + 2) + 0.4 * math.sin(2.17 * beat)
     car.shift(ENGINE, 0, HOPS * much * up, 0)
-    car.turn(ENGINE, lean + SHAKES * much * side, CRANKSHAFT, FORWARD)
+    -- The throttle rocks the block about X, the line to the right: its top goes back when it pulls, as its mass lags behind,
+    -- and forward again when you lift. The fine shaking at idle stays about Z, from side to side. The plugin holds one turn
+    -- per part, so both small swings become one: a turn about the line that adds them up.
+    local pitch, roll = -lean, SHAKES * much * side
+    local angle = math.sqrt(pitch * pitch + roll * roll)
+    if angle > 1e-7 then
+        swing_axis[1], swing_axis[3] = pitch / angle, roll / angle
+    else
+        angle = 0
+    end
+    car.turn(ENGINE, angle, MOUNT, swing_axis)
 end
 
 -- The paddles --------------------------------------------------------------------------------------
