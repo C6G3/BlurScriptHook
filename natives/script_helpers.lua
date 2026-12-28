@@ -237,11 +237,59 @@ if (car.animation("roof.cycle") or 0) > 0 then
     notify("Your roof is open")
 end
 
+--- car.now() -> table
+-- What the car you sit in does at this moment, or nil when there is none. speed (metres per second), kmh, revs, rev_limit, gear (-1 is reverse), throttle and brake (0 to 1), steering, hands (how far the driver has turned the steering wheel, in degrees to the right), seconds (of the game: they pass slower in slow motion), and g, a list: to the right, up, forward. engine, lights, high_beam, handbrake and on_ground are true or false.
+-- Use: Anything that follows the car: a needle, a gauge of your own, a message at 300 km/h.
+on_frame(function()
+    local now = car.now()
+    if now and now.kmh > 300 then
+        draw_text(0.45, 0.8, string.format("%.0f km/h", now.kmh))
+    end
+end)
+
+--- car.turn(part, degrees, point, direction) -> boolean
+-- Turns a part of your car by so many degrees from where it sits, and holds it there until you say something else. point and direction are the line it turns around: a place in the car, in metres from its middle (to the right, up, forward), and which way the line goes. Seen against that direction, more degrees are further to the right. Without them it is the line you named last, or that of the part's hinge. Returns false when your car has no such part. New cars can have parts with names of their own, such as "Needle Speed".
+-- Use: The needle of a speedometer, a fan, a wing that leans into the wind. From on_frame it moves all the time.
+on_frame(function()
+    local now = car.now()
+    if now then
+        car.turn("Wing BackLeft", now.brake * 25, { 0, 0.75, -2.1 }, { 1, 0, 0 })
+    end
+end)
+
+--- car.shift(part, right, up, forward) -> boolean
+-- Moves a part of your car by so many metres from where it sits, and holds it there. It goes together with car.turn. Returns false when your car has no such part.
+-- Use: An engine that shakes, a wing that rises. scripts\BlurScriptHook\living_cars.lua shows it.
+on_frame(function(seconds)
+    local now = car.now()
+    if now then
+        car.shift("Engine Block", 0, 0.001 * math.sin(now.seconds * 60), 0)
+    end
+end)
+
+--- car.label(trigger, text, text2, ...) -> boolean
+-- What the bubble of a trigger says from now on, a text for each thing one can do there. trigger is its name in BlurTriggers.ini. Without texts it says again what stands there. Returns false when there is no such trigger.
+-- Use: A knob whose bubble says what it is set to.
+local warmth = 21
+function knob(part, event, amount, trigger)
+    warmth = warmth + (amount > 0 and 0.5 or -0.5)
+    car.label(trigger, warmth .. " degrees")
+end
+
 --- car.sound(file, part, volume) -> boolean
 -- Plays a .wav file from the place where the part is. BlurTriggers brings some; your own go into scripts\BlurTriggers, and an add-on car brings its own in its folder audio. 1 is as loud as usual.
 -- Use: A horn, a click, a door.
 on_key("F6", function()
     car.sound("click.wav", "Door Left", 0.6)
+end)
+
+--- car.loop(file, part, volume, pitch) -> boolean
+-- Lets a .wav file go on, again and again and without a gap, from the place where the part is, until you say something else about the same file. volume 0 ends it, and pitch 2 is an octave higher. Every change comes softly, and from outside the car one hardly hears it. BlurTriggers brings fan.wav for this.
+-- Use: The fan of the climate, a hum, a warning that goes on until somebody shuts the door.
+local fan = 0
+on_key("F7", function()
+    fan = (fan + 1) % 4 -- off, and three speeds
+    car.loop("fan.wav", "SteeringWheel", fan * 0.2, 0.8 + fan * 0.1)
 end)
 
 --@ Web pages

@@ -9,10 +9,12 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <array>
 #include <charconv>
 #include <format>
 #include <fstream>
 #include <iterator>
+#include <optional>
 #include <stdexcept>
 #include <utility>
 
@@ -429,6 +431,24 @@ struct HostFunctions {
 
     static float number(lua::State* L, int argument) { return static_cast<float>(lua::checknumber(L, argument)); }
 
+    /// A list of so many numbers, or nothing for nil.
+    template <std::size_t kCount>
+    static std::optional<std::array<float, kCount>> numbersIn(lua::State* L, int argument)
+    {
+        if (lua::type(L, argument) <= lua::Type::Nil)
+            return std::nullopt;
+        lua::checktype(L, argument, lua::Type::Table);
+        std::array<float, kCount> numbers{};
+        for (std::size_t i = 0; i < kCount; ++i) {
+            lua::rawgeti(L, argument, static_cast<int>(i) + 1);
+            if (lua::type(L, -1) != lua::Type::Number)
+                throw std::invalid_argument(std::format("a list of {} numbers belongs there", kCount));
+            numbers[i] = static_cast<float>(lua::tonumber(L, -1));
+            lua::settop(L, -2);
+        }
+        return numbers;
+    }
+
     static void add(ScriptHost& host, Drawing drawing)
     {
         if (host.drawings_.size() < 1000) // a script that draws in an endless loop shouldn't fill the memory
@@ -535,6 +555,53 @@ struct HostFunctions {
         const char* part = lua::checklstring(L, 2, nullptr);
         const float volume = number(L, 3);
         return pushDone(L, ofTriggers<int(__cdecl*)(const char*, const char*, float)>("BlurTriggersSound")(file, part, volume), part);
+    }
+
+    /// file, part, volume, pitch
+    static int loopSound(lua::State* L, ScriptHost&)
+    {
+        const char* file = lua::checklstring(L, 1, nullptr);
+        const char* part = lua::checklstring(L, 2, nullptr);
+        const float volume = number(L, 3), pitch = number(L, 4);
+        return pushDone(L, ofTriggers<int(__cdecl*)(const char*, const char*, float, float)>("BlurTriggersLoop")(file, part, volume, pitch), part);
+    }
+
+    /// part, degrees or nil, six numbers for the line it turns around or nil, three for how far it is moved or nil: {-0.39, 0.47, 0.79}
+    static int holdPart(lua::State* L, ScriptHost&)
+    {
+        const char* part = lua::checklstring(L, 1, nullptr);
+        const bool isTurned = lua::type(L, 2) == lua::Type::Number;
+        const float degrees = isTurned ? number(L, 2) : 0;
+        const std::optional<std::array<float, 6>> line = numbersIn<6>(L, 3);
+        const std::optional<std::array<float, 3>> shift = numbersIn<3>(L, 4);
+        const auto hold = ofTriggers<int(__cdecl*)(const char*, const float*, const float*, const float*)>("BlurTriggersHold");
+        return pushDone(L, hold(part, isTurned ? &degrees : nullptr, line ? line->data() : nullptr, shift ? shift->data() : nullptr), part);
+    }
+
+    /// trigger, the texts of its bubble with line breaks in between
+    static int labelTrigger(lua::State* L, ScriptHost&)
+    {
+        const char* trigger = lua::checklstring(L, 1, nullptr);
+        const char* texts = lua::checklstring(L, 2, nullptr);
+        lua::pushboolean(L, ofTriggers<int(__cdecl*)(const char*, const char*)>("BlurTriggersLabel")(trigger, texts));
+        return 1;
+    }
+
+    /// Returns what the car does now, a list of numbers in the order that BlurTriggers has them. nil when there is no car.
+    static int carNumbers(lua::State* L, ScriptHost&)
+    {
+        std::array<float, 32> numbers{};
+        const int count = ofTriggers<int(__cdecl*)(float*, int)>("BlurTriggersNumbers")(numbers.data(), static_cast<int>(numbers.size()));
+        if (count == 0) {
+            lua::pushnil(L);
+            return 1;
+        }
+        lua::createtable(L, count, 0);
+        for (int i = 0; i < std::min(count, static_cast<int>(numbers.size())); ++i) {
+            lua::pushnumber(L, numbers[static_cast<std::size_t>(i)]);
+            lua::rawseti(L, -2, i + 1);
+        }
+        return 1;
     }
 
     /// clip, how far, seconds, sound or nil. Says whether the car has it.
@@ -820,7 +887,9 @@ struct HostFunctions {
             {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
-            {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>},
+        {"loop_sound", wrapped<loopSound>},
+            {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>}, {"hold_part", wrapped<holdPart>}, {"car_numbers", wrapped<carNumbers>},
+            {"label_trigger", wrapped<labelTrigger>},
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},
             {"set_page_wishes", wrapped<setPageWishes>}, {"page_on_screen", wrapped<pageOnScreen>}, {"tell_page", wrapped<tellPage>},
             {"listen_to_pages", wrapped<listenToPages>},

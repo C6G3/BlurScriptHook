@@ -104,7 +104,8 @@ on_key("B", function()
 end)
 ```
 
-`trainer.lua` is switched on when you install. The other examples have a `_` in front of their name,
+`trainer.lua` is switched on when you install, and so is `living_cars.lua`: in new cars that have the parts for it the engine shakes on
+its mounts and the driver pulls a paddle for every gear. The other examples have a `_` in front of their name,
 which switches a script off: `_hello.lua` (start here), `_slow_motion.lua`, `_hud.lua`,
 `_doors.lua` and `_watch_screens.lua`. The [reference](https://c6g3.github.io/BlurScriptHook/) has more to copy, from a rev
 counter to a menu of your own.
@@ -127,6 +128,7 @@ Besides Lua itself and all natives, a script has these (examples for each are in
 | `addon_cars()` | the cars that the plugin [BlurAddOns](https://github.com/C6G3/BlurAddOns) has brought in: `id` and `pack` of each; an empty list without it |
 | `car.open("Door Left")`, `car.close("Door Left")` | opens and shuts doors, lids, windows and mirrors of your car, with [BlurTriggers](https://github.com/C6G3/BlurTriggers). `car.toggle`, `car.slide`, `car.loosen`, `car.position`, `car.is_open` and `car.sound` go with them |
 | `car.animate("roof.cycle")` | plays a movement that a car from [BlurAddOns](https://github.com/C6G3/BlurAddOns) brings along: a roof that folds itself away, for example. `car.animation` says how far it is. BlurTriggers 0.4 or newer does it |
+| `car.turn("Needle Speed", 90)`, `car.shift("Engine Block", 0, 0.002, 0)` | hold a part of your car where you want it: a needle, a fan, an engine that shakes. `car.now()` says what the car does at this moment, from its speed to how far the driver has turned the wheel. `car.label` changes the words in a bubble of BlurTriggers, and `car.loop("fan.wav", "SteeringWheel", 0.4)` lets a sound go on. All of them need its version 0.5 |
 | `cef.open("menu.html", options)` | a web page over the game, with [BlurCef](https://github.com/C6G3/BlurCEF). `window:show()`, `window:send()` and `window:on()` go with it, and `BlurCef.call()` in the page. `cef.screen("Dashboard")` is a display in the car |
 | `use("doors.lua")` | what another of your scripts has made: `use("doors.lua").open_all()` |
 | `game_speed(0.3)` | how fast the game runs; 1 is normal |

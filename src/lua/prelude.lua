@@ -193,6 +193,13 @@ api.car = {
         return host.part_sound(file, part, volume or 1)
     end,
 
+    -- car.loop("fan.wav", "SteeringWheel", 0.4, 1.1): the same sound again and again, without a gap, from where the part is: a fan, say. It stays so
+    -- until you say something else about this file, and with 0 it ends. The last number is how high it sounds: 2 is an octave higher. Every
+    -- change comes softly, and from outside the car one hardly hears it.
+    loop = function(file, part, volume, pitch)
+        return host.loop_sound(file, part, volume or 1, pitch or 1)
+    end,
+
     -- car.animation("roof.cycle"): how far a clip of your car has been played, from 0 to 1. nil when it has none of this name.
     animation = function(clip)
         return (host.clip_position(clip))
@@ -209,6 +216,44 @@ function api.car.animate(clip, to, seconds, sound)
     end
     to = max(0, min(1, to or (aim > 0.5 and 0 or 1)))
     return host.play_clip(clip, to, seconds or 0, sound) and to
+end
+
+-- car.turn("Needle Speed", 90, { -0.39, 0.47, 0.79 }, { 0, 0.33, -0.94 }): turns a part by so many degrees from where it sits, around a line through
+-- this point of your car, in this direction, and holds it there until you say something else: from on_frame, say, for a needle or a fan. Places
+-- are metres from the middle of the car: to the right, up, forward. Seen against the direction of the line, more is further to the right.
+-- Without a line it is the one you named last, or that of the part's hinge. Names of parts that only add-on cars have work as well: "Engine Block".
+function api.car.turn(part, degrees, point, direction)
+    local line = point and { point[1], point[2], point[3], unpack(direction or { 0, 1, 0 }) }
+    return host.hold_part(part, degrees or 0, line)
+end
+
+-- car.shift("Engine Block", 0, 0.002, 0): moves a part by so many metres to the right, up and forward from where it sits, and holds it there.
+-- car.turn and car.shift go together.
+function api.car.shift(part, right, up, forward)
+    return host.hold_part(part, nil, nil, { right or 0, up or 0, forward or 0 })
+end
+
+-- car.label("Knob 1", "Temperature", "Recirculate air"): what the bubble of a trigger says from now on, a text for each thing one can do there. Without
+-- texts it says again what BlurTriggers.ini has.
+function api.car.label(trigger, ...)
+    local texts = { ... }
+    for i = 1, select("#", ...) do
+        texts[i] = tostring(texts[i] or "")
+    end
+    return host.label_trigger(trigger, concat(texts, "\n"))
+end
+
+-- local now = car.now(): what the car you sit in does at this moment, or nil when there is none: now.speed (metres per second), now.kmh, now.revs,
+-- now.rev_limit, now.gear (-1 is reverse), now.throttle, now.brake (0 to 1), now.steering, now.hands (how far the driver has turned the steering
+-- wheel, in degrees, to the right), now.engine, now.lights, now.high_beam, now.handbrake, now.on_ground (true or false), now.g ({ to the right,
+-- up, forward }), now.seconds (of the game: they pass slower in slow motion).
+function api.car.now()
+    local n = host.car_numbers()
+    return n and {
+        speed = n[1], kmh = n[1] * 3.6, revs = n[2], rev_limit = n[3], gear = n[4], throttle = n[5], brake = n[6], steering = n[7], hands = n[8],
+        engine = n[9] > 0, lights = n[10] > 0, high_beam = n[11] > 0, handbrake = n[12] > 0, on_ground = n[13] > 0,
+        g = { n[14], n[15], n[16] }, seconds = n[17],
+    }
 end
 
 -- car.toggle("Door Left", 65, 0.8): opens it when it is shut, and the other way round. Returns whether it opens.

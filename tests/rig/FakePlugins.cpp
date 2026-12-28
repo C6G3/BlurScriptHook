@@ -137,6 +137,34 @@ extern "C" __declspec(dllexport) int __cdecl BlurTriggersSound(const char* sound
     return answerFor(part);
 }
 
+extern "C" __declspec(dllexport) int __cdecl BlurTriggersHold(const char* part, const float* degrees, const float* line, const float* shift)
+{
+    char turned[100] = "as it was", moved[60] = "stays";
+    if (degrees != nullptr && line != nullptr)
+        std::snprintf(turned, sizeof(turned), "%g around %g %g %g, %g %g %g", *degrees, line[0], line[1], line[2], line[3], line[4], line[5]);
+    else if (degrees != nullptr)
+        std::snprintf(turned, sizeof(turned), "%g", *degrees);
+    if (shift != nullptr)
+        std::snprintf(moved, sizeof(moved), "%g %g %g", shift[0], shift[1], shift[2]);
+    if (answerFor(part) == 1) // (living_cars.lua asks for parts that this car hasn't got)
+        std::snprintf(g_said, sizeof(g_said), "%s: %s, %s", part, turned, moved);
+    return answerFor(part);
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurTriggersNumbers(float* numbers, int room)
+{
+    constexpr float kNumbers[] = {10, 3000, 7000, 2, 0.5f, 0, 0.25f, 40, 1, 0, 0, 0, 1, 0.1f, 0, 0.5f, 60};
+    std::copy_n(kNumbers, (std::min)(room, static_cast<int>(std::size(kNumbers))), numbers);
+    return static_cast<int>(std::size(kNumbers));
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurTriggersLabel(const char* trigger, const char* texts)
+{
+    std::snprintf(g_said, sizeof(g_said), "%s says %s", trigger, texts);
+    std::replace(std::begin(g_said), std::end(g_said), '\n', '/');
+    return std::strcmp(trigger, "Knob 1") == 0;
+}
+
 extern "C" __declspec(dllexport) int __cdecl BlurTriggersAnimate(const char* clip, float amount, float seconds, const char* sound)
 {
     if (_stricmp(clip, "roof.cycle") != 0)
