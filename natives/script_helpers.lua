@@ -292,6 +292,21 @@ on_key("F7", function()
     car.loop("fan.wav", "SteeringWheel", fan * 0.2, 0.8 + fan * 0.1)
 end)
 
+--- car.light(name, on) -> boolean
+-- Switches a light in the cabin of your car: on with true, off with false, and without either the other way round. Returns whether it is on afterwards, or nil when your car has no light of this name. New cars can have such lights; their names stand in the car's BlurAddOns.ini. It needs BlurAddOns 0.16.
+-- Use: A reading lamp that a click switches on, light that comes when a door opens.
+function lamp(part, event, amount, trigger)
+    local is_on = car.light("Reading Left")
+    car.label(trigger, is_on and "Light off" or "Light on")
+end
+
+--- car.is_lit(name) -> boolean
+-- Whether a light in the cabin of your car is on now, or nil when your car has none of this name.
+-- Use: Something that goes along with a light.
+if car.is_lit("Arc") == false then
+    notify("It is dark in here")
+end
+
 --@ Web pages
 
 --- cef.open(page, options) -> window
@@ -388,11 +403,20 @@ menu:on("ready", function()
 end)
 
 --- BlurCef.on("car", car => ...)
--- In JavaScript: the numbers of the player's car, as often as the game draws, without any script. car.speed is in metres per second (times 3.6 is km/h, times 2.237 mph). The others: revs, revLimit, gear (-1 is reverse), throttle, brake (0 to 1), steering (-1 to 1), g (a list: how hard it is pushed to the right, up and ahead), engine, lights, highBeam, handbrake, onGround (true or false) and car (its number). The listener also gets the seconds that have passed in the game, for sprint times: (car, seconds) => ...
+-- In JavaScript: the numbers of the player's car, as often as the game draws, without any script. car.speed is in metres per second (times 3.6 is km/h, times 2.237 mph). The others: revs, revLimit, gear (-1 is reverse), throttle, brake (0 to 1), steering (-1 to 1), g (a list: how hard it is pushed to the right, up and ahead), engine, lights, highBeam, handbrake, onGround (true or false) and car (its number). Since BlurCef 0.3 also place (a list: where it is in the world, x, y and z in metres, y is the height) and heading (where its front points, in degrees: 0 is up on the map, 90 to the right). The listener also gets the seconds that have passed in the game, for sprint times: (car, seconds) => ...
 -- Use: Speedometers and other instruments.
 
 -- In the page:  BlurCef.on("car", car => { speed.textContent = Math.round(car.speed * 3.6); });
 local gauges = cef.open("my gauges/gauges.html")
+
+--- BlurCef.on("map", map => ...)
+-- In JavaScript: the roads of this race, as on the map in the corner of the screen. It comes once for each race, also to a page that is opened later. map.roads is a list of pieces that lie side by side, each a list of its corners: [x, z, x, z, ...], in metres in the world, as car.place. map.start is the line where a lap begins, in the same way, and map.name the route. Where the game has no map it is null. It needs BlurCef 0.3.
+-- Use: A map in the dashboard, a larger one over the game.
+
+-- In the page, with <svg viewBox="-200 -200 400 400"><path id="roads"/></svg>. z is up on the map, and in a picture down is more:
+--   BlurCef.on("map", map => roads.setAttribute("d", (map?.roads ?? []).map(corners => `M${corners.join(" ")}Z`).join("")));
+--   BlurCef.on("car", ({ place: [x, , z], heading }) => roads.setAttribute("transform", `rotate(${-heading}) translate(${-x} ${z}) scale(1 -1)`));
+local map = cef.open("my map/map.html", { left = 40, top = 40, width = 400, height = 400 })
 
 --- BlurCef.hide()
 -- In JavaScript: takes the window away and gives mouse and keys back to the game. The script can show it again. Escape does the same in a window with keys = true, unless the page wants that key for itself.

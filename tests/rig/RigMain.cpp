@@ -359,6 +359,7 @@ void tryCar(FakeGame& game)
     wish("car.label('Knob 1', 'Fan: 3', 'Auto')", "true", "Knob 1 says Fan: 3/Auto");
     wish("car.label('Knob 1')", "true", "Knob 1 says ");
     expect(game, "car.label('Knob 9', 'x')", "false");
+    expect(game, "car.light('Arc')", "nil"); // he sits in no car
     expect(game, "car.open('Boot')", "false");
     expect(game, "car.position('Boot')", "nil");
     expect(game, "car.is_open('Boot')", "false");
@@ -558,6 +559,11 @@ void tryCarScripts(FakeGame& game)
     check(log.find("notes.txt") == std::string::npos, "  and what is no script isn't one");
     expect(game, "Amax.GetNumVehicles() == 99", "false");
     expect(game, "car.open('Door Left')", "true");
+    expect(game, "car.is_lit('Arc')", "false");
+    expect(game, "car.light('Arc')", "true");
+    expect(game, "car.light('arc', true) and car.is_lit('Arc')", "true");
+    expect(game, "car.light('Arc')", "false");
+    expect(game, "car.light('Moon')", "nil");
     expect(game, "table.concat({ string.format('%d', 5), type(cef.open) })", "5function");
     expect(game, "now = 0 for _ in pairs(UIEnums) do now = now + 1 end return now == names", "true");
     game.press(VK_F3);

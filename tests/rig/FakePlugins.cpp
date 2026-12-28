@@ -197,6 +197,16 @@ extern "C" __declspec(dllexport) int __cdecl BlurAddOnsRead(int car, const char*
     return static_cast<int>(content.size());
 }
 
+/// Car 7 has one light.
+extern "C" __declspec(dllexport) int __cdecl BlurAddOnsLight(int car, const char* light, int how)
+{
+    static bool isOn = false;
+    if (car != 7 || _stricmp(light, "Arc") != 0)
+        return -1;
+    isOn = how == -1 ? isOn : how == 2 ? !isOn : how == 1;
+    return isOn;
+}
+
 extern "C" __declspec(dllexport) int __cdecl BlurAddOnsList(int car, const char* folder, char* buffer, int room)
 {
     constexpr std::string_view kNames = "dash.lua\nhelpers.lua\nmoon.LUA\nnotes.txt\n";

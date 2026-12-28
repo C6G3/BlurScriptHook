@@ -288,6 +288,25 @@ local function owner()
     return current and current.owner or console
 end
 
+local function switch_light(name, how)
+    local number = owner().car or driven
+    local now = number and host.switch_light(number, name, how) or -1
+    if now >= 0 then
+        return now == 1
+    end
+end
+
+-- car.light("Arc"): switches a light in the cabin of your car on when it is off, and the other way round. car.light("Arc", true) switches it on,
+-- car.light("Arc", false) off. Returns whether it is on afterwards, or nil when your car has none of this name. Add-on cars can have such lights.
+function api.car.light(name, on)
+    return switch_light(name, on == nil and 2 or on and 1 or 0)
+end
+
+-- car.is_lit("Arc"): whether it is on now, or nil when your car has none of this name.
+function api.car.is_lit(name)
+    return switch_light(name, -1)
+end
+
 local function report(script, message, where)
     message = tostring(message)
     host.print((script == console and "" or script.name .. ": ") .. message, ERROR)

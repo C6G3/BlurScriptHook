@@ -628,6 +628,18 @@ struct HostFunctions {
         return 2;
     }
 
+    /// car, light, 1 (on), 0 (off), 2 (the other way round) or -1 (only asks). Returns 1 or 0, or -1 when the car has no such light.
+    static int switchLight(lua::State* L, ScriptHost&)
+    {
+        const int car = lua::tointeger(L, 1), how = lua::tointeger(L, 3);
+        const char* light = lua::checklstring(L, 2, nullptr);
+        const auto change = functionOf<int(__cdecl*)(int, const char*, int)>(L"BlurAddOns.asi", "BlurAddOnsLight");
+        if (change == nullptr)
+            throw std::runtime_error("for this you need the plugin BlurAddOns, 0.16 or newer: https://github.com/C6G3/BlurAddOns");
+        lua::pushinteger(L, change(car, light, how));
+        return 1;
+    }
+
     // Web pages: the plugin BlurCef shows them in windows over the picture, and on the screens of a car
 
     template <class Function>
@@ -887,7 +899,7 @@ struct HostFunctions {
             {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
-        {"loop_sound", wrapped<loopSound>},
+        {"loop_sound", wrapped<loopSound>}, {"switch_light", wrapped<switchLight>},
             {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>}, {"hold_part", wrapped<holdPart>}, {"car_numbers", wrapped<carNumbers>},
             {"label_trigger", wrapped<labelTrigger>},
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},
