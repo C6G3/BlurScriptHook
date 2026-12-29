@@ -643,10 +643,11 @@ struct HostFunctions {
 
     // The songs of a race (Music.cpp)
 
-    /// Returns the song's number from 1, how many there are, and its name in the game's files; nothing while no song of a race plays.
+    /// place or nil: the song at this place in the list of a music mod, or else the one that plays. Returns its number from 1, how many there are,
+    /// and its name in the game's files; nothing when there is none.
     static int musicSong(lua::State* L, ScriptHost&)
     {
-        const std::optional<music::Song> song = music::song();
+        const std::optional<music::Song> song = lua::type(L, 1) == lua::Type::Number ? music::songAt(lua::tointeger(L, 1)) : music::song();
         if (!song)
             return 0;
         lua::pushinteger(L, song->track + 1);
@@ -674,6 +675,13 @@ struct HostFunctions {
     {
         const int direction = lua::tointeger(L, 1) < 0 ? -1 : 1;
         lua::pushboolean(L, music::skip(direction));
+        return 1;
+    }
+
+    /// place: the song there, now. Returns whether a song of a race plays, and there is a list.
+    static int musicPlay(lua::State* L, ScriptHost&)
+    {
+        lua::pushboolean(L, music::play(lua::tointeger(L, 1)));
         return 1;
     }
 
@@ -937,7 +945,7 @@ struct HostFunctions {
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
             {"loop_sound", wrapped<loopSound>}, {"switch_light", wrapped<switchLight>},
-            {"music_song", wrapped<musicSong>}, {"music_about", wrapped<musicAbout>}, {"music_skip", wrapped<musicSkip>},
+            {"music_song", wrapped<musicSong>}, {"music_about", wrapped<musicAbout>}, {"music_skip", wrapped<musicSkip>}, {"music_play", wrapped<musicPlay>},
             {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>}, {"hold_part", wrapped<holdPart>}, {"car_numbers", wrapped<carNumbers>},
             {"label_trigger", wrapped<labelTrigger>},
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},

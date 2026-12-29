@@ -310,7 +310,7 @@ end
 --@ Music
 
 --- music.track() -> table
--- The song of the race that plays now: track (from 1), count (how many there are), title, artist, cover, and wave, its name in the game's files. nil in the menus, while a race loads, and for a moment between two songs. artist is "" when nobody knows it. cover is the song's picture as an address that a web page can show as it is, in <img src>, or nil.
+-- The song of the race that plays now, or the one that is about to start after music.skip(): track (from 1), count (how many there are), title, artist, cover, and wave, its name in the game's files. nil in the menus, while a race loads, and for a moment between two songs. artist is "" when nobody knows it. cover is the song's picture as an address that a web page can show as it is, in <img src>, or nil.
 -- The game's own 23 songs have their titles, but no covers. For a song that was added the plugin looks beside the game's songs, in cache\root_streaming.pak: songs\<wave>.jpg is its cover, and songs\<wave>.json says {"title": "...", "artist": "..."}. Without that it takes the title that a music mod shows in the race, or else the name in the game's files.
 -- Use: A display in the car that shows the song.
 local song = music.track()
@@ -320,7 +320,7 @@ if song then
 end
 
 --- music.skip(direction) -> boolean
--- music.skip(1) goes to the next song, as when one ends; music.skip(-1) goes back to the one before. Returns false when no song of a race plays. With a music mod that has the plugin MusicCtl, the songs come in the order of that plugin, and it needs a second and a half for the change. How loud the music is stays a tuning variable: tune["Audio.System.VolumeSettings.MusicVolume"], from 0 to 1, over what the player chose in the options.
+-- music.skip(1) goes to the next song, as when one ends; music.skip(-1) goes back to the one before. Returns false when no song of a race plays. It is what the game does itself, so it needs no music mod; with one, the songs come in the order of its list. Somebody who clicks several times in a row hears only the last one start. How loud the music is stays a tuning variable: tune["Audio.System.VolumeSettings.MusicVolume"], from 0 to 1, over what the player chose in the options.
 -- Use: Buttons for the songs on a steering wheel.
 on_key("F6", function()
     music.skip(1)

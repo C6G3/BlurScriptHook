@@ -15,7 +15,9 @@
 #include <d3d9.h>
 #include <intrin.h>
 
+#include <algorithm>
 #include <atomic>
+#include <bit>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -650,14 +652,14 @@ int keysPressed()
 }
 
 /// The music of a race as it lies in the game's memory (Music.cpp): what the game's thread has of it, and the sound graph with the parts that the
-/// plugin looks at.
+/// plugin looks at. In the graph of a music mod the songs are in an order of their own: first the third, then the first and the second.
 struct FakeMusic {
     enum Part { Song0, Song1, Song2, Selector, List, Next, Play, Stop, Count };
     static constexpr DWORD kSong = 0x00E86CF8, kSelector = 0x00E88288, kVariable = 0x00E88FE8, kScript = 0x00E87FD0;
     static constexpr DWORD kOther = 0x00E880F8; // of another kind: the plugin walks past it
     static constexpr std::size_t kValuesOfPart = 0x50;
 
-    /// `hasList`: the graph of a music mod, with its songs in an order of their own.
+    /// `hasList`: the graph of a music mod.
     explicit FakeMusic(bool hasList)
     {
         const struct {
@@ -680,6 +682,18 @@ struct FakeMusic {
             m_records[3 * i + 1] = text("InGameMusic");
             m_records[3 * i + 2] = text(parts[i].wave);
         }
+        // The orders of the play script: "compare with 0, and if it is that, go to...", and there "play" to a song.
+        DWORD* const code = m_records + 3 * Count;
+        const DWORD chosen = hasList ? List : Selector, order[] = {hasList ? 2u : 0u, hasList ? 0u : 1u, hasList ? 1u : 2u};
+        for (DWORD i = 0; i < 3; ++i) {
+            const DWORD to = 16 + 4 * i;
+            const DWORD compare[] = {0x1317, chosen << 16, std::bit_cast<DWORD>(static_cast<float>(i)), 0x1101, to}, play[] = {0x1000, order[i] << 16, 0, 0x1202};
+            std::ranges::copy(compare, code + 5 * i);
+            std::ranges::copy(play, code + to);
+        }
+        code[15] = 0x1202;
+        m_records[3 * Play + 1] = kCode;
+        m_parts[1 + Count + kSize / 4 * Play + 0x18 / 4] = 4 * 3 * Count;
         at(m_kind, 0x00) = address(m_texts);
         at(m_kind, 0x10) = address(m_records);
         at(m_kind, 0x4C) = Count;
@@ -736,7 +750,8 @@ private:
 
     char m_texts[1000] = {}, m_kind[0x60] = {}, m_graph[0x60] = {}, m_values[kValuesOfPart * Count] = {}, m_engine[0x13000] = {}, m_shell[0x20] = {}, m_music[0x830] = {};
     std::size_t m_textLength = 0;
-    DWORD m_records[3 * Count] = {}, m_parts[1 + Count + 0x10 * Count] = {}, m_numbers[1] = {}, m_shells[2] = {}, m_name[2] = {}, m_audio[4] = {};
+    static constexpr DWORD kCode = 28; // words
+    DWORD m_records[3 * Count + kCode] = {}, m_parts[1 + Count + 0x10 * Count] = {}, m_numbers[1] = {}, m_shells[2] = {}, m_name[2] = {}, m_audio[4] = {};
 };
 
 /// The sound thread: it carries out at once what the game's thread sends.
@@ -783,21 +798,38 @@ void tryMusic(FakeGame& game)
     }
     {
         const auto music = std::make_unique<FakeMusic>(true);
-        music->play(1);
+        music->play(2);
         music->number(FakeMusic::List) = 1; // the one after this
         expect(game, "music.skip(-1)", "true");
         check(music->runs(FakeMusic::Stop), "a list of songs stops, too");
-        music->play(-1);
-        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::List) == 2, "and goes one place back, from the first to the last", std::to_string(music->number(FakeMusic::List)));
-        music->play(0);
-        // The plugin that comes with music mods keeps all of this to itself.
-        expect(game, "do local in_race, own_music, on_value, pos, TRACKS = true, false, 1, 0, { 'a', 'b', 'c' } "
-                     "local function switch_to(p) pos = p end local function race_start() return own_music, on_value, TRACKS end "
-                     "debug.getregistry()._LOADED['musicctl.musicctl'] = { GoScreen = function() if in_race then race_start() switch_to(pos) end return pos end } end", "");
+        expect(game, "music.track().title", "Score 2"); // from the first to the last: known at once, though the old one can still be heard
         expect(game, "music.skip(-1)", "true");
-        expect(game, "debug.getregistry()._LOADED['musicctl.musicctl'].GoScreen()", "2");
-        game.frames(3);
-        check(!music->runs(FakeMusic::Stop), "with the plugin MusicCtl, that one changes the song");
+        expect(game, "music.track().title", "Atomic Moog");
+        check(!music->runs(FakeMusic::Stop) && !music->runs(FakeMusic::Play), "whoever goes on clicking hears nothing yet");
+        music->play(-1);
+        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::List) == 1, "then only the last one starts", std::to_string(music->number(FakeMusic::List)));
+        music->play(0);
+        music->number(FakeMusic::List) = 2;
+
+        // The plugin that comes with music mods keeps all of this to itself.
+        expect(game, "do local in_race, own_music, on_value, pos, TRACKS, clock, pending = true, false, 1, 1, { 'a', 'b', 'c' }, 5 "
+                     "local wait_hud, track_start, shown = true, 0, false local function banner_show(p) return p == 2 end "
+                     "local function switch_to(p) pos, wait_hud, pending, track_start, shown = p, false, { clock + 0.75, p + 2 }, clock + 1.5, banner_show(p) end "
+                     "local function race_start() return own_music, on_value, TRACKS end "
+                     "debug.getregistry()._LOADED['musicctl.musicctl'] = { GoScreen = function(busy) if in_race and busy == nil then race_start() switch_to(pos) end "
+                     "pending = busy and {} or nil return pos .. ' ' .. track_start .. ' ' .. tostring(shown) end } end", "");
+        const std::string asksPlugin = "debug.getregistry()._LOADED['musicctl.musicctl'].GoScreen";
+        expect(game, "music.skip(1)", "true");
+        check(music->runs(FakeMusic::Stop), "with the plugin MusicCtl it goes as quickly");
+        expect(game, asksPlugin + "(false)", "2 5.2 true");
+        expect(game, "music.track().title", "Score 2");
+        music->play(-1);
+        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::List) == 2, "and the plugin knows what plays", std::to_string(music->number(FakeMusic::List)));
+        music->play(1);
+        expect(game, asksPlugin + "(true)", "2 5.2 true"); // it is about to change the song itself
+        expect(game, "music.skip(1)", "true");
+        check(!music->runs(FakeMusic::Stop), "while it changes the song itself, it does that as well");
+        expect(game, "music.track().title", "My Own song");
         expect(game, "debug.getregistry()._LOADED['musicctl.musicctl'] = nil", "");
     }
     MH_RemoveHook(reinterpret_cast<void*>(0x00550990));

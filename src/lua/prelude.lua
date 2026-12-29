@@ -9,7 +9,8 @@ local game = _G
 
 local ipairs, pairs, select, tostring, tonumber, type, unpack = ipairs, pairs, select, tostring, tonumber, type, unpack
 local error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall = error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall
-local loadstring, traceback, getupvalue, getregistry = loadstring, debug.traceback, debug.getupvalue, debug.getregistry
+local loadstring, traceback = loadstring, debug.traceback
+local getupvalue, setupvalue, getregistry = debug.getupvalue, debug.setupvalue, debug.getregistry
 local concat, sort, remove = table.concat, table.sort, table.remove
 local char, format, rep = string.char, string.format, string.rep
 local huge, max, min = math.huge, math.max, math.min
@@ -858,45 +859,77 @@ local function about_song(wave)
     return known_song
 end
 
--- Everything that a function of another plugin keeps for itself, by its name; also what those functions keep that it uses.
-local function inside_of(fn, found, depth)
+-- With a music mod another plugin may lead through the songs: MusicCtl, for AMAX. It counts how long each one still has to go, and starts the next one
+-- itself. So it has to know about every change, or it would cut a song short. What it knows it keeps to itself, in the functions of its own;
+-- plugin_places says where: [name] = { function, number }.
+local plugin_places
+
+local function look_inside(fn, depth)
     for i = 1, 255 do
         local name, value = getupvalue(fn, i)
         if not name then
             break
-        elseif found[name] == nil then
-            found[name] = value
+        elseif not plugin_places[name] then
+            plugin_places[name] = { fn, i }
             if depth > 0 and type(value) == "function" then
-                inside_of(value, found, depth - 1)
+                look_inside(value, depth - 1)
             end
         end
     end
-    return found
 end
 
--- With a music mod another plugin may lead through the songs: MusicCtl, for AMAX. It counts how long each one still has to go, and starts the next one
--- itself. So it has to make every change, or it would cut a song short. Returns whether it did.
-local function skip_with_plugin(direction)
-    local loaded = getregistry()._LOADED -- package.loaded; AMAX takes the name "package" away
-    local plugin = type(loaded) == "table" and loaded["musicctl.musicctl"]
-    if type(plugin) ~= "table" or type(plugin.GoScreen) ~= "function" then
-        return false
+local function plugin_has(name)
+    local place = plugin_places[name]
+    if place then
+        return (select(2, getupvalue(place[1], place[2])))
     end
-    local has = inside_of(plugin.GoScreen, {}, 1)
-    local count = type(has.TRACKS) == "table" and #has.TRACKS or 0
-    if not has.in_race or has.own_music or (has.on_value or 0) == 0 or count == 0 or type(has.switch_to) ~= "function" then
-        return false
+end
+
+local function tell_plugin(name, value)
+    local place = plugin_places[name]
+    if place then
+        setupvalue(place[1], place[2], value)
     end
-    has.switch_to((has.pos + direction) % count)
-    return true
+end
+
+-- Whether it leads now: in a race with its own list of songs, and with the music switched on.
+local function has_leader()
+    if not plugin_places then
+        local loaded = getregistry()._LOADED -- package.loaded; AMAX takes the name "package" away
+        local plugin = type(loaded) == "table" and loaded["musicctl.musicctl"]
+        if type(plugin) ~= "table" or type(plugin.GoScreen) ~= "function" then
+            return false
+        end
+        plugin_places = {}
+        look_inside(plugin.GoScreen, 1)
+    end
+    local tracks = plugin_has("TRACKS")
+    return plugin_has("in_race") and not plugin_has("own_music") and (plugin_has("on_value") or 0) ~= 0 and type(tracks) == "table" and #tracks > 0
+        and type(plugin_has("pos")) == "number" and type(plugin_has("switch_to")) == "function"
+end
+
+-- Its own way to another song takes more than a second, and begins anew with every click. So the song is started here, and the plugin only hears that
+-- it is there. While it is in the middle of a change itself, it has to do the next one as well.
+local function skip_with_leader(direction)
+    local place = (plugin_has("pos") + direction) % #plugin_has("TRACKS")
+    local clock, show = plugin_has("clock"), plugin_has("banner_show")
+    if plugin_has("pending") or type(clock) ~= "number" or type(show) ~= "function" or not host.music_play(place) then
+        plugin_has("switch_to")(place)
+        return
+    end
+    tell_plugin("pos", place)
+    tell_plugin("wait_hud", false)
+    tell_plugin("track_start", clock + 0.2)
+    tell_plugin("shown", show(place))
 end
 
 api.music = {
-    -- music.track() -> table: the song of the race that plays now, or nil in the menus, while a race loads, and between two songs. In it: track (from
-    -- 1), count (how many there are), title, artist, cover (its picture, as an address for a web page, or nil) and wave, its name in the
-    -- game's files.
+    -- music.track() -> table: the song of the race that plays now, or the one that is about to start after music.skip(). nil in the menus, while a race
+    -- loads, and for a moment between two songs. In it: track (from 1), count (how many there are), title, artist, cover (its picture, as an
+    -- address for a web page, or nil) and wave, its name in the game's files.
     track = function()
-        local track, count, wave = host.music_song()
+        local is_well, coming = pcall(function() return has_leader() and plugin_has("pending") and plugin_has("pos") or nil end)
+        local track, count, wave = host.music_song(is_well and coming or nil)
         if not track then
             return nil
         end
@@ -904,10 +937,16 @@ api.music = {
         return { track = track, count = count, title = song.title, artist = song.artist, cover = song.cover, wave = wave }
     end,
 
-    -- music.skip(1): the next song, as when one ends. music.skip(-1): the one that played before. Returns false when no song of a race plays.
+    -- music.skip(1): the next song, as when one ends. music.skip(-1): the one before. One can skip several in a row: only the last one starts. Returns
+    -- false when no song of a race plays.
     skip = function(direction)
         direction = (tonumber(direction) or 1) < 0 and -1 or 1
-        local is_well, is_done = pcall(skip_with_plugin, direction)
+        local is_well, is_done = pcall(function()
+            if has_leader() then
+                skip_with_leader(direction)
+                return true
+            end
+        end)
         return is_well and is_done or host.music_skip(direction)
     end,
 }
