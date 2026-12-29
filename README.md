@@ -130,6 +130,7 @@ Besides Lua itself and all natives, a script has these (examples for each are in
 | `car.animate("roof.cycle")` | plays a movement that a car from [BlurAddOns](https://github.com/C6G3/BlurAddOns) brings along: a roof that folds itself away, for example. `car.animation` says how far it is. BlurTriggers 0.4 or newer does it |
 | `car.turn("Needle Speed", 90)`, `car.shift("Engine Block", 0, 0.002, 0)` | hold a part of your car where you want it: a needle, a fan, an engine that shakes. `car.now()` says what the car does at this moment, from its speed to how far the driver has turned the wheel. `car.label` changes the words in a bubble of BlurTriggers, and `car.loop("fan.wav", "SteeringWheel", 0.4)` lets a sound go on. All of them need its version 0.5 |
 | `car.light("Reading Left")` | switches a light in the cabin of your car on or off, when the car has some of its own; `car.is_lit` says how it is. [BlurAddOns](https://github.com/C6G3/BlurAddOns) 0.16 or newer does it |
+| `music.track()`, `music.skip(1)` | the song of the race that plays now, with its title, its artist and, if it has one, its cover; and the next one or the one before. How loud the music is: `tune["Audio.System.VolumeSettings.MusicVolume"]` |
 | `cef.open("menu.html", options)` | a web page over the game, with [BlurCef](https://github.com/C6G3/BlurCEF). `window:show()`, `window:send()` and `window:on()` go with it, and `BlurCef.call()` in the page. `cef.screen("Dashboard")` is a display in the car |
 | `use("doors.lua")` | what another of your scripts has made: `use("doors.lua").open_all()` |
 | `game_speed(0.3)` | how fast the game runs; 1 is normal |
@@ -170,7 +171,9 @@ to a remembered place, slow motion, gravity, watching another car, the photo cam
 cameras and the number of laps. That was version 0.7; since then, the add-on cars have moved into a plugin of their own.
 On 26 December 2026: with version 0.10, a click on the door of a car that runs a function of a script, which opens it; with version
 0.11, a window of BlurCef whose buttons and sliders call the functions of a script, and the display of a car that shows what a script
-tells it. On 28 December 2026: with version 0.15, buttons in the roof of a car that switch its reading lamps.
+tells it. On 28 December 2026: with version 0.15, buttons in the roof of a car that switch its reading lamps. On 29 December
+2026: with version 0.16, buttons on a steering wheel that change the song and how loud it is, and a display that shows it, with the
+game's own songs and with those of a music mod.
 
 Two things had no effect and are marked so in the reference: extra cars in a career race
 (`Game.Debug.NumAdditionalCars`) and `Vehicle.Components.Damage.ApplyDamage`. Everything else in the reference

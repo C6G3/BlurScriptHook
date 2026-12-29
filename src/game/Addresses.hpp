@@ -57,6 +57,11 @@ inline constexpr std::uintptr_t kCameraSwitch = 0x0040A740;
 inline constexpr std::uintptr_t kSetCamera = 0x0040B560;
 inline constexpr std::uintptr_t kLastCamera = 0x0111B318;
 
+/// Here stands what opens the game's files (Files.hpp), and this reads from one that is open (file in ECX, where to, how many bytes) and says
+/// whether it had so many.
+inline constexpr std::uintptr_t kFiles = 0x011364FC;
+inline constexpr std::uintptr_t kReadFile = 0x00402F50;
+
 /// Networking: is it running at all, the race session and the party session.
 inline constexpr std::uintptr_t kNetworkRunning = 0x011B4528;
 inline constexpr std::uintptr_t kNetworkRace = 0x011B4550;

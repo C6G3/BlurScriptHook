@@ -9,7 +9,7 @@ local game = _G
 
 local ipairs, pairs, select, tostring, tonumber, type, unpack = ipairs, pairs, select, tostring, tonumber, type, unpack
 local error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall = error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall
-local loadstring, traceback = loadstring, debug.traceback
+local loadstring, traceback, getupvalue, getregistry = loadstring, debug.traceback, debug.getupvalue, debug.getregistry
 local concat, sort, remove = table.concat, table.sort, table.remove
 local char, format, rep = string.char, string.format, string.rep
 local huge, max, min = math.huge, math.max, math.min
@@ -294,6 +294,7 @@ local function switch_light(name, how)
     if now >= 0 then
         return now == 1
     end
+    return nil
 end
 
 -- car.light("Arc"): switches a light in the cabin of your car on when it is off, and the other way round. car.light("Arc", true) switches it on,
@@ -564,9 +565,14 @@ local function to_json(value, above)
     return (is_list and "[" or "{") .. concat(parts, ",") .. (is_list and "]" or "}")
 end
 
--- What a page has said. The browser has written it, so it is well-formed, and without blanks between the parts.
+-- What a page has said, or what stands in a file about a song. A program has written it, so it is well-formed.
 local function from_json(json)
     local at, read = 1
+
+    local function letter_now() -- the next one that isn't a blank
+        at = json:find("%S", at) or #json + 1
+        return json:sub(at, at)
+    end
 
     local function read_text()
         local parts, from = {}, at + 1
@@ -587,7 +593,7 @@ local function from_json(json)
     local function read_table(is_list)
         local result, key = {}, 0
         at = at + 1
-        if json:find("^[%]}]", at) then
+        if letter_now():find("[%]}]") then
             at = at + 1
             return result
         end
@@ -595,17 +601,20 @@ local function from_json(json)
             if is_list then
                 key = key + 1
             else
+                letter_now()
                 key = read_text()
+                letter_now()
                 at = at + 1 -- the colon
             end
             result[key] = read()
+            letter_now()
             at = at + 1
         until json:sub(at - 1, at - 1) ~= ","
         return result
     end
 
     function read()
-        local first = json:sub(at, at)
+        local first = letter_now()
         if first == '"' then
             return read_text()
         elseif first == "{" or first == "[" then
@@ -777,6 +786,131 @@ local function close_windows()
     end
     windows, screens = {}, {}
 end
+
+
+-- The songs of a race ---------------------------------------------------------------------------
+
+-- The game's own songs, by what its files call them: the title and who made it.
+local SONGS = {
+    AtomicMoog = { "Atomic Moog (The Qemists Remix)", "Coldcut" },
+    Bump = { "Bump (Best Fwends Remix)", "Spank Rock" },
+    Coleen = { "Coleen (Rhythm Beater Remix)", "The Heavy" },
+    Delucid = { "Delucid", "Pest" },
+    DemNaLikeMe = { "Dem Na Like Me (VIP Mix)", "The Qemists" },
+    EverythingIsUnderControl = { "Everything Is Under Control (DJ Kentaro Remix)", "Coldcut" },
+    GadgetFunk = { "Gadget Funk", "The Herbaliser" },
+    HarvestDance = { "Harvest Dance", "DJ Kentaro" },
+    LetThereBeLight = { "Let There Be Light", "The Qemists" },
+    MakeItSo = { "Make It So (XXXChange Remix)", "Daedelus" },
+    Nothing2Step2 = { "Nothing2Step2 (Trevor Loveys Remix)", "Thunderheist" },
+    OnTheRun = { "On The Run (VIP Mix)", "The Qemists" },
+    PatPong = { "Pat Pong (Solid Groove Mix)", "Pest" },
+    RedLaserBeam = { "Red Laser Beam", "Hexstatic" },
+    Stompbox = { "Stompbox (Spor Remix)", "The Qemists" },
+    SWAG = { "S.W.A.G.", "The Qemists" },
+    TeQuiero = { "Te Quiero (ATFC Remix)", "Zero dB" },
+    ThatGirl = { "That Girl (feat. Sway)", "Two Fingers" },
+}
+
+-- What shops and video sites add to a title in brackets. A remix stays one.
+local EXTRAS = { "official", "audio", "video", "lyric", "visuali[sz]er" }
+
+-- "Neon Harbour - Slow Comet (Official Audio)" is "Slow Comet", by Neon Harbour.
+local function tidied(title, artist)
+    title = title:gsub("%s*[%(%[]([^%(%)%[%]]*)[%)%]]", function(inside)
+        for _, extra in ipairs(EXTRAS) do
+            if inside:lower():find(extra) then
+                return ""
+            end
+        end
+    end)
+    title = title:gsub("^%s+", ""):gsub("%s+$", "")
+    for _, dash in ipairs({ "%-", "\226\128\147" }) do
+        local by, name = title:match("^(.-)%s+" .. dash .. "%s+(.+)$")
+        if by and by ~= "" and (artist == "" or by:lower() == artist:lower()) then
+            return name, artist == "" and by or artist
+        end
+    end
+    return title, artist
+end
+
+local known_song = {} -- what is known about the song that was asked for last
+
+local function about_song(wave)
+    if known_song.wave == wave then
+        return known_song
+    end
+    local json, cover, written = host.music_about(wave)
+    local is_read, said = pcall(from_json, json or "{}")
+    said = is_read and type(said) == "table" and said or {}
+    local own, score = SONGS[wave], wave:match("^BLUR_track(%d+)$")
+    local title, artist
+    if type(said.title) == "string" and said.title ~= "" then
+        title, artist = tidied(said.title, type(said.artist) == "string" and said.artist or "")
+    elseif own then
+        title, artist = own[1], own[2]
+    elseif score then
+        title, artist = "Score " .. score, "Blur"
+    else
+        title, artist = tidied(written or (wave:gsub("_", " "):gsub("(%l)(%u)", "%1 %2")), "")
+    end
+    known_song = { wave = wave, title = title, artist = artist, cover = cover }
+    return known_song
+end
+
+-- Everything that a function of another plugin keeps for itself, by its name; also what those functions keep that it uses.
+local function inside_of(fn, found, depth)
+    for i = 1, 255 do
+        local name, value = getupvalue(fn, i)
+        if not name then
+            break
+        elseif found[name] == nil then
+            found[name] = value
+            if depth > 0 and type(value) == "function" then
+                inside_of(value, found, depth - 1)
+            end
+        end
+    end
+    return found
+end
+
+-- With a music mod another plugin may lead through the songs: MusicCtl, for AMAX. It counts how long each one still has to go, and starts the next one
+-- itself. So it has to make every change, or it would cut a song short. Returns whether it did.
+local function skip_with_plugin(direction)
+    local loaded = getregistry()._LOADED -- package.loaded; AMAX takes the name "package" away
+    local plugin = type(loaded) == "table" and loaded["musicctl.musicctl"]
+    if type(plugin) ~= "table" or type(plugin.GoScreen) ~= "function" then
+        return false
+    end
+    local has = inside_of(plugin.GoScreen, {}, 1)
+    local count = type(has.TRACKS) == "table" and #has.TRACKS or 0
+    if not has.in_race or has.own_music or (has.on_value or 0) == 0 or count == 0 or type(has.switch_to) ~= "function" then
+        return false
+    end
+    has.switch_to((has.pos + direction) % count)
+    return true
+end
+
+api.music = {
+    -- music.track() -> table: the song of the race that plays now, or nil in the menus, while a race loads, and between two songs. In it: track (from
+    -- 1), count (how many there are), title, artist, cover (its picture, as an address for a web page, or nil) and wave, its name in the
+    -- game's files.
+    track = function()
+        local track, count, wave = host.music_song()
+        if not track then
+            return nil
+        end
+        local song = about_song(wave)
+        return { track = track, count = count, title = song.title, artist = song.artist, cover = song.cover, wave = wave }
+    end,
+
+    -- music.skip(1): the next song, as when one ends. music.skip(-1): the one that played before. Returns false when no song of a race plays.
+    skip = function(direction)
+        direction = (tonumber(direction) or 1) < 0 and -1 or 1
+        local is_well, is_done = pcall(skip_with_plugin, direction)
+        return is_well and is_done or host.music_skip(direction)
+    end,
+}
 
 
 -- Scripts ------------------------------------------------------------------------------------
@@ -998,7 +1132,7 @@ local function safe_globals(number)
         car = { number = number, wishes = {} }
         cars[number] = car
     end
-    local safe = { tune = tune_of(car), car = copy(api.car, 0), cef = copy(api.cef, 0), UIEnums = copy(game.UIEnums, 1) }
+    local safe = { tune = tune_of(car), car = copy(api.car, 0), cef = copy(api.cef, 0), music = copy(api.music, 0), UIEnums = copy(game.UIEnums, 1) }
     for _, name in ipairs({ "addon_cars", "draw_box", "draw_text", "grab_keys", "in_race", "key_down", "notify", "on_frame", "on_key", "print",
         "show", "start", "wait" }) do
         safe[name] = api[name]

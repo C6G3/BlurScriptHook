@@ -7,6 +7,7 @@
 #include "Guard.hpp"
 #include "Hook.hpp"
 #include "Log.hpp"
+#include "Music.hpp"
 #include "NativeList.hpp"
 #include "Overlay.hpp"
 #include "RemoteConsole.hpp"
@@ -52,6 +53,7 @@ void __fastcall onRunConsole(void* ui, void* unused)
 {
     g_plugin->overlay.hookDrawing();
     g_plugin->host.onFrame(ui);
+    bsh::music::update();
     g_runConsole(ui, unused);
 }
 
@@ -105,6 +107,7 @@ void start()
         bsh::warning("The game's messages about wrong arguments will be missing.");
     bsh::hook(blur::address::kCloseLua, &onCloseLua, g_closeLua);
     g_plugin->overlay.hookKeyboard();
+    bsh::music::start();
     if (settings.remoteConsole)
         bsh::startRemoteConsole(g_plugin->host);
 }

@@ -5,6 +5,7 @@ add_library(BlurScriptHook MODULE
     Guard.cpp
     Keys.cpp
     Log.cpp
+    Music.cpp
     NativeList.cpp
     Overlay.cpp
     RemoteConsole.cpp

@@ -2,6 +2,7 @@
 
 #include "Guard.hpp"
 #include "Keys.hpp"
+#include "Music.hpp"
 #include "Text.hpp"
 #include "game/Addresses.hpp"
 #include "game/Race.hpp"
@@ -640,6 +641,42 @@ struct HostFunctions {
         return 1;
     }
 
+    // The songs of a race (Music.cpp)
+
+    /// Returns the song's number from 1, how many there are, and its name in the game's files; nothing while no song of a race plays.
+    static int musicSong(lua::State* L, ScriptHost&)
+    {
+        const std::optional<music::Song> song = music::song();
+        if (!song)
+            return 0;
+        lua::pushinteger(L, song->track + 1);
+        lua::pushinteger(L, song->count);
+        pushText(L, song->wave);
+        return 3;
+    }
+
+    /// wave: returns what stands beside the songs about it as JSON, its cover as an address, and how a music mod writes its name; nil for each one that
+    /// isn't there.
+    static int musicAbout(lua::State* L, ScriptHost&)
+    {
+        const music::About about = music::about(std::string(text(L, 1)));
+        for (const std::string& one : {about.json, about.cover, about.written}) {
+            if (one.empty())
+                lua::pushnil(L);
+            else
+                pushText(L, one);
+        }
+        return 3;
+    }
+
+    /// 1: the next song, -1: the one before. Returns whether a song of a race plays.
+    static int musicSkip(lua::State* L, ScriptHost&)
+    {
+        const int direction = lua::tointeger(L, 1) < 0 ? -1 : 1;
+        lua::pushboolean(L, music::skip(direction));
+        return 1;
+    }
+
     // Web pages: the plugin BlurCef shows them in windows over the picture, and on the screens of a car
 
     template <class Function>
@@ -899,7 +936,8 @@ struct HostFunctions {
             {"key_code", wrapped<keyCodeOf>}, {"key_down", wrapped<keyDown>}, {"grab_keys", wrapped<grabKeys>}, {"notify", wrapped<notify>},
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
-        {"loop_sound", wrapped<loopSound>}, {"switch_light", wrapped<switchLight>},
+            {"loop_sound", wrapped<loopSound>}, {"switch_light", wrapped<switchLight>},
+            {"music_song", wrapped<musicSong>}, {"music_about", wrapped<musicAbout>}, {"music_skip", wrapped<musicSkip>},
             {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>}, {"hold_part", wrapped<holdPart>}, {"car_numbers", wrapped<carNumbers>},
             {"label_trigger", wrapped<labelTrigger>},
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},

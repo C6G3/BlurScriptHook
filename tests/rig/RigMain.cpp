@@ -29,6 +29,7 @@
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -648,6 +649,161 @@ int keysPressed()
     return count;
 }
 
+/// The music of a race as it lies in the game's memory (Music.cpp): what the game's thread has of it, and the sound graph with the parts that the
+/// plugin looks at.
+struct FakeMusic {
+    enum Part { Song0, Song1, Song2, Selector, List, Next, Play, Stop, Count };
+    static constexpr DWORD kSong = 0x00E86CF8, kSelector = 0x00E88288, kVariable = 0x00E88FE8, kScript = 0x00E87FD0;
+    static constexpr DWORD kOther = 0x00E880F8; // of another kind: the plugin walks past it
+    static constexpr std::size_t kValuesOfPart = 0x50;
+
+    /// `hasList`: the graph of a music mod, with its songs in an order of their own.
+    explicit FakeMusic(bool hasList)
+    {
+        const struct {
+            DWORD functions;
+            const char* name;
+            const char* wave;
+        } parts[Count] = {{kSong, "InGameMusic00", "AtomicMoog"}, {kSong, "InGameMusic01", "BLUR_track2"}, {kSong, "InGameMusic02", "MyOwn_song"},
+                          {kSelector, "InGameMusicSelectorIndex", ""}, {hasList ? kVariable : kOther, "InGameMusicShuffleIndex", ""},
+                          {kScript, "InGameLicensedMusicNextTrackScript", ""}, {kScript, "InGameLicensedMusicPlayScript", ""},
+                          {kScript, "InGameLicensedMusicStopScript", ""}};
+        constexpr DWORD kSize = 0x40; // of a part, in here
+        m_parts[0] = Count;
+        for (DWORD i = 0; i < Count; ++i) {
+            m_parts[1 + i] = kSize * i;
+            DWORD* const part = m_parts + 1 + Count + kSize / 4 * i;
+            part[0] = parts[i].functions;
+            part[0x10 / 4] = 12 * i;
+            part[0x14 / 4] = static_cast<DWORD>(kValuesOfPart * i);
+            m_records[3 * i] = text(parts[i].name);
+            m_records[3 * i + 1] = text("InGameMusic");
+            m_records[3 * i + 2] = text(parts[i].wave);
+        }
+        at(m_kind, 0x00) = address(m_texts);
+        at(m_kind, 0x10) = address(m_records);
+        at(m_kind, 0x4C) = Count;
+        at(m_kind, 0x50) = address(m_parts);
+        at(m_graph, 0x48) = address(m_kind);
+        at(m_graph, 0x54) = address(m_values);
+        constexpr DWORD kPlace = 5, kTables = 0x1C;
+        at(m_engine, kTables + 0xA034 + 4 * kPlace) = address(m_graph);
+        at(m_engine, kTables + 0x12034) = kPlace + 1;
+        m_engine[kTables + 0x12038 + kPlace] = 4;
+
+        m_numbers[0] = 7 << 16 | kPlace;
+        at(m_shell, 0x14) = address(m_numbers);
+        at(m_shell, 0x1C) = 1;
+        m_shells[0] = address(m_shell);
+        m_shells[1] = 9;
+        m_name[0] = 9 << 16;
+        m_name[1] = 3;
+        at(m_music, 0x000) = 0x00EF75CC;
+        at(m_music, 0x40C) = address(m_shells);
+        *reinterpret_cast<WORD*>(m_music + 0x412) = 1;
+        at(m_music, 0x820) = address(m_name);
+        m_audio[3] = address(m_music);
+        *reinterpret_cast<DWORD*>(0x0111D1E8) = address(m_audio);
+        *reinterpret_cast<DWORD*>(0x0113FBDC) = address(m_engine);
+    }
+    FakeMusic(const FakeMusic&) = delete;
+    FakeMusic& operator=(const FakeMusic&) = delete;
+    ~FakeMusic()
+    {
+        *reinterpret_cast<DWORD*>(0x0111D1E8) = 0;
+        *reinterpret_cast<DWORD*>(0x0113FBDC) = 0;
+    }
+
+    float& number(Part part) { return *reinterpret_cast<float*>(m_values + kValuesOfPart * part); }
+    void play(int song)
+    {
+        for (int i = 0; i < 3; ++i)
+            at(m_values, kValuesOfPart * i + 0x18) = i == song;
+    }
+    /// Whether the script has been asked to run since the last time.
+    bool runs(Part script) { return std::exchange(m_values[kValuesOfPart * script + 0x48], '\0') != 0; }
+
+private:
+    static DWORD address(const void* thing) { return reinterpret_cast<DWORD>(thing); }
+    static DWORD& at(char* thing, std::size_t offset) { return *reinterpret_cast<DWORD*>(thing + offset); }
+    DWORD text(const std::string& text)
+    {
+        const std::size_t place = m_textLength;
+        std::memcpy(m_texts + place, text.c_str(), text.size() + 1);
+        m_textLength += text.size() + 1;
+        return static_cast<DWORD>(place);
+    }
+
+    char m_texts[1000] = {}, m_kind[0x60] = {}, m_graph[0x60] = {}, m_values[kValuesOfPart * Count] = {}, m_engine[0x13000] = {}, m_shell[0x20] = {}, m_music[0x830] = {};
+    std::size_t m_textLength = 0;
+    DWORD m_records[3 * Count] = {}, m_parts[1 + Count + 0x10 * Count] = {}, m_numbers[1] = {}, m_shells[2] = {}, m_name[2] = {}, m_audio[4] = {};
+};
+
+/// The sound thread: it carries out at once what the game's thread sends.
+void __fastcall fireAtOnce(char* engine, void*, DWORD number)
+{
+    reinterpret_cast<void(__fastcall*)(char*, void*, DWORD)>(0x0054EE10)(engine + 0x1C, nullptr, number);
+}
+
+void tryMusic(FakeGame& game)
+{
+    expect(game, "music.track()", "nil");
+    expect(game, "music.skip(1)", "false");
+    void* original = nullptr;
+    check(MH_CreateHook(reinterpret_cast<void*>(0x00550990), reinterpret_cast<void*>(&fireAtOnce), &original) == MH_OK && MH_EnableHook(reinterpret_cast<void*>(0x00550990)) == MH_OK,
+          "there is somebody who plays the part of the sound thread");
+    const auto waitFor = [&](FakeMusic& music, FakeMusic::Part script) {
+        for (int i = 0; i < 100 && !music.runs(script); ++i) {
+            if (i == 99)
+                return false;
+            Sleep(2);
+            game.frame();
+        }
+        return true;
+    };
+    {
+        const auto music = std::make_unique<FakeMusic>(false);
+        expect(game, "music.track()", "nil"); // the race is still loading
+        music->play(0);
+        expect(game, "local s = music.track() return s.title .. ', ' .. s.artist .. ', ' .. s.track .. ' of ' .. s.count .. ', ' .. tostring(s.cover)",
+               "Atomic Moog (The Qemists Remix), Coldcut, 1 of 3, nil");
+        expect(game, "music.skip(1)", "true");
+        check(music->runs(FakeMusic::Stop), "first the songs stop");
+        game.frames(3);
+        check(!music->runs(FakeMusic::Next), "nothing starts as long as one is still heard");
+        music->play(-1);
+        check(waitFor(*music, FakeMusic::Next), "then the game draws the next one");
+        music->play(1);
+        expect(game, "local s = music.track() return s.title .. ', ' .. s.artist", "Score 2, Blur");
+        expect(game, "music.skip(-1)", "true");
+        music->play(-1);
+        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::Selector) == 0, "back goes to the one before", std::to_string(music->number(FakeMusic::Selector)));
+        music->play(2);
+        expect(game, "music.track().title", "My Own song");
+    }
+    {
+        const auto music = std::make_unique<FakeMusic>(true);
+        music->play(1);
+        music->number(FakeMusic::List) = 1; // the one after this
+        expect(game, "music.skip(-1)", "true");
+        check(music->runs(FakeMusic::Stop), "a list of songs stops, too");
+        music->play(-1);
+        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::List) == 2, "and goes one place back, from the first to the last", std::to_string(music->number(FakeMusic::List)));
+        music->play(0);
+        // The plugin that comes with music mods keeps all of this to itself.
+        expect(game, "do local in_race, own_music, on_value, pos, TRACKS = true, false, 1, 0, { 'a', 'b', 'c' } "
+                     "local function switch_to(p) pos = p end local function race_start() return own_music, on_value, TRACKS end "
+                     "debug.getregistry()._LOADED['musicctl.musicctl'] = { GoScreen = function() if in_race then race_start() switch_to(pos) end return pos end } end", "");
+        expect(game, "music.skip(-1)", "true");
+        expect(game, "debug.getregistry()._LOADED['musicctl.musicctl'].GoScreen()", "2");
+        game.frames(3);
+        check(!music->runs(FakeMusic::Stop), "with the plugin MusicCtl, that one changes the song");
+        expect(game, "debug.getregistry()._LOADED['musicctl.musicctl'] = nil", "");
+    }
+    MH_RemoveHook(reinterpret_cast<void*>(0x00550990));
+    expect(game, "music.track()", "nil");
+}
+
 void run(const std::string& pictures, void* ui)
 {
     countDevices();
@@ -812,6 +968,9 @@ void run(const std::string& pictures, void* ui)
     expect(game, "#addon_cars()", "0");
     expect(game, "speed fast", "like this");
     *reinterpret_cast<char**>(0x011AA04C) = nullptr;
+
+    std::puts("\nMusic");
+    tryMusic(game);
 
     std::puts("\nWindow, keyboard and mouse");
     check(keysPressed() == 1, "the game sees a pressed key while the console is closed");
