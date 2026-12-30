@@ -841,21 +841,16 @@ local function about_song(wave)
     if known_song.wave == wave then
         return known_song
     end
-    local json, cover, written = host.music_about(wave)
-    local is_read, said = pcall(from_json, json or "{}")
-    said = is_read and type(said) == "table" and said or {}
     local own, score = SONGS[wave], wave:match("^BLUR_track(%d+)$")
     local title, artist
-    if type(said.title) == "string" and said.title ~= "" then
-        title, artist = tidied(said.title, type(said.artist) == "string" and said.artist or "")
-    elseif own then
+    if own then
         title, artist = own[1], own[2]
     elseif score then
         title, artist = "Score " .. score, "Blur"
     else
-        title, artist = tidied(written or (wave:gsub("_", " "):gsub("(%l)(%u)", "%1 %2")), "")
+        title, artist = tidied(host.music_written(wave) or (wave:gsub("_", " "):gsub("(%l)(%u)", "%1 %2")), "")
     end
-    known_song = { wave = wave, title = title, artist = artist, cover = cover }
+    known_song = { wave = wave, title = title, artist = artist }
     return known_song
 end
 
@@ -925,8 +920,8 @@ end
 
 api.music = {
     -- music.track() -> table: the song of the race that plays now, or the one that is about to start after music.skip(). nil in the menus, while a race
-    -- loads, and for a moment between two songs. In it: track (from 1), count (how many there are), title, artist, cover (its picture, as an
-    -- address for a web page, or nil) and wave, its name in the game's files.
+    -- loads, and for a moment between two songs. In it: track (from 1), count (how many there are), title, artist and wave, its name in
+    -- the game's files.
     track = function()
         local is_well, coming = pcall(function() return has_leader() and plugin_has("pending") and plugin_has("pos") or nil end)
         local track, count, wave = host.music_song(is_well and coming or nil)
@@ -934,7 +929,7 @@ api.music = {
             return nil
         end
         local song = about_song(wave)
-        return { track = track, count = count, title = song.title, artist = song.artist, cover = song.cover, wave = wave }
+        return { track = track, count = count, title = song.title, artist = song.artist, wave = wave }
     end,
 
     -- music.skip(1): the next song, as when one ends. music.skip(-1): the one before. One can skip several in a row: only the last one starts. Returns

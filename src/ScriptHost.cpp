@@ -656,18 +656,15 @@ struct HostFunctions {
         return 3;
     }
 
-    /// wave: returns what stands beside the songs about it as JSON, its cover as an address, and how a music mod writes its name; nil for each one that
-    /// isn't there.
-    static int musicAbout(lua::State* L, ScriptHost&)
+    /// wave: returns how a music mod writes its name, or nil.
+    static int musicWritten(lua::State* L, ScriptHost&)
     {
-        const music::About about = music::about(std::string(text(L, 1)));
-        for (const std::string& one : {about.json, about.cover, about.written}) {
-            if (one.empty())
-                lua::pushnil(L);
-            else
-                pushText(L, one);
-        }
-        return 3;
+        const std::string name = music::written(std::string(text(L, 1)));
+        if (name.empty())
+            lua::pushnil(L);
+        else
+            pushText(L, name);
+        return 1;
     }
 
     /// 1: the next song, -1: the one before. Returns whether a song of a race plays.
@@ -945,7 +942,7 @@ struct HostFunctions {
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
             {"loop_sound", wrapped<loopSound>}, {"switch_light", wrapped<switchLight>},
-            {"music_song", wrapped<musicSong>}, {"music_about", wrapped<musicAbout>}, {"music_skip", wrapped<musicSkip>}, {"music_play", wrapped<musicPlay>},
+            {"music_song", wrapped<musicSong>}, {"music_written", wrapped<musicWritten>}, {"music_skip", wrapped<musicSkip>}, {"music_play", wrapped<musicPlay>},
             {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>}, {"hold_part", wrapped<holdPart>}, {"car_numbers", wrapped<carNumbers>},
             {"label_trigger", wrapped<labelTrigger>},
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},

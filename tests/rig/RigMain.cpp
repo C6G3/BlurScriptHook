@@ -780,8 +780,8 @@ void tryMusic(FakeGame& game)
         const auto music = std::make_unique<FakeMusic>(false);
         expect(game, "music.track()", "nil"); // the race is still loading
         music->play(0);
-        expect(game, "local s = music.track() return s.title .. ', ' .. s.artist .. ', ' .. s.track .. ' of ' .. s.count .. ', ' .. tostring(s.cover)",
-               "Atomic Moog (The Qemists Remix), Coldcut, 1 of 3, nil");
+        expect(game, "local s = music.track() return s.title .. ', ' .. s.artist .. ', ' .. s.track .. ' of ' .. s.count",
+               "Atomic Moog (The Qemists Remix), Coldcut, 1 of 3");
         expect(game, "music.skip(1)", "true");
         check(music->runs(FakeMusic::Stop), "first the songs stop");
         game.frames(3);

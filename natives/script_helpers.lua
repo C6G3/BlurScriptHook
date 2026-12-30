@@ -310,8 +310,8 @@ end
 --@ Music
 
 --- music.track() -> table
--- The song of the race that plays now, or the one that is about to start after music.skip(): track (from 1), count (how many there are), title, artist, cover, and wave, its name in the game's files. nil in the menus, while a race loads, and for a moment between two songs. artist is "" when nobody knows it. cover is the song's picture as an address that a web page can show as it is, in <img src>, or nil.
--- The game's own 23 songs have their titles, but no covers. For a song that was added the plugin looks beside the game's songs, in cache\root_streaming.pak: songs\<wave>.jpg is its cover, and songs\<wave>.json says {"title": "...", "artist": "..."}. Without that it takes the title that a music mod shows in the race, or else the name in the game's files.
+-- The song of the race that plays now, or the one that is about to start after music.skip(): track (from 1), count (how many there are), title, artist, and wave, its name in the game's files. nil in the menus, while a race loads, and for a moment between two songs. artist is "" when nobody knows it.
+-- The game's own 23 songs have their titles. For a song that was added the plugin takes the title that a music mod shows in the race, or else the name in the game's files.
 -- Use: A display in the car that shows the song.
 local song = music.track()
 if song then

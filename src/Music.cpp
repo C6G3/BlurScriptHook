@@ -341,22 +341,6 @@ void remember(int track)
         g_heard.erase(g_heard.begin());
 }
 
-std::string base64(std::string_view bytes)
-{
-    constexpr char kLetters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    std::string text;
-    text.reserve((bytes.size() + 2) / 3 * 4);
-    for (std::size_t i = 0; i < bytes.size(); i += 3) {
-        const std::size_t count = std::min<std::size_t>(3, bytes.size() - i);
-        std::uint32_t three = 0;
-        for (std::size_t j = 0; j < 3; ++j)
-            three = three << 8 | (j < count ? static_cast<unsigned char>(bytes[i + j]) : 0u);
-        for (std::size_t j = 0; j < 4; ++j)
-            text += j <= count ? kLetters[three >> (18 - 6 * j) & 63] : '=';
-    }
-    return text;
-}
-
 /// Only letters and digits, the small ones: "AtomicMoog" and "Atomic Moog" are the same.
 std::string lettersOf(std::wstring_view text)
 {
@@ -454,19 +438,9 @@ std::optional<Song> songAt(Place place)
     });
 }
 
-About about(const std::string& wave)
+std::string written(const std::string& wave)
 {
-    return carefully([&] {
-        About about;
-        // The archive with the songs' bank, cache\root_streaming.pak, is the game's folder "audio".
-        const std::string beside = R"(audio\songs\)" + wave;
-        if (const std::optional<std::string> json = blur::contentOf(beside + ".json"))
-            about.json = *json;
-        if (const std::optional<std::string> cover = blur::contentOf(beside + ".jpg"))
-            about.cover = "data:image/jpeg;base64," + base64(*cover);
-        about.written = writtenAs(wave);
-        return about;
-    });
+    return carefully([&] { return writtenAs(wave); });
 }
 
 bool skip(int direction)
