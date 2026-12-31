@@ -1,15 +1,21 @@
 // Plays the part of three other plugins for blur_rig. BlurTriggers.asi has a car with a left door and a clip for its roof, and that's all it has;
-// BlurAddOns.asi knows car 7, which brings some scripts along; BlurCef.asi opens windows that nobody sees, and the player's car has a
-// screen called Dashboard.
+// BlurAddOns.asi knows car 7 and car 9, which bring some scripts along, and an add-on without a car, "hood pack"; BlurCef.asi opens windows that nobody
+// sees, and the player's car has a screen called Dashboard. With WITHOUT_TREE it is a BlurAddOns from before 0.17, which has no tree with all files.
 
 #include <windows.h>
 
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
+#include <format>
+#include <fstream>
 #include <iterator>
+#include <map>
+#include <optional>
+#include <string>
 #include <string_view>
-#include <utility>
+#include <vector>
 
 namespace {
 
@@ -46,7 +52,8 @@ function quarter(value)
     return helpers.half(value) / 2
 end
 function ask_player()
-    return use("good.lua").times(6, 7) -- that one isn't this car's
+    local shared = use("shared.lua") -- one of the player's own: a copy of it runs for this car, with the rights of this script
+    return { shared.twice(21), shared.rights }
 end
 )";
 
@@ -80,7 +87,7 @@ local attempts = {
     function() tune.run("SinglePlayer.UnlockAllCars") end,
     function() tune.save() end,
     function() Amax.GetNumVehicles = print end,
-    function() return use("good.lua").times end,
+    function() return use("shared.lua").hook_it() end,
     function() return game.UISystem end,
     function() return hook("UISystem.PlaySound", print) end,
     function() return loadstring("return 1")() end,
@@ -108,6 +115,86 @@ function knob(part, event, amount, trigger)
     end
 end
 )";
+
+/// Nobody has to ask for this one either: its add-on has no car, so it always runs.
+constexpr std::string_view kHood = R"(
+local pictures = 0
+on_frame(function() pictures = pictures + 1 end)
+function count() return pictures end
+function grip(value) tune["Vehicle.TransverseGripScale"] = value end
+function lift(sound) return car.animate("hood", 1, 2, sound or "metal/open.wav") end
+function roof() return car.animate("roof.cycle", 1) end
+function notes() return files.read("notes.txt") .. ", " .. #files.list("hood pack") .. ", " .. tostring(files.exists("nothing.txt")) end
+function angle(value) return use("lib/angles.lua").half(value) end
+function page() cef.open("hud.html?big") end
+function rights() return hook == nil and "few" or "all" end
+function called(part, event) car.sound(event, "Door Left") end
+function slow() wait(20) return use("lib/angles").half(8) end
+)";
+
+/// In a folder further down, so somebody has to ask for it. It uses another script of its own add-on.
+constexpr std::string_view kWheel = R"(
+local helpers = use("helpers.lua")
+function name() return "wheel" .. helpers.half(4) end
+)";
+
+/// These two are in a folder further down. What lies beside a script comes before what is called the same elsewhere in its add-on.
+constexpr std::string_view kRim = R"(
+function knob() car.sound(use("sizes.lua").rim, "Door Left") end
+)";
+constexpr std::string_view kParts = R"(
+function name() return use("hood.lua").name end
+function turn() return car.animate("turn", 1) end
+)";
+
+/// Of car 9, which uses what car 7 has.
+constexpr std::string_view kBorrowing = R"(
+local wheel = use("seven/parts/wheel.lua")
+function knob()
+    car.sound(wheel.name(), "Door Left")
+end
+)";
+
+/// Everything that add-ons have in here.
+struct File {
+    std::string_view addOn, name, content;
+};
+constexpr File kFiles[] = {
+    {"hood pack", "BlurCef\\hud.html", "<html>"},
+    {"hood pack", "animations\\hood.cycle", "clip"},
+    {"hood pack", "audio\\metal\\open.wav", "sound"},
+    {"hood pack", "lua\\hood.lua", kHood},
+    {"hood pack", "lua\\lib\\angles.lua", kHelpers},
+    {"hood pack", "lua\\lib\\hood.lua", "name = 'beside'"},
+    {"hood pack", "lua\\lib\\parts.lua", kParts},
+    {"hood pack", "lua\\lib\\turn.cycle", "clip"},
+    {"hood pack", "notes.txt", "hoods"},
+    {"nine", "lua\\nine.lua", kBorrowing},
+    {"seven", "dash.lua", "error('not this one')"},
+    {"seven", "knob.lua", kScript},
+    {"seven", "lua\\dash.lua", kDash},
+    {"seven", "lua\\helpers.lua", kHelpers},
+    {"seven", "lua\\moon.LUA", kMoon},
+    {"seven", "lua\\notes.txt", "no script"},
+    {"seven", "lua\\parts\\program.lua", "\x1BLua not a text"},
+    {"seven", "lua\\parts\\rim.lua", kRim},
+    {"seven", "lua\\parts\\sizes.lua", "rim = 'beside'"},
+    {"seven", "lua\\parts\\wheel.lua", kWheel},
+    {"seven", "sizes.lua", "error('not this one')"},
+};
+
+/// The add-on that brings this car, or nothing.
+std::string_view addOnOf(int car) { return car == 7 ? "seven" : car == 9 ? "nine" : ""; }
+
+/// As the functions of BlurAddOns do it: as much as there is room for, and how long all of it is.
+int given(std::string_view content, char* buffer, int room)
+{
+    if (buffer != nullptr)
+        std::copy_n(content.data(), std::min<std::size_t>(content.size(), static_cast<std::size_t>(room)), buffer);
+    return static_cast<int>(content.size());
+}
+
+bool isSame(std::string_view a, std::string_view b) { return a.size() == b.size() && _strnicmp(a.data(), b.data(), a.size()) == 0; }
 
 } // namespace
 
@@ -165,9 +252,16 @@ extern "C" __declspec(dllexport) int __cdecl BlurTriggersLabel(const char* trigg
     return std::strcmp(trigger, "Knob 1") == 0;
 }
 
+/// The roof of the car, and what others have.
+static bool isClip(std::string_view name)
+{
+    constexpr std::string_view kClips[] = {"roof.cycle", "animations/hood pack/hood.cycle", "lua/hood pack/lib/turn.cycle", "lua/menu/turn.cycle"};
+    return std::ranges::any_of(kClips, [&](std::string_view clip) { return isSame(name, clip); });
+}
+
 extern "C" __declspec(dllexport) int __cdecl BlurTriggersAnimate(const char* clip, float amount, float seconds, const char* sound)
 {
-    if (_stricmp(clip, "roof.cycle") != 0)
+    if (!isClip(clip))
         return 0;
     std::snprintf(g_said, sizeof(g_said), "%s: %g, %g, %s", clip, amount, seconds, sound != nullptr ? sound : "silent");
     g_played = amount;
@@ -177,7 +271,7 @@ extern "C" __declspec(dllexport) int __cdecl BlurTriggersAnimate(const char* cli
 extern "C" __declspec(dllexport) int __cdecl BlurTriggersAnimation(const char* clip, float* amount, float* aim)
 {
     *amount = *aim = g_played;
-    return _stricmp(clip, "roof.cycle") == 0 ? 1 : 0;
+    return isClip(clip) ? 1 : 0;
 }
 
 /// The last thing a script wanted.
@@ -185,16 +279,8 @@ extern "C" __declspec(dllexport) const char* __cdecl LastWish() { return g_said;
 
 extern "C" __declspec(dllexport) int __cdecl BlurAddOnsRead(int car, const char* file, char* buffer, int room)
 {
-    constexpr std::pair<std::string_view, std::string_view> kFiles[] = {
-        {"lua\\dash.lua", kDash}, {"lua\\helpers.lua", kHelpers}, {"lua\\moon.lua", kMoon}, {"lua\\program.lua", "\x1BLua not a text"},
-        {"knob.lua", kScript}, {"dash.lua", "error('not this one')"}};
-    const auto found = std::ranges::find_if(kFiles, [&](const auto& one) { return _stricmp(one.first.data(), file) == 0; });
-    if (car != 7 || found == std::end(kFiles))
-        return -1;
-    const std::string_view content = found->second;
-    if (buffer != nullptr)
-        std::copy_n(content.data(), std::min<std::size_t>(content.size(), static_cast<std::size_t>(room)), buffer);
-    return static_cast<int>(content.size());
+    const auto found = std::ranges::find_if(kFiles, [&](const File& one) { return one.addOn == addOnOf(car) && isSame(one.name, file); });
+    return found != std::end(kFiles) ? given(found->content, buffer, room) : -1;
 }
 
 /// Car 7 has one light.
@@ -207,23 +293,190 @@ extern "C" __declspec(dllexport) int __cdecl BlurAddOnsLight(int car, const char
     return isOn;
 }
 
+// electrics.values, without looking into the JSON: the real one has tests of its own.
+
+static std::map<std::string, std::string> g_values{{"kmh", "36"}, {"hazard", "false"}};
+
+extern "C" __declspec(dllexport) int __cdecl BlurElectricsGet(const char* name, char* buffer, int room)
+{
+    const auto value = g_values.find(name);
+    return value != g_values.end() ? given(value->second, buffer, room) : -1;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurElectricsNumber(const char* name, double* number)
+{
+    const auto value = g_values.find(name);
+    if (value == g_values.end())
+        return -1;
+    const std::string& json = value->second;
+    char* end = nullptr;
+    *number = json == "true" ? 1 : json == "false" ? 0 : std::strtod(json.c_str(), &end);
+    return json == "true" || json == "false" || (end != json.c_str() && *end == '\0') ? 1 : 0;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurElectricsSet(const char* name, const char* json)
+{
+    if (std::strcmp(name, "kmh") == 0)
+        return 0;
+    if (std::strcmp(json, "null") == 0)
+        g_values.erase(name);
+    else
+        g_values[name] = json;
+    return 1;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurElectricsSince(unsigned* version, char* buffer, int room)
+{
+    std::string all = "{";
+    for (const auto& [name, json] : g_values)
+        all += (all.size() > 1 ? "," : "") + ("\"" + name + "\":") + json;
+    *version = 1;
+    return given(all + "}", buffer, room);
+}
+
 extern "C" __declspec(dllexport) int __cdecl BlurAddOnsList(int car, const char* folder, char* buffer, int room)
 {
-    constexpr std::string_view kNames = "dash.lua\nhelpers.lua\nmoon.LUA\nnotes.txt\n";
-    if (car != 7)
+    if (addOnOf(car).empty())
         return -1;
-    if (std::strcmp(folder, "lua") != 0)
-        return 0;
-    if (buffer != nullptr)
-        std::copy_n(kNames.data(), std::min<std::size_t>(kNames.size(), static_cast<std::size_t>(room)), buffer);
-    return static_cast<int>(kNames.size());
+    std::string names;
+    for (const File& file : kFiles)
+        if (const std::size_t end = file.name.rfind('\\'); file.addOn == addOnOf(car) && end != std::string_view::npos && isSame(file.name.substr(0, end), folder))
+            names += std::string(file.name.substr(end + 1)) + '\n';
+    return given(names, buffer, room);
 }
+
+#ifndef WITHOUT_TREE
+
+// The tree with all files, as far as the tests look at it. The real one has tests of its own.
+
+static std::filesystem::path g_scripts; ///< what this plugin has mounted as "lua"
+
+struct Found {
+    std::string place;
+    const File* file = nullptr; ///< null: it is in g_scripts
+};
+
+static std::string placeOf(const File& file)
+{
+    const std::size_t end = file.name.find('\\');
+    return end == std::string_view::npos ? std::format("addons\\{}\\{}", file.addOn, file.name)
+                                         : std::format("{}\\{}{}", file.name.substr(0, end), file.addOn, file.name.substr(end));
+}
+
+static std::optional<Found> fileAt(const std::string& place)
+{
+    for (const File& file : kFiles)
+        if (isSame(placeOf(file), place) || isSame(std::format("addons\\{}\\{}", file.addOn, file.name), place))
+            return Found{placeOf(file), &file};
+    std::error_code ignored;
+    return !g_scripts.empty() && isSame(place.substr(0, 4), "lua\\") && std::filesystem::is_regular_file(g_scripts / place.substr(4), ignored) ? std::optional(Found{place})
+                                                                                                                                            : std::nullopt;
+}
+
+static std::optional<Found> fileCalled(std::string own, const std::string& kind, std::string name)
+{
+    std::ranges::replace(name, '/', '\\');
+    if (name.empty() || name.starts_with('\\') || name.find("..") != std::string::npos)
+        return std::nullopt;
+    std::vector<std::string> places;
+    if (own.find('\\') != std::string::npos) { // a script asks: what lies beside it comes first
+        const std::optional<Found> script = fileAt(own);
+        places.push_back(own.substr(0, own.rfind('\\') + 1) + name);
+        own = script && script->file != nullptr ? std::string(script->file->addOn) : "";
+    }
+    if (!own.empty()) {
+        if (!kind.empty())
+            places.push_back("addons\\" + own + "\\" + kind + "\\" + name);
+        places.push_back("addons\\" + own + "\\" + name);
+    }
+    if (!kind.empty() && !isSame(name.substr(0, kind.size() + 1), kind + "\\"))
+        places.push_back(kind + "\\" + name);
+    places.push_back(name);
+    places.push_back("addons\\" + name);
+    for (const std::string& place : places)
+        if (std::optional<Found> found = fileAt(place))
+            return found;
+    return std::nullopt;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurFilesOfCar(int car, char* name, int room) { return !addOnOf(car).empty() ? given(addOnOf(car), name, room) : -1; }
+
+extern "C" __declspec(dllexport) int __cdecl BlurFilesCars(const char* addOn, int* cars, int room)
+{
+    const int car = isSame(addOn, "seven") ? 7 : isSame(addOn, "nine") ? 9 : 0;
+    if (car != 0 && room > 0)
+        *cars = car;
+    return car != 0 ? 1 : isSame(addOn, "hood pack") ? 0 : -1;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurFilesFind(const char* own, const char* kind, const char* name, char* place, int room)
+{
+    const std::optional<Found> found = fileCalled(own, kind, name);
+    return found ? given(found->place, place, room) : -1;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurFilesOwner(const char* place, char* name, int room)
+{
+    const std::optional<Found> found = fileAt(place);
+    return found ? given(found->file != nullptr ? found->file->addOn : "", name, room) : -1;
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurFilesRead(const char* place, char* buffer, int room)
+{
+    const std::optional<Found> found = fileAt(place);
+    if (!found)
+        return -1;
+    if (found->file != nullptr)
+        return given(found->file->content, buffer, room);
+    std::ifstream file(g_scripts / std::string(place).substr(4), std::ios::binary);
+    return given(std::string(std::istreambuf_iterator<char>(file), {}), buffer, room);
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurFilesList(const char* folder, char* places, int room)
+{
+    std::string wanted = folder, all;
+    std::ranges::replace(wanted, '/', '\\');
+    while (wanted.ends_with('\\'))
+        wanted.pop_back();
+    if (std::ranges::any_of(kFiles, [&](const File& file) { return isSame(file.addOn, wanted); }))
+        wanted = "addons\\" + wanted;
+    const auto add = [&](const std::string& place) {
+        if (wanted.empty() || isSame(place.substr(0, wanted.size() + 1), wanted + "\\"))
+            all += place + '\n';
+    };
+    std::error_code ignored;
+    for (std::filesystem::recursive_directory_iterator entry(g_scripts, ignored), end; entry != end; entry.increment(ignored))
+        if (entry->is_regular_file(ignored) && !entry->path().filename().string().starts_with('_'))
+            add("lua\\" + entry->path().lexically_relative(g_scripts).string());
+    for (const File& file : kFiles)
+        add(isSame(wanted.substr(0, 6), "addons") ? std::format("addons\\{}\\{}", file.addOn, file.name) : placeOf(file));
+    return given(all, places, room);
+}
+
+extern "C" __declspec(dllexport) int __cdecl BlurFilesMount(const char* where, const wchar_t* folder)
+{
+    if (std::strcmp(where, "lua") != 0)
+        return 0;
+    g_scripts = folder;
+    return 1;
+}
+
+#endif
 
 extern "C" __declspec(dllexport) int __cdecl BlurCefOpen(int owner, const char* page, float left, float top, float width, float height, int isShown, int wantsMouse, int wantsKeys)
 {
     std::snprintf(g_said, sizeof(g_said), "open %d %s at %g %g, %g x %g%s%s%s", owner, page, left, top, width, height, isShown ? ", shown" : "", wantsMouse ? ", mouse" : "", wantsKeys ? ", keys" : "");
     g_isShown = isShown != 0;
     return std::strcmp(page, "no browser") == 0 ? -1 : std::strcmp(page, "too many") == 0 ? 0 : owner != 0 ? kWindowOfCar : kWindow;
+}
+
+/// For an add-on that has no car.
+extern "C" __declspec(dllexport) int __cdecl BlurCefOpenFor(const char* addOn, const char* page, float left, float top, float width, float height, int isShown, int wantsMouse, int wantsKeys)
+{
+    BlurCefOpen(0, page, left, top, width, height, isShown, wantsMouse, wantsKeys);
+    const std::string said = g_said;
+    std::snprintf(g_said, sizeof(g_said), "for %s: %s", addOn, said.c_str());
+    return kWindow;
 }
 
 extern "C" __declspec(dllexport) int __cdecl BlurCefClose(int window)

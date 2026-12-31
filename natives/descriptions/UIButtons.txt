@@ -34,7 +34,7 @@ ChangeScale | Changes the size of an element by factors for x, y and, if you lik
 ChangeScalePivots | Left empty in the PC version. | Nothing happens when you call it.
 ChangeSize | Changes the width and height of an element. | Frames and bars.
 ChangeSizeX | Changes only the width of an element. | Progress bars: width = full width * part done.
-ChangeText | Changes the text of an element. Hand it the id and either your own text, a number from UIText, or the name of one of the game's text buffers. | Showing anything on the screen, every frame if you like.
+ChangeText | Changes the text of an element. Hand it the id, and a number from UIText or the name of one of the game's text buffers. Your own words don't work: the element then shows "<<DATAFINDER ERROR>>". | Showing another text of the game. For your own words use draw_text().
 ChangeTexture | Changes a picture of an element: a table such as { filename = "name" }, the number of the picture layer (counted from 0) and the element's id. | Swapping images. The picture must be loaded.
 ChangeTextureUV | Chooses which part of a picture is shown: the id, the layer (from 0), then u and v, and if you like the width and height of the part. | Picking one icon out of a sheet of icons.
 ClearItems | Removes all choices from a list or spinner. | Filling it again with new choices.

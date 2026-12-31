@@ -32,12 +32,16 @@ jobs:
         run: .\build.ps1
 
       - name: Pack
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $zip = "BlurScriptHook-$env:GITHUB_REF_NAME.zip".Replace('/', '-')
           Copy-Item README.md dist\scripts\BlurScriptHook\README.md
           Copy-Item LICENSE dist\scripts\BlurScriptHook\LICENSE.txt
-          Copy-Item third_party\ultimate-asi-loader\LICENSE.txt "dist\scripts\BlurScriptHook\LICENSE of dinput8.dll.txt"
+          Copy-Item third_party\ultimate-asi-loader\LICENSE.txt "dist\scripts\BlurScriptHook\LICENSE of winmm.dll.txt"
           Copy-Item natives\index.html dist\scripts\BlurScriptHook\natives.html
+          # The release also has the other four plugins, as they are in their own newest releases: publish those first.
+          if ($env:GITHUB_REF_TYPE -eq "tag") { .\tools\add_plugins.ps1 -Folder dist }
           Compress-Archive -Path dist\* -DestinationPath $zip
           "ZIP=$zip" | Add-Content $env:GITHUB_ENV
 

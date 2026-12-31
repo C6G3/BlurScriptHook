@@ -27,6 +27,11 @@ foreach(plugin BlurTriggers BlurAddOns BlurCef)
     target_link_libraries(fake_${plugin} PRIVATE project_options)
     set_target_properties(fake_${plugin} PROPERTIES OUTPUT_NAME ${plugin} SUFFIX .asi)
 endforeach()
+# One from before there was a tree with the files of all add-ons.
+add_library(fake_BlurAddOns_old MODULE rig/FakePlugins.cpp)
+target_link_libraries(fake_BlurAddOns_old PRIVATE project_options)
+target_compile_definitions(fake_BlurAddOns_old PRIVATE WITHOUT_TREE)
+set_target_properties(fake_BlurAddOns_old PROPERTIES OUTPUT_NAME BlurAddOns SUFFIX .asi LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/old")
 
 if(EXISTS "${BLUR_EXE}")
     cmake_path(GET BLUR_EXE PARENT_PATH blur_folder)

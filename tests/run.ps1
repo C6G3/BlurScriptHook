@@ -25,10 +25,10 @@ Copy-Item (Join-Path $build "src\$Configuration\BlurScriptHook.asi") $plugins
 foreach ($other in "BlurTriggers", "BlurAddOns", "BlurCef") {
     Copy-Item (Join-Path $build "tests\$Configuration\$other.asi") $plugins  # imitations
 }
-Copy-Item (Join-Path $project "dist\dinput8.dll") $rig
+Copy-Item (Join-Path $project "dist\winmm.dll") $rig
 "[Remote]`r`nEnabled=1`r`nPipe=BlurScriptHookTest`r`n[Safety]`r`nSecondsPerFrame=1" | Set-Content (Join-Path $plugins "BlurScriptHook.ini") -Encoding Ascii
 
-Copy-Item (Join-Path $PSScriptRoot "scripts\*.lua") $scripts
+Copy-Item (Join-Path $PSScriptRoot "scripts\*") $scripts -Recurse
 foreach ($script in Get-ChildItem (Join-Path $project "scripts\BlurScriptHook") -Filter *.lua) {
     Copy-Item $script.FullName (Join-Path $scripts $script.Name.TrimStart("_"))  # all of them switched on
 }
@@ -37,7 +37,12 @@ Copy-Item (Join-Path $project "natives\*.lua") $examples  # what the reference s
 
 Push-Location $rig
 try {
-    & .\blur_rig.exe (Join-Path $Game "Blur.exe") (Join-Path $PSScriptRoot "rig\tuning_initialisers.txt") (Join-Path $rig "pictures")
+    $words = (Join-Path $Game "Blur.exe"), (Join-Path $PSScriptRoot "rig\tuning_initialisers.txt"), (Join-Path $rig "pictures")
+    & .\blur_rig.exe @words
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    "`nThe same with a BlurAddOns from before 0.17"
+    Copy-Item (Join-Path $build "tests\old\$Configuration\BlurAddOns.asi") $plugins -Force
+    & .\blur_rig.exe @words
     exit $LASTEXITCODE
 }
 finally {

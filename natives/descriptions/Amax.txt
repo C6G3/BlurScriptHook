@@ -29,7 +29,7 @@ ChangeChildrenPanel | Moves everything that hangs on a gadget to another panel o
 ChangeColour | Changes a colour of one special kind of gadget: gadget, name of the colour, how fast. | The game's scripts never call it. For normal gadgets use UIButtons.ChangeColour.
 ChangeEnvironmentSettings | true gives the 3D scene of the menus the light of the garage, false gives it back. | For a scene of your own around the car in the garage.
 ChangeLocationNodeActor | Ties a gadget that follows a place in the 3D scene to another place, by name ("Sp_2b"). | Letting a label or picture of your own hang at a certain spot of the menu's 3D world.
-ChangeText | Changes the text of a gadget: gadget, then a text number (UIText...) or a string. | The simplest way to put your own words into a text of the HUD or a menu.
+ChangeText | Changes the text of a gadget: gadget, then a text number (UIText...) or the name of one of the game's text buffers, such as "MPL_LEVEL_RANK1". Your own words don't work. | Showing another text of the game in the HUD or a menu. For your own words use draw_text().
 ChangeUiCamera | Moves the camera of the menus to a named place ("Sp_3"): name, how long the flight takes in seconds, how it speeds up. | Looking at the car in the garage from another side, or flying to another part of the menu world.
 ChangeUiSplineCamera | Sends the menu camera along a curve between named places, with times and speeds for the parts of the way. | Longer camera flights through the menu world than Amax.ChangeUiCamera can do.
 CheckChromeVehicleGarageCheat | Whether a car (by its id) has the chrome paint of the garage cheat. | Finding out if the chrome cheat is on for a car.

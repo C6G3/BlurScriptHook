@@ -6,7 +6,9 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <fstream>
 #include <string>
+#include <system_error>
 
 namespace bsh {
 namespace {
@@ -37,6 +39,16 @@ private:
 };
 
 } // namespace
+
+void createSettings(const std::filesystem::path& pluginFile, std::string_view text)
+{
+    const std::filesystem::path ini = std::filesystem::path(pluginFile).replace_extension(L".ini");
+    std::error_code ignored;
+    if (text.empty() || std::filesystem::exists(ini, ignored))
+        return;
+    if (!std::ofstream(ini, std::ios::binary).write(text.data(), static_cast<std::streamsize>(text.size())))
+        warning("{} can't be written", ini.string());
+}
 
 Settings loadSettings(const std::filesystem::path& pluginFile)
 {

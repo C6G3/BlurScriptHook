@@ -7,5 +7,5 @@
 
 Only the files the plugin needs are here; they are unchanged.
 
-The zip for the game also has `dinput8.dll`, the 32-bit [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader)
+The zip for the game also has `winmm.dll`, the 32-bit [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader)
 v7.8.0 (MIT, `ultimate-asi-loader/LICENSE.txt`). It isn't here: `tools/get_loader.ps1` takes it out of its official release.

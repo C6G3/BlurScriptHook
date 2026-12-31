@@ -4,7 +4,7 @@
 #   .\install.ps1 -Game "[game folder]" -NewScripts     also replaces the scripts that come with the plugin
 #   .\install.ps1 -Game "[game folder]" -Remove         takes it out; the folder with scripts stays
 #
-# Next to Blur.exe, only the folder "scripts" is touched, and dinput8.dll when there is none that works. Your settings, and
+# Next to Blur.exe, only the folder "scripts" is touched, and winmm.dll when there is none that works. Your settings, and
 # scripts that are there already, stay as they are.
 
 param(
@@ -57,22 +57,13 @@ New-Item $own -ItemType Directory -Force | Out-Null
 Copy-Item (Join-Path $source "BlurScriptHook.asi") $scripts -Force
 Write-Host "copied   $(Join-Path $scripts 'BlurScriptHook.asi')"
 
-$loader = Join-Path $Game "dinput8.dll" # what loads plugins into the game. A 64-bit one can't
+$loader = Join-Path $Game "winmm.dll" # what loads plugins into the game. A 64-bit one can't
 if ((Test-Path $loader) -and (Get-Bits $loader) -eq 32) {
     Write-Host "kept     $loader"
 }
 else {
-    Copy-Item (Join-Path $PSScriptRoot "dist\dinput8.dll") $loader -Force
+    Copy-Item (Join-Path $PSScriptRoot "dist\winmm.dll") $loader -Force
     Write-Host "copied   $loader"
-}
-
-$settings = Join-Path $scripts "BlurScriptHook.ini"
-if (Test-Path $settings) {
-    Write-Host "kept     $settings"
-}
-else {
-    Copy-Item (Join-Path $source "BlurScriptHook.ini") $settings
-    Write-Host "copied   $settings"
 }
 
 Copy-Item (Join-Path $PSScriptRoot "natives\index.html") (Join-Path $own "natives.html") -Force

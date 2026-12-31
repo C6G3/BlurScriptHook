@@ -48,7 +48,7 @@ end)
 
 --- on_key(key, function)
 -- Runs a function whenever this key is pressed. Keys are called F1 to F24, A, 7, SPACE, ENTER, SHIFT, CTRL, LEFT, PAGEUP, HOME, NUMPAD5 and so on.
--- Use: Hotkeys. F7 opens the trainer and F8 the console, so take other ones.
+-- Use: Hotkeys. F7 opens the menu of test_dear_imgui_menu.lua and F8 the console, so take other ones.
 on_key("F6", function()
     notify("You pressed F6")
 end)
@@ -220,7 +220,8 @@ end
 notify("The bonnet is open")
 
 --- car.animate(clip, to, seconds, sound) -> number
--- Plays a clip that your car brings along in its folder animations: a movement of its parts, such as a roof that folds itself away. to is 1 for its end, 0 for its beginning, or anything in between. Without it, a clip that has been played goes back, and any other one goes to its end. What else you leave out is as in the clip; one hears the sound for as long as something moves. Returns where it goes, or false when your car has no such clip. Clips are .cycle files, as the game has them itself for its trucks and diggers.
+-- Plays a clip: a movement of the parts of your car, such as a roof that folds itself away. to is 1 for its end, 0 for its beginning, or anything in between. Without it, a clip that has been played goes back, and any other one goes to its end. What else you leave out is as in the clip; one hears the sound for as long as something moves. Returns where it goes, or false when there is no such clip. Clips are .cycle files, as the game has them itself for its trucks and diggers.
+-- "roof.cycle" is the clip beside your script, or else the one in the folder animations of the car, or else the one in your folder scripts\BlurTriggers. "chiron/roof.cycle" is the one of the add-on chiron; it moves the parts that have the same names in your car. This needs BlurTriggers 0.6 and BlurAddOns 0.17.
 -- Use: A roof that a trigger of BlurTriggers opens and shuts, and that the wheel moves bit by bit.
 function roof(part, event, amount)
     if event == "wheel" then
@@ -277,7 +278,7 @@ function knob(part, event, amount, trigger)
 end
 
 --- car.sound(file, part, volume) -> boolean
--- Plays a .wav file from the place where the part is. BlurTriggers brings some; your own go into scripts\BlurTriggers, and an add-on car brings its own in its folder audio. 1 is as loud as usual.
+-- Plays a .wav file from the place where the part is. BlurTriggers brings some; your own go into scripts\BlurTriggers, and an add-on car brings its own in its folder audio. "doors/metal/open.wav" is the file metal\open.wav in the folder audio of the add-on doors. 1 is as loud as usual.
 -- Use: A horn, a click, a door.
 on_key("F6", function()
     car.sound("click.wav", "Door Left", 0.6)
@@ -307,11 +308,37 @@ if car.is_lit("Arc") == false then
     notify("It is dark in here")
 end
 
+--@ Shared values
+
+--- electrics.values
+-- One table with values for the car you drive. Lua scripts, HTML pages, C++ plugins and the BlurAddOns.ini of a car all use the same one. The game's own numbers are in there (speed, kmh, mph, revs, gear, throttle, brake, steering, health, handbrake, abs_active and more), what the car can switch (hazard, signal_left, signal_right, headlights, high_beams, fog_lights, taillights, underglow, siren, horn), and everything that somebody has written. A name that isn't there yet makes a new value: a number, a text, true or false, or a table. nil takes it out. The last one who writes is right, and in another car the table begins anew. Everything is nil while you sit in no car. It needs BlurAddOns 0.17; the guide "Shared values" there has a list of all of them.
+-- Use: A dashboard that shows what a script works out, a menu for the lights, anything that several scripts have to know.
+on_key("F6", function()
+    electrics.values.underglow = true
+    electrics.values.underglow_colour = "00A8FF"
+    electrics.values.my_mode = { name = "night", level = 2 } -- pages see this too: electrics.values.my_mode.level
+end)
+
+--- electrics.toggle(name) -> boolean
+-- Makes a value true when it is false, 0 or nothing, and the other way round. Returns what it is afterwards.
+-- Use: Buttons and keys for the hazard lights, the underglow, the siren.
+function hazard(part, event, amount, trigger)
+    local is_on = electrics.toggle("hazard")
+    car.label(trigger, is_on and "Hazard lights off" or "Hazard lights on")
+end
+
+--- electrics.all() -> table
+-- A copy of everything that is in electrics.values now, to go through with pairs().
+-- Use: To see in the console what there is: show(electrics.all())
+for name, value in pairs(electrics.all()) do
+    print(name, value)
+end
+
 --@ Music
 
 --- music.track() -> table
 -- The song of the race that plays now, or the one that is about to start after music.skip(): track (from 1), count (how many there are), title, artist, and wave, its name in the game's files. nil in the menus, while a race loads, and for a moment between two songs. artist is "" when nobody knows it.
--- The game's own 23 songs have their titles. For a song that was added the plugin takes the title that a music mod shows in the race, or else the name in the game's files.
+-- The game's own 23 songs have their titles. A song that was added has its name in the game's files: "Neon Harbour - Slow Comet" is "Slow Comet" by "Neon Harbour".
 -- Use: A display in the car that shows the song.
 local song = music.track()
 if song then
@@ -320,7 +347,7 @@ if song then
 end
 
 --- music.skip(direction) -> boolean
--- music.skip(1) goes to the next song, as when one ends; music.skip(-1) goes back to the one before. Returns false when no song of a race plays. It is what the game does itself, so it needs no music mod; with one, the songs come in the order of its list. Somebody who clicks several times in a row hears only the last one start. How loud the music is stays a tuning variable: tune["Audio.System.VolumeSettings.MusicVolume"], from 0 to 1, over what the player chose in the options.
+-- music.skip(1) goes to the next song, as when one ends; music.skip(-1) goes back to the one before. Returns false when no song of a race plays. It is what the game does itself. Somebody who clicks several times in a row goes through the songs one by one, and hears only the last one start. How loud the music is stays a tuning variable: tune["Audio.System.VolumeSettings.MusicVolume"], from 0 to 1, over what the player chose in the options.
 -- Use: Buttons for the songs on a steering wheel.
 on_key("F6", function()
     music.skip(1)
@@ -329,7 +356,7 @@ end)
 --@ Web pages
 
 --- cef.open(page, options) -> window
--- Opens a web page over the game's picture, with the plugin BlurCef. The page is a file in HTML in the folder of your scripts, and it can bring pictures, styles and JavaScript. Vue, React and the like work as well, as files beside the page: pages have no internet. Where it is clear one sees the game. A picture always has 1080 px of the page from top to bottom, whatever the screen has. The options: mouse = true gives the player a pointer for it, keys = true gives the page all keys (otherwise it gets them only while somebody writes into a text field), hidden = true waits for window:show(), and x, y, width and height choose a part of the picture.
+-- Opens a web page over the game's picture, with the plugin BlurCef. The page is a file in HTML in the folder of your scripts, and it can bring pictures, styles and JavaScript. A script in a folder of its own finds the page beside it: there it is just "menu.html". An add-on has its pages in its folder BlurCef; "hud/clock.html" can be the page clock.html of the add-on hud. Vue, React and the like work as well, as files beside the page: pages have no internet. Where it is clear one sees the game. A picture always has 1080 px of the page from top to bottom, whatever the screen has. The options: mouse = true gives the player a pointer for it, keys = true gives the page all keys (otherwise it gets them only while somebody writes into a text field), hidden = true waits for window:show(), and x, y, width and height choose a part of the picture.
 -- Use: Menus, windows and a HUD of your own that look as good as a web page.
 
 -- The file my menu\menu.html has this in it:
@@ -394,7 +421,7 @@ end)
 --@ In a web page
 
 --- BlurCef.call(name, ...)
--- In JavaScript: runs a function of the script that has opened the page, and waits for what it returns. "garage.paint" is the function paint in a table garage, or that in garage.lua, another one of your scripts. What goes wrong in Lua arrives as an error.
+-- In JavaScript: runs a function of the script that has opened the page, and waits for what it returns. "garage.paint" is the function paint in a table garage, or that in garage.lua, another one of your scripts. "chiron/roof.open" is the function open in roof.lua of the add-on chiron. What goes wrong in Lua arrives as an error.
 -- Use: Buttons that do something, and pages that ask your script for something.
 
 -- In the page:  const names = await BlurCef.call("my_cars", 5);
@@ -435,7 +462,16 @@ local gauges = cef.open("my gauges/gauges.html")
 -- In the page, with <svg viewBox="-200 -200 400 400"><path id="roads"/></svg>. z is up on the map, and in a picture down is more:
 --   BlurCef.on("map", map => roads.setAttribute("d", (map?.roads ?? []).map(corners => `M${corners.join(" ")}Z`).join("")));
 --   BlurCef.on("car", ({ place: [x, , z], heading }) => roads.setAttribute("transform", `rotate(${-heading}) translate(${-x} ${z}) scale(1 -1)`));
-local map = cef.open("my map/map.html", { left = 40, top = 40, width = 400, height = 400 })
+local map = cef.open("my map/map.html", { x = 40, y = 40, width = 400, height = 400 })
+
+--- electrics.on(name, listener), electrics.values, electrics.toggle(name)
+-- In JavaScript: the same values that scripts have. electrics.values.kmh reads one, electrics.values.boost = 0.8 writes one, and delete electrics.values.boost takes it out. electrics.on() calls the listener whenever a value has changed, and at once when there is one already; electrics.off() ends that. electrics.toggle() makes a value true when it is false, and the other way round. It needs BlurCef 0.4 and BlurAddOns 0.17.
+-- Use: Warning lights and instruments, buttons for the lights of the car.
+
+-- In the page:
+--   electrics.on("hazard", isOn => { button.classList.toggle("on", isOn); });
+--   button.onclick = () => electrics.toggle("hazard");
+local menu = cef.open("my menu/menu.html", { mouse = true })
 
 --- BlurCef.hide()
 -- In JavaScript: takes the window away and gives mouse and keys back to the game. The script can show it again. Escape does the same in a window with keys = true, unless the page wants that key for itself.
@@ -447,7 +483,57 @@ on_key("F6", function()
     menu:show()
 end)
 
+--@ Files and other scripts
+
+--- use(script) -> table
+-- Gives you what another script has made. use("garage.lua").paint("red") runs its function paint. When the script does not run yet, it starts now. It starts also when a _ in front of its name switches it off. You can leave out the ending .lua.
+-- use("chiron/roof.lua") is the script roof.lua in the folder lua of the add-on chiron. use("chiron/tools/maths.lua") is one in a folder further down. A script of an add-on always has fewer rights than your own scripts.
+-- A name without an add-on means the script beside yours first. If there is none, it means the one in the folder lua of your add-on, and then the one in scripts\BlurScriptHook.
+-- Use: Put functions that more than one script needs into one file. An add-on can also use what a different add-on has.
+
+-- In garage.lua:  function paint(colour) notify("Now it is " .. colour) end
+local garage = use("garage.lua")
+garage.paint("red")
+
+--- files.list(folder) -> table
+-- Gives you the places of all files in a folder, and in the folders in it. All files that scripts, plugins and add-ons share are in one tree. The plugin BlurAddOns makes this tree in memory, and does not copy or unpack a file.
+-- "animations/chiron" has the clips of the add-on chiron. "lua", "audio" and "BlurCef" are the other kinds of files. "chiron" has all files of this add-on, as they are in its folder or in its .pak file. files.list() gives you all files that there are.
+-- Do not call it in on_frame(): with many add-ons it takes some milliseconds. It needs BlurAddOns 0.17. In an online session the tree is empty.
+-- Use: Find out which add-ons bring something for your script.
+for _, place in ipairs(files.list("animations")) do
+    print(place)
+end
+
+--- files.exists(name, kind) -> boolean
+-- true when there is such a file. "chiron/chiron.bin" is a file of the add-on chiron, and "chiron/ui/data/chiron.bpr" is one in its folders. With a kind, the name means the same as for the plugins: files.exists("roof.cycle", "animations") says whether car.animate("roof.cycle") finds a clip.
+-- files.find(name, kind) gives you the place of the file, or nil.
+-- All functions with files look in this sequence: 1. the folder of your script, 2. your add-on, 3. your own files, 4. a different add-on, when its name is in front. In your add-on, "animations/roof.cycle" is the clip of your add-on. You do not have to write the name of the add-on.
+-- With a / in front, the name starts at the top of the tree: "/lua/roof.lua" is always your own script in scripts\BlurScriptHook.
+-- Use: Do something only when a different add-on is there.
+if files.exists("chiron/roof.lua", "lua") then
+    print("The Chiron can open its roof")
+end
+
+--- files.read(name, kind) -> text
+-- Gives you all that is in a file, or nil when there is no such file. The file can have 4 MB at most. A script cannot write files.
+-- files.read("notes.txt") reads the file beside your script, or the one in your add-on.
+-- Use: Read settings and lists from a text file of your add-on.
+local notes = files.read("chiron/notes.txt")
+for line in (notes or ""):gmatch("[^\r\n]+") do
+    print(line)
+end
+
 --@ The console
+
+--- reload()
+-- Loads all scripts again. Type reload or reload() in the console after you changed a script. The button "Reload all" on the page Scripts does the same.
+-- The command scripts shows all scripts that the plugin finds, also those of add-ons, and says when each of them starts.
+-- Use: Change a script while the game runs, and try it at once. You do not have to start the game or the race again.
+
+-- This is a command of the console. In a script you do not need it.
+command("changed", function()
+    print("Type reload() to load the scripts again")
+end, "says how to load the scripts again")
 
 --- print(...)
 -- Writes to the console (F8) and into BlurScriptHook.log.
@@ -466,14 +552,6 @@ command("laps", function(words)
     tune["Cheats.NumEventLaps"] = tonumber(words[1]) or 0
     print("Laps in the next race:", tune["Cheats.NumEventLaps"])
 end, "how many laps the next race has: laps 10")
-
---- use(script) -> table
--- What another of your scripts has made: use("garage.lua").paint("red") runs its function paint. That script is loaded first when it isn't there yet, also when a _ in front of its name switches it off. A script that comes with a new car can use the others of this car.
--- Use: Functions that several scripts share stand in one file.
-
--- In garage.lua:  function paint(colour) notify("Now it is " .. colour) end
-local garage = use("garage.lua")
-garage.paint("red")
 
 --- script_name
 -- The file name of the running script.

@@ -641,30 +641,83 @@ struct HostFunctions {
         return 1;
     }
 
+    // electrics.values: BlurAddOns keeps them, for all languages
+
+    template <class Function>
+    static Function ofElectrics(const char* name)
+    {
+        const Function found = functionOf<Function>(L"BlurAddOns.asi", name);
+        if (found == nullptr)
+            throw std::runtime_error("for electrics you need the plugin BlurAddOns, 0.17 or newer: https://github.com/C6G3/BlurAddOns");
+        return found;
+    }
+
+    /// A value by its name: nil when there is none; or its JSON, and whether it is a table.
+    static int electric(lua::State* L, ScriptHost&)
+    {
+        const char* name = lua::checklstring(L, 1, nullptr);
+        const auto get = ofElectrics<int(__cdecl*)(const char*, char*, int)>("BlurElectricsGet");
+        if (double number = 0; ofElectrics<int(__cdecl*)(const char*, double*)>("BlurElectricsNumber")(name, &number) == 1) {
+            char first = 0;
+            if (get(name, &first, 1) > 0 && (first == 't' || first == 'f'))
+                lua::pushboolean(L, first == 't');
+            else
+                lua::pushnumber(L, number);
+            return 1;
+        }
+        std::string json;
+        for (int length = get(name, nullptr, 0); length != static_cast<int>(json.size()); length = get(name, json.data(), static_cast<int>(json.size()))) {
+            if (length < 0) {
+                lua::pushnil(L);
+                return 1;
+            }
+            json.resize(static_cast<std::size_t>(length));
+        }
+        lua::pushlstring(L, json.data(), json.size());
+        lua::pushboolean(L, true);
+        return 2;
+    }
+
+    /// name, JSON. 1; 0: only the game writes this one; less than 0: it can't be.
+    static int setElectric(lua::State* L, ScriptHost&)
+    {
+        const char* name = lua::checklstring(L, 1, nullptr);
+        const char* json = lua::checklstring(L, 2, nullptr);
+        lua::pushinteger(L, ofElectrics<int(__cdecl*)(const char*, const char*)>("BlurElectricsSet")(name, json));
+        return 1;
+    }
+
+    /// All of them, as JSON.
+    static int electrics(lua::State* L, ScriptHost&)
+    {
+        const auto ask = ofElectrics<int(__cdecl*)(unsigned*, char*, int)>("BlurElectricsSince");
+        std::string json(0x4000, '\0');
+        for (;;) {
+            unsigned version = 0;
+            const int length = ask(&version, json.data(), static_cast<int>(json.size()));
+            if (length <= static_cast<int>(json.size())) {
+                json.resize(static_cast<std::size_t>(std::max(length, 0)));
+                break;
+            }
+            json.resize(static_cast<std::size_t>(length) + 0x400);
+        }
+        lua::pushlstring(L, json.data(), json.size());
+        return 1;
+    }
+
     // The songs of a race (Music.cpp)
 
-    /// place or nil: the song at this place in the list of a music mod, or else the one that plays. Returns its number from 1, how many there are,
-    /// and its name in the game's files; nothing when there is none.
+    /// The song that plays, or that is about to start after a skip: its number from 1, how many there are, and its name in the game's files. Nothing when
+    /// there is none.
     static int musicSong(lua::State* L, ScriptHost&)
     {
-        const std::optional<music::Song> song = lua::type(L, 1) == lua::Type::Number ? music::songAt(lua::tointeger(L, 1)) : music::song();
+        const std::optional<music::Song> song = music::song();
         if (!song)
             return 0;
         lua::pushinteger(L, song->track + 1);
         lua::pushinteger(L, song->count);
         pushText(L, song->wave);
         return 3;
-    }
-
-    /// wave: returns how a music mod writes its name, or nil.
-    static int musicWritten(lua::State* L, ScriptHost&)
-    {
-        const std::string name = music::written(std::string(text(L, 1)));
-        if (name.empty())
-            lua::pushnil(L);
-        else
-            pushText(L, name);
-        return 1;
     }
 
     /// 1: the next song, -1: the one before. Returns whether a song of a race plays.
@@ -675,13 +728,6 @@ struct HostFunctions {
         return 1;
     }
 
-    /// place: the song there, now. Returns whether a song of a race plays, and there is a list.
-    static int musicPlay(lua::State* L, ScriptHost&)
-    {
-        lua::pushboolean(L, music::play(lua::tointeger(L, 1)));
-        return 1;
-    }
-
     // Web pages: the plugin BlurCef shows them in windows over the picture, and on the screens of a car
 
     template <class Function>
@@ -689,19 +735,27 @@ struct HostFunctions {
     {
         const auto function = functionOf<Function>(L"BlurCef.asi", name);
         if (function == nullptr)
-            throw std::runtime_error("for this you need the plugin BlurCef: https://github.com/C6G3/BlurCEF");
+            throw std::runtime_error(std::format("for this you need the plugin BlurCef{}: https://github.com/C6G3/BlurCEF",
+                                                 GetModuleHandleW(L"BlurCef.asi") != nullptr ? ", a newer one than yours" : ""));
         return function;
     }
 
-    /// car (0: the page is in the folder of the scripts), file, left, top, width, height, shown?, wants the mouse?, wants the keys?
+    /// car (0: the page is in the folder of the scripts) or the name of an add-on that has none, file, left, top, width, height, shown?, wants the
+    /// mouse?, wants the keys?
     static int openPage(lua::State* L, ScriptHost&)
     {
-        const int car = lua::tointeger(L, 1);
+        const char* addOn = lua::type(L, 1) == lua::Type::String ? lua::tostring(L, 1) : nullptr;
+        const int car = addOn == nullptr ? lua::tointeger(L, 1) : 0;
         const char* file = lua::checklstring(L, 2, nullptr);
         const float left = number(L, 3), top = number(L, 4), width = number(L, 5), height = number(L, 6);
         const int isShown = lua::toboolean(L, 7), wantsMouse = lua::toboolean(L, 8), wantsKeys = lua::toboolean(L, 9);
-        const auto open = ofPages<int(__cdecl*)(int, const char*, float, float, float, float, int, int, int)>("BlurCefOpen");
-        const int window = open(car, file, left, top, width, height, isShown, wantsMouse, wantsKeys);
+        int window = 0;
+        if (addOn == nullptr)
+            window = ofPages<int(__cdecl*)(int, const char*, float, float, float, float, int, int, int)>("BlurCefOpen")(car, file, left, top, width, height, isShown,
+                                                                                                                       wantsMouse, wantsKeys);
+        else
+            window = ofPages<int(__cdecl*)(const char*, const char*, float, float, float, float, int, int, int)>("BlurCefOpenFor")(
+                addOn, file, left, top, width, height, isShown, wantsMouse, wantsKeys);
         if (window < 0)
             throw std::runtime_error("BlurCef has no browser: the folder BlurCef is missing beside BlurCef.asi. Unpack its whole zip once more");
         if (window == 0)
@@ -777,89 +831,101 @@ struct HostFunctions {
         return 1;
     }
 
-    static int scriptFiles(lua::State* L, ScriptHost& host)
+    /// The name of an add-on, or nil: the player himself.
+    static std::string addOn(lua::State* L, int argument)
     {
-        std::vector<std::string> names;
-        std::error_code ignored;
-        for (const auto& entry : std::filesystem::directory_iterator(host.settings_.scripts, ignored)) {
-            const std::string name = entry.path().filename().string();
-            // A name that starts with _ switches a script off without deleting it.
-            if (entry.is_regular_file(ignored) && compareNoCase(entry.path().extension().string(), ".lua") == 0 && !name.starts_with('_'))
-                names.push_back(name);
-        }
-        std::ranges::sort(names, [](const auto& a, const auto& b) { return compareNoCase(a, b) < 0; });
+        const char* name = lua::tostring(L, argument);
+        return name != nullptr ? name : "";
+    }
+
+    template <class Texts>
+    static int pushTexts(lua::State* L, const Texts& texts)
+    {
         lua::createtable(L, 0, 0);
         int count = 0;
-        for (const std::string& name : names) {
-            pushText(L, name);
+        for (const std::string& one : texts) {
+            pushText(L, one);
             lua::rawseti(L, -2, ++count);
         }
         return 1;
     }
 
-    static int loadFile(lua::State* L, ScriptHost& host)
+    static int hasTree(lua::State* L, ScriptHost& host)
     {
-        const std::string name(text(L, 1));
-        std::ifstream file(host.settings_.scripts / name, std::ios::binary);
-        if (!file)
-            throw std::runtime_error("cannot open " + name);
-        const std::string content((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
-        std::string_view code = content;
+        lua::pushboolean(L, host.files_.hasTree());
+        return 1;
+    }
+
+    /// who asks, the place of a script or an add-on or nil, kind, name: the place of the file, and the add-on it belongs to ("": it is the player's own).
+    static int findFile(lua::State* L, ScriptHost& host)
+    {
+        const std::string own = addOn(L, 1), kind(text(L, 2)), name(text(L, 3));
+        const std::optional<ScriptFiles::Found> found = host.files_.find(own, kind, name);
+        if (!found)
+            return 0;
+        pushText(L, found->place);
+        pushText(L, found->addOn);
+        return 2;
+    }
+
+    static int readFile(lua::State* L, ScriptHost& host)
+    {
+        const std::optional<std::string> content = host.files_.read(std::string(text(L, 1)));
+        if (!content)
+            return 0;
+        pushText(L, *content);
+        return 1;
+    }
+
+    static int listFiles(lua::State* L, ScriptHost& host) { return pushTexts(L, host.files_.list(std::string(text(L, 1)))); }
+
+    /// add-on or nil: the places of the scripts that nobody has to ask for.
+    static int startingScripts(lua::State* L, ScriptHost& host)
+    {
+        std::vector<std::string> places;
+        for (ScriptFiles::Found& found : host.files_.thatStart(addOn(L, 1)))
+            places.push_back(std::move(found.place));
+        return pushTexts(L, places);
+    }
+
+    /// car: what the add-on that brings it is called; nothing when none does.
+    static int addOnOfCar(lua::State* L, ScriptHost& host)
+    {
+        const std::optional<std::string> name = host.files_.ofCar(lua::tointeger(L, 1));
+        if (!name)
+            return 0;
+        pushText(L, *name);
+        return 1;
+    }
+
+    /// add-on: the numbers of the cars it brings.
+    static int carsOf(lua::State* L, ScriptHost& host)
+    {
+        const std::vector<int> cars = host.files_.carsOf(addOn(L, 1));
+        lua::createtable(L, static_cast<int>(cars.size()), 0);
+        for (std::size_t i = 0; i < cars.size(); ++i) {
+            lua::pushinteger(L, cars[i]);
+            lua::rawseti(L, -2, static_cast<int>(i) + 1);
+        }
+        return 1;
+    }
+
+    /// place, what it is called in messages: the script as a function, or nil and what is wrong with it.
+    static int loadScript(lua::State* L, ScriptHost& host)
+    {
+        const std::string place(text(L, 1)), name(text(L, 2));
+        const std::optional<std::string> content = host.files_.read(place);
+        std::string_view code = content ? std::string_view(*content) : std::string_view();
         if (code.starts_with("\xEF\xBB\xBF")) // the mark some editors put in front of UTF-8 text
             code.remove_prefix(3);
-        if (lua::loadbuffer(L, code.data(), code.size(), ("=" + name).c_str()) == 0)
-            return 1;
-        lua::pushnil(L);
-        lua::insert(L, -2); // nil, message
-        return 2;
-    }
-
-    /// car, file: a script that an add-on car brings along, whether the add-on is a folder or a single file; another plugin,
-    /// BlurAddOns, reads it. Returns it as a function, or nil and what is wrong with it, or nothing when there is none.
-    static int loadAddOnFile(lua::State* L, ScriptHost&)
-    {
-        using Read = int(__cdecl*)(int car, const char* file, char* buffer, int room); // returns how long it is, or -1
-        constexpr int kMost = 1'000'000;
-        const int car = lua::tointeger(L, 1);
-        const std::string file(text(L, 2));
-        const HMODULE plugin = GetModuleHandleW(L"BlurAddOns.asi");
-        const auto read = plugin != nullptr ? reinterpret_cast<Read>(GetProcAddress(plugin, "BlurAddOnsRead")) : nullptr;
-        const int length = read != nullptr ? read(car, file.c_str(), nullptr, 0) : -1;
-        if (length < 0)
-            return 0;
-        std::string content(static_cast<std::size_t>(std::min(length, kMost)), ' ');
-        read(car, file.c_str(), content.data(), static_cast<int>(content.size()));
-        std::string_view code = content;
-        if (code.starts_with("\xEF\xBB\xBF"))
-            code.remove_prefix(3);
-        const bool isText = !code.starts_with('\x1B'); // ready-made code of the interpreter could do anything
-        if (isText && lua::loadbuffer(L, code.data(), code.size(), ("=" + file).c_str()) == 0)
+        const bool isText = content && !code.starts_with('\x1B'); // ready-made code of the interpreter could do anything
+        if (isText && lua::loadbuffer(L, code.data(), code.size(), ("=" + name).c_str()) == 0)
             return 1;
         if (!isText)
-            pushText(L, file + " isn't a text file");
+            pushText(L, name + (content ? " isn't a text file" : " can't be opened"));
         lua::pushnil(L);
         lua::insert(L, -2); // nil, message
         return 2;
-    }
-
-    /// car: the names of the files in the folder "lua" of the add-on that brings it.
-    static int addOnScripts(lua::State* L, ScriptHost&)
-    {
-        using List = int(__cdecl*)(int car, const char* folder, char* buffer, int room); // returns how long it is, or -1
-        const int car = lua::tointeger(L, 1);
-        const HMODULE plugin = GetModuleHandleW(L"BlurAddOns.asi");
-        const auto list = plugin != nullptr ? reinterpret_cast<List>(GetProcAddress(plugin, "BlurAddOnsList")) : nullptr; // since 0.12
-        const int length = list != nullptr ? list(car, "lua", nullptr, 0) : 0;
-        std::string names(static_cast<std::size_t>(std::max(length, 0)), ' ');
-        if (length > 0)
-            list(car, "lua", names.data(), length);
-        lua::createtable(L, 0, 0);
-        int count = 0;
-        for (std::size_t from = 0, to = 0; (to = names.find('\n', from)) != std::string::npos; from = to + 1) {
-            pushText(L, std::string_view(names).substr(from, to - from));
-            lua::rawseti(L, -2, ++count);
-        }
-        return 1;
     }
 
     /// Which car the player sits in, by its number; nothing without one. In the menus it can be the car in the background.
@@ -890,12 +956,15 @@ struct HostFunctions {
         std::vector<ScriptHost::ScriptInfo> scripts;
         for (int i = 1; i <= static_cast<int>(lua::objlen(L, 1)); ++i) {
             lua::rawgeti(L, 1, i);
-            lua::getfield(L, -1, "name");
-            lua::getfield(L, -2, "error");
-            const char* name = lua::tostring(L, -2);
-            const char* error = lua::tostring(L, -1);
-            scripts.push_back({name != nullptr ? name : "?", error != nullptr ? error : ""});
-            lua::pop(L, 3);
+            const auto field = [L](const char* name) {
+                lua::getfield(L, -1, name);
+                const char* value = lua::tostring(L, -1);
+                std::string copy(value != nullptr ? value : "");
+                lua::pop(L, 1);
+                return copy;
+            };
+            scripts.push_back({field("name"), field("error"), field("note")});
+            lua::pop(L, 1);
         }
         std::vector<std::string> words;
         for (int i = 1; i <= static_cast<int>(lua::objlen(L, 2)); ++i) {
@@ -942,17 +1011,18 @@ struct HostFunctions {
             {"draw_text", wrapped<drawText>}, {"draw_box", wrapped<drawBox>},
             {"move_part", wrapped<movePart>}, {"use_part", wrapped<usePart>}, {"part_position", wrapped<partPosition>}, {"part_sound", wrapped<partSound>},
             {"loop_sound", wrapped<loopSound>}, {"switch_light", wrapped<switchLight>},
-            {"music_song", wrapped<musicSong>}, {"music_written", wrapped<musicWritten>}, {"music_skip", wrapped<musicSkip>}, {"music_play", wrapped<musicPlay>},
+            {"electric", wrapped<electric>}, {"set_electric", wrapped<setElectric>}, {"electrics", wrapped<electrics>},
+            {"music_song", wrapped<musicSong>}, {"music_skip", wrapped<musicSkip>},
             {"play_clip", wrapped<playClip>}, {"clip_position", wrapped<clipPosition>}, {"hold_part", wrapped<holdPart>}, {"car_numbers", wrapped<carNumbers>},
             {"label_trigger", wrapped<labelTrigger>},
             {"open_page", wrapped<openPage>}, {"close_page", wrapped<closePage>}, {"show_page", wrapped<showPage>}, {"is_page_shown", wrapped<isPageShown>},
             {"set_page_wishes", wrapped<setPageWishes>}, {"page_on_screen", wrapped<pageOnScreen>}, {"tell_page", wrapped<tellPage>},
             {"listen_to_pages", wrapped<listenToPages>},
-            {"load_addon_file", wrapped<loadAddOnFile>}, {"addon_scripts", wrapped<addOnScripts>}, {"driven_car", wrapped<drivenCar>},
-            {"trigger_failed", wrapped<triggerFailed>},
-            {"script_folder", wrapped<scriptFolder>}, {"script_files", wrapped<scriptFiles>},
-            {"load_file", wrapped<loadFile>}, {"scripts_changed", wrapped<scriptsChanged>}, {"answer_to", wrapped<answerTo>},
-            {"answered", wrapped<answered>},
+            {"has_tree", wrapped<hasTree>}, {"find_file", wrapped<findFile>}, {"read_file", wrapped<readFile>}, {"list_files", wrapped<listFiles>},
+            {"starting_scripts", wrapped<startingScripts>}, {"add_on_of_car", wrapped<addOnOfCar>}, {"cars_of", wrapped<carsOf>},
+            {"load_script", wrapped<loadScript>},
+            {"driven_car", wrapped<drivenCar>}, {"trigger_failed", wrapped<triggerFailed>}, {"script_folder", wrapped<scriptFolder>},
+            {"scripts_changed", wrapped<scriptsChanged>}, {"answer_to", wrapped<answerTo>}, {"answered", wrapped<answered>},
         };
         lua::createtable(L, 0, static_cast<int>(std::size(functions)));
         for (const auto& [name, function] : functions) {
@@ -986,7 +1056,7 @@ bool isOnlineSession()
 }
 
 ScriptHost::ScriptHost(const Settings& settings, std::string_view prelude, const NativeList& natives, Display& display)
-    : settings_(settings), prelude_(prelude), natives_(natives), display_(display)
+    : settings_(settings), files_(settings.scripts), prelude_(prelude), natives_(natives), display_(display)
 {
     g_host = this;
 }
@@ -1022,7 +1092,9 @@ void ScriptHost::start(lua::State* L)
     info("Ready: {} natives, {} tuning variables. Type help.", natives_.all().size(), tuning_.all().size());
     if (!wasOnline_)
         loadTuningFile();
+    files_.mount();
     invoke(L, "load", 0);
+    info("Type reload() after you changed a script: it loads all of them again.");
     ready_ = true;
 }
 

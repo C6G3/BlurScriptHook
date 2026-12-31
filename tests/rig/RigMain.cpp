@@ -9,6 +9,8 @@
 #include "BlurImage.hpp"
 #include "GameUi.hpp"
 
+#include "../../src/OnlineLock.hpp"
+
 #include <windows.h>
 
 #include <MinHook.h>
@@ -293,8 +295,9 @@ void tryExamples(FakeGame& game, const std::string& file)
         const std::string scripts = command(game, "scripts");
         const std::size_t begin = scripts.find("  example.lua");
         const std::string result = begin == std::string::npos ? scripts : scripts.substr(begin, scripts.find('\n', begin) - begin);
-        // The makers' commands look at the cars, and there are none here.
-        check(result.ends_with(" ok") || result.find("It probably needs a running race") != std::string::npos, name, result);
+        // The makers' commands look at the cars, and there are none here. Neither are the other plugins.
+        const auto says = [&result](const char* text) { return result.find(text) != std::string::npos; };
+        check(result.ends_with(" ok") || says("It probably needs a running race") || says("you need the plugin BlurAddOns"), name, result);
         command(game, "reset");
     };
     std::istringstream lines(contentOf(file));
@@ -318,6 +321,26 @@ using TriggerFunction = void(__cdecl*)(int car, const char* script, const char* 
                                        void(__cdecl* complain)(const char* text));
 std::string s_complaint;
 void __cdecl hearComplaint(const char* text) { s_complaint = text; }
+
+/// The table that scripts share with pages and plugins. BlurAddOns keeps it; here it is an imitation.
+void tryElectrics(FakeGame& game)
+{
+    expect(game, "electrics.values.kmh", "36");
+    expect(game, "electrics.values.nobody", "nil");
+    expect(game, "electrics.values.boost = 0.8 return electrics.values.boost", "0.8");
+    expect(game, "electrics.values.boost = nil return electrics.values.boost", "nil");
+    expect(game, "electrics.values.mode = 'track \\\"1\\\"' return electrics.values.mode", "track \"1\"");
+    expect(game, "electrics.toggle('hazard')", "true");
+    expect(game, "electrics.values.hazard", "true");
+    expect(game, "electrics.toggle('hazard')", "false");
+    expect(game, "electrics.toggle('never seen')", "true");
+    expect(game, "electrics.values.kmh = 5", "electrics.values.kmh: only the game writes this one");
+    expect(game, "electrics.values.what = print", "electrics.values: \"what\" can't be a function. Other scripts get functions with use()");
+    expect(game, "electrics.values.roof = { is_open = false, parts = { 1, 2 } } return electrics.values.roof.parts[2]", "2");
+    expect(game, "electrics.values.roof.parts[2] = 7 return 'changed'", "changed"); // deep inside: the others get it with the next picture
+    expect(game, "electrics.all().roof.parts[2]", "7");
+    expect(game, "electrics.all().kmh", "36");
+}
 
 /// What scripts do with the parts of the car, and what they hear when somebody clicks on them. The other plugins that this
 /// takes are only imitations here (FakePlugins.cpp).
@@ -346,6 +369,7 @@ void tryCar(FakeGame& game)
     wish("car.animate('roof.cycle')", "0", "roof.cycle: 0, 0, silent");
     wish("car.animate('roof.cycle', 0.25)", "0.25", "roof.cycle: 0.25, 0, silent");
     wish("car.animate('roof.cycle', 7)", "1", "roof.cycle: 1, 0, silent");
+    wish("car.animate('roof', 0.5, 2, 'motor')", "0.5", "roof.cycle: 0.5, 2, motor.wav"); // the endings can be left out
     expect(game, "car.animate('wings.cycle')", "false");
     expect(game, "car.animation('wings.cycle')", "nil");
     wish("car.turn('Door Left', 30, { 1, 2, 3 }, { 0, 0, 1 })", "true", "Door Left: 30 around 1 2 3, 0 0 1, stays");
@@ -363,6 +387,7 @@ void tryCar(FakeGame& game)
     wish("car.label('Knob 1')", "true", "Knob 1 says ");
     expect(game, "car.label('Knob 9', 'x')", "false");
     expect(game, "car.light('Arc')", "nil"); // he sits in no car
+    tryElectrics(game);
     expect(game, "car.open('Boot')", "false");
     expect(game, "car.position('Boot')", "nil");
     expect(game, "car.is_open('Boot')", "false");
@@ -389,11 +414,90 @@ void tryCar(FakeGame& game)
 
     check(click(7, "knob.lua", "knob", "wheel", 3).empty(), "an add-on car can bring a script, also outside its folder lua", s_complaint);
     hears("Door Left: Left doorwheel3.wav, 1");
+    check(click(7, "Knob", "knob", "left", 1).empty(), "  whose name can stand there without its ending", s_complaint);
+    hears("Door Left: Left doorleft1.wav, 1");
     check(click(7, "doors.lua", "door", "wheel", 1).empty(), "  and use those of the player", s_complaint);
-    check(click(7, "program.lua", "door", "left", 1).find("isn't a text file") != std::string::npos, "  but no ready-made code", s_complaint);
-    check(click(1, "knob.lua", "knob", "left", 1).find("there is no script knob.lua") != std::string::npos, "  and other cars don't have it", s_complaint);
-    expect(game, "scripts", "knob.lua of an add-on   waits until you drive the car");
-    expect(game, "reload", "scripts loaded, 1 with errors");
+    check(click(7, "parts/program.lua", "door", "left", 1).find("isn't a text file") != std::string::npos, "  but no ready-made code", s_complaint);
+    check(click(1, "knob.lua", "knob", "left", 1).find("there is no script knob.lua in ") != std::string::npos, "  and other cars don't have it", s_complaint);
+    check(click(7, "parts/rim.lua", "knob", "left", 1).empty(), "  in a folder further down a script finds what lies beside it first", s_complaint);
+    hears("Door Left: beside.wav, 1");
+    check(click(7, "nothing.lua", "knob", "left", 1).find("there is no script nothing.lua in the add-on seven, and none in ") != std::string::npos,
+          "a script that is missing is missed in both places", s_complaint);
+    expect(game, "scripts", "seven/knob.lua   waits until you drive the car");
+    expect(game, "reload()", "scripts loaded, 1 with errors"); // as in Lua
+}
+
+/// What add-ons have for each other, and for the player: all of it is in one tree.
+void trySharedFiles(FakeGame& game)
+{
+    const auto lastWish = [](const char* plugin) { return std::string(reinterpret_cast<const char*(__cdecl*)()>(GetProcAddress(GetModuleHandleA(plugin), "LastWish"))()); };
+    const auto trigger = reinterpret_cast<TriggerFunction>(GetProcAddress(GetModuleHandleA("BlurScriptHook.asi"), "BlurScriptHookTrigger"));
+    const auto click = [&](int car, const char* script, const char* function) {
+        s_complaint.clear();
+        trigger(car, script, function, "Door Left", "left", 1, "Left door", &hearComplaint);
+        game.frames(3);
+        return s_complaint;
+    };
+    const auto hears = [&](const std::string& heard) {
+        const std::string wish = lastWish("BlurTriggers.asi");
+        check(wish == heard, "  BlurTriggers hears \"" + heard + "\"", wish);
+    };
+    expect(game, "files.read('hood pack/notes.txt')", "\"hoods\"");
+    expect(game, "files.find('hood pack/notes.txt')", "\"addons/hood pack/notes.txt\"");
+    expect(game, "files.find('hood pack/lib/angles.lua', 'lua')", "\"lua/hood pack/lib/angles.lua\"");
+    expect(game, "files.find('hood pack/lua/hood.lua')", "\"lua/hood pack/hood.lua\"");
+    expect(game, "files.find('good.lua', 'lua')", "\"lua/good.lua\"");
+    expect(game, "files.read('lua/garage.lua'):sub(1, 6)", "\"-- For\"");
+    expect(game, "files.read('hood pack/nothing.txt')", "nil");
+    expect(game, "files.exists('seven/dash.lua', 'lua')", "true");
+    expect(game, "files.exists('../../Blur.exe')", "false");
+    expect(game, "files.list('animations')[1]", "\"animations/hood pack/hood.cycle\"");
+    expect(game, "#files.list('addons/hood pack')", "9");
+    expect(game, "#files.list('hood pack')", "9");
+
+    // An add-on without a car
+    expect(game, "scripts", "hood pack/hood.lua   ok");
+    expect(game, "scripts", "hood pack/lib/angles.lua   starts when something asks for it");
+    expect(game, "scripts", "seven/dash.lua   starts when you drive the car");
+    expect(game, "hood = use('hood pack/hood.lua')", "");
+    expect(game, "hood.rights()", "\"few\"");
+    expect(game, "hood.count() > 0", "true");
+    expect(game, "hood.notes()", "\"hoods, 9, false\"");
+    expect(game, "hood.angle(8)", "4");
+    expect(game, "hood.slow()", "4"); // it waits in there, and is still itself afterwards
+    expect(game, "hood.lift()", "1");
+    hears("animations/hood pack/hood.cycle: 1, 2, audio/hood pack/metal/open.wav"); // its own, though the car hasn't got them
+    expect(game, "hood.lift('horn.wav')", "1");
+    hears("animations/hood pack/hood.cycle: 1, 2, horn.wav");
+    expect(game, "hood.roof()", "1");
+    hears("roof.cycle: 1, 0, silent"); // that of the car
+    expect(game, "car.animate('hood pack/hood.cycle')", "false"); // (this imitation of BlurTriggers only knows whole places)
+    expect(game, "hood.page()", "done");
+    check(lastWish("BlurCef.asi") == "for hood pack: open 0 hud.html?big at 0 0, 0 x 0, shown", "  and opens pages of its own", lastWish("BlurCef.asi"));
+    expect(game, "hood.grip(-0.5)", "done");
+    expect(game, "tune['Vehicle.TransverseGripScale']", "-0.5");
+    check(click(1, "hood pack/hood.lua", "called").empty(), "a trigger can name a script of another add-on", s_complaint);
+    hears("Door Left: left.wav, 1");
+    expect(game, "scripts", "hood pack/hood.lua for a car of the game   waits until you drive the car");
+
+    // In a folder further down: what lies beside a script comes first.
+    expect(game, "parts = use('hood pack/lib/parts.lua')", "");
+    expect(game, "parts.name()", "\"beside\"");
+    expect(game, "parts.turn()", "1");
+    hears("lua/hood pack/lib/turn.cycle: 1, 0, silent");
+    expect(game, "use('menu/menu.lua').turn()", "1");
+    hears("lua/menu/turn.cycle: 1, 0, silent");
+
+    // One of the player's own, and a copy of it for an add-on
+    expect(game, "use('shared').rights", "\"all\"");
+    expect(game, "use('shared.lua').hook_it() == nil", "true");
+
+    expect(game, "use('hood.lua')", "There is \"hood pack/hood.lua\"");
+    expect(game, "use('hood pack/wings.lua')", "the add-on hood pack has no script wings.lua");
+    expect(game, "use('nobody/wings.lua')", "no add-on is called nobody");
+    expect(game, "pcall(function() use('hood pack/hood.lua').grip() end) on_frame(function() end) return true", "true");
+    expect(game, "reload ( )", "scripts loaded, 1 with errors");
+    expect(game, "tune['Vehicle.TransverseGripScale']", "-1");
 }
 
 using PageSays = void(__cdecl*)(int page, int car, const char* screen, const char* script, const char* name, const char* value);
@@ -465,8 +569,9 @@ void tryPages(FakeGame& game)
     expect(game, "use('Good').times(6, 9)", "54");
     expect(game, "use('good.lua').nothing", "there is no nothing in good.lua");
     expect(game, "use('good.lua').x = 1", "can only be changed in good.lua");
-    expect(game, "use('nobody.lua')", "cannot open nobody.lua");
-    expect(game, "use('../good.lua')", "needs the name of a script");
+    expect(game, "use('nobody.lua')", "there is no script nobody.lua in ");
+    expect(game, "use('../good.lua')", "there is no script ../good.lua");
+    expect(game, "use(5)", "needs the name of a script");
 
     // What somebody writes into a page isn't meant for the scripts.
     expect(game, "keys = '' for _, key in ipairs({ 'B', 'F6' }) do on_key(key, function() keys = keys .. key end) end", "");
@@ -485,7 +590,7 @@ void tryPages(FakeGame& game)
     expect(game, "cef.screen('Dashboard'):on('ready', function(value) trip = value end)", "done");
     page(11, 7, "Dashboard", "dash.lua", "", "null");
     hears("open 7 menu.html at 0 0, 0 x 0"); // the script that comes with the car opens a window of its own
-    expect(game, "scripts", "dash.lua of an add-on   waits until you drive the car");
+    expect(game, "scripts", "seven/dash.lua   waits until you drive the car");
     page(11, 7, "Dashboard", "dash.lua", "ready", "21");
     hears(R"(tell 11 trip {"km":42})");
     expect(game, "trip", "21");
@@ -496,13 +601,15 @@ void tryPages(FakeGame& game)
     page(11, 7, "Dashboard", "dash.lua", " call", R"([1,"helpers.half",1,[84]])");
     hears("tell 11  answer [1,true,42]");
     page(11, 7, "Dashboard", "dash.lua", " call", R"([1,"ask_player",0,[]])");
-    check(std::strstr(lastWish(), "[1,false,") != nullptr && std::strstr(lastWish(), "this car has no script good.lua") != nullptr, "a car's script can't use those of the player", lastWish());
-    page(11, 7, "Dashboard", "dash.lua", " call", R"([2,"good.times",2,[6,7]])"); // not those of the player
-    hears(R"(tell 11  answer [2,false,"there is no function good.times in dash.lua of an add-on"])");
+    hears(R"(tell 11  answer [1,true,[42,"few"]])"); // a script of the player's as well, but it gets no more rights than this one
+    expect(game, "scripts", "shared.lua for seven   waits until you drive the car");
+    page(11, 7, "Dashboard", "dash.lua", " call", R"([2,"nobody.times",2,[6,7]])");
+    hears(R"(tell 11  answer [2,false,"there is no function nobody.times in seven/dash.lua"])");
     page(11, 7, "Dashboard", "", " call", R"([3,"good.times",2,[6,7]])");
     hears(R"(tell 11  answer [3,false,"there is no function good.times in a script that goes with the page"])");
     page(11, 7, "Dashboard", "missing.lua", "", "null");
-    check(contentOf("scripts/BlurScriptHook.log").find("BlurCef.ini of car 7: there is no script missing.lua") != std::string::npos, "a script that is missing is in the log");
+    check(contentOf("scripts/BlurScriptHook.log").find("BlurCef.ini of seven: there is no script missing.lua in the add-on seven, and none in ") != std::string::npos,
+          "a script that is missing is in the log");
 
     expect(game, "reload", "scripts loaded, 1 with errors");
     check(std::string(lastWish()).starts_with("close "), "reload closes the windows of the scripts", lastWish());
@@ -520,7 +627,7 @@ void setOnline(bool online)
 }
 
 /// The scripts in the folder "lua" of a car: they run while the player drives it, and only then.
-void tryCarScripts(FakeGame& game)
+void tryCarScripts(FakeGame& game, bool hasTree)
 {
     // A race with three cars, in which the player sits in the last one, as the game has it in its memory.
     static char object[0xD00] = {}, race[0x40] = {}, owner[0xA20] = {}, cars[0x300] = {}, vehicle[0x2E0] = {};
@@ -548,18 +655,20 @@ void tryCarScripts(FakeGame& game)
     put(vehicle + 0x2D0, 7);
     expect(game, "names = 0 for _ in pairs(UIEnums) do names = names + 1 end", "");
     pass(300);
-    expect(game, "scripts", "trainer.lua   ok");
+    expect(game, "scripts", "test_dear_imgui_menu.lua   ok");
     check(gravity < -9.7f, "in the menus he drives no car");
     expect(game, "rawset(UIScreen, 'GetCurrentScreen', function() return 'Ingame/Hud.lua' end)", "");
 
     drive(7);
-    expect(game, "scripts", "moon.LUA of an add-on   ok");
+    expect(game, "scripts", "seven/moon.LUA   ok");
     check(gravity == -3, "a script in the folder lua runs without anybody naming it", std::to_string(gravity));
     check(lastWish("BlurCef.asi") == "open 7 moon.html at 0 0, 0 x 0, shown", "  and opens its window", lastWish("BlurCef.asi"));
     const std::string log = contentOf("scripts/BlurScriptHook.log");
     check(log.find("moon: got through with 0 of 21: ") != std::string::npos, "  it gets nothing that it mustn't have", log.substr(std::min(log.rfind("moon: got"), log.size())));
     check(log.find("moon: may count true") != std::string::npos, "  but may look at the race");
     check(log.find("notes.txt") == std::string::npos, "  and what is no script isn't one");
+    if (hasTree)
+        expect(game, "scripts", "seven/parts/wheel.lua   starts when something asks for it"); // it is in a folder further down
     expect(game, "Amax.GetNumVehicles() == 99", "false");
     expect(game, "car.open('Door Left')", "true");
     expect(game, "car.is_lit('Arc')", "false");
@@ -575,13 +684,23 @@ void tryCarScripts(FakeGame& game)
     check(speed == 0.5f, "it can slow the game down");
 
     drive(8);
-    expect(game, "scripts", "moon.LUA of an add-on   waits until you drive the car");
+    expect(game, "scripts", "seven/moon.LUA   waits until you drive the car");
     check(gravity < -9.7f && speed == 1, "in another car everything is as it was", std::format("{} {}", gravity, speed));
     check(lastWish("BlurCef.asi") == "show 4 0", "  its window is gone", lastWish("BlurCef.asi"));
     expect(game, "car.close('Door Left')", "true");
     game.press(VK_F3);
     game.press(VK_F4);
     check(lastWish("BlurTriggers.asi") == "Door Left: , 0, 0, usual" && speed == 1, "  and it hears no keys", lastWish("BlurTriggers.asi"));
+
+    if (hasTree) { // Another car whose script uses one of car 7, and that one another of its own add-on.
+        drive(9);
+        expect(game, "scripts", "seven/parts/wheel.lua for nine   ok");
+        expect(game, "scripts", "seven/helpers.lua for nine   ok");
+        reinterpret_cast<TriggerFunction>(GetProcAddress(GetModuleHandleA("BlurScriptHook.asi"), "BlurScriptHookTrigger"))(9, "nine.lua", "knob", "", "left", 1, "Knob", &hearComplaint);
+        game.frames(3);
+        check(lastWish("BlurTriggers.asi") == "Door Left: wheel2.wav, 1", "one add-on uses the script of another one", lastWish("BlurTriggers.asi"));
+        drive(8);
+    }
 
     drive(7);
     check(gravity == -3 && lastWish("BlurCef.asi") == "show 4 1", "back in the car it goes on", std::format("{} {}", gravity, lastWish("BlurCef.asi")));
@@ -609,6 +728,9 @@ void tryCarScripts(FakeGame& game)
     setOnline(false);
     pass(300);
     check(gravity == -3 && speed == 1, "afterwards the car has its script again", std::format("{} {}", gravity, speed));
+    expect(game, "reload", "scripts loaded, 1 with errors");
+    expect(game, "scripts", "seven/moon.LUA   ok");
+    check(gravity == -3, "after reload the scripts of the car run at once", std::to_string(gravity));
 
     *reinterpret_cast<char**>(0x011AA04C) = nullptr;
     expect(game, "rawset(UIScreen, 'GetCurrentScreen', nil)", "");
@@ -652,22 +774,22 @@ int keysPressed()
 }
 
 /// The music of a race as it lies in the game's memory (Music.cpp): what the game's thread has of it, and the sound graph with the parts that the
-/// plugin looks at. In the graph of a music mod the songs are in an order of their own: first the third, then the first and the second.
+/// plugin looks at.
 struct FakeMusic {
-    enum Part { Song0, Song1, Song2, Selector, List, Next, Play, Stop, Count };
-    static constexpr DWORD kSong = 0x00E86CF8, kSelector = 0x00E88288, kVariable = 0x00E88FE8, kScript = 0x00E87FD0;
+    enum Part { Song0, Song1, Song2, Selector, Other, Next, Play, Stop, Count };
+    static constexpr DWORD kSong = 0x00E86CF8, kSelector = 0x00E88288, kScript = 0x00E87FD0;
     static constexpr DWORD kOther = 0x00E880F8; // of another kind: the plugin walks past it
     static constexpr std::size_t kValuesOfPart = 0x50;
 
-    /// `hasList`: the graph of a music mod.
-    explicit FakeMusic(bool hasList)
+    /// `hasOrder`: the play script also says which song comes after each: first the third, then the first and the second. Without it the game draws them.
+    explicit FakeMusic(bool hasOrder)
     {
         const struct {
             DWORD functions;
             const char* name;
             const char* wave;
         } parts[Count] = {{kSong, "InGameMusic00", "AtomicMoog"}, {kSong, "InGameMusic01", "BLUR_track2"}, {kSong, "InGameMusic02", "MyOwn_song"},
-                          {kSelector, "InGameMusicSelectorIndex", ""}, {hasList ? kVariable : kOther, "InGameMusicShuffleIndex", ""},
+                          {kSelector, "InGameMusicSelectorIndex", ""}, {kOther, "InGameMusicVolume", ""},
                           {kScript, "InGameLicensedMusicNextTrackScript", ""}, {kScript, "InGameLicensedMusicPlayScript", ""},
                           {kScript, "InGameLicensedMusicStopScript", ""}};
         constexpr DWORD kSize = 0x40; // of a part, in here
@@ -682,14 +804,19 @@ struct FakeMusic {
             m_records[3 * i + 1] = text("InGameMusic");
             m_records[3 * i + 2] = text(parts[i].wave);
         }
-        // The orders of the play script: "compare with 0, and if it is that, go to...", and there "play" to a song.
+        // The orders of the play script: "compare with 0, and if it is that, go to...", and there "play" to a song, and "the number is 1 now".
         DWORD* const code = m_records + 3 * Count;
-        const DWORD chosen = hasList ? List : Selector, order[] = {hasList ? 2u : 0u, hasList ? 0u : 1u, hasList ? 1u : 2u};
+        const DWORD order[] = {hasOrder ? 2u : 0u, hasOrder ? 0u : 1u, hasOrder ? 1u : 2u};
+        const auto number = [](DWORD value) { return std::bit_cast<DWORD>(static_cast<float>(value)); };
         for (DWORD i = 0; i < 3; ++i) {
-            const DWORD to = 16 + 4 * i;
-            const DWORD compare[] = {0x1317, chosen << 16, std::bit_cast<DWORD>(static_cast<float>(i)), 0x1101, to}, play[] = {0x1000, order[i] << 16, 0, 0x1202};
+            const DWORD to = 16 + 8 * i;
+            const DWORD compare[] = {0x1317, Selector << 16, number(i), 0x1101, to}, play[] = {0x1000, order[i] << 16, 0, 0x1202},
+                        playAndCount[] = {0x1000, order[i] << 16, 0, 0x1004, number((i + 1) % 3), 0x1002, Selector << 16, 0x1202};
             std::ranges::copy(compare, code + 5 * i);
-            std::ranges::copy(play, code + to);
+            if (hasOrder)
+                std::ranges::copy(playAndCount, code + to);
+            else
+                std::ranges::copy(play, code + to);
         }
         code[15] = 0x1202;
         m_records[3 * Play + 1] = kCode;
@@ -750,7 +877,7 @@ private:
 
     char m_texts[1000] = {}, m_kind[0x60] = {}, m_graph[0x60] = {}, m_values[kValuesOfPart * Count] = {}, m_engine[0x13000] = {}, m_shell[0x20] = {}, m_music[0x830] = {};
     std::size_t m_textLength = 0;
-    static constexpr DWORD kCode = 28; // words
+    static constexpr DWORD kCode = 40; // words
     DWORD m_records[3 * Count + kCode] = {}, m_parts[1 + Count + 0x10 * Count] = {}, m_numbers[1] = {}, m_shells[2] = {}, m_name[2] = {}, m_audio[4] = {};
 };
 
@@ -799,48 +926,57 @@ void tryMusic(FakeGame& game)
     {
         const auto music = std::make_unique<FakeMusic>(true);
         music->play(2);
-        music->number(FakeMusic::List) = 1; // the one after this
+        music->number(FakeMusic::Selector) = 1; // the one after this
         expect(game, "music.skip(-1)", "true");
-        check(music->runs(FakeMusic::Stop), "a list of songs stops, too");
+        check(music->runs(FakeMusic::Stop), "songs with an order stop, too");
         expect(game, "music.track().title", "Score 2"); // from the first to the last: known at once, though the old one can still be heard
         expect(game, "music.skip(-1)", "true");
         expect(game, "music.track().title", "Atomic Moog");
         check(!music->runs(FakeMusic::Stop) && !music->runs(FakeMusic::Play), "whoever goes on clicking hears nothing yet");
         music->play(-1);
-        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::List) == 1, "then only the last one starts", std::to_string(music->number(FakeMusic::List)));
+        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::Selector) == 1, "then only the last one starts", std::to_string(music->number(FakeMusic::Selector)));
         music->play(0);
-        music->number(FakeMusic::List) = 2;
-
-        // The plugin that comes with music mods keeps all of this to itself.
-        expect(game, "do local in_race, own_music, on_value, pos, TRACKS, clock, pending = true, false, 1, 1, { 'a', 'b', 'c' }, 5 "
-                     "local wait_hud, track_start, shown = true, 0, false local function banner_show(p) return p == 2 end "
-                     "local function switch_to(p) pos, wait_hud, pending, track_start, shown = p, false, { clock + 0.75, p + 2 }, clock + 1.5, banner_show(p) end "
-                     "local function race_start() return own_music, on_value, TRACKS end "
-                     "debug.getregistry()._LOADED['musicctl.musicctl'] = { GoScreen = function(busy) if in_race and busy == nil then race_start() switch_to(pos) end "
-                     "pending = busy and {} or nil return pos .. ' ' .. track_start .. ' ' .. tostring(shown) end } end", "");
-        const std::string asksPlugin = "debug.getregistry()._LOADED['musicctl.musicctl'].GoScreen";
+        music->number(FakeMusic::Selector) = 2;
         expect(game, "music.skip(1)", "true");
-        check(music->runs(FakeMusic::Stop), "with the plugin MusicCtl it goes as quickly");
-        expect(game, asksPlugin + "(false)", "2 5.2 true");
+        check(music->runs(FakeMusic::Stop), "forward it goes in the same order");
         expect(game, "music.track().title", "Score 2");
         music->play(-1);
-        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::List) == 2, "and the plugin knows what plays", std::to_string(music->number(FakeMusic::List)));
+        check(waitFor(*music, FakeMusic::Play) && music->number(FakeMusic::Selector) == 2, "and the right one starts", std::to_string(music->number(FakeMusic::Selector)));
         music->play(1);
-        expect(game, asksPlugin + "(true)", "2 5.2 true"); // it is about to change the song itself
-        expect(game, "music.skip(1)", "true");
-        check(!music->runs(FakeMusic::Stop), "while it changes the song itself, it does that as well");
-        expect(game, "music.track().title", "My Own song");
-        expect(game, "debug.getregistry()._LOADED['musicctl.musicctl'] = nil", "");
     }
     MH_RemoveHook(reinterpret_cast<void*>(0x00550990));
     expect(game, "music.track()", "nil");
+}
+
+/// Whoever chooses online play hears that there is none with plugins. The menu itself is in the game's files, which are not loaded here.
+void onlinePlay(FakeGame& game)
+{
+    std::puts("\nOnline play");
+    expect(game, "steps = {} game.UIEnums.GameMode = { Online = 5, SystemLink = 7 } "
+                 "game.SetupCustomPopup = function(kind) steps[#steps + 1] = 'box ' .. kind .. ' ' .. game.CustomPopup.Data[kind].message_text_ID end "
+                 "game.CustomPopup = { Data = { [game.UIEnums.CustomPopups.NoLanGames] = { next_text_ID = 7 } } } "
+                 "game.net_MpEnter = function(mode) steps[#steps + 1] = 'enter ' .. mode end "
+                 "game.net_StartServiceConnection = function(online) steps[#steps + 1] = 'connect ' .. tostring(online) end "
+                 "game.net_StartStorageDownload = function() steps[#steps + 1] = 'profile' end", "");
+    game.frames(2);
+    const std::string message = std::to_string(onlinelock::kMessage), show = " local all = table.concat(steps, ', ') steps = {} return all";
+    expect(game, "game.net_MpEnter(game.UIEnums.GameMode.SystemLink) game.net_StartServiceConnection(false)" + show, "enter 7, connect false");
+    expect(game, "game.net_MpEnter(game.UIEnums.GameMode.Online) game.net_StartServiceConnection(true)" + show, "box 16972 " + message);
+    expect(game, "game.net_MpEnter(game.UIEnums.GameMode.Online) game.net_StartStorageDownload()" + show, "box 16972 " + message);
+    expect(game, "game.net_StartServiceConnection(true) game.net_StartStorageDownload()" + show, "connect true, profile");
+    const auto textOf = reinterpret_cast<const wchar_t*(__thiscall*)(std::uintptr_t, std::uint32_t)>(onlinelock::game::kTextOf);
+    constexpr std::uintptr_t kTexts = 0x01160B1C;
+    const std::wstring says = textOf(kTexts, onlinelock::kMessage);
+    check(says == onlinelock::messageFor({L"winmm.dll"}) && says.find(L"rename winmm.dll to winmm.dll.bak.") != std::wstring::npos, "the box names the file to rename");
+    check(onlinelock::messageFor({L"dinput8.dll", L"winmm.dll"}).find(L"rename dinput8.dll to dinput8.dll.bak and winmm.dll to winmm.dll.bak.") != std::wstring::npos, "... all of them");
+    expect(game, "for _, name in ipairs({ 'SetupCustomPopup', 'CustomPopup', 'net_MpEnter', 'net_StartServiceConnection', 'net_StartStorageDownload' }) do game[name] = nil end game.UIEnums.GameMode = nil", "");
 }
 
 void run(const std::string& pictures, void* ui)
 {
     countDevices();
     // The loader loads the plugins when the program next calls one of a few Windows functions.
-    check(LoadLibraryA("dinput8.dll") != nullptr, "the ASI loader (dinput8.dll) loads");
+    check(LoadLibraryW(std::filesystem::absolute("winmm.dll").c_str()) != nullptr, "the ASI loader (winmm.dll) loads");
     GetModuleHandleA("kernel32.dll");
     GetStartupInfoA(std::make_unique<STARTUPINFOA>().get());
     GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "Sleep");
@@ -869,6 +1005,8 @@ void run(const std::string& pictures, void* ui)
     expect(game, "SinglePlayer.NewSaveGame()", "changes your save game");
     expect(game, "UIEnums.ScoringType.Shunt", "1");
     expect(game, "this is not lua", "'=' expected near");
+
+    onlinePlay(game);
 
     std::puts("\nCommands");
     expect(game, "help", "natives [words]");
@@ -929,11 +1067,27 @@ void run(const std::string& pictures, void* ui)
     }
 
     std::puts("\nThe scripts that come with the plugin");
-    for (const std::string name : {"trainer", "hello", "hud", "slow_motion", "watch_screens", "doors"})
+    for (const std::string name : {"test_dear_imgui_menu", "hello", "hud", "slow_motion", "watch_screens", "doors"})
         expect(game, "scripts", name + ".lua   ok");
+    check(contentOf("scripts/BlurScriptHook.log").find("Type reload() after you changed a script") != std::string::npos, "the console says how to load them again");
+    const bool hasTree = GetProcAddress(GetModuleHandleA("BlurAddOns.asi"), "BlurFilesRead") != nullptr;
+    if (!hasTree) // that one can't say what it calls its add-ons
+        expect(game, "game.addon_cars = function() return { { id = 7, pack = 'seven' }, { id = 9, pack = 'nine.pak' } } end", "");
+    expect(game, "menu = use('menu/menu.lua')", ""); // it lies in a folder further down, and so does what it uses
+    expect(game, "menu.colour()", "\"red\"");
+    expect(game, "menu.notes()", "\"beside the menu\"");
+    expect(game, "menu.page()", "done");
+    const auto openedPage = reinterpret_cast<const char*(__cdecl*)()>(GetProcAddress(GetModuleHandleA("BlurCef.asi"), "LastWish"))();
+    check(std::string(openedPage) == "open 0 menu/menu.html?big at 0 0, 0 x 0, shown", "  and its page", openedPage);
+    expect(game, "reload", "scripts loaded, 1 with errors");
     tryCar(game);
     tryPages(game);
-    tryCarScripts(game);
+    tryCarScripts(game, hasTree);
+    if (!hasTree) {
+        expect(game, "use('hood pack/hood.lua')", "you need the plugin BlurAddOns, 0.17 or newer");
+        return;
+    }
+    trySharedFiles(game);
     expect(game, "hello Anna", "Hello Anna!");
     game.press(VK_RIGHT);
     s_arrowHeld = true;
@@ -954,12 +1108,12 @@ void run(const std::string& pictures, void* ui)
     for (int i = 0; i < 10; ++i)
         game.press(VK_UP);
     game.press(VK_RETURN); // "give me a power-up": there is no race
-    expect(game, "scripts", "trainer.lua   ok");
+    expect(game, "scripts", "test_dear_imgui_menu.lua   ok");
     // Now it looks to scripts as if there was one.
     expect(game, "for name, results in pairs({ GetNumVehicles = { 20 }, IsGamePaused = { false }, SP_IsStreetRace = { true }, "
                  "SP_StreetRaceState = { 'lights', 3 }, GetRevs01 = { 0.95 } }) do rawset(Amax, name, function() return unpack(results) end) end", "");
     game.frames(5);
-    game.savePicture(pictures + "/6-trainer.bmp");
+    game.savePicture(pictures + "/6-test_dear_imgui_menu.bmp");
     expect(game, "scripts", "hud.lua   ok");
     game.press(VK_F7);
     check(keysPressed() == 2, "and to the game again after closing it");

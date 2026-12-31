@@ -1,102 +1,112 @@
 # BlurScriptHook
 
-ASI plugin that adds a console, the game's own functions (natives) and your own Lua scripts to Blur (2010, PC).
+BlurScriptHook is a plugin for Blur (2010, PC). It adds a console to the game, and it runs your own scripts. It does not change the files of the game.
 
-![The console](docs/console.png)
+![The console above a race](docs/console.png)
 
-Blur's menus and HUD are written in Lua, and the engine offers them 1,103 functions. The developers
-also left 3,297 tuning variables and 103 commands of their own in the game, and it still reads most of
-them. The plugin runs inside that same Lua, so the console and your scripts can use all of it.
+**All functions of the game are on one page: [c6g3.github.io/BlurScriptHook](https://c6g3.github.io/BlurScriptHook/).** The page describes 1103 functions
+(natives), 3297 variables and 103 commands of the game, and all functions of the plugins. It has a search, and more than 30 scripts that you can copy.
 
-**Look things up: [c6g3.github.io/BlurScriptHook](https://c6g3.github.io/BlurScriptHook/)** explains every function,
-variable, command and enum: what it does, what it is good for and how to call it. It has a search and more than 30 scripts
-to copy. Without internet, the same page is `[game folder]\scripts\BlurScriptHook\natives.html`.
+[![The page with all functions](docs/natives.png)](https://c6g3.github.io/BlurScriptHook/)
 
-[![The reference](docs/natives.png)](https://c6g3.github.io/BlurScriptHook/)
+These words have a special meaning in the guides:
 
-## Install
-
-1. Get the newest `BlurScriptHook-….zip` from the [Releases](https://github.com/C6G3/BlurScriptHook/releases) page.
-2. Close Blur and unpack the zip into `[game folder]`, the folder where `Blur.exe` is. If Windows asks whether to replace
-   `dinput8.dll`, say yes.
-3. Start Blur. A message in the top left corner says that the plugin runs.
-
-These are there now:
-
-| | |
+| Word | Meaning |
 | --- | --- |
-| `[game folder]\dinput8.dll` | the ASI loader, which loads plugins into the game |
-| `[game folder]\scripts\BlurScriptHook.asi` | the plugin |
-| `[game folder]\scripts\BlurScriptHook` | the reference and the scripts |
+| **script** | A text file with the extension `.lua`. It contains instructions for the game. |
+| **native** | A function of the game itself, for example `Amax.RepairVehicle`. |
+| **variable** | A value of the game that you can change, for example `Vehicle.Gravity`. |
+| **console** | A window in the game where you type instructions. **F8** opens it. |
+| **plugin** | A file with the extension `.asi`. It gives the game new functions. |
+| `[game folder]` | The folder that contains `Blur.exe`. |
 
-The ASI loader comes with the zip because it is easy to get the wrong one: Blur is a 32-bit game, and with a 64-bit
-`dinput8.dll` nothing happens at all.
+## The download contains five plugins
 
-For an update, unpack the new zip over the old one. To keep your settings and changes, skip `BlurScriptHook.ini` and the
-scripts you have changed when Windows asks.
+You install all of them at the same time. They operate together, but each of them also operates without the others.
 
-To take the plugin out again, delete `BlurScriptHook.asi`, `BlurScriptHook.ini` and the folder `BlurScriptHook` in
-`[game folder]\scripts`.
+| Plugin | What it does | Its own page |
+| --- | --- | --- |
+| **BlurScriptHook** | The console, and Lua scripts. | this page |
+| **BlurAddOns** | New cars. Add-ons can use the files of each other. | [github.com/C6G3/BlurAddOns](https://github.com/C6G3/BlurAddOns) |
+| **BlurTriggers** | Click on the car to open doors, bonnet and boot. Buttons and knobs in add-on cars. | [github.com/C6G3/BlurTriggers](https://github.com/C6G3/BlurTriggers) |
+| **BlurCef** | Web pages on the dashboard and in windows above the game. | [github.com/C6G3/BlurCEF](https://github.com/C6G3/BlurCEF) |
+| **BlurAdvancedCamera** | The seat of the driver, a camera that flies, and a driver who can walk. | [github.com/C6G3/BlurAdvancedCamera](https://github.com/C6G3/BlurAdvancedCamera) |
 
-**No message in the top left corner?** Look into `[game folder]\scripts\BlurScriptHook.log`, which the plugin writes anew
-whenever the game starts. If there is none, or an old one, the plugin wasn't loaded: take `dinput8.dll` from the zip once
-more, security software sometimes removes it. "This is not the Blur.exe the plugin was made for" means that the game isn't
-version 1.2; the plugin stays switched off then.
+To get only one plugin, go to its own page. To remove one plugin, delete its files in `[game folder]\scripts`. Their names start with the name of the plugin.
 
-It works beside the AMAX online mod. Take version 0.8.2 or newer for that: with older ones the game ended soon after the
-start.
+## Install the plugins
 
-**New cars** are the job of another plugin, [BlurAddOns](https://github.com/C6G3/BlurAddOns). Both work side by side.
-(Until 0.7 that was a part of this one.)
+Version 1.2 of Blur is necessary. BlurCef also uses a 64-bit Windows 10 or 11.
 
-## In the game
+1. Download the newest `BlurScriptHook-….zip` from the [Releases](https://github.com/C6G3/BlurScriptHook/releases) page.
+2. Close Blur.
+3. Unzip the file into `[game folder]`.
+4. If Windows shows a message about `winmm.dll`, replace this file.
+5. Start Blur. A message in the top left corner shows the version, and the key of the console.
 
-| Key | |
+To install a newer version, do the same steps. If you changed an example script, give it a different name first. Your settings stay.
+Versions before 0.18 used the name `dinput8.dll` for `winmm.dll`. If no other mod uses `dinput8.dll`, delete this file.
+
+| File | Function |
 | --- | --- |
-| F8 | the console, the list of natives, the tuning variables and your scripts |
-| F7 | the trainer, a small menu made with a script: the arrow keys choose and change, Enter does it |
+| `[game folder]\winmm.dll` | Loads plugins into the game. This is the 32-bit version of Ultimate ASI Loader. |
+| `[game folder]\scripts\BlurScriptHook.asi` | The plugin. |
+| `[game folder]\scripts\BlurScriptHook.ini` | Your settings. The plugin makes this file when the game starts for the first time. |
+| `[game folder]\scripts\BlurScriptHook` | The folder for your scripts. It also contains the page with all functions, `natives.html`. |
+| `[game folder]\addons` | The folder for add-on cars. |
 
-Things to type into the console:
+The download has approximately 155 MB, because BlurCef contains a full browser.
 
-| | |
+## The keys
+
+| Key | Function | From |
+| --- | --- | --- |
+| F8 | The console, the list of natives, the variables and your scripts. | BlurScriptHook |
+| F7 | A test menu: `test_dear_imgui_menu`. It gives you power-ups, slow motion and more. | a script |
+| F9 | A test window: `test_html_menu`. | a script, with BlurCef |
+| C | The subsequent camera. | BlurAdvancedCamera |
+| F | Go out of the car, or get into it. | BlurAdvancedCamera |
+| mouse | A pointer that opens doors. | BlurTriggers |
+
+The two test menus are rough tests. They show what a script can do. Their files are `test_dear_imgui_menu.lua` and `test_html_menu.lua`.
+
+![The test menu during a race](docs/test_dear_imgui_menu.png)
+
+## Use the console
+
+Press **F8**, type an instruction, and press Enter. The Tab key completes a name. The up arrow shows the instructions that you typed before.
+
+| Type this | Result |
 | --- | --- |
 | `help` | all commands |
-| `natives repair` | functions that have to do with "repair" |
-| `help Amax.RepairVehicle` | what one function or variable does, and how it is used |
-| `Amax.GetNumVehicles()` | calls a function and shows what it returns |
-| `find gravity` | variables that have to do with "gravity" |
-| `set Vehicle.Gravity -3` | changes one; `reset Vehicle.Gravity` takes it back |
-| `save` | keeps your changes for the next start |
-| `speed 0.3` | slow motion; `speed 1` is normal |
+| `natives repair` | all natives about "repair" |
+| `help Amax.RepairVehicle` | the description of a native or a variable |
+| `Amax.GetNumVehicles()` | calls a native, and shows its result |
+| `find gravity` | all variables about "gravity" |
+| `set Vehicle.Gravity -3` | changes a variable |
+| `reset Vehicle.Gravity` | gives a variable the value of the game again |
+| `save` | keeps your changes for the subsequent start of the game |
+| `speed 0.3` | slow motion. `speed 1` is the usual speed. |
+| `scripts` | all scripts, also those of add-ons, and when each of them starts |
+| `reload()` | loads all scripts again after you changed one |
 
-The Tab key completes names, the arrow up brings back earlier lines.
+These items are a good start. All of them were tested in the game:
 
-### Good ones to start with
-
-| | |
+| Item | Function |
 | --- | --- |
-| `Vehicle.Gravity` | -9.8 is normal, 0 is none |
-| `Perks.Gift.Any.Type`, then `run Perks.Gift.Any.GrantPerk` | gives you a power-up; `FirePerk` fires it at once |
-| `Perks.Gift.Any.Replenish` | power-ups are never used up |
-| `run Perks.Nitrous.Debug.SavePosition`, `LoadPosition` | remembers where you are, and puts you back there |
-| `Amax.SpectateVehicle(3)` | watches another car; you are car 0 in the single-player game |
-| `Amax.StartPhotoCam()`, `Amax.EndPhotoCam()` | the photo camera, in the middle of a race |
-| `Camera2.CameraChoice` | the developers' cameras, for example `FlyCamera`; `GameFeed` is normal |
-| `Cheats.NumEventLaps` | laps of the next race |
+| `Vehicle.Gravity` | -9.8 is usual, and 0 is no gravity |
+| `Perks.Gift.Any.Type`, then `run Perks.Gift.Any.GrantPerk` | gives you a power-up |
+| `Perks.Gift.Any.Replenish` | you keep a power-up after you use it |
+| `run Perks.Nitrous.Debug.SavePosition`, `run Perks.Nitrous.Debug.LoadPosition` | saves your position, and puts you back to it |
+| `Amax.SpectateVehicle(3)` | shows a different car. Your car is 0 in single player. |
+| `Camera2.CameraChoice` | the cameras of the programmers, for example `FlyCamera`. `GameFeed` is usual. |
+| `Cheats.NumEventLaps` | the number of laps in the subsequent race |
 
-All of these were tried in the game. The [reference](https://c6g3.github.io/BlurScriptHook/) marks them with "tried in the
-game", and has many more.
+## Write your own scripts
 
-## Your own scripts
-
-![The trainer](docs/trainer.png)
-
-Scripts are `.lua` files in `[game folder]\scripts\BlurScriptHook`. After a change, type
-`reload` in the console; the game keeps running. Mistakes show up on the Scripts page and never
-stop the game or other scripts.
+This is a full script. Put it into `[game folder]\scripts\BlurScriptHook` with the name `slow.lua`, and type `reload()` in the console:
 
 ```lua
--- Slow motion for two seconds when you press B.
 on_key("B", function()
     game_speed(0.3)
     wait(2000)
@@ -104,89 +114,84 @@ on_key("B", function()
 end)
 ```
 
-`trainer.lua` is switched on when you install, and so is `living_cars.lua`: in new cars that have the parts for it the engine shakes on
-its mounts and the driver pulls a paddle for every gear. The other examples have a `_` in front of their name,
-which switches a script off: `_hello.lua` (start here), `_slow_motion.lua`, `_hud.lua`,
-`_doors.lua` and `_watch_screens.lua`. The [reference](https://c6g3.github.io/BlurScriptHook/) has more to copy, from a rev
-counter to a menu of your own.
+When you press B, the game is slow for two seconds. The guide describes each line, and shows more examples:
 
-**Click it in the car:** with the plugin [BlurTriggers](https://github.com/C6G3/BlurTriggers) you point at a door, at the bonnet
-or at a knob and click, and that can run a function of your script. `_doors.lua` shows how.
-
-**Windows made with HTML:** with the plugin [BlurCef](https://github.com/C6G3/BlurCEF) your script opens a web page over the game.
-Its buttons call the functions of your script and get what they return.
-
-Besides Lua itself and all natives, a script has these (examples for each are in the reference, under
-[Script helpers](https://c6g3.github.io/BlurScriptHook/#helpers)):
-
-| | |
+| You want to | See |
 | --- | --- |
-| `wait(ms)` | lets the game go on for so many milliseconds; `wait(0)` is one frame |
-| `on_key("F6", fn)`, `key_down("W")` | a key was pressed; a key is held |
-| `grab_keys({"UP", "ENTER"})` | the game doesn't see these keys, for a menu of your own; `grab_keys()` gives them back |
-| `in_race()` | true while a race is on the screen |
-| `addon_cars()` | the cars that the plugin [BlurAddOns](https://github.com/C6G3/BlurAddOns) has brought in: `id` and `pack` of each; an empty list without it |
-| `car.open("Door Left")`, `car.close("Door Left")` | opens and shuts doors, lids, windows and mirrors of your car, with [BlurTriggers](https://github.com/C6G3/BlurTriggers). `car.toggle`, `car.slide`, `car.loosen`, `car.position`, `car.is_open` and `car.sound` go with them |
-| `car.animate("roof.cycle")` | plays a movement that a car from [BlurAddOns](https://github.com/C6G3/BlurAddOns) brings along: a roof that folds itself away, for example. `car.animation` says how far it is. BlurTriggers 0.4 or newer does it |
-| `car.turn("Needle Speed", 90)`, `car.shift("Engine Block", 0, 0.002, 0)` | hold a part of your car where you want it: a needle, a fan, an engine that shakes. `car.now()` says what the car does at this moment, from its speed to how far the driver has turned the wheel. `car.label` changes the words in a bubble of BlurTriggers, and `car.loop("fan.wav", "SteeringWheel", 0.4)` lets a sound go on. All of them need its version 0.5 |
-| `car.light("Reading Left")` | switches a light in the cabin of your car on or off, when the car has some of its own; `car.is_lit` says how it is. [BlurAddOns](https://github.com/C6G3/BlurAddOns) 0.16 or newer does it |
-| `music.track()`, `music.skip(1)` | the song of the race that plays now, with its title and its artist; and the next one or the one before. How loud the music is: `tune["Audio.System.VolumeSettings.MusicVolume"]` |
-| `cef.open("menu.html", options)` | a web page over the game, with [BlurCef](https://github.com/C6G3/BlurCEF). `window:show()`, `window:send()` and `window:on()` go with it, and `BlurCef.call()` in the page. `cef.screen("Dashboard")` is a display in the car |
-| `use("doors.lua")` | what another of your scripts has made: `use("doors.lua").open_all()` |
-| `game_speed(0.3)` | how fast the game runs; 1 is normal |
-| `on_frame(fn)` | runs many times a second, gets the seconds since the last time |
-| `start(fn)` | runs a function beside the script, so it can `wait()` |
-| `notify(text, seconds)` | a short message on the screen |
-| `draw_text(x, y, text, options)` | for one frame; `options` can have `size`, `colour`, `opacity`, `align` |
-| `draw_box(x, y, width, height, options)` | the same with `colour` and `opacity`; the screen goes from 0 to 1 |
-| `tune["Name"]`, `tune["Name"] = value` | reads and changes a tuning variable |
-| `tune.run(name)`, `tune.reset(name)`, `tune.find(words)`, `tune.save()` | commands and variables, as in the console |
-| `command("word", fn, help)` | adds a command to the console |
-| `hook("Library.Name", fn)` | runs your function when the game calls one of its own; see `_watch_screens.lua` |
-| `print(...)`, `show(table)` | writes to the console |
-| `game`, `script_name` | everything in the game's Lua, and the name of your file |
+| write your first script | [Write scripts](docs/MODDING.md#your-first-script) |
+| show text on the screen | [Example 2](docs/MODDING.md#example-2-show-a-value-on-the-screen) |
+| change the physics | [Example 3](docs/MODDING.md#example-3-change-a-variable-of-the-game) |
+| call a function of the game | [Example 4](docs/MODDING.md#example-4-call-a-function-of-the-game) |
+| open doors, turn needles, play sounds | [Example 6](docs/MODDING.md#example-6-move-parts-of-your-car) |
+| run a function when you click on the car | [Make triggers](https://github.com/C6G3/BlurTriggers/blob/main/docs/MODDING.md) |
+| make a menu with HTML | [Make web pages for the game](https://github.com/C6G3/BlurCEF/blob/main/docs/MODDING.md) |
+| put a script into an add-on car | [Example 7](docs/MODDING.md#example-7-a-script-in-an-add-on-car) and [Make an add-on car](https://github.com/C6G3/BlurAddOns/blob/main/docs/MAKE-A-CAR.md) |
+| use a file of a different add-on | [Shared files](https://github.com/C6G3/BlurAddOns/blob/main/docs/SHARED-FILES.md) |
+| find a function | [List of all functions](https://c6g3.github.io/BlurScriptHook/) |
 
-Keys are called `F1` to `F24`, `A`, `7`, `SPACE`, `ENTER`, `LEFT`, `PAGEUP`, `NUMPAD5` and so on.
+The download contains one more script that is on: `living_cars.lua`. In add-on cars with an engine part, it moves the engine as if the engine vibrates, and it moves the
+paddles of the gearbox. To set it to off, put the character `_` at the start of its name.
 
 ## Safety
 
-- **Online:** in an online session the plugin pauses and gives every variable the game's own value.
-- **Local network:** there it works as usual. Scripts run on your PC only, and nobody else needs the plugin.
-- **Your save:** functions that can erase or change it are refused, unless you set `ProtectSave=0` in
-  `[game folder]\scripts\BlurScriptHook.ini`. A copy of your save is still a good idea.
-- **Crashes:** many functions only work in a race. Outside one the plugin catches the crash and shows a
-  message instead. That can't save you from everything.
-- **Files:** nothing of the game is changed. Only the running game in memory is.
-- **Scripts of new cars:** a car for BlurAddOns can bring scripts, in its folder `lua`. They run by themselves while you drive that car.
-  In every other one they wait, and what they have changed in the game goes back; `scripts` in the console says which ones wait. They
-  come from somebody else, so they get less than yours: they can look at the race and change how it is driven. Menus, your profile,
-  the network, files and your own scripts are out of their reach. A `_` in front of a file's name switches it off here, too.
-- An unknown version of `Blur.exe` leaves the plugin switched off.
+| Subject | Data |
+| --- | --- |
+| **Online** | Not possible while plugins are active. See [Online play](#online-play). |
+| **Local network** | Scripts run only on your PC. The other players do not have to install the plugin. |
+| **Your saved game** | Functions that can delete or change it are not permitted. To permit them, set `ProtectSave=0` in `BlurScriptHook.ini`. |
+| **Errors** | An error in a script does not stop the game or other scripts. Some natives operate only during a race. |
+| **Scripts of add-ons** | They cannot change menus, your profile, the network or files. |
 
-## What is tested
+> [!CAUTION]
+> Make a copy of your saved game before you use natives that you do not know. The plugin cannot prevent all damage.
 
-In the running game, on 24 December 2026, in a single-player race: the plugin starts, the natives answer
-correctly, and these did what they should: giving and firing power-ups, endless power-ups, repair, going back
-to a remembered place, slow motion, gravity, watching another car, the photo camera, three of the developers'
-cameras and the number of laps. That was version 0.7; since then, the add-on cars have moved into a plugin of their own.
-On 26 December 2026: with version 0.10, a click on the door of a car that runs a function of a script, which opens it; with version
-0.11, a window of BlurCef whose buttons and sliders call the functions of a script, and the display of a car that shows what a script
-tells it. On 28 December 2026: with version 0.15, buttons in the roof of a car that switch its reading lamps. On 29 December
-2026: with version 0.16, buttons on a steering wheel that change the song and how loud it is, and a display that shows it, with the
-game's own songs and with those of a music mod.
+## Online play
 
-Two things had no effect and are marked so in the reference: extra cars in a career race
-(`Game.Debug.NumAdditionalCars`) and `Vehicle.Components.Damage.ApplyDamage`. Everything else in the reference
-follows from reading the game's code and may turn out differently. The examples there were run with the game's own Lua, but
-outside the running game.
+You cannot play online while plugins are active. If you select **online** in the multiplayer menu, Blur shows this message:
+
+![The message "ASI loader detected" in the menu of Blur](docs/online.jpg)
+
+To play online:
+
+1. Close Blur.
+2. In `[game folder]`, change the name `winmm.dll` to `winmm.dll.bak`. All plugins are then off.
+3. Start Blur.
+
+To use the plugins again, close Blur, and remove `.bak` from the name. Single player, split-screen and the local network are always possible.
+
+## If something is incorrect
+
+First, open `[game folder]\scripts\BlurScriptHook.log`. The plugin writes this file again each time the game starts.
+
+| What you see | Cause | What you do |
+| --- | --- | --- |
+| There is no message at the start, and no log file. | The game did not load the plugin. | Put `winmm.dll` from the zip file next to `Blur.exe` again. Some antivirus programs delete this file. Blur is a 32-bit program. A 64-bit `winmm.dll` does not work. |
+| "This is not the Blur.exe the plugin was made for" | Your game does not have version 1.2. | Install version 1.2 of Blur. |
+| A script does nothing. | The script has an error, or it is off. | See [If a script does not work](docs/MODDING.md#if-a-script-does-not-work). |
+| A car, a door or a page does not work. | A different plugin does this. | See the page of the plugin in [the table above](#the-download-contains-five-plugins). |
+
+If this does not help you, [write to us](https://github.com/C6G3/BlurScriptHook/issues), and add the log file.
+
+The plugin and the AMAX online mod can be in the same game folder.
+
+## Tests
+
+These items were tested in the game in December 2026:
+
+- the console, power-ups, repair, slow motion, gravity, cameras and laps
+- scripts of add-ons, in folders and in `.pak` files
+- `reload()` during a race
+- the two test menus
+- the song of the race, and a different song
+
+Two items had no effect: `Game.Debug.NumAdditionalCars` in a race of the career, and `Vehicle.Components.Damage.ApplyDamage`. The page with all functions
+shows which natives were tested. The descriptions of the others come from the code of the game.
 
 ## Thanks
 
-- [ThirteenAG](https://github.com/ThirteenAG/Ultimate-ASI-Loader) for Ultimate ASI Loader, the `dinput8.dll` in the zip,
-  [ocornut](https://github.com/ocornut/imgui) for Dear ImGui and
-  [TsudaKageyu](https://github.com/TsudaKageyu/minhook) for MinHook.
-- The people who took Blur apart before: Aib0t (Bluriest, AMAX-EMU), tobii-dev (blur-lua-loader,
-  blur-d3d9-hooks) and 7tg (blur-tr), who showed that `.asi` plugins work in Blur.
+- [ThirteenAG](https://github.com/ThirteenAG/Ultimate-ASI-Loader) made Ultimate ASI Loader, the `winmm.dll` in the zip file.
+- [ocornut](https://github.com/ocornut/imgui) made Dear ImGui.
+- [TsudaKageyu](https://github.com/TsudaKageyu/minhook) made MinHook.
+- Aib0t (Bluriest, AMAX-EMU), tobii-dev (blur-lua-loader, blur-d3d9-hooks) and 7tg (blur-tr) did the first work on Blur.
 
-Blur belongs to Activision. This project contains no files of the game. To build the plugin yourself, see
-[docs/BUILDING.md](docs/BUILDING.md).
+Blur is the property of Activision. This project contains no files of the game. To build the plugin, see [docs/BUILDING.md](docs/BUILDING.md).

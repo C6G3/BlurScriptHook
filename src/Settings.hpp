@@ -3,6 +3,7 @@
 
 #include <filesystem>
 #include <string>
+#include <string_view>
 
 namespace bsh {
 
@@ -21,5 +22,9 @@ struct Settings {
 
 /// Reads the ini next to the plugin; whatever is missing keeps its default.
 Settings loadSettings(const std::filesystem::path& pluginFile);
+
+/// Writes the .ini file when there is none yet. It is inside the plugin and not beside it in its zip, because then an update would
+/// take the player's own settings away.
+void createSettings(const std::filesystem::path& pluginFile, std::string_view text);
 
 } // namespace bsh

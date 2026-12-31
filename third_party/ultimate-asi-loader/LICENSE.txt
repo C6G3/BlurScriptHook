@@ -1,4 +1,5 @@
-dinput8.dll is Ultimate ASI Loader v7.8.0 by ThirteenAG, the 32-bit version, unchanged.
+winmm.dll is Ultimate ASI Loader v7.8.0 by ThirteenAG, the 32-bit version. Only its name is another one: in its release
+it is called dinput8.dll.
 It loads plugins (.asi files) into the game.
 
 Where it comes from, with its source: https://github.com/ThirteenAG/Ultimate-ASI-Loader/tree/v7.8.0

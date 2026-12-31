@@ -300,7 +300,7 @@ end)
 --@ Menus and sounds
 
 --- A menu of your own
--- F6 opens it, the arrow keys choose a line and Enter does it. The trainer that comes with the plugin is a larger example.
+-- F6 opens it, the arrow keys choose a line and Enter does it. The script test_dear_imgui_menu.lua that comes with the plugin is a larger example.
 local menu = {
     { "Gravity off", function() tune["Vehicle.Gravity"] = 0 end },
     { "Slow motion", function() game_speed(0.3) end },

@@ -5,6 +5,7 @@
 #include "Keys.hpp"
 #include "Log.hpp"
 #include "NativeList.hpp"
+#include "ScriptFiles.hpp"
 #include "Settings.hpp"
 #include "Tuning.hpp"
 #include "game/Lua.hpp"
@@ -25,6 +26,7 @@ public:
     struct ScriptInfo {
         std::string name;
         std::string error; ///< empty while all is well
+        std::string note;  ///< what it waits for; empty: it runs
     };
 
     /// `prelude` is the text of src/lua/prelude.lua.
@@ -112,6 +114,7 @@ private:
     void loadTuningFile();
 
     const Settings settings_;
+    const ScriptFiles files_;
     const std::string_view prelude_;
     const NativeList& natives_;
     Display& display_;

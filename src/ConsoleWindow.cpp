@@ -487,7 +487,11 @@ void ConsoleWindow::drawScripts()
     if (scripts.empty())
         coloured(kQuiet, "No scripts yet.");
     for (const ScriptHost::ScriptInfo& script : scripts) {
-        coloured(script.error.empty() ? kGood : kError, script.name);
+        coloured(!script.error.empty() ? kError : script.note.empty() ? kGood : kQuiet, script.name);
+        if (!script.note.empty()) {
+            ImGui::SameLine();
+            coloured(kQuiet, script.note);
+        }
         if (!script.error.empty()) {
             ImGui::Indent();
             wrapped(script.error);

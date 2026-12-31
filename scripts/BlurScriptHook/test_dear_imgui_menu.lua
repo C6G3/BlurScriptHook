@@ -1,4 +1,4 @@
--- Trainer: a small menu for trying things out.
+-- test_dear_imgui_menu: a rough test, and a small menu for trying things out. The plugin draws all of it with Dear ImGui (draw_box, draw_text).
 --
 --   F7                   opens and closes it
 --   arrow up, down       choose a line              (or 8 and 2 on the number pad)
@@ -234,7 +234,8 @@ on_frame(function()
     end
     draw_box(LEFT, TOP, WIDTH, LINE * (#menu + 2.2), { colour = "0B0E14", opacity = 0.80 })
     draw_box(LEFT, TOP, WIDTH, 0.004, { colour = "FF7319" })
-    draw_text(LEFT + 0.010, TOP + 0.012, "TRAINER", { colour = "FF7319" })
+    draw_text(LEFT + 0.010, TOP + 0.012, "test_dear_imgui_menu", { colour = "FF7319" })
+    draw_text(LEFT + WIDTH - 0.010, TOP + 0.015, "a rough test", { size = 0.85, colour = "9AA3B0", align = "right" })
     for i, line in ipairs(menu) do
         local y = TOP + LINE * (i + 0.2)
         if i == selected then
@@ -248,5 +249,3 @@ on_frame(function()
     draw_text(LEFT + 0.010, TOP + LINE * (#menu + 1.4), "Arrows  move, change     Enter  select     " .. OPEN_KEY .. "  close",
         { size = 0.85, colour = "9AA3B0" })
 end)
-
-notify(OPEN_KEY .. " opens the trainer", 9)

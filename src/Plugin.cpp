@@ -1,5 +1,5 @@
 // BlurScriptHook.asi: a plugin for Blur (2010, PC) that runs commands and Lua scripts inside the
-// game. An .asi file is an ordinary DLL; the ASI loader (dinput8.dll) loads it into the game and
+// game. An .asi file is an ordinary DLL; the ASI loader (winmm.dll) loads it into the game and
 // calls InitializeASI().
 
 #include "Display.hpp"
@@ -9,6 +9,7 @@
 #include "Log.hpp"
 #include "Music.hpp"
 #include "NativeList.hpp"
+#include "OnlineLock.hpp"
 #include "Overlay.hpp"
 #include "RemoteConsole.hpp"
 #include "ScriptHost.hpp"
@@ -54,6 +55,7 @@ void __fastcall onRunConsole(void* ui, void* unused)
     g_plugin->overlay.hookDrawing();
     g_plugin->host.onFrame(ui);
     bsh::music::update();
+    onlinelock::everyPicture(ui);
     g_runConsole(ui, unused);
 }
 
@@ -89,6 +91,7 @@ void start()
 
     if (!bsh::isKnownGame())
         return;
+    bsh::createSettings(plugin, builtInText(ID_SETTINGS));
     const bsh::Settings settings = bsh::loadSettings(plugin);
     std::error_code ignored;
     std::filesystem::create_directories(settings.scripts, ignored);
@@ -107,6 +110,9 @@ void start()
         bsh::warning("The game's messages about wrong arguments will be missing.");
     bsh::hook(blur::address::kCloseLua, &onCloseLua, g_closeLua);
     g_plugin->overlay.hookKeyboard();
+    if (!onlinelock::install([](std::uintptr_t place, auto* detour, auto*& original) { return bsh::hook(place, detour, original); },
+                                 [](const std::string& line) { bsh::info("{}", line); }, true))
+        bsh::warning("The menu can't say that there is no online play with plugins.");
     bsh::music::start();
     if (settings.remoteConsole)
         bsh::startRemoteConsole(g_plugin->host);

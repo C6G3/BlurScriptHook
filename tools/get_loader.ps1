@@ -1,8 +1,10 @@
-# Puts the ASI loader (dinput8.dll) into a folder. It is what loads the plugin into the game.
+# Puts the ASI loader into a folder, with the name winmm.dll. It is what loads the plugin into the game.
 #
 #   .\tools\get_loader.ps1 -Folder dist
 #
-# This is the 32-bit loader out of an official release of Ultimate ASI Loader, unchanged. The checksum makes sure of that.
+# This is the 32-bit loader out of an official release of Ultimate ASI Loader. The checksum makes sure of that. Only its name is
+# another one: there it is called dinput8.dll, and it works with every name that a game asks for. Other mods for Blur use the names
+# dinput8.dll and d3d9.dll. Blur always loads winmm.dll, too, because its binkw32.dll needs it.
 # Blur is a 32-bit game: the one from Ultimate-ASI-Loader_x64.zip does nothing there.
 
 param([Parameter(Mandatory)][string]$Folder)
@@ -22,5 +24,9 @@ if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $checksum) {
     Remove-Item $zip
     throw "The download of the ASI loader is not the file it should be."
 }
-Expand-Archive $zip $Folder -Force
-if (-not (Test-Path (Join-Path $Folder "dinput8.dll"))) { throw "There is no dinput8.dll in $zip." }
+$release = Join-Path $cache "release"
+Expand-Archive $zip $release -Force
+$loader = Join-Path $release "dinput8.dll"
+if (-not (Test-Path $loader)) { throw "There is no dinput8.dll in $zip." }
+New-Item $Folder -ItemType Directory -Force | Out-Null
+Copy-Item $loader (Join-Path $Folder "winmm.dll") -Force

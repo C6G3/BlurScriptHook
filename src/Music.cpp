@@ -4,7 +4,6 @@
 #include "Hook.hpp"
 #include "Log.hpp"
 #include "game/Addresses.hpp"
-#include "game/Files.hpp"
 
 #include <windows.h>
 
@@ -13,7 +12,6 @@
 #include <bit>
 #include <charconv>
 #include <chrono>
-#include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <mutex>
@@ -25,12 +23,12 @@
 // here:
 //
 //   InGameMusic00, 01...                 one song each, a sound that plays once
-//   InGameMusicSelectorIndex             holds the number of the song that was drawn
-//   InGameLicensedMusicNextTrackScript   runs when a song ends: draws one, and then runs the next script
-//   InGameLicensedMusicPlayScript        starts the song that the selector holds
+//   InGameLicensedMusicNextTrackScript   runs when a song ends: draws the number of the next one, and then runs the next script
+//   InGameLicensedMusicPlayScript        looks which number was drawn, and starts the song of this number
 //   InGameLicensedMusicStopScript        stops all songs
-//   InGameMusicShuffleIndex              only in the graph of a music mod: its songs come in the order of a list, and this is the place of
-//                                        the one after this; its play script looks at it instead of the selector
+//
+// Which part holds the number, and which number is which song, stands in the play script itself. The game draws the songs by lot. Where the script also
+// says which number comes after each, they have an order.
 //
 // The graph exists twice. The game's thread only has what goes into it and comes out, with the numbers that the sound thread has for that. The
 // sound thread has the parts themselves, with their names from the file, and what each one holds at the moment. The plugin only looks at that.
@@ -59,8 +57,6 @@ constexpr Known kFire{0x0054EE10, {0x51, 0x8B, 0x44, 0x24, 0x08, 0x56, 0x8B, 0xF
 /// The tables of the functions of these kinds of objects.
 constexpr Known kMusicKind{0x00EF75CC, {0x60, 0xD9, 0xC9, 0x00, 0x50, 0x5B, 0xC9, 0x00}};
 constexpr Known kSongKind{0x00E86CF8, {0x80, 0x86, 0x56, 0x00, 0x30, 0xFD, 0x56, 0x00}};
-constexpr Known kSelectorKind{0x00E88288, {0x80, 0x86, 0x56, 0x00, 0x60, 0x25, 0x58, 0x00}};
-constexpr Known kVariableKind{0x00E88FE8, {0x80, 0x7D, 0x56, 0x00, 0x90, 0x33, 0x57, 0x00}};
 constexpr Known kScriptKind{0x00E87FD0, {0x80, 0x86, 0x56, 0x00, 0xF0, 0x24, 0x58, 0x00}};
 
 /// The game's audio on its own thread: here stands the list of its parts, and the fourth is the music.
@@ -81,7 +77,8 @@ constexpr Address kNameInRecord = 0, kWaveInRecord = 8;                      ///
 constexpr Address kPlaysOffset = 0x18;                                       ///< of the values of a song: not 0 as long as it plays
 constexpr Address kRunsOffset = 0x48;                                        ///< of the values of a script: 1 to run it
 constexpr Address kCodeOffset = 0x18, kCodeLengthInRecord = 4;               ///< of a script: where its orders are among the records, and how many words
-enum Code : Number { kSend = 0x1000, kJumpIfSame = 0x1101, kCompare = 0x1317 }; ///< send: part, message. jump: where to. compare: part, number
+/// Send: part, message. Store what was pushed: part. Push: number. Jump: where to. End. Compare: part, number.
+enum Code : Number { kSend = 0x1000, kStore = 0x1002, kPush = 0x1004, kJumpIfSame = 0x1101, kEnd = 0x1202, kCompare = 0x1317 };
 
 constexpr Number kNobody = 0xFFFFFFFF; ///< the plugin's own number: no graph has it, and the game never sends it
 constexpr std::size_t kMostSongs = 100;
@@ -121,7 +118,7 @@ std::vector<int> g_heard; ///< the songs that were seen playing, the last one at
 struct Order {
     enum class What { Nothing, Stop, Start } what = What::Nothing;
     Number graph = 0;         ///< the place of Music_Controller in the sound thread's table
-    std::optional<int> place; ///< for Start: the number of a song, or a place in the list of a music mod. Without it, it is the graph's turn
+    std::optional<int> number; ///< for Start: that of a song. Without it the game draws one, as when a song has ended
 };
 std::mutex g_orderLock;
 Order g_order;
@@ -165,9 +162,17 @@ Address tables()
 /// A graph on the sound thread, with the parts of it that matter here; 0 for one that isn't there.
 struct Graph {
     Address at = 0;
-    Address selector = 0, list = 0;
     Address next = 0, play = 0, stop = 0; ///< scripts
-    std::vector<Address> songs;           ///< by their numbers
+    Address drawn = 0;                    ///< what holds the number that the play script looks at
+    Address type = 0, inGame = 0, goesOn = 0; ///< numbers: the option for the music (0 is off), whether a race runs, and whether its music does
+    std::vector<Address> songs;           ///< by the numbers in their names
+
+    /// What the play script does for a number.
+    struct Case {
+        int number = 0, track = 0;
+        std::optional<int> after; ///< the number of the song that comes then, where the songs have an order
+    };
+    std::vector<Case> cases;
 
     Address valuesOf(Address part) const { return memoryAt<Address>(at + kValuesOffset) + memoryAt<Number>(part + kValueOffset); }
     Address recordOf(Address part) const { return memoryAt<Address>(memoryAt<Address>(at + kKindOffset) + kRecordsOffset) + memoryAt<Number>(part + kRecordOffset); }
@@ -175,30 +180,45 @@ struct Graph {
     {
         return reinterpret_cast<const char*>(memoryAt<Address>(memoryAt<Address>(at + kKindOffset) + kTextsOffset) + memoryAt<Number>(recordOf(part) + field));
     }
+    float numberOf(Address part) const { return part != 0 ? memoryAt<float>(valuesOf(part)) : 0.0f; }
+    /// Whether this is a race with music in it, also when no song plays at the moment.
+    bool wantsMusic() const { return numberOf(type) > 0.5f && numberOf(inGame) > 0.5f; }
     std::optional<int> playing() const
     {
         const auto plays = [this](Address song) { return song != 0 && memoryAt<Number>(valuesOf(song) + kPlaysOffset) != 0; };
         const auto found = std::ranges::find_if(songs, plays);
         return found != songs.end() ? std::optional(static_cast<int>(found - songs.begin())) : std::nullopt;
     }
-    /// The one that the play script starts for this number. The script begins with "compare with 0, and if it is that, go to...", one after the
-    /// other, and where it goes to it sends a song the message "play".
-    std::optional<int> songFor(int number) const
+    /// Reads the play script. It begins with "compare with 0, and if it is that, go to...", one after the other. Where it goes to it sends a song the
+    /// message "play", and in a graph with an order it also puts down which number is next.
+    void readPlayScript()
     {
         if (play == 0)
-            return std::nullopt;
+            return;
         const Address kind = memoryAt<Address>(at + kKindOffset);
         const auto* const code = reinterpret_cast<const Number*>(memoryAt<Address>(kind + kRecordsOffset) + memoryAt<Number>(play + kCodeOffset));
         const Number length = memoryAt<std::uint16_t>(recordOf(play) + kCodeLengthInRecord);
         for (Number i = 0; i + 5 <= length && code[i] == kCompare && code[i + 3] == kJumpIfSame; i += 5) {
-            const Number to = code[i + 4];
-            if (std::bit_cast<float>(code[i + 2]) != static_cast<float>(number) || to + 3 > length || code[to] != kSend)
+            Number to = code[i + 4];
+            if (to + 3 > length || code[to] != kSend)
                 continue;
-            const auto found = std::ranges::find(songs, partAt(kind, code[to + 1] >> 16));
-            return found != songs.end() ? std::optional(static_cast<int>(found - songs.begin())) : std::nullopt;
+            const auto song = std::ranges::find(songs, partAt(kind, code[to + 1] >> 16));
+            if (song == songs.end())
+                continue;
+            drawn = partAt(kind, code[i + 1] >> 16);
+            Case one{static_cast<int>(std::bit_cast<float>(code[i + 2])), static_cast<int>(song - songs.begin()), std::nullopt};
+            to += 3;
+            if (to + 4 <= length && code[to] == kPush && code[to + 2] == kStore && partAt(kind, code[to + 3] >> 16) == drawn)
+                one.after = static_cast<int>(std::bit_cast<float>(code[to + 1]));
+            cases.push_back(one);
         }
-        return std::nullopt;
     }
+    /// For the number, for the song, or for the one after which this number comes. Null when there is none.
+    const Case* caseOf(int number) const { return found(std::ranges::find(cases, number, &Case::number)); }
+    const Case* caseOfSong(int track) const { return found(std::ranges::find(cases, track, &Case::track)); }
+    const Case* caseBefore(int number) const { return found(std::ranges::find(cases, std::optional(number), &Case::after)); }
+    bool hasOrder() const { return !cases.empty() && std::ranges::all_of(cases, [](const Case& one) { return one.after.has_value(); }); }
+
     /// By its number in the file.
     static Address partAt(Address kind, Number number)
     {
@@ -206,6 +226,9 @@ struct Graph {
         return list + sizeof(Number) * memoryAt<Number>(kind + kPartCountOffset) + memoryAt<Number>(list + sizeof(Number) * number);
     }
     Song about(int track) const { return {track, static_cast<int>(songs.size()), std::string(textOf(songs[track], kWaveInRecord))}; }
+
+private:
+    const Case* found(std::vector<Case>::const_iterator one) const { return one != cases.end() ? &*one : nullptr; }
 };
 
 /// `place` is that in the table of the sound thread.
@@ -231,20 +254,23 @@ std::optional<Graph> graphAt(Address tables, Number place)
             graph.songs[number] = part;
             continue;
         }
+        const std::string_view called = graph.textOf(part, kNameInRecord);
+        for (const auto& [name, field] : {std::pair{std::string_view("MusicType"), &Graph::type}, {"InGameVariable", &Graph::inGame}, {"InGameMusicPlayingVariable", &Graph::goesOn}})
+            if (called == name)
+                graph.*field = part;
         struct Named {
             Address functions;
             std::string_view name;
             Address Graph::*part;
         };
-        constexpr Named kNamed[] = {{kSelectorKind.address, "InGameMusicSelectorIndex", &Graph::selector},
-                                    {kVariableKind.address, "InGameMusicShuffleIndex", &Graph::list},
-                                    {kScriptKind.address, "InGameLicensedMusicNextTrackScript", &Graph::next},
+        constexpr Named kNamed[] = {{kScriptKind.address, "InGameLicensedMusicNextTrackScript", &Graph::next},
                                     {kScriptKind.address, "InGameLicensedMusicPlayScript", &Graph::play},
                                     {kScriptKind.address, "InGameLicensedMusicStopScript", &Graph::stop}};
         for (const Named& one : kNamed)
-            if (functions == one.functions && graph.textOf(part, kNameInRecord) == one.name)
+            if (functions == one.functions && called == one.name)
                 graph.*one.part = part;
     }
+    graph.readPlayScript();
     return graph;
 }
 
@@ -254,12 +280,11 @@ void carryOut(Address tables, const Order& order)
     const std::optional<Graph> graph = graphAt(tables, order.graph);
     if (!graph)
         return;
-    const Address chosen = graph->list != 0 ? graph->list : graph->selector;
-    const Address script = order.what == Order::What::Stop ? graph->stop : order.place ? graph->play : graph->next;
-    if (script == 0 || (order.place && chosen == 0))
+    const Address script = order.what == Order::What::Stop ? graph->stop : order.number ? graph->play : graph->next;
+    if (script == 0 || (order.number && graph->drawn == 0))
         return;
-    if (order.place)
-        memoryAt<float>(graph->valuesOf(chosen)) = static_cast<float>(*order.place);
+    if (order.number)
+        memoryAt<float>(graph->valuesOf(graph->drawn)) = static_cast<float>(*order.number);
     memoryAt<std::uint8_t>(graph->valuesOf(script) + kRunsOffset) = 1;
 }
 
@@ -322,14 +347,24 @@ void give(const Order& order)
     reinterpret_cast<Send>(g_sendFire)(memoryAt<Address>(kEngine), nullptr, kNobody);
 }
 
-/// Stops the songs, and starts another one after this moment. `place` is as in Order.
-void change(std::optional<int> place, Clock::duration moment)
+/// The number of the song beside the last one that was heard. Without it the game draws one.
+std::optional<int> nextTo(const Graph& graph, int direction)
+{
+    const Graph::Case* last = g_heard.empty() ? nullptr : graph.caseOfSong(g_heard.back());
+    if (last == nullptr || !graph.hasOrder())
+        return std::nullopt;
+    const Graph::Case* wanted = direction > 0 ? graph.caseOf(*last->after) : graph.caseBefore(last->number);
+    return wanted != nullptr ? std::optional(wanted->number) : std::nullopt;
+}
+
+/// Stops the songs, and starts another one after this moment. `number` is as in Order.
+void change(std::optional<int> number, Clock::duration moment)
 {
     const Number graph = placeOfController().value_or(0);
     if (!g_start)
         give({Order::What::Stop, graph, std::nullopt});
     const Clock::time_point now = Clock::now();
-    g_start = {{Order::What::Start, graph, place}, now + moment, now + 1s};
+    g_start = {{Order::What::Start, graph, number}, now + moment, now + 1s};
 }
 
 void remember(int track)
@@ -341,59 +376,11 @@ void remember(int track)
         g_heard.erase(g_heard.begin());
 }
 
-/// Only letters and digits, the small ones: "AtomicMoog" and "Atomic Moog" are the same.
-std::string lettersOf(std::wstring_view text)
-{
-    std::string letters;
-    for (const wchar_t c : text)
-        if ((c >= L'0' && c <= L'9') || (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z'))
-            letters += static_cast<char>(c >= L'A' && c <= L'Z' ? c - L'A' + L'a' : c);
-    return letters;
-}
-
-/// Music mods write the names of their songs into the game's texts, for the HUD. In the sound bank they only have letters and digits, and
-/// not always all of them. So it is the text with the same letters.
-std::string writtenAs(const std::string& wave)
-{
-    constexpr std::size_t kLongest = 28; // letters in a bank; what is longer was cut off
-    const std::string wanted = lettersOf(std::wstring(wave.begin(), wave.end()));
-    const std::optional<std::string> file = wanted.empty() ? std::nullopt : blur::contentOf(R"(gamedata\xt\loc\hud.loc)");
-    if (!file)
-        return {};
-    const auto numberAt = [&](std::size_t place) {
-        Number number = 0;
-        if (place <= file->size() && file->size() - place >= sizeof(number))
-            std::memcpy(&number, file->data() + place, sizeof(number));
-        return number;
-    };
-    // The first language is enough: 16 letters for its name, and where its texts are. There: how many, where the list of them is, and in
-    // that a number for each one and where it is.
-    constexpr std::size_t kFirstLanguage = 0x1C + 16;
-    const std::size_t start = numberAt(kFirstLanguage), count = numberAt(start), list = start + numberAt(start + 4);
-    for (std::size_t i = 0; i < count && list + 8 * i < file->size(); ++i) {
-        std::wstring text;
-        for (std::size_t place = start + numberAt(list + 8 * i + 4); place + 2 <= file->size(); place += 2) {
-            wchar_t letter = 0;
-            std::memcpy(&letter, file->data() + place, sizeof(letter));
-            if (letter == 0)
-                break;
-            text += letter;
-        }
-        const std::string letters = lettersOf(text);
-        if (letters != wanted && !(wanted.size() >= kLongest && letters.starts_with(wanted)))
-            continue;
-        std::string result(static_cast<std::size_t>(WideCharToMultiByte(CP_UTF8, 0, text.data(), static_cast<int>(text.size()), nullptr, 0, nullptr, nullptr)), '\0');
-        WideCharToMultiByte(CP_UTF8, 0, text.data(), static_cast<int>(text.size()), result.data(), static_cast<int>(result.size()), nullptr, nullptr);
-        return result;
-    }
-    return {};
-}
-
 } // namespace
 
 void start()
 {
-    for (const Known& kind : {kMusicKind, kSongKind, kSelectorKind, kVariableKind, kScriptKind}) {
+    for (const Known& kind : {kMusicKind, kSongKind, kScriptKind}) {
         if (!matches(kind, kind.address)) {
             warning("the game's music is another one here (0x{:08X}); scripts won't know its songs", kind.address);
             return;
@@ -418,9 +405,9 @@ std::optional<Song> song()
         const std::optional<Graph> graph = musicNow();
         if (!graph)
             return std::nullopt;
-        if (g_start && g_start->order.place)
-            if (const std::optional<int> track = graph->songFor(*g_start->order.place))
-                return graph->about(*track);
+        if (g_start && g_start->order.number)
+            if (const Graph::Case* coming = graph->caseOf(*g_start->order.number))
+                return graph->about(coming->track);
         const std::optional<int> track = graph->playing();
         if (!track)
             return std::nullopt;
@@ -429,61 +416,77 @@ std::optional<Song> song()
     });
 }
 
-std::optional<Song> songAt(Place place)
-{
-    return carefully([&]() -> std::optional<Song> {
-        const std::optional<Graph> graph = musicNow();
-        const std::optional<int> track = graph && graph->list != 0 ? graph->songFor(place) : std::nullopt;
-        return track ? std::optional(graph->about(*track)) : std::nullopt;
-    });
-}
-
-std::string written(const std::string& wave)
-{
-    return carefully([&] { return writtenAs(wave); });
-}
-
 bool skip(int direction)
 {
     return carefully([&] {
         const std::optional<Graph> graph = musicNow();
         const std::optional<int> track = graph ? graph->playing() : std::nullopt;
-        if (!graph || (!track && !g_start))
+        if (!graph || (!track && !g_start && !graph->wantsMusic()))
             return false;
-        const int count = static_cast<int>(graph->songs.size());
-        if (graph->list != 0) { // it holds the place of the song after this one
-            const int now = g_start && g_start->order.place ? *g_start->order.place : static_cast<int>(std::lround(memoryAt<float>(graph->valuesOf(graph->list)))) - 1;
-            change((now + direction + 2 * count) % count, kMoment);
+        if (!track && !g_start) { // the music has stopped: then it goes on from the last song
+            change(nextTo(*graph, direction), 0ms);
             return true;
+        }
+        if (graph->hasOrder()) { // from the one that plays, or that is about to start
+            const Graph::Case* now = g_start && g_start->order.number ? graph->caseOf(*g_start->order.number) : track ? graph->caseOfSong(*track) : nullptr;
+            const Graph::Case* wanted = now == nullptr ? nullptr : direction > 0 ? graph->caseOf(*now->after) : graph->caseBefore(now->number);
+            if (wanted != nullptr) {
+                change(wanted->number, kMoment);
+                return true;
+            }
         }
         if (track && !g_start)
             remember(*track);
         if (direction > 0) {
-            if (!g_start || g_start->order.place) // otherwise the game is about to draw one
+            if (!g_start || g_start->order.number) // otherwise the game is about to draw one
                 change(std::nullopt, 50ms);
-        } else if (!g_heard.empty()) {
-            if (g_heard.size() > 1)
-                g_heard.pop_back();
-            change(g_heard.back() != track ? g_heard.back() : (*track + count - 1) % count, kMoment);
+            return true;
+        }
+        if (g_heard.size() > 1)
+            g_heard.pop_back();
+        const int count = static_cast<int>(graph->songs.size());
+        const int before = !g_heard.empty() && g_heard.back() != track ? g_heard.back() : (track.value_or(0) + count - 1) % count;
+        if (const Graph::Case* wanted = graph->caseOfSong(before))
+            change(wanted->number, kMoment);
+        return true;
+    });
+}
+
+namespace {
+
+/// A song that somebody has picked out by its number instead of "music on" is the only one: when it ends, the game says that there is no more music, and it
+/// stays silent for the rest of the race. Then the next song begins here.
+void keepGoing(Clock::time_point now)
+{
+    constexpr auto kLook = 1s, kSilence = 2s;
+    static Clock::time_point next;
+    static std::optional<Clock::time_point> silentSince;
+    if (g_start || now < next)
+        return;
+    next = now + kLook;
+    carefully([&] {
+        const std::optional<Graph> graph = musicNow();
+        if (graph && graph->playing())
+            remember(*graph->playing());
+        const bool hasStopped = graph && graph->goesOn != 0 && !graph->playing() && graph->wantsMusic() && graph->numberOf(graph->goesOn) < 0.5f && !g_heard.empty();
+        if (!hasStopped)
+            silentSince.reset();
+        else if (!silentSince)
+            silentSince = now;
+        else if (now - *silentSince >= kSilence) {
+            silentSince.reset();
+            change(nextTo(*graph, 1), 0ms);
         }
         return true;
     });
 }
 
-bool play(Place place)
-{
-    return carefully([&] {
-        const std::optional<Graph> graph = musicNow();
-        if (!graph || graph->list == 0 || !graph->songFor(place) || (!graph->playing() && !g_start))
-            return false;
-        change(place, kMoment);
-        return true;
-    });
-}
+} // namespace
 
 void update()
 {
     const Clock::time_point now = Clock::now();
+    keepGoing(now);
     if (!g_start || now < g_start->from)
         return;
     carefully([&] {

@@ -7,10 +7,9 @@
 local host, libraries = ...
 local game = _G
 
-local ipairs, pairs, select, tostring, tonumber, type, unpack = ipairs, pairs, select, tostring, tonumber, type, unpack
+local ipairs, next, pairs, select, tostring, tonumber, type, unpack = ipairs, next, pairs, select, tostring, tonumber, type, unpack
 local error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall = error, getmetatable, pcall, rawset, setfenv, setmetatable, xpcall
 local loadstring, traceback = loadstring, debug.traceback
-local getupvalue, setupvalue, getregistry = debug.getupvalue, debug.setupvalue, debug.getregistry
 local concat, sort, remove = table.concat, table.sort, table.remove
 local char, format, rep = string.char, string.format, string.rep
 local huge, max, min = math.huge, math.max, math.min
@@ -149,27 +148,30 @@ end
 
 -- Your car: doors, lids, windows and so on, with the plugin BlurTriggers --------------------------
 
+local named_file -- the clip or the sound that a script means by a name, see "Files"
+
 -- Parts are called as in BlurTriggers.ini: "Door Left", "Bonnet", "Window Right"... What you leave out is as usual for such a
--- part. Where your car hasn't got it, or there is no car now, these return false.
+-- part. Where your car hasn't got it, or there is no car now, these return false. A sound or a clip can be one of your own, or
+-- one that an add-on brings: "doors/metal/open.wav".
 api.car = {
     -- car.open("Door Left", 65, 0.8, "door open.wav"): so many degrees, in so many seconds, with this sound. "" is silence.
     open = function(part, degrees, seconds, sound)
-        return host.move_part(part, degrees and "open " .. degrees or "", 1, seconds or 0, sound)
+        return host.move_part(part, degrees and "open " .. degrees or "", 1, seconds or 0, named_file("audio", sound))
     end,
 
     -- car.slide("Window Left", 0, -0.3, 0, 1.5, "window.wav"): so many metres to the right, up and forward.
     slide = function(part, right, up, forward, seconds, sound)
-        return host.move_part(part, format("slide %f %f %f", right or 0, up or 0, forward or 0), 1, seconds or 0, sound)
+        return host.move_part(part, format("slide %f %f %f", right or 0, up or 0, forward or 0), 1, seconds or 0, named_file("audio", sound))
     end,
 
     -- car.loosen("Door Left", 65): lets go of it. It swings while you drive, up to so many degrees.
     loosen = function(part, degrees, sound)
-        return host.move_part(part, "loosen " .. (degrees or 65), 1, 0, sound)
+        return host.move_part(part, "loosen " .. (degrees or 65), 1, 0, named_file("audio", sound))
     end,
 
     -- car.close("Door Left", 0.8, "door close.wav"): shuts it again, however it was opened.
     close = function(part, seconds, sound)
-        return host.move_part(part, "", 0, seconds or 0, sound)
+        return host.move_part(part, "", 0, seconds or 0, named_file("audio", sound))
     end,
 
     -- car.usual("Door Left", event, amount): what Function=open does in BlurTriggers.ini. A click opens the part or shuts it,
@@ -191,19 +193,19 @@ api.car = {
 
     -- car.sound("click.wav", "Door Left", 0.8): plays a .wav file from where the part is, so loud.
     sound = function(file, part, volume)
-        return host.part_sound(file, part, volume or 1)
+        return host.part_sound(named_file("audio", file), part, volume or 1)
     end,
 
     -- car.loop("fan.wav", "SteeringWheel", 0.4, 1.1): the same sound again and again, without a gap, from where the part is: a fan, say. It stays so
     -- until you say something else about this file, and with 0 it ends. The last number is how high it sounds: 2 is an octave higher. Every
     -- change comes softly, and from outside the car one hardly hears it.
     loop = function(file, part, volume, pitch)
-        return host.loop_sound(file, part, volume or 1, pitch or 1)
+        return host.loop_sound(named_file("audio", file), part, volume or 1, pitch or 1)
     end,
 
     -- car.animation("roof.cycle"): how far a clip of your car has been played, from 0 to 1. nil when it has none of this name.
     animation = function(clip)
-        return (host.clip_position(clip))
+        return (host.clip_position(named_file("animations", clip)))
     end,
 }
 
@@ -211,12 +213,13 @@ api.car = {
 -- anywhere in between. In so many seconds, otherwise as long as it is; and one hears the sound for as long as it moves. Without a number a clip
 -- that has been played goes back, and any other one to its end. Returns where it goes, or false when your car has no such clip.
 function api.car.animate(clip, to, seconds, sound)
+    clip = named_file("animations", clip)
     local _, aim = host.clip_position(clip)
     if not aim then
         return false
     end
     to = max(0, min(1, to or (aim > 0.5 and 0 or 1)))
-    return host.play_clip(clip, to, seconds or 0, sound) and to
+    return host.play_clip(clip, to, seconds or 0, named_file("audio", sound)) and to
 end
 
 -- car.turn("Needle Speed", 90, { -0.39, 0.47, 0.79 }, { 0, 0.33, -0.94 }): turns a part by so many degrees from where it sits, around a line through
@@ -269,28 +272,38 @@ end
 
 -- Tasks: functions that may wait -----------------------------------------------------------
 
-local console = { name = "console", frame = {}, keys = {}, hooks = {} }
-local scripts = {}
-local of_add_ons = {} -- those that add-on cars bring along, by car and file; false: there is none
+local console = { name = "console", frame = {}, keys = {}, hooks = {}, files = {} }
+local scripts = {} -- all that are loaded
 local commands = {} -- of the console, by name
 local tasks = {}
 local current -- the task that is running now
 local list_changed = false -- the plugin's window has to hear about scripts, errors or commands
 local driven -- the number of the car that the player drives now; nil in the menus
-local cars = {} -- the add-on cars whose scripts are loaded, by number: what those have changed in the game
+-- Whom scripts of add-ons run for: a car, by its number, or an add-on without a car, by its name. In here is what those have changed in the game.
+local cars = {}
 local NOTHING = pack()
+
+-- Whether the scripts of this car run now. Those of an add-on without a car always do.
+local function is_here(car)
+    return type(car) ~= "number" or car == driven
+end
 
 -- The script of a car that he doesn't drive now. It waits until he does.
 local function is_away(script)
-    return script.car ~= nil and script.car ~= driven
+    return not is_here(script.car)
 end
 
 local function owner()
     return current and current.owner or console
 end
 
+-- The car a script runs for, by its number. nil: any.
+local function car_of(script)
+    return type(script.car) == "number" and script.car or nil
+end
+
 local function switch_light(name, how)
-    local number = owner().car or driven
+    local number = car_of(owner()) or driven
     local now = number and host.switch_light(number, name, how) or -1
     if now >= 0 then
         return now == 1
@@ -368,10 +381,12 @@ end
 
 -- Lets the game go on and comes back after so many milliseconds; wait(0) is the next frame.
 function api.wait(milliseconds)
-    if not current or not current.thread or running() ~= current.thread then
+    local now = current
+    if not now or not now.thread or running() ~= now.thread then
         error("wait() only works in the script itself and in functions given to on_key(), command() or start()", 2)
     end
     yield((tonumber(milliseconds) or 0) / 1000)
+    current = now
 end
 
 -- Runs a function beside the script; it may use wait().
@@ -380,6 +395,34 @@ function api.start(fn, ...)
         error("start() needs a function", 2)
     end
     start(owner(), fn, nil, ...)
+end
+
+local function back_to(before, ...)
+    current = before
+    return ...
+end
+
+-- As Lua's own. When a function of another script has made the mistake, it is this one's turn again afterwards.
+function api.pcall(...)
+    local before = current
+    return back_to(before, pcall(...))
+end
+
+function api.xpcall(...)
+    local before = current
+    return back_to(before, xpcall(...))
+end
+
+-- A function of a script as another one calls it: what it asks for is for its own script, and names of files mean that one's.
+local function as_its_own(script, fn)
+    if not script.lent[fn] then
+        script.lent[fn] = function(...)
+            local before = current
+            current = setmetatable({ owner = script }, { __index = before })
+            return back_to(before, fn(...))
+        end
+    end
+    return script.lent[fn]
 end
 
 -- Calls a function that must not wait. Returns false after an error.
@@ -518,6 +561,115 @@ function api.hook(name, fn)
 end
 
 
+-- Files ----------------------------------------------------------------------------------------
+-- What scripts, add-ons and other plugins share is in one tree of folders. It is only there in memory; the plugin BlurAddOns makes it. What kind of
+-- file it is comes first, then the add-on:  "lua/chiron/roof.lua",  "animations/chiron/roof.cycle".  Without an add-on it is the player's own:
+-- "lua/roof.lua".  And below "addons" each add-on is as it is:  "addons/chiron/chiron.bin".
+-- A script needs less. "roof.cycle" is the one that lies beside it, or that of its own add-on, or else the player's own; "chiron/roof.cycle" is the
+-- one of chiron.
+
+local ENDINGS = { animations = ".cycle", audio = ".wav", lua = ".lua" }
+
+-- As scripts write it: a \ would have to be there twice.
+local function written(place)
+    return (place:gsub("\\", "/"))
+end
+
+local function with_ending(name, kind)
+    local ending = ENDINGS[kind]
+    return name:sub(-#ending):lower() == ending and name or name .. ending
+end
+
+local function party(car)
+    if not cars[car] then
+        local add_on = car
+        if type(car) == "number" then
+            add_on = host.add_on_of_car(car)
+        end
+        cars[car] = { number = car, add_on = add_on, wishes = {} }
+    end
+    return cars[car]
+end
+
+-- The add-ons whose files a script means first: that of the car it runs for, and then the one that the script itself is from.
+local function add_ons_of(script)
+    local first = script.car and party(script.car).add_on or nil
+    return first, script.home ~= first and script.home or nil
+end
+
+-- Whether a file is in the folder of the script, or in one in there.
+local function is_beside(place, script)
+    local folder = script.place and script.place:match("^.*\\"):lower()
+    return folder ~= nil and place:lower():sub(1, #folder) == folder
+end
+
+-- Where the file is that a script means by this name, and whose it is; "" is the player. Nothing when there is none. What lies beside the script comes
+-- first, then what the car has that it runs for, then its own add-on, and then the player's files.
+local function find_file(script, kind, name)
+    local first, second = add_ons_of(script)
+    local place, whose = host.find_file(script.place or first, kind, name)
+    if first and second and not (place and is_beside(place, script)) then
+        local other, its = host.find_file(first, kind, name)
+        if its == first then
+            return other, its
+        end
+    end
+    return place, whose
+end
+
+-- BlurTriggers looks for a clip or a sound itself, first in the car that the player drives and then in the player's own folder. So it only has to hear
+-- the whole place when the script means another one.
+function named_file(kind, name)
+    if type(name) ~= "string" or name == "" then
+        return name
+    end
+    name = with_ending(name, kind)
+    local script = owner()
+    local here = driven and party(driven).add_on or nil
+    local key = tostring(here) .. "/" .. kind .. "/" .. name
+    if not script.files[key] then
+        local place, whose = find_file(script, kind, name)
+        local is_of_script = place and (whose ~= "" or is_beside(place, script))
+        script.files[key] = is_of_script and place ~= host.find_file(here, kind, name) and written(place) or name
+    end
+    return script.files[key]
+end
+
+local function files_for(asking)
+    return {
+        -- files.list("animations/chiron"): the places of all files in there, and in the folders in it. files.list("chiron") is everything in this
+        -- add-on, and files.list() all there is. It takes a moment: not for on_frame().
+        list = function(folder)
+            local places = host.list_files(tostring(folder or ""))
+            for i, place in ipairs(places) do
+                places[i] = written(place)
+            end
+            return places
+        end,
+
+        -- files.find("chiron/notes.txt"): the place of this file, or nil. files.find("roof.cycle", "animations"): the one that car.animate("roof.cycle")
+        -- plays.
+        find = function(name, kind)
+            local place = find_file(asking(), tostring(kind or ""), tostring(name))
+            return place and written(place)
+        end,
+
+        -- files.exists("chiron/roof.lua"): true or false.
+        exists = function(name, kind)
+            return find_file(asking(), tostring(kind or ""), tostring(name)) ~= nil
+        end,
+
+        -- files.read("chiron/notes.txt"): what is in there, or nil when there is no such file.
+        read = function(name, kind)
+            local place = find_file(asking(), tostring(kind or ""), tostring(name))
+            return place and host.read_file(place)
+        end,
+    }
+end
+
+api.files = files_for(owner)
+
+
 -- Web pages, with the plugin BlurCef ----------------------------------------------------------
 -- A page is a file in HTML with all that belongs to it. It is shown in a window over the game's picture, or on a screen in a
 -- car. It has an object of the same name: BlurCef.on("name", value => ...) hears what a script sends, BlurCef.send("name", value)
@@ -530,13 +682,24 @@ local function json_text(value)
     return '"' .. value:gsub('[%c"\\]', function(letter) return JSON_LETTERS[letter] or format("\\u%04x", letter:byte()) end) .. '"'
 end
 
+-- The game's Lua has short numbers: 0.1 would be 0.10000000149012. So few digits as it takes to get the same number again.
+local function number_text(value)
+    for digits = 7, 9, 2 do
+        local text = format("%." .. digits .. "g", value)
+        if tonumber(text) == value then
+            return text
+        end
+    end
+    return format("%.14g", value)
+end
+
 -- A value as pages understand it. above: the tables it is in.
 local function to_json(value, above)
     local kind = type(value)
     if kind == "string" then
         return json_text(value)
     elseif kind == "number" then
-        return value > -huge and value < huge and format("%.14g", value) or "null" -- a page doesn't know the others
+        return value > -huge and value < huge and number_text(value) or "null" -- a page doesn't know the others
     elseif kind == "boolean" or kind == "nil" then
         return kind == "nil" and "null" or tostring(value)
     elseif kind ~= "table" then
@@ -566,7 +729,7 @@ local function to_json(value, above)
     return (is_list and "[" or "{") .. concat(parts, ",") .. (is_list and "]" or "}")
 end
 
--- What a page has said, or what stands in a file about a song. A program has written it, so it is well-formed.
+-- What a page has said. A program has written it, so it is well-formed.
 local function from_json(json)
     local at, read = 1
 
@@ -630,6 +793,110 @@ local function from_json(json)
     end
 
     return read()
+end
+
+
+-- electrics.values: one table for all languages ------------------------------------------------
+
+-- The tables in there that scripts have, by the name of the value, and how the others know them: told = the content, json = the same as BlurAddOns
+-- writes it. A script can change something deep inside, so in every frame a table is compared with that. Those that no script has any more, go.
+local electric_tables = setmetatable({}, { __mode = "v" })
+local electric_notes = {}
+local electric_held = {} -- keeps those of this frame until then
+
+local function electric_json(name, value)
+    local ok, json = pcall(to_json, value, {})
+    if not ok then
+        json = tostring(json):gsub("^a page can't get", format('electrics.values: "%s" can\'t be', name))
+        error(json .. (type(value) == "function" and ". Other scripts get functions with use()" or ""), 0)
+    end
+    return json
+end
+
+local function keep_electric(name, value, json)
+    electric_tables[name], electric_held[name] = value, value
+    electric_notes[name] = value and { told = to_json(value, {}), json = json }
+    return value
+end
+
+local function read_electric(name)
+    local value, is_json = host.electric(name)
+    if not is_json then
+        return value
+    end
+    local mine, note = electric_tables[name], electric_notes[name]
+    if mine and note.json == value then
+        electric_held[name] = mine
+        return mine
+    end
+    local new = from_json(value)
+    if type(new) ~= "table" then
+        return new
+    elseif mine and to_json(mine, {}) == note.told then -- somebody else has changed it: whoever has the table sees that
+        for key in pairs(mine) do
+            mine[key] = nil
+        end
+        for key, entry in pairs(new) do
+            mine[key] = entry
+        end
+        new = mine
+    end
+    return keep_electric(name, new, value)
+end
+
+local function write_electric(name, value)
+    local answer = host.set_electric(name, electric_json(name, value))
+    if answer == 0 then
+        error(format("electrics.values.%s: only the game writes this one", name), 3)
+    elseif answer < 0 then
+        error(format('electrics.values: there is no room for "%s"', name), 3)
+    end
+    keep_electric(name, type(value) == "table" and value or nil, (host.electric(name)))
+end
+
+-- Once per frame, after all scripts: what they have changed inside of tables.
+local function share_electrics()
+    for name, note in pairs(electric_notes) do
+        local mine = electric_tables[name]
+        local ok, json = pcall(electric_json, name, mine)
+        if not mine then
+            electric_notes[name] = nil
+        elseif not ok then
+            host.print(json, ERROR)
+            electric_notes[name], electric_tables[name] = nil, nil
+        elseif json ~= note.told then
+            host.set_electric(name, json)
+            note.told, note.json = json, (host.electric(name))
+        end
+    end
+    electric_held = {}
+end
+
+api.electrics = {
+    -- electrics.values.speed: a value of the car you drive, for scripts, pages, plugins and .ini files. The game's own numbers are in there, what the
+    -- car can switch, and all that somebody has written: electrics.values.boost = 0.8. A new name makes a new value. It can be a number, a text, true
+    -- or false, or a table, also with other tables in it; nil takes it out. The last one who writes is right. In another car they begin anew.
+    values = setmetatable({}, {
+        __index = function(_, name)
+            return read_electric(tostring(name))
+        end,
+        __newindex = function(_, name, value)
+            write_electric(tostring(name), value)
+        end,
+    }),
+
+    -- electrics.all(): a table with a copy of everything that is in there now, to go through with pairs().
+    all = function()
+        return from_json(host.electrics())
+    end,
+}
+
+-- electrics.toggle("underglow"): makes a value true when it is false, 0 or nothing, and the other way round. Returns what it is afterwards.
+function api.electrics.toggle(name)
+    local value = read_electric(tostring(name))
+    local is_on = not value or value == 0
+    write_electric(tostring(name), is_on)
+    return is_on
 end
 
 local windows = {}                                   -- all that are open, by their number
@@ -736,9 +1003,29 @@ end
 
 api.cef = {}
 
--- cef.open("menu/menu.html", { mouse = true }) -> window: opens a page out of the folder of your scripts, over the whole picture. Where
--- the page is clear one sees the game. A picture always has 1080 "px" of the page from top to bottom. An add-on car opens pages out
--- of its folder BlurCef. In the options:
+-- For whom BlurCef opens a page of a script, and how the page is called for that. One that lies beside a script of the player's has the folder in front,
+-- and when only the add-on has it that the script itself is from, its name comes first.
+local function page_of(script, file)
+    local first, second = add_ons_of(script)
+    local plain = file:match("^[^%?#]*")
+    if script.place and not script.car then
+        local place = host.find_file(script.place, "lua", plain)
+        if place and is_beside(place, script) then
+            return 0, written(place:sub(#"lua\\" + 1)) .. file:sub(#plain + 1)
+        end
+    end
+    if second and select(2, host.find_file(first, "BlurCef", plain)) ~= first then
+        local place, whose = host.find_file(second, "BlurCef", plain)
+        if whose == second and place:lower():find("^blurcef\\") then
+            file = second .. "/" .. file
+        end
+    end
+    return script.car or 0, file
+end
+
+-- cef.open("menu/menu.html", { mouse = true }) -> window: opens a page out of the folder of your scripts, over the whole picture; for a script in
+-- the folder menu it is just "menu.html". Where the page is clear one sees the game. A picture always has 1080 "px" of the page from top to bottom. An add-on opens pages out of its folder
+-- BlurCef, and "hud/clock.html" can be the page clock.html of the add-on hud. In the options:
 --   mouse    the player gets a pointer for it as long as it is shown
 --   keys     all keys are for the page as long as it is shown. Without this it gets them only while he writes into a text field
 --   hidden   it waits for window:show()
@@ -752,7 +1039,8 @@ function api.cef.open(file, options)
     local window = { heard = {}, wanted = not options.hidden, mouse = options.mouse and true or false, keys = options.keys and true or false }
     window.script = script
     window.put_away = window.wanted and is_away(script) -- it would be seen, but its car is somewhere else, or the scripts pause
-    window.number = host.open_page(script.car or 0, file, tonumber(options.x) or 0, tonumber(options.y) or 0, tonumber(options.width) or 0,
+    local whose, page = page_of(script, file)
+    window.number = host.open_page(whose, page, tonumber(options.x) or 0, tonumber(options.y) or 0, tonumber(options.width) or 0,
         tonumber(options.height) or 0, window.wanted and not window.put_away, window.mouse, window.keys)
     windows[window.number] = window
     local handle = setmetatable({}, Window)
@@ -765,7 +1053,7 @@ end
 -- an add-on car it is always a screen of that car.
 function api.cef.screen(name)
     local handle = setmetatable({}, Screen)
-    about[handle] = { heard = {}, screen = tostring(name or ""), car = owner().car or 0 }
+    about[handle] = { heard = {}, screen = tostring(name or ""), car = car_of(owner()) or 0 }
     return handle
 end
 
@@ -817,7 +1105,7 @@ local SONGS = {
 local EXTRAS = { "official", "audio", "video", "lyric", "visuali[sz]er" }
 
 -- "Neon Harbour - Slow Comet (Official Audio)" is "Slow Comet", by Neon Harbour.
-local function tidied(title, artist)
+local function tidied(title)
     title = title:gsub("%s*[%(%[]([^%(%)%[%]]*)[%)%]]", function(inside)
         for _, extra in ipairs(EXTRAS) do
             if inside:lower():find(extra) then
@@ -828,11 +1116,11 @@ local function tidied(title, artist)
     title = title:gsub("^%s+", ""):gsub("%s+$", "")
     for _, dash in ipairs({ "%-", "\226\128\147" }) do
         local by, name = title:match("^(.-)%s+" .. dash .. "%s+(.+)$")
-        if by and by ~= "" and (artist == "" or by:lower() == artist:lower()) then
-            return name, artist == "" and by or artist
+        if by and by ~= "" then
+            return name, by
         end
     end
-    return title, artist
+    return title, ""
 end
 
 local known_song = {} -- what is known about the song that was asked for last
@@ -848,74 +1136,10 @@ local function about_song(wave)
     elseif score then
         title, artist = "Score " .. score, "Blur"
     else
-        title, artist = tidied(host.music_written(wave) or (wave:gsub("_", " "):gsub("(%l)(%u)", "%1 %2")), "")
+        title, artist = tidied((wave:gsub("_", " "):gsub("(%l)(%u)", "%1 %2")))
     end
     known_song = { wave = wave, title = title, artist = artist }
     return known_song
-end
-
--- With a music mod another plugin may lead through the songs: MusicCtl, for AMAX. It counts how long each one still has to go, and starts the next one
--- itself. So it has to know about every change, or it would cut a song short. What it knows it keeps to itself, in the functions of its own;
--- plugin_places says where: [name] = { function, number }.
-local plugin_places
-
-local function look_inside(fn, depth)
-    for i = 1, 255 do
-        local name, value = getupvalue(fn, i)
-        if not name then
-            break
-        elseif not plugin_places[name] then
-            plugin_places[name] = { fn, i }
-            if depth > 0 and type(value) == "function" then
-                look_inside(value, depth - 1)
-            end
-        end
-    end
-end
-
-local function plugin_has(name)
-    local place = plugin_places[name]
-    if place then
-        return (select(2, getupvalue(place[1], place[2])))
-    end
-end
-
-local function tell_plugin(name, value)
-    local place = plugin_places[name]
-    if place then
-        setupvalue(place[1], place[2], value)
-    end
-end
-
--- Whether it leads now: in a race with its own list of songs, and with the music switched on.
-local function has_leader()
-    if not plugin_places then
-        local loaded = getregistry()._LOADED -- package.loaded; AMAX takes the name "package" away
-        local plugin = type(loaded) == "table" and loaded["musicctl.musicctl"]
-        if type(plugin) ~= "table" or type(plugin.GoScreen) ~= "function" then
-            return false
-        end
-        plugin_places = {}
-        look_inside(plugin.GoScreen, 1)
-    end
-    local tracks = plugin_has("TRACKS")
-    return plugin_has("in_race") and not plugin_has("own_music") and (plugin_has("on_value") or 0) ~= 0 and type(tracks) == "table" and #tracks > 0
-        and type(plugin_has("pos")) == "number" and type(plugin_has("switch_to")) == "function"
-end
-
--- Its own way to another song takes more than a second, and begins anew with every click. So the song is started here, and the plugin only hears that
--- it is there. While it is in the middle of a change itself, it has to do the next one as well.
-local function skip_with_leader(direction)
-    local place = (plugin_has("pos") + direction) % #plugin_has("TRACKS")
-    local clock, show = plugin_has("clock"), plugin_has("banner_show")
-    if plugin_has("pending") or type(clock) ~= "number" or type(show) ~= "function" or not host.music_play(place) then
-        plugin_has("switch_to")(place)
-        return
-    end
-    tell_plugin("pos", place)
-    tell_plugin("wait_hud", false)
-    tell_plugin("track_start", clock + 0.2)
-    tell_plugin("shown", show(place))
 end
 
 api.music = {
@@ -923,8 +1147,7 @@ api.music = {
     -- loads, and for a moment between two songs. In it: track (from 1), count (how many there are), title, artist and wave, its name in
     -- the game's files.
     track = function()
-        local is_well, coming = pcall(function() return has_leader() and plugin_has("pending") and plugin_has("pos") or nil end)
-        local track, count, wave = host.music_song(is_well and coming or nil)
+        local track, count, wave = host.music_song()
         if not track then
             return nil
         end
@@ -935,19 +1158,17 @@ api.music = {
     -- music.skip(1): the next song, as when one ends. music.skip(-1): the one before. One can skip several in a row: only the last one starts. Returns
     -- false when no song of a race plays.
     skip = function(direction)
-        direction = (tonumber(direction) or 1) < 0 and -1 or 1
-        local is_well, is_done = pcall(function()
-            if has_leader() then
-                skip_with_leader(direction)
-                return true
-            end
-        end)
-        return is_well and is_done or host.music_skip(direction)
+        return host.music_skip((tonumber(direction) or 1) < 0 and -1 or 1)
     end,
 }
 
 
 -- Scripts ------------------------------------------------------------------------------------
+-- What the player has written himself may do everything. A script of an add-on comes from somebody else and gets less, see "Scripts of add-ons".
+
+local loaded = {} -- the scripts, by whom they run for and where they are
+local mounted = {} -- every script there is, also those that nobody has loaded: { name, place, note }
+local safe_globals
 
 local function unhook(script)
     for i = #script.hooks, 1, -1 do
@@ -959,34 +1180,73 @@ local function unhook(script)
     script.hooks = {}
 end
 
+-- What people call an add-on, or the one that brings a car.
+local function shown_name(car)
+    local add_on = car
+    if type(car) == "number" then
+        add_on = party(car).add_on or "a car of the game"
+    end
+    local number = tonumber(add_on:match("^#(%-?%d+)$")) -- that is how it is called without the tree
+    for _, one in ipairs(number and api.addon_cars() or {}) do
+        if (one.id - number) % 2 ^ 32 == 0 then
+            return (one.pack:gsub("%.pak$", ""))
+        end
+    end
+    return add_on
+end
+
+-- "chiron/roof.lua", whatever folder of the add-on it is in. The player's own ones have nothing in front: "roof.lua".
+local function name_of(place)
+    local add_on, file = place:match("^(#%-?%d+)\\(.+)$")
+    if add_on then
+        return shown_name(add_on) .. "/" .. written((file:gsub("^lua\\", "")))
+    end
+    return written((place:gsub("^[^\\]+\\", "")))
+end
+
+-- All scripts there are, and how they are.
+local function overview()
+    local list, is_loaded = {}, {}
+    for i, script in ipairs(scripts) do
+        list[i] = { name = script.name, error = script.error, note = is_away(script) and "waits until you drive the car" or nil }
+        is_loaded[script.place:lower()] = true
+    end
+    for _, script in ipairs(mounted) do
+        if not is_loaded[script.place:lower()] then
+            list[#list + 1] = { name = script.name, note = script.note }
+        end
+    end
+    return list
+end
+
 -- Tells the plugin's window which scripts there are, what went wrong, and which commands.
 local function publish()
     list_changed = false
-    local list = {}
-    for i, script in ipairs(scripts) do
-        list[i] = { name = script.name, error = script.error }
-    end
-    host.scripts_changed(list, ordered_keys(commands))
+    host.scripts_changed(overview(), ordered_keys(commands))
 end
 
-local function script_named(file)
-    for _, script in ipairs(scripts) do
-        if not script.car and script.name:lower() == file:lower() then
-            return script
-        end
+-- Loads the script at this place, unless it runs already. whose: the add-on that it is from; "": the player has written it. car: whom it runs for, and
+-- then it has the rights of an add-on; nil: the player.
+local function load_script(place, whose, car)
+    local key = tostring(car or "") .. " " .. place:lower()
+    if loaded[key] then
+        return loaded[key]
     end
-end
-
--- Loads a file out of the folder of the scripts, unless it is there already.
-local function load_script(name)
-    local script = script_named(name)
-    if script then
-        return script
+    local name = name_of(place)
+    local script = {
+        name = name, car = car, home = whose ~= "" and whose or nil, place = place, frame = {}, keys = {}, hooks = {},
+        files = {},                                 -- what named_file() has found
+        lent = setmetatable({}, { __mode = "k" }),  -- its functions as others get them
+    }
+    if car and party(car).add_on ~= script.home then
+        script.name = name .. " for " .. shown_name(car)
     end
-    local chunk, message = host.load_file(name)
-    script = { name = name, frame = {}, keys = {}, hooks = {}, globals = setmetatable({ script_name = name }, { __index = api }) }
+    script.globals = car and safe_globals(script) or setmetatable({}, { __index = api })
+    script.globals.script_name = script.home and name:match("/(.+)$") or name
+    loaded[key] = script
     scripts[#scripts + 1] = script
     list_changed = true
+    local chunk, message = host.load_script(place, name)
     if chunk then
         setfenv(chunk, script.globals)
         start(script, chunk)
@@ -996,49 +1256,118 @@ local function load_script(name)
     return script
 end
 
+-- The car that an add-on brings: the one the player drives, or else its first. nil when it brings none.
+local function car_from(add_on)
+    if driven and party(driven).add_on == add_on then
+        return driven
+    end
+    return host.cars_of(add_on)[1]
+end
+
+-- The script that another one means by this name; it is loaded when nobody has done that yet. nil: there is none. What an add-on asks for runs for the
+-- same car, with the same rights. The player's own scripts get the one that runs for the car that brings it.
+local function script_called(asking, name)
+    local place, whose = find_file(asking, "lua", name)
+    if not place then
+        return nil
+    end
+    return load_script(place, whose, asking.car or whose ~= "" and (car_from(whose) or whose) or nil)
+end
+
+-- Why there is no script of this name: where it was looked for, and where one is that is called like it.
+local function missing(asking, name)
+    local folder = host.script_folder()
+    local add_on, file = name:match("^([^/\\]+)[/\\](.+)$")
+    local text
+    if add_on and #host.list_files("addons/" .. add_on) > 0 then
+        text = format("the add-on %s has no script %s", add_on, written(file))
+    elseif add_on then
+        text = format("there is no script %s: no add-on is called %s, and %s has no such file", written(name), add_on, folder)
+    else
+        local places = {}
+        for i = 1, 2 do
+            local own = select(i, add_ons_of(asking))
+            if own then
+                places[#places + 1] = "in the add-on " .. shown_name(own)
+            end
+        end
+        places[#places + 1] = "in " .. folder
+        text = format("there is no script %s %s", name, concat(places, ", and none "))
+    end
+    local wanted, others = "/" .. written(name):match("[^/]*$"):lower(), {}
+    for _, place in ipairs(host.list_files("lua")) do
+        local other = name_of(place)
+        if #others < 3 and ("/" .. other:lower()):sub(-#wanted) == wanted then
+            others[#others + 1] = '"' .. other .. '"'
+        end
+    end
+    if #others > 0 then
+        text = text .. ". There is " .. concat(others, " and ")
+    end
+    if not host.has_tree() then
+        text = text .. ". For scripts of other add-ons you need the plugin BlurAddOns, 0.17 or newer"
+    end
+    return text
+end
+
+-- What use() gives: the functions and variables of a script, to look at and to call.
+local function things_of(script)
+    return setmetatable({}, {
+        __index = function(_, key)
+            local value = rawget(script.globals, key)
+            if value == nil then
+                error(format("there is no %s in %s%s", tostring(key), script.name, script.error and ", which has a mistake: " .. script.error or ""), 2)
+            end
+            return type(value) == "function" and as_its_own(script, value) or value
+        end,
+        __newindex = function(_, key)
+            error(format("%s can only be changed in %s", tostring(key), script.name), 2)
+        end,
+    })
+end
+
+local function use_for(asking, name)
+    if type(name) ~= "string" or name == "" then
+        error('use() needs the name of a script, for example "doors.lua" or "chiron/roof.lua"', 3)
+    end
+    name = with_ending(name, "lua")
+    return things_of(script_called(asking, name) or error(missing(asking, name), 3))
+end
+
+-- local doors = use("doors.lua"): what another script has made, so that  doors.open_all()  runs its function. The other one is loaded
+-- first when it has to be, also when it is switched off by a _ in front of its name. use("chiron/roof.lua") is a script of the add-on chiron.
+function api.use(name)
+    return use_for(owner(), name)
+end
+
 local function load_scripts()
-    for _, name in ipairs(host.script_files()) do
-        load_script(name)
+    for _, place in ipairs(host.starting_scripts()) do
+        load_script(place, "", nil)
+    end
+    local cars_of = {}
+    mounted = {}
+    for _, place in ipairs(host.list_files("lua")) do
+        local _, whose = host.find_file(nil, "", place)
+        if whose and place:lower():find("%.lua$") then
+            local name = name_of(place)
+            local starts = whose ~= "" and not name:find("/.*/") -- right in the folder "lua" of an add-on
+            cars_of[whose] = cars_of[whose] or host.cars_of(whose)
+            if starts and #cars_of[whose] == 0 then
+                load_script(place, whose, whose)
+            end
+            mounted[#mounted + 1] = { name = name, place = place, note = starts and "starts when you drive the car" or "starts when something asks for it" }
+        end
     end
     host.listen_to_pages()
     publish()
 end
 
-local function name_of_script(name)
-    if type(name) ~= "string" or name:find("[/\\:]") then
-        error('use() needs the name of a script, for example "doors.lua"', 3)
-    end
-    return name:lower():find("%.lua$") and name or name .. ".lua"
-end
 
--- What use() gives: the functions and variables of a script, to look at and to call.
-local function things_of(script, name)
-    return setmetatable({}, {
-        __index = function(_, key)
-            local value = rawget(script.globals, key)
-            if value == nil then
-                error(format("there is no %s in %s%s", tostring(key), name, script.error and ", which has a mistake: " .. script.error or ""), 2)
-            end
-            return value
-        end,
-        __newindex = function(_, key)
-            error(format("%s can only be changed in %s", tostring(key), name), 2)
-        end,
-    })
-end
-
--- local doors = use("doors.lua"): what another script has made, so that  doors.open_all()  runs its function. The other one is loaded
--- first when it has to be, also when it is switched off by a _ in front of its name.
-function api.use(name)
-    name = name_of_script(name)
-    return things_of(load_script(name), name)
-end
-
-
--- Scripts of cars ------------------------------------------------------------------------------
--- An add-on car can bring scripts, in its folder "lua". All of them run while the player drives the car; in another one they wait, and
--- what they have changed in the game goes back. They come from somebody else, so they get less than his own: they look at the race
--- and change how it is driven. Menus, profile, network and other scripts are out of their reach, and so is all that runs a file.
+-- Scripts of add-ons ------------------------------------------------------------------------------
+-- An add-on can bring scripts, in its folder "lua". Those of a car run while the player drives it; in another one they wait, and what they have
+-- changed in the game goes back. Those of an add-on without a car always run. What is in a folder further down only runs when another script, a trigger
+-- or a page asks for it. They come from somebody else, so they get less than his own: they look at the race and change how it is driven. Menus,
+-- profile and network are out of their reach, and so is all that runs a file from outside.
 
 -- What they may ask the game: natives with names like these.
 local NATIVES_OF_CARS = {
@@ -1107,12 +1436,12 @@ local function take_back(wish)
     wish.before = nil
 end
 
--- tune for the scripts of a car: as for all others, but only for what has to do with driving, and only as long as he drives it.
+-- tune for the scripts of an add-on: as for all others, but only for what has to do with driving, and only as long as he drives its car.
 local function tune_of(car)
     local function checked(name)
         name = tostring(name):match("^%s*(.-)%s*$")
         if not TUNING_OF_CARS[name:match("^[^%.]*"):lower()] then
-            error(name .. " isn't for the scripts of cars", 3)
+            error(name .. " isn't for the scripts of add-ons", 3)
         end
         return name, name:lower()
     end
@@ -1133,7 +1462,7 @@ local function tune_of(car)
         __index = function(_, name)
             local plain, key = checked(name)
             local wish = car.wishes[key]
-            if wish and car.number ~= driven then
+            if wish and not is_here(car.number) then
                 return wish.value
             end
             return host.tune_get(plain)
@@ -1143,7 +1472,7 @@ local function tune_of(car)
             local wish = car.wishes[key] or { name = plain }
             local before = wish.value
             wish.value = copy(value, 0)
-            if car.number == driven then
+            if is_here(car.number) then
                 local is_good, message = pcall(fulfil, wish)
                 if not is_good then
                     wish.value = before
@@ -1157,36 +1486,54 @@ local function tune_of(car)
     })
 end
 
-local script_of_add_on
-
--- Everything that a script of this car can use.
-local function safe_globals(number)
-    local car = cars[number]
-    if not car then
-        car = { number = number, wishes = {} }
-        cars[number] = car
+-- What the scripts of this car have changed in the game goes back.
+local function put_back(car)
+    for _, wish in pairs(car.wishes) do
+        pcall(take_back, wish)
     end
-    local safe = { tune = tune_of(car), car = copy(api.car, 0), cef = copy(api.cef, 0), music = copy(api.music, 0), UIEnums = copy(game.UIEnums, 1) }
-    for _, name in ipairs({ "addon_cars", "draw_box", "draw_text", "grab_keys", "in_race", "key_down", "notify", "on_frame", "on_key", "print",
-        "show", "start", "wait" }) do
+    if car.speed and host.game_speed() == car.speed.now then
+        host.game_speed(car.speed.before)
+    end
+    car.speed = nil
+end
+
+-- ... and comes again.
+local function bring_back(car)
+    for key, wish in pairs(car.wishes) do
+        local is_good, message = pcall(fulfil, wish)
+        if not is_good then
+            host.print(format("%s: %s", shown_name(car.number), tostring(message)), ERROR)
+            car.wishes[key] = nil
+        end
+    end
+end
+
+-- Everything that a script of an add-on can use.
+function safe_globals(script)
+    local car = party(script.car)
+    local safe = {
+        tune = tune_of(car), car = copy(api.car, 0), cef = copy(api.cef, 0), music = copy(api.music, 0), electrics = copy(api.electrics, 0), UIEnums = copy(game.UIEnums, 1),
+        files = files_for(function() return script end),
+    }
+    for _, name in ipairs({ "addon_cars", "draw_box", "draw_text", "grab_keys", "in_race", "key_down", "notify", "on_frame", "on_key", "pcall",
+        "print", "show", "start", "wait", "xpcall" }) do
         safe[name] = api[name]
     end
     function safe.game_speed(factor)
-        if factor ~= nil and number == driven then
+        if factor ~= nil and is_here(car.number) then
             car.speed = car.speed or { before = host.game_speed() }
             car.speed.now = host.game_speed(tonumber(factor))
         end
         return host.game_speed()
     end
     function safe.use(name)
-        name = name_of_script(name)
-        return things_of(script_of_add_on(number, name) or error(format("this car has no script %s", name), 2), name)
+        return use_for(script, name)
     end
     for _, library in ipairs(libraries) do
         safe[library] = setmetatable({}, {
             __index = function(_, name)
                 if not is_for_cars(library, tostring(name)) then
-                    error(format("%s.%s isn't for the scripts of cars", library, tostring(name)), 2)
+                    error(format("%s.%s isn't for the scripts of add-ons", library, tostring(name)), 2)
                 end
                 return api[library][name]
             end,
@@ -1195,8 +1542,8 @@ local function safe_globals(number)
             end,
         })
     end
-    for _, name in ipairs({ "assert", "error", "ipairs", "next", "pairs", "pcall", "rawequal", "rawget", "rawset", "select", "setmetatable",
-        "tonumber", "tostring", "type", "unpack", "xpcall" }) do
+    for _, name in ipairs({ "assert", "error", "ipairs", "next", "pairs", "rawequal", "rawget", "rawset", "select", "setmetatable", "tonumber",
+        "tostring", "type", "unpack" }) do
         safe[name] = game[name]
     end
     for _, name in ipairs({ "coroutine", "math", "string", "table" }) do
@@ -1206,70 +1553,17 @@ local function safe_globals(number)
     return safe
 end
 
--- What the add-on that brings this car is called: "chiron".
-local function name_of_car(number)
-    for _, car in ipairs(api.addon_cars()) do
-        if (car.id - number) % 2 ^ 32 == 0 then
-            return car.pack
-        end
-    end
-    return "an add-on"
-end
-
--- The script of this name that the add-on of a car brings along: in its folder "lua", or beside its other files. It is loaded when it
--- is needed for the first time.
-function script_of_add_on(number, file)
-    local key = number .. " " .. file:lower()
-    if of_add_ons[key] == nil then
-        local chunk, message = host.load_addon_file(number, "lua\\" .. file)
-        if not chunk and not message then
-            chunk, message = host.load_addon_file(number, file)
-        end
-        if not chunk and not message then
-            of_add_ons[key] = false
-            return nil
-        end
-        local script = { name = file .. " of " .. name_of_car(number), car = number, frame = {}, keys = {}, hooks = {}, globals = safe_globals(number) }
-        script.globals.script_name = file
-        of_add_ons[key] = script
-        scripts[#scripts + 1] = script
-        list_changed = true
-        if chunk then
-            setfenv(chunk, script.globals)
-            start(script, chunk)
-        else
-            report(script, message)
-        end
-    end
-    return of_add_ons[key] or nil
-end
-
 -- The player gets into this car, or out of any (nil): the scripts of the last one wait from now on, and those of this one begin or go on.
 local function drive(number)
-    local last = cars[driven or false]
+    if driven then
+        put_back(party(driven))
+    end
     driven = number
-    if last then
-        for _, wish in pairs(last.wishes) do
-            pcall(take_back, wish)
-        end
-        if last.speed and host.game_speed() == last.speed.now then
-            host.game_speed(last.speed.before)
-        end
-        last.speed = nil
-    end
-    local car = cars[number or false]
-    if car then
-        for key, wish in pairs(car.wishes) do
-            local is_good, message = pcall(fulfil, wish)
-            if not is_good then
-                host.print(format("%s: %s", name_of_car(number), tostring(message)), ERROR)
-                car.wishes[key] = nil
-            end
-        end
-    end
-    for _, file in ipairs(number and host.addon_scripts(number) or {}) do
-        if file:lower():find("%.lua$") then
-            script_of_add_on(number, file)
+    if number then
+        local car = party(number)
+        bring_back(car)
+        for _, place in ipairs(car.add_on and host.starting_scripts(car.add_on) or {}) do
+            load_script(place, car.add_on, number)
         end
     end
     publish_grabbed()
@@ -1278,7 +1572,7 @@ local function drive(number)
 end
 
 -- The function that a page of this script means: "open", or "garage.open" when it stands in a table. Only what the script has made
--- itself counts. "doors.open" can also be the function open in doors.lua, another script of the player, or of the same car.
+-- itself counts. "doors.open" can also be the function open in another script, doors.lua, and "chiron/roof.open" the one in chiron/roof.lua.
 local function function_of(script, name)
     local function look(place, path)
         for part in path:gmatch("[^%.]+") do
@@ -1291,8 +1585,7 @@ local function function_of(script, name)
     if fn or not file then
         return fn, script
     end
-    file = file .. ".lua"
-    local other = script.car and script_of_add_on(script.car, file) or not script.car and script_named(file) or nil
+    local other = script_called(script, file .. ".lua")
     return other and look(other.globals, rest), other
 end
 
@@ -1321,14 +1614,17 @@ end
 
 local function unload_scripts()
     drive(nil)
+    for _, car in pairs(cars) do -- those without a number, which always are here
+        put_back(car)
+    end
     cars = {}
     for i = #scripts, 1, -1 do
         unhook(scripts[i])
     end
     unhook(console)
     close_windows()
-    console.frame, console.keys, console.grabbed = {}, {}, nil
-    scripts, of_add_ons = {}, {}
+    console.frame, console.keys, console.grabbed, console.files = {}, {}, nil, {}
+    scripts, loaded = {}, {}
     publish_grabbed()
     for name, command in pairs(commands) do
         if not command.builtin then
@@ -1343,8 +1639,12 @@ local function unload_scripts()
 end
 
 local function reload()
+    local number = driven
     unload_scripts()
     load_scripts()
+    if number then
+        drive(number)
+    end
     local broken = 0
     for _, script in ipairs(scripts) do
         broken = broken + (script.error and 1 or 0)
@@ -1560,17 +1860,17 @@ builtin("enums", "enums [group]", "the numbers with names that natives use (UIEn
     end
 end)
 
-builtin("scripts", "scripts", "the loaded scripts", function()
-    if #scripts == 0 then
+builtin("scripts", "scripts", "all scripts there are, also those of add-ons, and how they are", function()
+    local list = overview()
+    if #list == 0 then
         host.print("no scripts; put .lua files into " .. host.script_folder(), INFO)
     end
-    for _, script in ipairs(scripts) do
-        local state = script.error and "   ERROR: " .. script.error or is_away(script) and "   waits until you drive the car" or "   ok"
-        host.print("  " .. script.name .. state, INFO)
+    for _, script in ipairs(list) do
+        host.print(format("  %s   %s", script.name, script.error and "ERROR: " .. script.error or script.note or "ok"), INFO)
     end
 end)
 
-builtin("reload", "reload", "loads all scripts again after you changed them", reload)
+builtin("reload", "reload()", "loads all scripts again after you changed them", reload)
 builtin("clear", "clear", "empties this window", host.clear)
 
 console.globals = setmetatable({}, { __index = api })
@@ -1591,6 +1891,9 @@ local function run_line(text, remote)
     end
     local word, rest = text:match("^%s*([%a_][%w_]*)%s*(.-)%s*$")
     local command = word and commands[word]
+    if command and command.builtin then -- reload() and find("gravity") are the same as  reload  and  find gravity
+        rest = rest:match('^%(%s*"([^"]*)"%s*%)$') or rest:match("^%(%s*'([^']*)'%s*%)$") or rest:match("^%(%s*%)$") and "" or rest
+    end
     if command and not rest:find("^[%(%.%[=:,]") then -- "find gravity", but not "find = 3"
         local words = {}
         for part in rest:gmatch("%S+") do
@@ -1666,6 +1969,9 @@ return {
                 run_frame(script, seconds)
             end
         end
+        if next(electric_notes) then
+            share_electrics()
+        end
         if list_changed then
             publish()
         end
@@ -1683,25 +1989,29 @@ return {
     -- Something in the car was clicked. In BlurTriggers.ini, or in that of an add-on car, its trigger names a script and a
     -- function in there, which gets: the part it sits on ("Door Left") or nil; what was done ("left", "right", "middle",
     -- "wheel" or "key"); how far the wheel was turned, less than 0 towards the player, or 1; and the name of the trigger.
+    -- The script can be one of the car's add-on, or one of the player's own, or "doors/hood.lua" of another add-on.
     trigger = function(number, file, name, part, event, amount, trigger)
-        local script = script_of_add_on(number, file) or script_named(file)
+        file = with_ending(file, "lua")
+        local place, whose = host.find_file(party(number).add_on, "lua", file)
+        local script = place and load_script(place, whose, whose ~= "" and number or nil)
         local fn = script and rawget(script.globals, name) -- only what the script has made itself
         if type(fn) == "function" then
             start(script, fn, nil, part ~= "" and part or nil, event, amount, trigger)
         elseif script then
-            host.trigger_failed(format('"%s": there is no function %s in %s%s', trigger, name, file, script.error and ", which has a mistake: " .. script.error or ""))
+            host.trigger_failed(format('"%s": there is no function %s in %s%s', trigger, name, script.name, script.error and ", which has a mistake: " .. script.error or ""))
         else
-            host.trigger_failed(format('"%s": there is no script %s in %s', trigger, file, host.script_folder()))
+            host.trigger_failed(format('"%s": %s', trigger, missing({ car = number }, file)))
         end
     end,
 
     -- A page says something. Its name begins with a blank when it is the plugin BlurCef that says it. For a screen in a car: which
     -- car, what the screen is called, and which script of the add-on goes with it. Without a name the screen has just come to life.
     page = function(number, car, screen, file, name, json)
-        local script = file ~= "" and script_of_add_on(car, file) or nil
+        file = file ~= "" and with_ending(file, "lua") or nil
+        local script = file and script_called({ car = car }, file)
         if name == "" then
-            if file ~= "" and not script then
-                host.print(format("BlurCef.ini of car %.0f: there is no script %s in the folder lua of its add-on", car, file), WARNING)
+            if file and not script then
+                host.print(format("BlurCef.ini of %s: %s", shown_name(car), missing({ car = car }, file)), WARNING)
             end
             return
         elseif name == " call" then
@@ -1733,6 +2043,11 @@ return {
     online = function(is_online)
         if is_online then
             drive(nil)
+        end
+        for _, car in pairs(cars) do
+            if type(car.number) ~= "number" then
+                (is_online and put_back or bring_back)(car)
+            end
         end
         sort_windows(is_online)
     end,
