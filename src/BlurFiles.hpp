@@ -5,10 +5,10 @@
 // first, then the add-on:
 //
 //     lua\roof.lua                     the player's own one, out of scripts\BlurScriptHook
-//     lua\chiron\roof.lua              lua\roof.lua in the add-on chiron, whether that is a folder or chiron.pak
-//     animations\chiron\roof.cycle     animations\roof.cycle in there
+//     lua\roadster\roof.lua            lua\roof.lua in the add-on roadster, whether that is a folder or roadster.pak
+//     animations\roadster\roof.cycle   animations\roof.cycle in there
 //     audio\doors\metal\open.wav       audio\metal\open.wav in the add-on doors, which has nothing but sounds
-//     addons\chiron\chiron.bin         every other file, too: below "addons" each add-on is as it is, with all its folders
+//     addons\roadster\roadster.bin     every other file, too: below "addons" each add-on is as it is, with all its folders
 //
 // For example:
 //
@@ -61,7 +61,7 @@ std::optional<Content> answerTo(Ask ask)
 /// Whether there is such a tree.
 inline bool isThere() { return detail::functionOf<int __cdecl(const char*, char*, int)>("BlurFilesRead") != nullptr; }
 
-/// What the add-on that brings this car is called in the tree: "chiron".
+/// What the add-on that brings this car is called in the tree: "roadster".
 inline std::optional<std::string> ofCar(int car)
 {
     const auto ask = detail::functionOf<int __cdecl(int, char*, int)>("BlurFilesOfCar");
@@ -86,11 +86,11 @@ inline std::optional<std::string> owner(const std::string& place)
     return ask != nullptr ? detail::answerTo<std::string>([&](char* buffer, int room) { return ask(place.c_str(), buffer, room); }) : std::nullopt;
 }
 
-/// The place of a file of this kind. `kind` "lua" and `name` "roof.lua" give "lua\chiron\roof.lua" when `own` is "chiron" and has it, or else
-/// "lua\roof.lua". `own` can also be the place of the file that asks, "lua\chiron\doors\left.lua": then what lies beside that one comes first.
-/// Names with an add-on in front, "chiron/roof.lua", and whole places, "lua/chiron/roof.lua", work as well. With a / in front of it a name only counts
+/// The place of a file of this kind. `kind` "lua" and `name` "roof.lua" give "lua\roadster\roof.lua" when `own` is "roadster" and has it, or else
+/// "lua\roof.lua". `own` can also be the place of the file that asks, "lua\roadster\doors\left.lua": then what lies beside that one comes first.
+/// Names with an add-on in front, "roadster/roof.lua", and whole places, "lua/roadster/roof.lua", work as well. With a / in front of it a name only counts
 /// from the top of the tree, whatever the own add-on has.
-/// With an empty `kind` it can be any file: "chiron/chiron.bin" gives "addons\chiron\chiron.bin". A file has one place only, however it was asked for.
+/// With an empty `kind` it can be any file: "roadster/roadster.bin" gives "addons\roadster\roadster.bin". A file has one place only, however it was asked for.
 inline std::optional<std::string> find(const std::string& kind, const std::string& name, const std::string& own = "")
 {
     const auto ask = detail::functionOf<int __cdecl(const char*, const char*, const char*, char*, int)>("BlurFilesFind");
@@ -98,7 +98,7 @@ inline std::optional<std::string> find(const std::string& kind, const std::strin
                           : std::nullopt;
 }
 
-/// The file at a place. "addons/" in front can be left out: read("chiron/chiron.bin").
+/// The file at a place. "addons/" in front can be left out: read("roadster/roadster.bin").
 inline std::optional<std::vector<char>> read(const std::string& place)
 {
     const auto ask = detail::functionOf<int __cdecl(const char*, char*, int)>("BlurFilesRead");
@@ -113,7 +113,7 @@ inline std::optional<int> size(const std::string& place)
     return length >= 0 ? std::optional(length) : std::nullopt;
 }
 
-/// The places of all files in a folder of the tree and in the folders in it: "animations", "animations/chiron", or "addons/chiron" for all that is
+/// The places of all files in a folder of the tree and in the folders in it: "animations", "animations/roadster", or "addons/roadster" for all that is
 /// in an add-on. "" gives everything there is.
 inline std::vector<std::string> list(const std::string& folder)
 {

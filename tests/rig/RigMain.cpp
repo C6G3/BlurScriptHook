@@ -313,7 +313,7 @@ void tryExamples(FakeGame& game, const std::string& file)
     tryIt();
     check(!name.empty(), "all of " + file);
     std::filesystem::remove(script);
-    std::filesystem::remove("scripts/BlurScriptHook/tuning.ini"); // one of them saves
+    std::filesystem::remove("scripts/BlurScriptHook/tuning.json"); // one of them saves
     command(game, "reload");
 }
 
@@ -364,6 +364,7 @@ void tryCar(FakeGame& game)
     wish("car.usual('Door Left', 'wheel', -2)", "true", "Door Left: wheel -2");
     wish("car.usual('Door Left')", "true", "Door Left: click 1");
     wish("car.sound('horn.wav', 'Door Left', 0.5)", "true", "Door Left: horn.wav, 0.5");
+    wish("car.loop('fan', 'Door Left', 0.5, 2)", "true", "Door Left: fan.wav goes on, 0.5, 2");
     wish("car.animate('roof.cycle', nil, 2.5, 'motor.wav')", "1", "roof.cycle: 1, 2.5, motor.wav");
     expect(game, "car.animation('Roof.cycle')", "1");
     wish("car.animate('roof.cycle')", "0", "roof.cycle: 0, 0, silent");
@@ -608,7 +609,7 @@ void tryPages(FakeGame& game)
     page(11, 7, "Dashboard", "", " call", R"([3,"good.times",2,[6,7]])");
     hears(R"(tell 11  answer [3,false,"there is no function good.times in a script that goes with the page"])");
     page(11, 7, "Dashboard", "missing.lua", "", "null");
-    check(contentOf("scripts/BlurScriptHook.log").find("BlurCef.ini of seven: there is no script missing.lua in the add-on seven, and none in ") != std::string::npos,
+    check(contentOf("scripts/BlurScriptHook.log").find("BlurCef.json of seven: there is no script missing.lua in the add-on seven, and none in ") != std::string::npos,
           "a script that is missing is in the log");
 
     expect(game, "reload", "scripts loaded, 1 with errors");
@@ -1021,6 +1022,13 @@ void run(const std::string& pictures, void* ui)
     expect(game, "enums ScoringType", "Shunt = 1");
 
     std::puts("\nTuning variables");
+    const std::string kept = "scripts/BlurScriptHook/tuning.json";
+    expect(game, "tune['Game.SlowDownTimeScale']", "0.25"); // run.ps1 has put it into that file
+    check(contentOf("scripts/BlurScriptHook.log").find("tuning.json, line 3: the game has no variable \"Nobody.Knows\"") != std::string::npos, "what the game hasn't got is told");
+    expect(game, "tune['Perks.Gift.Any.Type'] = 'Shunt'", "");
+    expect(game, "save", "2 variables written to tuning.json");
+    check(contentOf(kept).find("    \"Game.SlowDownTimeScale\": 0.25, // 0.1\n    \"Perks.Gift.Any.Type\": \"Shunt\" // ") != std::string::npos, "all that is changed is kept for the next start");
+    expect(game, "reset", "2 reset");
     expect(game, "get Vehicle.Gravity", "-20 to 20");
     expect(game, "set Vehicle.Gravity -3.5", "Vehicle.Gravity = -3.5   (changed)");
     check(*reinterpret_cast<float*>(0x01126CC0 + 0x24) == -3.5f, "the game's own memory has the new gravity");

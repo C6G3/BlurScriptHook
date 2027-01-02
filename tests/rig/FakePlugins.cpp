@@ -224,6 +224,12 @@ extern "C" __declspec(dllexport) int __cdecl BlurTriggersSound(const char* sound
     return answerFor(part);
 }
 
+extern "C" __declspec(dllexport) int __cdecl BlurTriggersLoop(const char* sound, const char* part, float volume, float pitch)
+{
+    std::snprintf(g_said, sizeof(g_said), "%s: %s goes on, %g, %g", part, sound, volume, pitch);
+    return answerFor(part);
+}
+
 extern "C" __declspec(dllexport) int __cdecl BlurTriggersHold(const char* part, const float* degrees, const float* line, const float* shift)
 {
     char turned[100] = "as it was", moved[60] = "stays";

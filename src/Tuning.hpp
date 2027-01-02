@@ -53,9 +53,9 @@ public:
     /// Runs an Action. Throws std::runtime_error when it isn't one or when it crashed.
     void run(blur::TuningVariable& variable);
 
-    /// "name = value" lines. Returns how many were set or written.
-    int load(const std::filesystem::path& file);
-    int save(const std::filesystem::path& file);
+    /// All that is changed, in the file tuning.json of this folder: { "Game.SlowDownTimeScale": 0.2 }. Both return how many there are.
+    int load(const std::filesystem::path& folder);
+    int save(const std::filesystem::path& folder);
 
 private:
     void write(blur::TuningVariable& variable, const TuningValue& value);

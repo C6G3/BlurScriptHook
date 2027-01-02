@@ -195,8 +195,8 @@ struct HostFunctions {
         pushText(L, name);
         const NativeInfo* info = host.natives_.find(name);
         if (info != nullptr && info->has("save") && host.settings_.protectSave)
-            pushText(L, std::format("{} changes your save game, so it is switched off. Write ProtectSave=0 into "
-                                    "BlurScriptHook.ini if you really want it.", name));
+            pushText(L, std::format("{} changes your save game, so it is switched off. Write \"protect_save\": false into "
+                                    "BlurScriptHook.json if you really want it.", name));
         else
             lua::pushnil(L);
         lua::pushcclosure(L, callNative, 3);
@@ -338,7 +338,7 @@ struct HostFunctions {
 
     static int tuneSave(lua::State* L, ScriptHost& host)
     {
-        lua::pushinteger(L, host.tuning_.save(host.settings_.scripts / "tuning.ini"));
+        lua::pushinteger(L, host.tuning_.save(host.settings_.scripts));
         return 1;
     }
 
@@ -1100,10 +1100,8 @@ void ScriptHost::start(lua::State* L)
 
 void ScriptHost::loadTuningFile()
 {
-    const auto file = settings_.scripts / "tuning.ini";
-    if (std::error_code ignored; std::filesystem::exists(file, ignored))
-        if (const int count = tuning_.load(file); count > 0)
-            info("{} variables set from tuning.ini", count);
+    if (const int count = tuning_.load(settings_.scripts); count > 0)
+        info("{} variables set from tuning.json", count);
 }
 
 bool ScriptHost::invoke(lua::State* L, const char* entry, int arguments)
@@ -1382,8 +1380,8 @@ void ScriptHost::checkAllowed(std::string_view tuningName) const
 {
     const TuningNote* note = natives_.tuningNote(tuningName);
     if (settings_.protectSave && note != nullptr && note->has("save"))
-        throw std::runtime_error(std::format("{} changes your save game, so it is switched off. Write ProtectSave=0 into "
-                                             "BlurScriptHook.ini if you really want it.", tuningName));
+        throw std::runtime_error(std::format("{} changes your save game, so it is switched off. Write \"protect_save\": false into "
+                                             "BlurScriptHook.json if you really want it.", tuningName));
 }
 
 } // namespace bsh

@@ -1,6 +1,6 @@
 #pragma once
 // Lets other programs on this PC send console commands and read the answer, over the pipe
-// \\.\pipe\BlurScriptHook. Off unless BlurScriptHook.ini switches it on.
+// \\.\pipe\BlurScriptHook. Off unless BlurScriptHook.json switches it on.
 
 namespace bsh {
 

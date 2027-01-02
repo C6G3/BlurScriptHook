@@ -4,7 +4,7 @@
 #   .\tools\blur.ps1 "set Vehicle.Gravity -4"
 #   .\tools\blur.ps1 -File something.lua         runs a whole file once
 #
-# Off by default: write Enabled=1 under [Remote] in scripts\BlurScriptHook.ini and start the game again.
+# Off by default: write "remote": { "enabled": true } in scripts\BlurScriptHook.json and start the game again.
 
 param(
     [string]$Line,
@@ -21,7 +21,7 @@ try {
         $stream.Connect(2000)
     }
     catch {
-        Write-Host "No answer. Is the game running, and is Enabled=1 under [Remote] in BlurScriptHook.ini?"
+        Write-Host 'No answer. Is the game running, and does BlurScriptHook.json have "remote": { "enabled": true }?'
         exit 1
     }
     $stream.ReadMode = [IO.Pipes.PipeTransmissionMode]::Message

@@ -1,0 +1,18 @@
+// The settings of the plugin BlurScriptHook. The game reads this file when it starts.
+// If a name is missing, the plugin uses its usual value. BlurScriptHook.log shows errors.
+// More about each name: https://github.com/C6G3/BlurScriptHook#settings
+//
+// console
+//   key                the key that opens the console: "F1" to "F24", a letter, a digit, "HOME", "INSERT", "TILDE", "NUMPAD0"
+//   font_size          the size of the letters in pixels. 0: the plugin selects it
+//   greeting           true: a short message shows when the game starts
+// safety
+//   protect_save       true: scripts cannot change or erase your save game
+//   seconds_per_frame  the plugin stops a script that runs for this number of seconds without wait()
+// remote
+//   enabled            true: other programs on this PC can send commands to the game
+{
+    "console": { "key": "F8", "font_size": 0, "greeting": true },
+    "safety": { "protect_save": true, "seconds_per_frame": 5 },
+    "remote": { "enabled": false }
+}

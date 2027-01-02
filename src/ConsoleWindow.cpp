@@ -465,7 +465,7 @@ void ConsoleWindow::drawTuning()
     ImGui::SameLine();
     if (ImGui::Button("Keep for next start")) {
         try {
-            message_ = std::format("{} variables written to tuning.ini", tuning.save(host_.settings().scripts / "tuning.ini"));
+            message_ = std::format("{} variables written to tuning.json", tuning.save(host_.settings().scripts));
         } catch (const std::exception& error) {
             message_ = error.what();
         }

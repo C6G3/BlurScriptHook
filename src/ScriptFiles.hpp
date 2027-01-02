@@ -20,8 +20,8 @@ public:
     bool hasTree() const;
 
     struct Found {
-        std::string place; ///< in the tree: "lua\\chiron\\roof.lua"
-        std::string addOn; ///< whose it is: "chiron". Empty: the player's own
+        std::string place; ///< in the tree: "lua\\roadster\\roof.lua"
+        std::string addOn; ///< whose it is: "roadster". Empty: the player's own
     };
     /// The file of this kind ("lua", "animations"...; empty: any) that a script means by a name. `own`: the place of that script, and then what lies beside
     /// it comes first; or an add-on, as ofCar() calls it. Empty: none of them.

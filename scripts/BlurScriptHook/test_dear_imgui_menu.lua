@@ -1,21 +1,21 @@
--- test_dear_imgui_menu: a rough test, and a small menu for trying things out. The plugin draws all of it with Dear ImGui (draw_box, draw_text).
+-- test_dear_imgui_menu: a test, and a small menu that changes the game. The plugin shows it with Dear ImGui (draw_box, draw_text).
 --
---   F7                   opens and closes it
---   arrow up, down       choose a line              (or 8 and 2 on the number pad)
---   arrow left, right    change its value           (or 4 and 6)
---   Enter                do it, or the next value   (or 5)
+--   F7                   opens and closes the menu
+--   arrow up, down       selects a line               (or 8 and 2 on the number pad)
+--   arrow left, right    changes the value            (or 4 and 6)
+--   Enter                does it, or the next value   (or 5)
 --
--- While the menu is open, the game doesn't see the arrows and Enter.
--- Nothing here is kept: everything is back to normal when you start the game again.
--- To add a line, copy one in the list called  menu  further down. In the console,
--- "find <word>" shows more variables and "natives <word>" more functions.
+-- While the menu is open, the game does not get the arrow keys and Enter.
+-- The menu does not keep the values. When you start the game again, all values are as usual.
+-- To add a line, copy a line in the list  menu  below. In the console, "find <word>" shows
+-- more variables, and "natives <word>" shows more functions.
 
 local OPEN_KEY = "F7"
 
 
--- Kinds of lines -----------------------------------------------------------------------------
--- A line has a label and, when it makes sense: value() for the text on the right, change(-1 or 1)
--- for the arrows left and right, enter() for the Enter key.
+-- Types of lines -----------------------------------------------------------------------------
+-- Each line has a label. It can also have these functions: value() gives the text on the right, change(-1 or 1)
+-- is for the arrows left and right, and enter() is for the Enter key.
 
 local function action(label, fn)
     return { label = label, enter = fn }
@@ -30,7 +30,7 @@ local function switch(label, read, write)
     }
 end
 
--- Goes through a list of { value, name }. read() gives the current value, write(value) changes it.
+-- A list of { value, name }. read() gives the value at this moment, and write(value) changes it.
 local function choice(label, values, read, write)
     local function place()
         local current = read()
@@ -56,15 +56,15 @@ local function choice(label, values, read, write)
     }
 end
 
--- The same for one of the game's tuning variables.
+-- The same for a variable of the game.
 local function setting(label, variable, values)
     return choice(label, values, function() return tune[variable] end, function(value) tune[variable] = value end)
 end
 
 
--- What the lines do --------------------------------------------------------------------------
+-- The functions of the lines -----------------------------------------------------------------
 
--- The car you drive, or nil when there is no race. Cars count from 0.
+-- The number of your car, or nil if there is no race. The first car has the number 0.
 local function my_car()
     if in_race() then
         return Amax.GetPlayerVehicleIndex(0)
@@ -86,7 +86,7 @@ local function gift(command, kind)
     end
 end
 
--- The game can only do this for car 0. That is you, except in split screen.
+-- The game can do this only for car 0. This is your car, except in split screen.
 local function place(command, message)
     local car = my_car()
     if car == 0 then
@@ -97,7 +97,7 @@ local function place(command, message)
     end
 end
 
-local watched -- the car the camera follows instead of yours
+local watched -- the car that the camera follows, if it is not yours
 local function watch(car)
     local mine = my_car()
     if mine then
@@ -119,8 +119,8 @@ local function photo_camera(on)
     end
 end
 
--- For events where the game chooses the car: an add-on car (from the plugin BlurAddOns) takes its place when the race
--- starts. Afterwards the car is yours again that you had before.
+-- For events in which the game selects the car: an add-on car of the plugin BlurAddOns replaces it at the start of the race.
+-- After the race, you have your car again.
 local addon_car = false
 local addon_choices = { { false, "none" } }
 local races = 0
@@ -138,7 +138,7 @@ hook("Amax.SetCurrentCar", function(original, number, ...)
     races = races + 1
     local this_race = races
     start(function()
-        for _ = 1, 90 do -- seconds for the loading screen
+        for _ = 1, 90 do -- waits for the loading screen, 90 seconds at most
             wait(1000)
             if in_race() then
                 break
@@ -200,7 +200,7 @@ local menu = {
 }
 
 
--- Keys and drawing ---------------------------------------------------------------------------
+-- The keys and the screen --------------------------------------------------------------------
 
 local open = false
 local selected = 1

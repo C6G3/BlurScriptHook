@@ -26,7 +26,7 @@ foreach ($other in "BlurTriggers", "BlurAddOns", "BlurCef") {
     Copy-Item (Join-Path $build "tests\$Configuration\$other.asi") $plugins  # imitations
 }
 Copy-Item (Join-Path $project "dist\winmm.dll") $rig
-"[Remote]`r`nEnabled=1`r`nPipe=BlurScriptHookTest`r`n[Safety]`r`nSecondsPerFrame=1" | Set-Content (Join-Path $plugins "BlurScriptHook.ini") -Encoding Ascii
+'{ "remote": { "enabled": true, "pipe": "BlurScriptHookTest" }, "safety": { "seconds_per_frame": 1 } }' | Set-Content (Join-Path $plugins "BlurScriptHook.json") -Encoding Ascii
 
 Copy-Item (Join-Path $PSScriptRoot "scripts\*") $scripts -Recurse
 foreach ($script in Get-ChildItem (Join-Path $project "scripts\BlurScriptHook") -Filter *.lua) {
@@ -35,14 +35,20 @@ foreach ($script in Get-ChildItem (Join-Path $project "scripts\BlurScriptHook") 
 $examples = New-Item (Join-Path $rig "examples") -ItemType Directory
 Copy-Item (Join-Path $project "natives\*.lua") $examples  # what the reference shows; each one becomes a script for a moment
 
+$words = (Join-Path $Game "Blur.exe"), (Join-Path $PSScriptRoot "rig\tuning_initialisers.txt"), (Join-Path $rig "pictures")
+function Start-Rig {
+    # The variables that somebody saved the last time. Each run changes this file
+    "{`n    `"Game.SlowDownTimeScale`": 0.25,`n    `"Nobody.Knows`": 1`n}" | Set-Content (Join-Path $scripts "tuning.json") -Encoding Ascii
+    & .\blur_rig.exe @words
+}
+
 Push-Location $rig
 try {
-    $words = (Join-Path $Game "Blur.exe"), (Join-Path $PSScriptRoot "rig\tuning_initialisers.txt"), (Join-Path $rig "pictures")
-    & .\blur_rig.exe @words
+    Start-Rig
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     "`nThe same with a BlurAddOns from before 0.17"
     Copy-Item (Join-Path $build "tests\old\$Configuration\BlurAddOns.asi") $plugins -Force
-    & .\blur_rig.exe @words
+    Start-Rig
     exit $LASTEXITCODE
 }
 finally {

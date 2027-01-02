@@ -51,7 +51,7 @@ Versions before 0.18 used the name `dinput8.dll` for `winmm.dll`. If no other mo
 | --- | --- |
 | `[game folder]\winmm.dll` | Loads plugins into the game. This is the 32-bit version of Ultimate ASI Loader. |
 | `[game folder]\scripts\BlurScriptHook.asi` | The plugin. |
-| `[game folder]\scripts\BlurScriptHook.ini` | Your settings. The plugin makes this file when the game starts for the first time. |
+| `[game folder]\scripts\BlurScriptHook.json` | Your [settings](#settings). The plugin makes this file when the game starts for the first time. |
 | `[game folder]\scripts\BlurScriptHook` | The folder for your scripts. It also contains the page with all functions, `natives.html`. |
 | `[game folder]\addons` | The folder for add-on cars. |
 
@@ -104,17 +104,7 @@ These items are a good start. All of them were tested in the game:
 
 ## Write your own scripts
 
-This is a full script. Put it into `[game folder]\scripts\BlurScriptHook` with the name `slow.lua`, and type `reload()` in the console:
-
-```lua
-on_key("B", function()
-    game_speed(0.3)
-    wait(2000)
-    game_speed(1)
-end)
-```
-
-When you press B, the game is slow for two seconds. The guide describes each line, and shows more examples:
+A script is a text file in `[game folder]\scripts\BlurScriptHook`. Your first script has only three lines. The guide describes each line of its examples:
 
 | You want to | See |
 | --- | --- |
@@ -132,13 +122,37 @@ When you press B, the game is slow for two seconds. The guide describes each lin
 The download contains one more script that is on: `living_cars.lua`. In add-on cars with an engine part, it moves the engine as if the engine vibrates, and it moves the
 paddles of the gearbox. To set it to off, put the character `_` at the start of its name.
 
+## Settings
+
+The plugin writes this file at the first start: `[game folder]\scripts\BlurScriptHook.json`. Open it with a text editor, change a value, and save the file. Then
+start the game again.
+
+```json
+{
+    "console": { "key": "F8", "font_size": 0, "greeting": true },
+    "safety": { "protect_save": true, "seconds_per_frame": 5 },
+    "remote": { "enabled": false }
+}
+```
+
+| Group | Name | Function |
+| --- | --- | --- |
+| `console` | `key` | The key that opens the console, for example `F8`, `H`, `7`, `HOME`, `INSERT`, `TILDE` or `NUMPAD0`. |
+| `console` | `font_size` | The height of the letters in pixels. With `0`, the plugin selects the height. |
+| `console` | `greeting` | `true`: a short message shows when the game starts. |
+| `safety` | `protect_save` | `true`: functions that can change or delete your saved game are not permitted. |
+| `safety` | `seconds_per_frame` | The plugin stops a script that operates for this number of seconds without `wait`. Thus a script cannot freeze the game. |
+| `remote` | `enabled` | `true`: other programs on this PC can send commands to the game. See [Commands from other programs](docs/MODDING.md#commands-from-other-programs). |
+
+If a name is not in the file, its usual value applies. An error in the file is in `BlurScriptHook.log`, with the number of the line.
+
 ## Safety
 
 | Subject | Data |
 | --- | --- |
 | **Online** | Not possible while plugins are active. See [Online play](#online-play). |
 | **Local network** | Scripts run only on your PC. The other players do not have to install the plugin. |
-| **Your saved game** | Functions that can delete or change it are not permitted. To permit them, set `ProtectSave=0` in `BlurScriptHook.ini`. |
+| **Your saved game** | Functions that can delete or change it are not permitted. To permit them, set `"protect_save": false` in the [settings](#settings). |
 | **Errors** | An error in a script does not stop the game or other scripts. Some natives operate only during a race. |
 | **Scripts of add-ons** | They cannot change menus, your profile, the network or files. |
 

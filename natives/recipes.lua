@@ -8,7 +8,7 @@
 
 --- Slow motion while you hold a key
 -- tried
--- Everything slows down as long as you hold B.
+-- The game is slow while you hold the B key.
 -- console: speed 0.3
 local slow = false
 
@@ -20,70 +20,70 @@ on_frame(function()
     end
 end)
 
---- Gravity like on the moon
+--- The gravity of the moon
 -- tried
--- F6 makes all cars light, and heavy again.
+-- F6 changes the gravity for all cars. Press F6 again for the usual gravity.
 -- console: set Vehicle.Gravity -1.6
 on_key("F6", function()
     if tune["Vehicle.Gravity"] == -1.6 then
         tune.reset("Vehicle.Gravity")
-        notify("Back on earth")
+        notify("Usual gravity")
     else
         tune["Vehicle.Gravity"] = -1.6
-        notify("Welcome to the moon")
+        notify("Gravity of the moon")
     end
 end)
 
---- Remember a place and jump back to it
+--- Keep a position and go back to it
 -- tried
--- F5 remembers where you are, F6 puts you back there. Good for practising a corner.
+-- F5 keeps the position of your car. F6 puts the car back to this position. You can use this to practice a corner.
 -- console: run Perks.Nitrous.Debug.SavePosition
 on_key("F5", function()
     tune.run("Perks.Nitrous.Debug.SavePosition")
-    notify("Remembered")
+    notify("The position is kept")
 end)
 
 on_key("F6", function()
     tune.run("Perks.Nitrous.Debug.LoadPosition")
 end)
 
---- A new start with a countdown of your own
--- F6 puts all cars back on the grid, holds them there, and lets them go after three seconds.
+--- A new start with your own countdown
+-- F6 puts all cars back to the start, and holds them there for three seconds.
 on_key("F6", function()
     if not in_race() then
         return
     end
     Amax.RestartCarsToStartPositions()
-    Amax.DisableCarControls()
+    Amax.DisableCarControls() -- nobody can drive
     for seconds = 3, 1, -1 do
         notify(seconds, 1)
         wait(1000)
     end
-    tune["RLC.ZZTheBluePillZZ.EnableAllVehicles"] = true
+    tune["RLC.ZZTheBluePillZZ.EnableAllVehicles"] = true -- all can drive again
     notify("Go!")
 end)
 
 --- Ten laps instead of three
 -- tried
--- Set it in the menu; it counts for the next race. 0 gives every race its own number again.
+-- Set this in the menu, before the race. It is for the next race. With 0, each race has its usual number of laps again.
 -- console: set Cheats.NumEventLaps 10
 tune["Cheats.NumEventLaps"] = 10
 
 --- Roads of ice
--- All cars get less sideways grip and drift around the corners. 1 is normal, 0 is ice.
+-- All cars have less grip to the sides, and they slide through the corners. 1 is usual, and 0 is ice.
 -- console: set Vehicle.TransverseGripScale 0.3
 on_key("F6", function()
-    if tune["Vehicle.TransverseGripScale"] < 0 then
+    if tune["Vehicle.TransverseGripScale"] < 0 then -- less than 0: the game uses its own value
         tune["Vehicle.TransverseGripScale"] = 0.3
-        notify("Careful, slippery!")
+        notify("The road is slippery")
     else
         tune.reset("Vehicle.TransverseGripScale")
         notify("The road is dry again")
     end
 end)
 
---- Put me back on the road
--- What the game does when you drive off the track, whenever you like.
+--- Put the car back on the road
+-- F6 puts your car back on the road. The game does the same when you drive off the track.
 -- console: run Vehicle.Components.HandOfGod.TriggerHandOfGod
 on_key("F6", function()
     if in_race() then
@@ -91,8 +91,8 @@ on_key("F6", function()
     end
 end)
 
---- Flip your car
--- Your car makes a somersault. A higher second number of KickForce throws it higher.
+--- Turn your car over in the air
+-- Your car jumps and turns over. For a higher jump, increase the second number of the variable Perks.FakePhysics.Flip.KickForce.
 -- console: set Perks.FakePhysics.Flip.FlipForward true
 on_key("F6", function()
     if in_race() then
@@ -104,19 +104,19 @@ end)
 
 --- A power-up on a key
 -- tried
--- F6 gives you a Shunt. The kinds are called Nitrous, Shunt, Bomb (the Mine), Shock, Blindfire (the Bolt), Barge, Repair and Shield.
+-- F6 gives you a Shunt. The names are Nitrous, Shunt, Bomb (the Mine), Shock, Blindfire (the Bolt), Barge, Repair and Shield.
 -- console: set Perks.Gift.Any.Type Shunt
 on_key("F6", function()
     if in_race() then
-        tune["Perks.Gift.Any.VehicleIndex"] = Amax.GetPlayerVehicleIndex(0)
-        tune["Perks.Gift.Any.Type"] = "Shunt"
-        tune.run("Perks.Gift.Any.GrantPerk")
+        tune["Perks.Gift.Any.VehicleIndex"] = Amax.GetPlayerVehicleIndex(0) -- who gets it: your car
+        tune["Perks.Gift.Any.Type"] = "Shunt"                               -- what it is
+        tune.run("Perks.Gift.Any.GrantPerk")                                -- gives it
     end
 end)
 
 --- Repair and nitro without pick-ups
 -- tried
--- FirePerk gives you a power-up and uses it at once.
+-- F5 repairs your car, and F6 gives it nitro. The command FirePerk gives you a power-up and uses it immediately.
 -- console: run Perks.Gift.Any.FirePerk
 local function use(kind)
     if in_race() then
@@ -129,9 +129,9 @@ end
 on_key("F5", function() use("Repair") end)
 on_key("F6", function() use("Nitrous") end)
 
---- Never run out of power-ups
+--- Endless power-ups
 -- tried
--- You keep a power-up when you fire it.
+-- F6 sets this to on or off. While it is on, you keep each power-up after you use it.
 -- console: set Perks.Gift.Any.Replenish true
 on_key("F6", function()
     local on = not tune["Perks.Gift.Any.Replenish"]
@@ -139,55 +139,55 @@ on_key("F6", function()
         tune["Perks.Gift.Any.VehicleIndex"] = Amax.GetPlayerVehicleIndex(0)
     end
     tune["Perks.Gift.Any.Replenish"] = on
-    notify(on and "Endless power-ups" or "Power-ups run out again")
+    notify(on and "Endless power-ups" or "Usual power-ups")
 end)
 
---- Fire as fast as you can press
--- The game makes you wait for a moment between two power-ups. This takes the pause away.
+--- Use power-ups without a pause
+-- The game has a short pause between two power-ups. This removes the pause.
 -- console: set Perks.DisableTime 0
 tune["Perks.DisableTime"] = 0
 
---- Bring all pick-ups back
--- F6 puts every power-up on the road again, also those that somebody has just taken.
+--- Put all pick-ups back on the road
+-- F6 puts each power-up back on the road, also those that a driver used.
 -- console: set Perks.PickupActor.RespawnPickups true
 on_key("F6", function()
     if in_race() then
         tune["Perks.PickupActor.RespawnPickups"] = true
-        notify("The road is full again")
+        notify("All pick-ups are back")
     end
 end)
 
 --- Opponents without power-ups
--- The computer drivers leave the pick-ups alone, so it is all about driving.
+-- The drivers of the computer do not use pick-ups.
 -- console: set AmaxAI.DontUsePickups true
 tune["AmaxAI.DontUsePickups"] = true
 
---- Everybody gets a Shunt
--- F6 hands the same power-up to every car in the race.
+--- A Shunt for all cars
+-- F6 gives the same power-up to each car in the race.
 on_key("F6", function()
     if not in_race() then
         return
     end
     tune["Perks.Gift.Any.Type"] = "Shunt"
-    for car = 0, Amax.GetNumVehicles() - 1 do
+    for car = 0, Amax.GetNumVehicles() - 1 do -- the first car has the number 0
         tune["Perks.Gift.Any.VehicleIndex"] = car
         tune.run("Perks.Gift.Any.GrantPerk")
     end
     tune.reset("Perks.Gift.Any.VehicleIndex")
-    notify("Good luck, everybody")
+    notify("Each car has a Shunt")
 end)
 
 --@ Cameras and pictures
 
 --- Watch the other cars
 -- tried
--- Page Up and Page Down go from car to car, Home brings the camera back to you.
+-- Page Up and Page Down move the camera to a different car. Home moves it back to your car.
 -- console: Amax.SpectateVehicle(3)
 local watched = 0
 
 local function watch(car)
     if in_race() then
-        watched = car % Amax.GetNumVehicles()
+        watched = car % Amax.GetNumVehicles() -- after the last car, the first car comes again
         Amax.SpectateVehicle(watched)
         notify("Car " .. watched, 1)
     end
@@ -197,9 +197,9 @@ on_key("PAGEUP", function() watch(watched + 1) end)
 on_key("PAGEDOWN", function() watch(watched - 1) end)
 on_key("HOME", function() watch(Amax.GetPlayerVehicleIndex(0)) end)
 
---- The photo camera in the middle of a race
+--- The photo camera during a race
 -- tried
--- F6 lets the camera go, F6 again takes you back into the car.
+-- F6 starts the photo camera. Press F6 again to go back into the car.
 -- console: Amax.StartPhotoCam()
 local photo = false
 
@@ -215,24 +215,24 @@ on_key("F6", function()
     end
 end)
 
---- Fly around with the gamepad
+--- A free camera for the gamepad
 -- tried
--- The makers' own free camera. "OrbitCamera" turns around the car and "TvCamera" films from the side of the road.
+-- F6 starts the free camera of the programmers. Press F6 again to stop it. You can also use "OrbitCamera", which turns around the car, and "TvCamera", which is at the side of the road.
 -- console: set Camera2.CameraChoice FlyCamera
 on_key("F6", function()
     local flying = tune["Camera2.CameraChoice"] == "FlyCamera"
     tune["Camera2.CameraChoice"] = flying and "GameFeed" or "FlyCamera"
 end)
 
---- A clean picture for videos
--- F6 hides the HUD and all menus, and brings them back. What the plugin draws stays.
+--- A screen without displays
+-- F6 hides the displays and the menus of the game, and shows them again. You can use this for videos. The texts of the plugin stay on the screen.
 -- console: set UI.Render false
 on_key("F6", function()
     tune["UI.Render"] = not tune["UI.Render"]
 end)
 
 --- Fog on the track
--- 0.1 is what the game starts with. Try a higher number, and another colour with Render.Fog.Colour.
+-- F6 sets the fog to on or off. The usual value is 0.1, and a higher value makes more fog. The variable Render.Fog.Colour changes its color.
 -- console: set Render.Fog.GlobalDensity 1
 on_key("F6", function()
     if tune["Render.Fog.GlobalDensity"] < 1 then
@@ -242,26 +242,26 @@ on_key("F6", function()
     end
 end)
 
---- Cars that fall apart
--- Hits tear off parts and wheels.
+--- Cars that lose their parts
+-- Hits remove parts and wheels from the cars.
 -- console: set Vehicle.Damage.Impact.DetachWheels true
 tune["Vehicle.Damage.Parts.AllowDetaching"] = true
 tune["Vehicle.Damage.Impact.DetachParts"] = true
 tune["Vehicle.Damage.Impact.DetachWheels"] = true
 
---- Cars without dents and scratches
--- For pictures and videos.
+--- Cars without damage
+-- The cars stay without dents and scratches. You can use this for pictures and videos.
 -- console: set Game.DisableVehicleVisualDamage true
 tune["Game.DisableVehicleVisualDamage"] = true
 
 --@ On the screen
 
---- Your place in the race
+--- Your position in the race
 -- tried
--- Large numbers at the top of the screen, in a single-player race.
+-- Shows your position at the top of the screen in a race for one player.
 on_frame(function()
     if in_race() and not Amax.IsGamePaused() and Amax.SP_IsStreetRace() then
-        local _, place = Amax.SP_StreetRaceState()
+        local _, place = Amax.SP_StreetRaceState() -- the second value is your position
         if place then
             local text = place .. " / " .. Amax.GetNumVehicles()
             draw_text(0.5, 0.03, text, { size = 2.2, align = "centre" })
@@ -269,11 +269,11 @@ on_frame(function()
     end
 end)
 
---- A rev counter
+--- A bar for the engine speed
 -- tried
--- A bar at the bottom of the screen that turns red when it is time to change gear.
+-- Shows a bar at the bottom of the screen. The bar becomes red when it is time for the next gear.
 on_frame(function()
-    local revs = in_race() and Amax.GetRevs01(1)
+    local revs = in_race() and Amax.GetRevs01(1) -- 0 to 1
     if revs then
         local colour = revs > 0.9 and "FF4020" or "FFA030"
         draw_box(0.40, 0.95, 0.20, 0.014, { colour = "000000", opacity = 0.5 })
@@ -281,42 +281,42 @@ on_frame(function()
     end
 end)
 
---- Do something when a race begins
+--- Do something at the start of a race
 -- tried
--- The same frame works for everything that should happen once per race.
+-- Use this for all that must occur one time in each race.
 start(function()
     while true do
-        while not in_race() do
+        while not in_race() do -- waits for the start of a race
             wait(500)
         end
         notify("Good luck!")
-        while in_race() do
+        while in_race() do -- waits for its end
             wait(500)
         end
-        notify("That was it")
+        notify("The race is over")
     end
 end)
 
 --@ Menus and sounds
 
---- A menu of your own
--- F6 opens it, the arrow keys choose a line and Enter does it. The script test_dear_imgui_menu.lua that comes with the plugin is a larger example.
+--- Your own menu
+-- F6 opens the menu. The arrow keys select a line, and Enter runs it. The script test_dear_imgui_menu.lua of the plugin is a larger example.
 local menu = {
     { "Gravity off", function() tune["Vehicle.Gravity"] = 0 end },
     { "Slow motion", function() game_speed(0.3) end },
-    { "Everything back to normal", function() game_speed(1); tune.reset() end },
+    { "Set all back", function() game_speed(1); tune.reset() end },
 }
 local open, line = false, 1
 
 on_key("F6", function()
     open = not open
-    grab_keys(open and { "UP", "DOWN", "ENTER" } or nil)
+    grab_keys(open and { "UP", "DOWN", "ENTER" } or nil) -- the game does not see these keys while the menu is open
 end)
 on_key("UP", function() line = math.max(1, line - 1) end)
 on_key("DOWN", function() line = math.min(#menu, line + 1) end)
 on_key("ENTER", function()
     if open then
-        menu[line][2]()
+        menu[line][2]() -- the function of this line
     end
 end)
 
@@ -338,16 +338,16 @@ on_key("F6", function()
     UISystem.PlaySound(UIEnums.SoundEffect.RankUp)
 end)
 
---- Skip "Previously on Blur"
--- No more recap when you go on with the career. Type save in the console to keep it that way.
+--- No "Previously on Blur"
+-- The game does not show the summary when you continue the career. To keep this for the next start of the game, type save in the console.
 -- console: set Game.PreviouslyOnBlurEnabled false
 tune["Game.PreviouslyOnBlurEnabled"] = false
 
---@ Finding things out
+--@ Find data
 
---- Everything about the running race
+--- All data of the race
 -- tried
--- F6 writes the city, the track, the laps and all cars to the console.
+-- F6 writes the city, the track, the laps and all cars into the console.
 -- console: Amax.GetLevelData()
 on_key("F6", function()
     show(Amax.GetLevelData())
@@ -355,7 +355,7 @@ end)
 
 --- Which screen is open?
 -- tried
--- Writes the script file of every screen to the console as it opens. These names are what UIScreen.SetNextScreen wants.
+-- Writes the script file of each screen into the console when the screen opens. Use these names for UIScreen.SetNextScreen.
 -- console: UIScreen.GetCurrentScreen()
 local last
 
@@ -367,20 +367,20 @@ on_frame(function()
     end
 end)
 
---- What does the game call, and with what?
--- Put any function of the list "Natives" in place of UISystem.PlaySound and play: the console shows every call.
+--- Which functions does the game call?
+-- The console shows each call of UISystem.PlaySound with its values. You can use the name of each other function from the list "Natives".
 hook("UISystem.PlaySound", function(original, ...)
     print("UISystem.PlaySound", ...)
     return original(...)
 end)
 
---- All variables about something
--- Type "values fog" into the console, or any other word instead of fog.
+--- All variables with a word in their name
+-- Type values fog in the console. You can use all other words also.
 command("values", function(words)
     for _, name in ipairs(tune.find(table.concat(words, " "))) do
-        local ok, value = pcall(function() return tune[name] end)
+        local ok, value = pcall(function() return tune[name] end) -- pcall: an error does not stop the script
         if ok then
             show({ [name] = value })
         end
     end
-end, "variables with their values: values fog")
+end, "shows variables with their values: values fog")

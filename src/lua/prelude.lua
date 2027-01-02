@@ -150,7 +150,7 @@ end
 
 local named_file -- the clip or the sound that a script means by a name, see "Files"
 
--- Parts are called as in BlurTriggers.ini: "Door Left", "Bonnet", "Window Right"... What you leave out is as usual for such a
+-- Parts are called as in BlurTriggers.json: "Door Left", "Bonnet", "Window Right"... What you leave out is as usual for such a
 -- part. Where your car hasn't got it, or there is no car now, these return false. A sound or a clip can be one of your own, or
 -- one that an add-on brings: "doors/metal/open.wav".
 api.car = {
@@ -174,7 +174,7 @@ api.car = {
         return host.move_part(part, "", 0, seconds or 0, named_file("audio", sound))
     end,
 
-    -- car.usual("Door Left", event, amount): what Function=open does in BlurTriggers.ini. A click opens the part or shuts it,
+    -- car.usual("Door Left", event, amount): what "function": "open" does in BlurTriggers.json. A click opens the part or shuts it,
     -- and the wheel moves it bit by bit.
     usual = function(part, event, amount)
         return host.use_part(part, event == "wheel", amount or 1)
@@ -238,7 +238,7 @@ function api.car.shift(part, right, up, forward)
 end
 
 -- car.label("Knob 1", "Temperature", "Recirculate air"): what the bubble of a trigger says from now on, a text for each thing one can do there. Without
--- texts it says again what BlurTriggers.ini has.
+-- texts it says again what BlurTriggers.json has.
 function api.car.label(trigger, ...)
     local texts = { ... }
     for i = 1, select("#", ...) do
@@ -563,10 +563,10 @@ end
 
 -- Files ----------------------------------------------------------------------------------------
 -- What scripts, add-ons and other plugins share is in one tree of folders. It is only there in memory; the plugin BlurAddOns makes it. What kind of
--- file it is comes first, then the add-on:  "lua/chiron/roof.lua",  "animations/chiron/roof.cycle".  Without an add-on it is the player's own:
--- "lua/roof.lua".  And below "addons" each add-on is as it is:  "addons/chiron/chiron.bin".
--- A script needs less. "roof.cycle" is the one that lies beside it, or that of its own add-on, or else the player's own; "chiron/roof.cycle" is the
--- one of chiron.
+-- file it is comes first, then the add-on:  "lua/roadster/roof.lua",  "animations/roadster/roof.cycle".  Without an add-on it is the player's own:
+-- "lua/roof.lua".  And below "addons" each add-on is as it is:  "addons/roadster/roadster.bin".
+-- A script needs less. "roof.cycle" is the one that lies beside it, or that of its own add-on, or else the player's own; "roadster/roof.cycle" is the
+-- one of roadster.
 
 local ENDINGS = { animations = ".cycle", audio = ".wav", lua = ".lua" }
 
@@ -637,7 +637,7 @@ end
 
 local function files_for(asking)
     return {
-        -- files.list("animations/chiron"): the places of all files in there, and in the folders in it. files.list("chiron") is everything in this
+        -- files.list("animations/roadster"): the places of all files in there, and in the folders in it. files.list("roadster") is everything in this
         -- add-on, and files.list() all there is. It takes a moment: not for on_frame().
         list = function(folder)
             local places = host.list_files(tostring(folder or ""))
@@ -647,19 +647,19 @@ local function files_for(asking)
             return places
         end,
 
-        -- files.find("chiron/notes.txt"): the place of this file, or nil. files.find("roof.cycle", "animations"): the one that car.animate("roof.cycle")
+        -- files.find("roadster/notes.txt"): the place of this file, or nil. files.find("roof.cycle", "animations"): the one that car.animate("roof.cycle")
         -- plays.
         find = function(name, kind)
             local place = find_file(asking(), tostring(kind or ""), tostring(name))
             return place and written(place)
         end,
 
-        -- files.exists("chiron/roof.lua"): true or false.
+        -- files.exists("roadster/roof.lua"): true or false.
         exists = function(name, kind)
             return find_file(asking(), tostring(kind or ""), tostring(name)) ~= nil
         end,
 
-        -- files.read("chiron/notes.txt"): what is in there, or nil when there is no such file.
+        -- files.read("roadster/notes.txt"): what is in there, or nil when there is no such file.
         read = function(name, kind)
             local place = find_file(asking(), tostring(kind or ""), tostring(name))
             return place and host.read_file(place)
@@ -873,7 +873,7 @@ local function share_electrics()
 end
 
 api.electrics = {
-    -- electrics.values.speed: a value of the car you drive, for scripts, pages, plugins and .ini files. The game's own numbers are in there, what the
+    -- electrics.values.speed: a value of the car you drive, for scripts, pages, plugins and settings. The game's own numbers are in there, what the
     -- car can switch, and all that somebody has written: electrics.values.boost = 0.8. A new name makes a new value. It can be a number, a text, true
     -- or false, or a table, also with other tables in it; nil takes it out. The last one who writes is right. In another car they begin anew.
     values = setmetatable({}, {
@@ -1048,7 +1048,7 @@ function api.cef.open(file, options)
     return handle
 end
 
--- cef.screen("Dashboard") -> screen: the one of this name in the player's car, as the car's BlurCef.ini calls it. Without a name it is
+-- cef.screen("Dashboard") -> screen: the one of this name in the player's car, as the car's BlurCef.json calls it. Without a name it is
 -- the only one, or any of them. It is there whatever car he drives later: then send() and on() are about that one. In the script of
 -- an add-on car it is always a screen of that car.
 function api.cef.screen(name)
@@ -1195,7 +1195,7 @@ local function shown_name(car)
     return add_on
 end
 
--- "chiron/roof.lua", whatever folder of the add-on it is in. The player's own ones have nothing in front: "roof.lua".
+-- "roadster/roof.lua", whatever folder of the add-on it is in. The player's own ones have nothing in front: "roof.lua".
 local function name_of(place)
     local add_on, file = place:match("^(#%-?%d+)\\(.+)$")
     if add_on then
@@ -1328,14 +1328,14 @@ end
 
 local function use_for(asking, name)
     if type(name) ~= "string" or name == "" then
-        error('use() needs the name of a script, for example "doors.lua" or "chiron/roof.lua"', 3)
+        error('use() needs the name of a script, for example "doors.lua" or "roadster/roof.lua"', 3)
     end
     name = with_ending(name, "lua")
     return things_of(script_called(asking, name) or error(missing(asking, name), 3))
 end
 
 -- local doors = use("doors.lua"): what another script has made, so that  doors.open_all()  runs its function. The other one is loaded
--- first when it has to be, also when it is switched off by a _ in front of its name. use("chiron/roof.lua") is a script of the add-on chiron.
+-- first when it has to be, also when it is switched off by a _ in front of its name. use("roadster/roof.lua") is a script of the add-on roadster.
 function api.use(name)
     return use_for(owner(), name)
 end
@@ -1572,7 +1572,7 @@ local function drive(number)
 end
 
 -- The function that a page of this script means: "open", or "garage.open" when it stands in a table. Only what the script has made
--- itself counts. "doors.open" can also be the function open in another script, doors.lua, and "chiron/roof.open" the one in chiron/roof.lua.
+-- itself counts. "doors.open" can also be the function open in another script, doors.lua, and "roadster/roof.open" the one in roadster/roof.lua.
 local function function_of(script, name)
     local function look(place, path)
         for part in path:gmatch("[^%.]+") do
@@ -1845,8 +1845,8 @@ builtin("run", "run <command>", "runs one of the developers' commands", function
     end
 end)
 
-builtin("save", "save", "keeps all changed variables for the next start (tuning.ini)", function()
-    host.print(format("%d variables written to tuning.ini", host.tune_save()), RESULT)
+builtin("save", "save", "keeps all changed variables for the next start (tuning.json)", function()
+    host.print(format("%d variables written to tuning.json", host.tune_save()), RESULT)
 end)
 
 builtin("enums", "enums [group]", "the numbers with names that natives use (UIEnums)", function(group)
@@ -1986,7 +1986,7 @@ return {
         end
     end,
 
-    -- Something in the car was clicked. In BlurTriggers.ini, or in that of an add-on car, its trigger names a script and a
+    -- Something in the car was clicked. In BlurTriggers.json, or in that of an add-on car, its trigger names a script and a
     -- function in there, which gets: the part it sits on ("Door Left") or nil; what was done ("left", "right", "middle",
     -- "wheel" or "key"); how far the wheel was turned, less than 0 towards the player, or 1; and the name of the trigger.
     -- The script can be one of the car's add-on, or one of the player's own, or "doors/hood.lua" of another add-on.
@@ -2011,7 +2011,7 @@ return {
         local script = file and script_called({ car = car }, file)
         if name == "" then
             if file and not script then
-                host.print(format("BlurCef.ini of %s: %s", shown_name(car), missing({ car = car }, file)), WARNING)
+                host.print(format("BlurCef.json of %s: %s", shown_name(car), missing({ car = car }, file)), WARNING)
             end
             return
         elseif name == " call" then

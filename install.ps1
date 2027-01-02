@@ -37,14 +37,14 @@ $scripts = Join-Path $Game "scripts"
 $own = Join-Path $scripts "BlurScriptHook"
 
 if ($Remove) {
-    foreach ($name in "BlurScriptHook.asi", "BlurScriptHook.ini", "BlurScriptHook.log") {
+    foreach ($name in "BlurScriptHook.asi", "BlurScriptHook.json", "BlurScriptHook.log") {
         $file = Join-Path $scripts $name
         if (Test-Path $file) {
             Remove-Item $file
             Write-Host "removed  $file"
         }
     }
-    if (Test-Path $own) { Write-Host "kept     $own (scripts and tuning.ini; delete it if you don't need it)" }
+    if (Test-Path $own) { Write-Host "kept     $own (scripts and tuning.json; delete it if you don't need it)" }
     exit 0
 }
 

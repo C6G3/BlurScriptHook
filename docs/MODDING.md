@@ -16,6 +16,7 @@ of your car. This guide starts with a script of five lines. No knowledge of prog
 - [All functions of the plugin](#all-functions-of-the-plugin)
 - [If a script does not work](#if-a-script-does-not-work)
 - [For your own plugin (C++)](#for-your-own-plugin-c)
+- [Commands from other programs](#commands-from-other-programs)
 
 ## Your first script
 
@@ -188,15 +189,17 @@ end)
 | `for _, part in ipairs({ … }) do … end` | Usual Lua: does the lines for each name in the list. |
 | [`car.toggle(part)`](https://c6g3.github.io/BlurScriptHook/#car.toggle) | Opens the part when it is closed, and closes it when it is open. |
 
-These functions are related. The [guide for triggers](https://github.com/C6G3/BlurTriggers/blob/main/docs/MODDING.md) shows how a click runs them.
+These are all functions for the parts of your car. The [guide for triggers](https://github.com/C6G3/BlurTriggers/blob/main/docs/MODDING.md) shows how a click runs them.
 
 | Function | Use it for |
 | --- | --- |
-| [`car.open`](https://c6g3.github.io/BlurScriptHook/#car.open), [`car.close`](https://c6g3.github.io/BlurScriptHook/#car.close), [`car.slide`](https://c6g3.github.io/BlurScriptHook/#car.slide), [`car.loosen`](https://c6g3.github.io/BlurScriptHook/#car.loosen) | doors, lids and windows |
-| [`car.animate`](https://c6g3.github.io/BlurScriptHook/#car.animate) | an animation from Blender, for example a roof |
-| [`car.turn`](https://c6g3.github.io/BlurScriptHook/#car.turn), [`car.shift`](https://c6g3.github.io/BlurScriptHook/#car.shift) | needles, fans, engines, wings |
-| [`car.light`](https://c6g3.github.io/BlurScriptHook/#car.light) | lights in the cabin |
-| [`car.sound`](https://c6g3.github.io/BlurScriptHook/#car.sound), [`car.loop`](https://c6g3.github.io/BlurScriptHook/#car.loop) | sounds |
+| [`car.open(part, degrees, seconds, sound)`](https://c6g3.github.io/BlurScriptHook/#car.open), [`car.close(part)`](https://c6g3.github.io/BlurScriptHook/#car.close) | doors and lids: opens a part, or closes it |
+| [`car.slide(part, right, up, forward)`](https://c6g3.github.io/BlurScriptHook/#car.slide) | windows: moves a part in a straight line |
+| [`car.loosen(part, degrees)`](https://c6g3.github.io/BlurScriptHook/#car.loosen) | a part that moves freely while you drive |
+| [`car.animate(clip, to, seconds, sound)`](https://c6g3.github.io/BlurScriptHook/#car.animate) | an animation from Blender, for example a roof |
+| [`car.turn`](https://c6g3.github.io/BlurScriptHook/#car.turn), [`car.shift`](https://c6g3.github.io/BlurScriptHook/#car.shift) | needles, fans, engines, wings: turns a part, or moves it, in each frame |
+| [`car.light(name)`](https://c6g3.github.io/BlurScriptHook/#car.light) | lamps in the cabin: sets them to on or off |
+| [`car.sound(file, part, volume)`](https://c6g3.github.io/BlurScriptHook/#car.sound), [`car.loop(file, part, volume)`](https://c6g3.github.io/BlurScriptHook/#car.loop) | a sound that you hear one time, or again and again |
 
 ## Example 7: A script in an add-on car
 
@@ -238,7 +241,7 @@ Add-ons can use the files of each other: [Shared files](https://github.com/C6G3/
 ## Example 8: Share values with pages and other scripts
 
 `electrics.values` is one table for all scripts, web pages and plugins. It contains the values of your car, and all values that somebody adds. The plugin
-[BlurAddOns](https://github.com/C6G3/BlurAddOns) 0.17 is necessary.
+[BlurAddOns](https://github.com/C6G3/BlurAddOns) is necessary.
 
 ```lua
 on_key("F6", function()
@@ -258,24 +261,12 @@ end)
 | `electrics.values.too_fast = …` | Writes a value. If there is no such value, this makes it. A page can then use `electrics.values.too_fast`. |
 
 A value can also be a text or a table. The guide [Shared values](https://github.com/C6G3/BlurAddOns/blob/main/docs/SHARED-VALUES.md) shows all values, with
-examples for Lua, HTML, `.ini` files and C++.
+examples for Lua, HTML, `BlurAddOns.json` and C++.
 
 ## All functions of the plugin
 
-Each name is a link to its description with an example.
-
-| Group | Functions |
-| --- | --- |
-| Time | [`wait`](https://c6g3.github.io/BlurScriptHook/#wait), [`start`](https://c6g3.github.io/BlurScriptHook/#start), [`game_speed`](https://c6g3.github.io/BlurScriptHook/#game_speed), [`on_frame`](https://c6g3.github.io/BlurScriptHook/#on_frame) |
-| Keys | [`on_key`](https://c6g3.github.io/BlurScriptHook/#on_key), [`key_down`](https://c6g3.github.io/BlurScriptHook/#key_down), [`grab_keys`](https://c6g3.github.io/BlurScriptHook/#grab_keys) |
-| Screen | [`notify`](https://c6g3.github.io/BlurScriptHook/#notify), [`draw_text`](https://c6g3.github.io/BlurScriptHook/#draw_text), [`draw_box`](https://c6g3.github.io/BlurScriptHook/#draw_box) |
-| Game | [`in_race`](https://c6g3.github.io/BlurScriptHook/#in_race), [`tune`](https://c6g3.github.io/BlurScriptHook/#tune), [`hook`](https://c6g3.github.io/BlurScriptHook/#hook), [`addon_cars`](https://c6g3.github.io/BlurScriptHook/#addon_cars), [`game`](https://c6g3.github.io/BlurScriptHook/#game) |
-| Your car | `car.…`: see [example 6](#example-6-move-parts-of-your-car). Also [`car.now`](https://c6g3.github.io/BlurScriptHook/#car.now), [`car.is_open`](https://c6g3.github.io/BlurScriptHook/#car.is_open), [`car.position`](https://c6g3.github.io/BlurScriptHook/#car.position), [`car.label`](https://c6g3.github.io/BlurScriptHook/#car.label) |
-| Shared values | [`electrics.values`](https://c6g3.github.io/BlurScriptHook/#electrics.values), [`electrics.toggle`](https://c6g3.github.io/BlurScriptHook/#electrics.toggle), [`electrics.all`](https://c6g3.github.io/BlurScriptHook/#electrics.all) |
-| Music | [`music.track`](https://c6g3.github.io/BlurScriptHook/#music.track), [`music.skip`](https://c6g3.github.io/BlurScriptHook/#music.skip) |
-| Web pages | [`cef.open`](https://c6g3.github.io/BlurScriptHook/#cef.open), [`cef.screen`](https://c6g3.github.io/BlurScriptHook/#cef.screen) |
-| Files and scripts | [`use`](https://c6g3.github.io/BlurScriptHook/#use), [`files.list`](https://c6g3.github.io/BlurScriptHook/#files.list), [`files.exists`](https://c6g3.github.io/BlurScriptHook/#files.exists), [`files.read`](https://c6g3.github.io/BlurScriptHook/#files.read) |
-| Console | [`print`](https://c6g3.github.io/BlurScriptHook/#print), [`show`](https://c6g3.github.io/BlurScriptHook/#show), [`command`](https://c6g3.github.io/BlurScriptHook/#command), [`reload`](https://c6g3.github.io/BlurScriptHook/#reload) |
+The [list of all functions](https://c6g3.github.io/BlurScriptHook/#helpers) describes each function of the plugin, with an example. It has groups for time, keys, the screen, the game, your car, shared
+values, music, web pages, files and the console.
 
 ## If a script does not work
 
@@ -296,23 +287,34 @@ You cannot play online while plugins are active, thus scripts do not run there. 
 
 ## For your own plugin (C++)
 
-BlurScriptHook exports these functions. Get them with `GetProcAddress`.
+BlurScriptHook exports these functions:
 
 | Function | What it does |
 | --- | --- |
-| `void BlurScriptHookNotify(const char* text, float seconds)` | Shows a message, as `notify()` does. |
+| `void BlurScriptHookNotify(const char* text, float seconds)` | Shows a message, as `notify()` does. `text` is in UTF-8. |
 | `void BlurScriptHookTrigger(int car, const char* script, const char* function, const char* part, const char* event, float amount, …)` | Runs a function of a script. BlurTriggers uses it. The full declaration is in [src/Plugin.cpp](../src/Plugin.cpp). |
 
-Other programs on the same PC can send a line to the console. To permit it, write `Enabled=1` below `[Remote]` in
-`[game folder]\scripts\BlurScriptHook.ini`. The programs then use the pipe `\\.\pipe\BlurScriptHook`.
+This example shows a message for 4 seconds:
 
-## Related guides
+```cpp
+using Notify = void(__cdecl*)(const char*, float);
 
-| Guide | Subject |
-| --- | --- |
-| [List of all functions](https://c6g3.github.io/BlurScriptHook/) | All natives, variables, commands and functions of the plugins, with more than 30 scripts that you can copy. |
-| [Make triggers](https://github.com/C6G3/BlurTriggers/blob/main/docs/MODDING.md) | A click on the car runs your function. |
-| [Make web pages for the game](https://github.com/C6G3/BlurCEF/blob/main/docs/MODDING.md) | Windows and displays with HTML. |
-| [Make an add-on car](https://github.com/C6G3/BlurAddOns/blob/main/docs/MAKE-A-CAR.md) | A car of your own that contains scripts. |
-| [Shared files](https://github.com/C6G3/BlurAddOns/blob/main/docs/SHARED-FILES.md) | Use the files of a different add-on. |
-| [Shared values](https://github.com/C6G3/BlurAddOns/blob/main/docs/SHARED-VALUES.md) | `electrics.values`: one table for scripts, pages and plugins. |
+if (const HMODULE hook = GetModuleHandleW(L"BlurScriptHook.asi"))
+    if (const auto notify = reinterpret_cast<Notify>(GetProcAddress(hook, "BlurScriptHookNotify")))
+        notify("Hello from my plugin", 4);
+```
+
+- `GetModuleHandleW` finds the plugin in the game. It gives 0 if BlurScriptHook is not there. Then the example does nothing.
+- `GetProcAddress` finds the function by its name.
+
+## Commands from other programs
+
+Other programs on the same PC can send a line to the console. To let them do this, write this line in `[game folder]\scripts\BlurScriptHook.json`, and start the game again:
+
+```json
+"remote": { "enabled": true }
+```
+
+The programs then use the pipe `\\.\pipe\BlurScriptHook`. [tools/blur.ps1](../tools/blur.ps1) is an example: it sends one line, or one file, and shows the answer.
+
+All guides for an add-on: [Make your own add-on](https://github.com/C6G3/BlurAddOns#make-your-own-add-on).

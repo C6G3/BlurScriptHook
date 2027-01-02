@@ -91,8 +91,7 @@ void start()
 
     if (!bsh::isKnownGame())
         return;
-    bsh::createSettings(plugin, builtInText(ID_SETTINGS));
-    const bsh::Settings settings = bsh::loadSettings(plugin);
+    const bsh::Settings settings = bsh::loadSettings(plugin, builtInText(ID_SETTINGS));
     std::error_code ignored;
     std::filesystem::create_directories(settings.scripts, ignored);
 

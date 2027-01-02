@@ -2,75 +2,51 @@
 
 #include "Keys.hpp"
 #include "Log.hpp"
+#include "SettingsTree.hpp"
 
-#include <windows.h>
-
-#include <algorithm>
-#include <fstream>
+#include <format>
+#include <optional>
+#include <stdexcept>
 #include <string>
-#include <system_error>
 
 namespace bsh {
-namespace {
 
-class IniFile {
-public:
-    explicit IniFile(const std::filesystem::path& file) : file_(file.wstring()) {}
-
-    std::string text(const wchar_t* section, const wchar_t* key) const
-    {
-        wchar_t buffer[256];
-        const DWORD length = GetPrivateProfileStringW(section, key, L"", buffer, 256, file_.c_str());
-        std::string value;
-        for (DWORD i = 0; i < length && buffer[i] != L';'; ++i) // allow a comment after the value
-            value += static_cast<char>(buffer[i]);
-        while (!value.empty() && value.back() == ' ')
-            value.pop_back();
-        return value;
-    }
-
-    int number(const wchar_t* section, const wchar_t* key, int fallback) const
-    {
-        return static_cast<int>(GetPrivateProfileIntW(section, key, fallback, file_.c_str()));
-    }
-
-private:
-    std::wstring file_;
-};
-
-} // namespace
-
-void createSettings(const std::filesystem::path& pluginFile, std::string_view text)
+Settings loadSettings(const std::filesystem::path& pluginFile, std::string_view first)
 {
-    const std::filesystem::path ini = std::filesystem::path(pluginFile).replace_extension(L".ini");
-    std::error_code ignored;
-    if (text.empty() || std::filesystem::exists(ini, ignored))
-        return;
-    if (!std::ofstream(ini, std::ios::binary).write(text.data(), static_cast<std::streamsize>(text.size())))
-        warning("{} can't be written", ini.string());
-}
+    Settings chosen;
+    chosen.folder = pluginFile.parent_path();
+    chosen.scripts = chosen.folder / pluginFile.stem();
 
-Settings loadSettings(const std::filesystem::path& pluginFile)
-{
-    Settings settings;
-    settings.folder = pluginFile.parent_path();
-    settings.scripts = settings.folder / pluginFile.stem();
+    const std::filesystem::path file = std::filesystem::path(pluginFile).replace_extension(L".json");
+    const settings::Complain complain = [&file](const std::string& problem) { warning("{}, {}", file.filename().string(), problem); };
+    if (!first.empty() && !settings::create(file, first, complain))
+        warning("{} can't be written", file.string());
+    const std::optional<settings::Node> tree = settings::read(settings::contentOf(file), complain);
+    settings::Group all(tree ? &*tree : nullptr, "", complain);
 
-    const IniFile ini(std::filesystem::path(pluginFile).replace_extension(L".ini"));
-    if (const std::string key = ini.text(L"Console", L"Key"); !key.empty()) {
-        if (const int code = keyCode(key); code != 0)
-            settings.consoleKey = code;
-        else
-            warning("BlurScriptHook.ini: \"{}\" is not a key name, the console stays on F8", key);
-    }
-    settings.fontSize = static_cast<float>(std::clamp(ini.number(L"Console", L"FontSize", 0), 0, 60));
-    settings.greeting = ini.number(L"Console", L"Greeting", 1) != 0;
-    settings.protectSave = ini.number(L"Safety", L"ProtectSave", 1) != 0;
-    settings.secondsPerFrame = std::clamp(ini.number(L"Safety", L"SecondsPerFrame", 5), 1, 60);
-    settings.remoteConsole = ini.number(L"Remote", L"Enabled", 0) != 0;
-    if (const std::string pipe = ini.text(L"Remote", L"Pipe"); !pipe.empty())
-        settings.pipe = pipe;
-    return settings;
+    settings::Group console = all.group("console");
+    console.with("key", [&](const settings::Node& node) {
+        const std::string name = settings::textIn(node);
+        const int code = keyCode(name);
+        if (code == 0)
+            throw std::runtime_error(std::format("there is no key \"{}\"", name));
+        chosen.consoleKey = code;
+    });
+    console.read("font_size", chosen.fontSize, 0, 60);
+    console.read("greeting", chosen.greeting);
+    console.finish();
+
+    settings::Group safety = all.group("safety");
+    safety.read("protect_save", chosen.protectSave);
+    safety.read("seconds_per_frame", chosen.secondsPerFrame, 1, 60);
+    safety.finish();
+
+    settings::Group remote = all.group("remote");
+    remote.read("enabled", chosen.remoteConsole);
+    remote.read("pipe", chosen.pipe);
+    remote.finish();
+    all.finish();
+    return chosen;
 }
 
 } // namespace bsh

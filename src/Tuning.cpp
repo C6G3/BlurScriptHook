@@ -2,6 +2,7 @@
 
 #include "Guard.hpp"
 #include "Log.hpp"
+#include "SettingsTree.hpp"
 #include "Text.hpp"
 #include "game/Addresses.hpp"
 
@@ -9,9 +10,10 @@
 #include <charconv>
 #include <cmath>
 #include <format>
-#include <fstream>
 #include <iterator>
+#include <optional>
 #include <stdexcept>
+#include <system_error>
 
 namespace bsh {
 namespace {
@@ -31,6 +33,40 @@ double parseNumber(std::string_view text)
 }
 
 std::string numberText(double value) { return std::format("{:.7g}", value); }
+
+constexpr const char* kFile = "tuning.json";
+
+std::string jsonOf(const TuningVariable& variable, const TuningValue& value)
+{
+    switch (variable.type()) {
+    case TuningType::Bool: return value.number != 0 ? "true" : "false";
+    case TuningType::Int:
+    case TuningType::Float: return numberText(value.number);
+    case TuningType::Enum:
+    case TuningType::Text: return settings::jsonOf(describeValue(variable, value));
+    default: break;
+    }
+    std::string list;
+    for (int i = 0; i < vectorSize(variable.type()); ++i)
+        list += (i > 0 ? ", " : "") + numberText(value.vector[static_cast<std::size_t>(i)]);
+    return "[" + list + "]";
+}
+
+/// As somebody would type it in the console.
+std::string typed(const settings::Node& node)
+{
+    using Kind = settings::Node::Kind;
+    if (node.kind == Kind::Bool)
+        return node.is ? "true" : "false";
+    if (node.kind == Kind::Number)
+        return std::format("{}", node.number);
+    if (node.kind != Kind::List)
+        return settings::textIn(node);
+    std::string all;
+    for (const settings::Node& one : node.items)
+        all += (all.empty() ? "" : " ") + typed(one);
+    return all;
+}
 
 } // namespace
 
@@ -256,48 +292,39 @@ void Tuning::run(TuningVariable& variable)
         throw std::runtime_error(std::format("{} crashed ({}). It probably needs a running race.", variable.name, crash.describe()));
 }
 
-int Tuning::load(const std::filesystem::path& file)
+int Tuning::load(const std::filesystem::path& folder)
 {
-    std::ifstream in(file);
+    const settings::Complain complain = [](const std::string& problem) { warning("{}, {}", kFile, problem); };
+    const std::optional<settings::Node> tree = settings::read(settings::contentOf(folder / kFile), complain);
     int count = 0;
-    int lineNumber = 0;
-    for (std::string line; std::getline(in, line);) {
-        ++lineNumber;
-        const std::string_view text = trimmed(std::string_view(line).substr(0, line.find(';')));
-        if (text.empty())
-            continue;
+    for (const settings::Node& one : tree ? tree->items : std::vector<settings::Node>()) {
         try {
-            const std::size_t equals = text.find('=');
-            if (equals == std::string_view::npos)
-                throw std::invalid_argument("expected: name = value");
-            const std::string_view name = trimmed(text.substr(0, equals));
-            TuningVariable* variable = find(name);
+            TuningVariable* const variable = find(one.name);
             if (variable == nullptr)
-                throw std::invalid_argument(std::format("the game has no variable \"{}\"", name));
-            set(*variable, parseValue(*variable, text.substr(equals + 1)));
+                throw std::invalid_argument(std::format("the game has no variable \"{}\"", one.name));
+            set(*variable, parseValue(*variable, typed(one)));
             ++count;
         } catch (const std::exception& error) {
-            warning("{}, line {}: {}", file.filename().string(), lineNumber, error.what());
+            complain(std::format("line {}: {}", one.line, error.what()));
         }
     }
     return count;
 }
 
-int Tuning::save(const std::filesystem::path& file)
+int Tuning::save(const std::filesystem::path& folder)
 {
     all();
-    std::ofstream out(file, std::ios::trunc);
-    if (!out)
-        throw std::runtime_error("cannot write " + file.string());
-    out << "; Tuning variables that BlurScriptHook sets when the game starts. One per line: name = value\n"
-           "; The game's own value stands behind each. Delete a line, or this file, to go back to normal.\n";
     std::vector<const TuningVariable*> names;
     for (const auto& [variable, value] : before_)
         names.push_back(variable);
     std::ranges::sort(names, [](const auto* a, const auto* b) { return compareNoCase(a->name, b->name) < 0; });
+    std::string text = "// BlurScriptHook changes these variables when the game starts. The console writes this file.\n"
+                       "// Behind each one is the value of the game. To go back to it, delete the line. To go back to all of them, delete this file.\n{\n";
     for (const TuningVariable* variable : names)
-        out << std::format("{} = {} ; {}\n", variable->name, describeValue(*variable, currentValue(*variable)),
-                           describeValue(*variable, before_.at(variable)));
+        text += std::format("    {}: {}{} // {}\n", settings::jsonOf(variable->name), jsonOf(*variable, currentValue(*variable)), variable != names.back() ? "," : "",
+                            jsonOf(*variable, before_.at(variable)));
+    if (!settings::write(folder / kFile, text + "}\n"))
+        throw std::runtime_error("cannot write " + (folder / kFile).string());
     return static_cast<int>(names.size());
 }
 

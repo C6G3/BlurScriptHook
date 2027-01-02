@@ -47,7 +47,7 @@ scripts and the menu. No file in `[game folder]` changes.
 
 **In the game:**
 
-1. In `[game folder]\scripts\BlurScriptHook.ini`, write `Enabled=1` below `[Remote]`.
+1. In `[game folder]\scripts\BlurScriptHook.json`, write `"remote": { "enabled": true }`.
 2. Start the game.
 3. Use this command:
 
@@ -101,30 +101,6 @@ The results are in `BlurScriptHook.log`. `tools\blur.ps1` can also send one line
 
 `tools/native_facts.py` contains facts that a person found.
 
-## Use BlurScriptHook from a different plugin
-
-`BlurScriptHook.asi` has this function for other `.asi` plugins:
-
-```cpp
-void __cdecl BlurScriptHookNotify(const char* text, float seconds);
-```
-
-It shows a short message on the screen. `text` is the message in UTF-8. `seconds` is the time for which the message stays.
-
-This is an example:
-
-```cpp
-using Notify = void(__cdecl*)(const char*, float);
-
-if (const HMODULE hook = GetModuleHandleW(L"BlurScriptHook.asi"))
-    if (const auto notify = reinterpret_cast<Notify>(GetProcAddress(hook, "BlurScriptHookNotify")))
-        notify("Hello from my plugin", 4);
-```
-
-- `GetModuleHandleW` finds the plugin in the game. It gives 0 if BlurScriptHook is not there. Then the example does nothing.
-- `GetProcAddress` finds the function by its name.
-- The last line shows the message for 4 seconds.
-
 ## Make a release
 
 The `.zip` file of a release also contains BlurAddOns, BlurTriggers, BlurCef and BlurAdvancedCamera.
@@ -133,7 +109,7 @@ The `.zip` file of a release also contains BlurAddOns, BlurTriggers, BlurCef and
 2. Write the new version into `CMakeLists.txt`.
 3. Write the changes into `docs/releases/v<version>.md`. GitHub shows this text on the page of the release.
 4. Commit the files, and push them to `main`.
-5. Push a tag with the name of the version, for example `v0.18.0`.
+5. Push a tag with the name of the version, for example `v0.19.0`.
 
 `.github/workflows/release.yml` then makes the `.zip` file and the release.
 

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blur natives: functions, variables and commands for scripts</title>
-<meta name="description" content="Every function, variable, command and enum that Lua scripts can use in Blur (2010, PC): what it does, what it is good for and how to call it.">
+<meta name="description" content="All functions, variables, commands and enums that Lua scripts can use in Blur (2010, PC), with their function, their use and an example.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blur natives">
-<meta property="og:description" content="Every function, variable, command and enum that Lua scripts can use in Blur (2010, PC): what it does, what it is good for and how to call it.">
+<meta property="og:description" content="All functions, variables, commands and enums that Lua scripts can use in Blur (2010, PC), with their function, their use and an example.">
 <meta property="og:url" content="https://c6g3.github.io/BlurScriptHook/">
 <meta property="og:image" content="https://c6g3.github.io/BlurScriptHook/natives.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -201,7 +201,7 @@ footer p { max-width: 100ch; }
 <header>
   <div>
     <h1><a href="#start">Blur natives</a></h1>
-    <p>What Lua scripts can use in Blur (2010, PC): what it does, what it is good for and how to call it.</p>
+    <p>All that Lua scripts can use in Blur (2010, PC), with an example for each item.</p>
   </div>
   <nav aria-label="Links">
     <a href="https://github.com/C6G3/BlurScriptHook/releases/latest">Get BlurScriptHook</a>
@@ -211,16 +211,16 @@ footer p { max-width: 100ch; }
 
 <div class="bar">
   <nav id="kinds" aria-label="Lists"></nav>
-  <input id="search" type="search" placeholder="Search everything, e.g. gravity" aria-label="Search" autocomplete="off" spellcheck="false">
+  <input id="search" type="search" placeholder="Search all lists, for example gravity" aria-label="Search" autocomplete="off" spellcheck="false">
   <div id="filters">
-    <label><input type="checkbox" id="hide-dead" checked> hide what does nothing on PC</label>
+    <label><input type="checkbox" id="hide-dead" checked> hide items that do nothing on PC</label>
     <label id="hide-online-label"><input type="checkbox" id="hide-online"> hide online play</label>
-    <label><input type="checkbox" id="only-tried"> only what was tried in the game</label>
+    <label><input type="checkbox" id="only-tried"> only items that were tried in the game</label>
   </div>
 </div>
 
 <main class="layout">
-  <noscript>This page needs JavaScript: it puts the lists together in your browser.</noscript>
+  <noscript>JavaScript is necessary for this page: your browser makes the lists with it.</noscript>
 
   <div id="start" class="start" hidden>
     <section>
@@ -228,19 +228,20 @@ footer p { max-width: 100ch; }
       <ol class="steps">
         <li>
           <h3>Get the plugin</h3>
-          <p>The functions are inside the game; <a href="https://github.com/C6G3/BlurScriptHook/releases/latest">BlurScriptHook</a>
-          opens the door to them. Close Blur and unpack the zip into <code>[game folder]</code>, where <code>Blur.exe</code> is.</p>
+          <p>The functions are in the game. The plugin <a href="https://github.com/C6G3/BlurScriptHook/releases/latest">BlurScriptHook</a>
+          makes them available for scripts. Close Blur, and extract the zip file into <code>[game folder]</code>. This is the folder that contains <code>Blur.exe</code>.</p>
         </li>
         <li>
-          <h3>Try something</h3>
-          <p>Press <strong>F8</strong> in the game and type a line from this page. This one makes all cars light:</p>
+          <h3>Try a line</h3>
+          <p>Press <strong>F8</strong> in the game, and type a line from this page. This line decreases the gravity:</p>
           <div class="code" data-code="set Vehicle.Gravity -3"></div>
-          <p><code>reset</code> takes everything back. <code>help Vehicle.Gravity</code> says what something does.</p>
+          <p><code>reset</code> removes all changes. <code>help Vehicle.Gravity</code> shows the description of this item.</p>
         </li>
         <li>
-          <h3>Keep it</h3>
-          <p>Write it into a text file that ends in <code>.lua</code>, put that into
-          <code>[game folder]\scripts\BlurScriptHook</code> and type <code>reload</code> in the console.</p>
+          <h3>Make a script</h3>
+          <p>Write the lines into a text file with the extension <code>.lua</code>. Put the file into the folder
+          <code>[game folder]\scripts\BlurScriptHook</code>, and type <code>reload</code> in the console. The
+          <a href="https://github.com/C6G3/BlurScriptHook/blob/main/docs/MODDING.md">guide for scripts</a> shows all steps.</p>
           <div class="code" data-code='on_key("F6", function()
     tune["Vehicle.Gravity"] = -3
 end)'></div>
@@ -249,30 +250,30 @@ end)'></div>
     </section>
 
     <section>
-      <h2>What is here</h2>
+      <h2>The lists</h2>
       <div class="lists" id="lists"></div>
     </section>
 
     <section>
       <h2>Good to know</h2>
       <ul class="know">
-        <li>Cars count from 0. In the single-player game you are car 0; <code>Amax.GetPlayerVehicleIndex(0)</code> knows it for sure.</li>
-        <li>Most functions about cars only work while a race is running. Outside one, the plugin catches the crash and shows a message.</li>
-        <li>Nothing stays: when you start the game again, every variable has the game's own value. <code>save</code> in the console
-        keeps your changes.</li>
-        <li><span class="tag bad">changes your save game</span> The plugin refuses these until you allow them in
-        <code>BlurScriptHook.ini</code> (<code>ProtectSave=0</code>).</li>
-        <li><span class="tag bad">does nothing on PC</span> The makers left it empty, or the finished game never looks at it. Such entries are hidden
-        until you ask for them.</li>
-        <li><span class="tag good">tried in the game</span> It was tried in a race and did what it says. All other descriptions come from reading the game's
-        code: most will be right, but you may be the first to try.</li>
-        <li>In an online session the plugin pauses, so nothing here works there.</li>
+        <li>The number of the first car is 0. <code>Amax.GetPlayerVehicleIndex(0)</code> gives you the number of your car. In a race for one player, it is 0.</li>
+        <li>Most functions for cars work only in a race. If there is no race, the plugin prevents the crash and shows a message.</li>
+        <li>When you start the game again, each variable has the value of the game. To keep your changes, type <code>save</code> in the
+        console.</li>
+        <li><span class="tag bad">changes your save game</span> The plugin does not run these functions. To permit them, write
+        <code>"protect_save": false</code> in <code>BlurScriptHook.json</code>.</li>
+        <li><span class="tag bad">does nothing on PC</span> The function is empty, or the game does not use the variable. The lists do not show these
+        items. To show them, clear the first check box at the top.</li>
+        <li><span class="tag good">tried in the game</span> This item was tried in a race, and its description is correct. All other descriptions come from
+        the code of the game. Most of them are correct, but nobody tried them.</li>
+        <li>In an online session, the plugin stops, thus no item of this page works there.</li>
       </ul>
     </section>
 
     <section id="recipes">
       <h2>Ready to copy</h2>
-      <p>Each of these is a whole script. Click a name in the code to read about it.</p>
+      <p>Each of these is a full script. Click a name in the code to see its description.</p>
     </section>
   </div>
 
@@ -289,8 +290,8 @@ end)'></div>
 </main>
 
 <footer>
-  <p>Found out with <a href="https://github.com/C6G3/BlurScriptHook">BlurScriptHook</a>, a free plugin for Blur.
-  Blur belongs to Activision; this page has nothing to do with them and contains no files of the game.</p>
+  <p>This page is a part of <a href="https://github.com/C6G3/BlurScriptHook">BlurScriptHook</a>, a free plugin for Blur.
+  Blur is a product of Activision. This page does not come from Activision, and it contains no files of the game.</p>
 </footer>
 
 <script id="data" type="application/json">/*DATA*/</script>
@@ -309,15 +310,15 @@ const TAGS = {
   online: ["online play", ""],
 };
 const KINDS = {
-  natives: ["Natives", "Functions of the game. They tell you what is going on, move cameras, open menus and draw on the screen.",
-    "Type one into the console (F8), or use it in a script."],
-  variables: ["Variables", "Numbers and switches with which the makers tuned the game: gravity, power-ups, cars, cameras, graphics.",
+  natives: ["Natives", "Functions of the game. They give you data of the race, move cameras, open menus and show items on the screen.",
+    "Type one in the console (F8), or use it in a script."],
+  variables: ["Variables", "Values that control the game: gravity, power-ups, cars, cameras and graphics.",
     "In the console: set and reset. In a script: tune[\"Name\"] = value."],
-  commands: ["Commands", "Things to start, such as giving yourself a power-up or going back to a remembered place.",
+  commands: ["Commands", "Actions that you can start, for example to get a power-up or to go back to a position.",
     "In the console: run. In a script: tune.run(\"Name\")."],
-  enums: ["Enums", "Names for numbers that some natives want, such as the sounds of the menus.",
+  enums: ["Enums", "Names for the numbers that some natives use, for example the sounds of the menus.",
     "In the console and in scripts: UIEnums.Group.Name."],
-  helpers: ["Script helpers", "What the plugin adds for your scripts: keys, waiting, drawing, reading and changing variables.",
+  helpers: ["Script helpers", "Functions of the plugin for your scripts: time, keys, the screen, variables, your car, web pages and files.",
     "They work in scripts and in the console."],
 };
 const TYPES = { bool: "true/false", int: "whole number", float: "number", choice: "choice", text: "text", colour: "colour", vector3: "3 numbers" };
@@ -484,7 +485,7 @@ function update() {
   page.columns.hidden = isStart;
   page.filters.hidden = page.start.hidden === false || state.kind === "enums" || state.kind === "helpers";
   page["hide-online-label"].hidden = state.kind !== "natives" && !isStart;
-  page.search.placeholder = isStart ? "Search everything, e.g. gravity" : "Search " + KINDS[state.kind][0].toLowerCase();
+  page.search.placeholder = isStart ? "Search all lists, for example gravity" : "Search " + KINDS[state.kind][0].toLowerCase();
 
   if (isStart) showOverview(found);
   else showList(found[state.kind]);
@@ -520,7 +521,7 @@ function showOverview(found) {
   if (!page.overview.firstChild) page.overview.append(nothingFound());
 }
 
-const nothingFound = () => element("p", "none", "Nothing has all of these words. Try fewer, or the word the game uses: its files say vehicle for car, " +
+const nothingFound = () => element("p", "none", "No item has all these words. Use fewer words, or the word of the game: vehicle for car, " +
   "perk for power-up, Blindfire for Bolt, Bomb for Mine and Nitrous for Nitro.");
 
 function showList(found) {
@@ -537,7 +538,7 @@ function showList(found) {
     if (about.use) page.about.append(element("p", "quiet", "Use: ", rich(about.use)));
   }
   const hidden = page["hide-dead"].checked && !searching && data[kind].filter((item) => isDead(item) && (!state.group || inGroup(item))).length;
-  page.count.textContent = number(items.length) + " shown" + (hidden ? ", " + number(hidden) + " that do nothing on PC are hidden" : "") + ". " + KINDS[kind][2];
+  page.count.textContent = number(items.length) + " shown" + (hidden ? ", " + number(hidden) + " not shown, because they do nothing on PC" : "") + ". " + KINDS[kind][2];
 
   shown = isTuning(kind) && !searching ? withHeadings(items) : items;
   drawn = 0;
@@ -667,7 +668,7 @@ function nativeFacts(item, fact) {
   if (item.arguments) {
     const list = element("ol");
     item.arguments.split(",").forEach((argument, i) => list.append(element("li", "", describeArgument(argument, (item.types || {})[i + 1] || []))));
-    fact("Arguments", list, element("p", "source", item.own ? "The names are the game's own. Where only a kind stands, it was worked out from the code." : "Worked out from the game's code."));
+    fact("Arguments", list, element("p", "source", item.own ? "These are the names that the game uses. If there is only a type, it comes from the code of the game." : "These types come from the code of the game."));
   }
   if (item.wants) fact("The table it takes", element("code", "", item.wants.join(", ")));
   fact("Returns", item.returns ? item.returns.join(", ") : "nothing");
@@ -687,7 +688,7 @@ function describeArgument(text, types) {
   const optional = /[[\]]/.test(text);
   const name = text.replace(/[[\]]/g, "").trim();
   const known = types.join(" or ");
-  return (isTypeName(name) ? known || name.replaceAll("|", " or ") : name + (known ? ": " + known : "")) + (optional ? " (may be left out)" : "");
+  return (isTypeName(name) ? known || name.replaceAll("|", " or ") : name + (known ? ": " + known : "")) + (optional ? " (not necessary)" : "");
 }
 
 const SAMPLES = { number: "0", boolean: "true", string: '"text"', table: "{}", function: "function() end" };
